@@ -1,0 +1,1943 @@
+{
+ "2021S-A-02": {
+  "answer": "c",
+  "question": "Which of the following decimal fractions is represented by a finite digit octal fraction?",
+  "options": {
+   "a": "0.3",
+   "b": "0.4",
+   "c": "0.5",
+   "d": "0.8"
+  },
+  "terms": [
+   {
+    "term": "octal",
+    "ru": "octal number system (base 8)"
+   },
+   {
+    "term": "finite fraction",
+    "ru": "final fraction - the final number of digits after the point"
+   },
+   {
+    "term": "recurring (repeating) fraction",
+    "ru": "periodic (infinite) fraction"
+   },
+   {
+    "term": "radix",
+    "ru": "number base"
+   }
+  ],
+  "solution": "A task on converting fractions between number systems. A fraction is finite in a system with base 8 = 2³ if and only if the denominator of the irreducible fraction is a power of two.\n**Step 1.** We write the options in ordinary fractions: 0.3 = 3/10, 0.4 = 2/5, 0.5 = 1/2, 0.8 = 4/5.\n**Step 2.** The denominators of 10 and 5 have a factor of 5 → in the octal (as in binary) system, the fraction will be infinite. Denominator 2 is a power of two → the fraction is finite.\n**Step 3 (check by multiplying by 8).** 0.5 × 8 = 4.0: whole part 4, remainder 0 → 0.5 = 0.4₈ → c).\nFor comparison, 0.4: × 8 = 3.2 → 0.2 × 8 = 1.6 → 0.6 × 8 = 4.8 → 0.8 × 8 = 6.4 → again 0.4 is a cycle, 0.4 = 0.31463146…₈.",
+  "why": {
+   "a": "0.3 = 3/10: the denominator has a factor of 5, the remainder when multiplied by 8 will never reset to zero → 0.231463146…₈, an infinite periodic fraction.",
+   "b": "0.4 = 2/5: factor 5 in the denominator → 0.31463146…₈, infinite periodic fraction.",
+   "c": "**Correct.** 0.5 = 1/2, and 2 is a divisor of 8: 0.5 × 8 = 4 without remainder → 0.5 = 0.4₈.",
+   "d": "0.8 = 4/5: again a factor of 5 → 0.63146314…₈, an infinite fraction. The fact that the number 8 coincides with the base of the system does not affect the limb."
+  },
+  "memo": "Finite in systems 2, 8, 16 ⇔ the denominator of an irreducible fraction is a power of two (1/2, 1/4, 3/8, 5/16...). Everything that the denominator with 5 gives (0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9) is infinite. Of the decimal fractions with one digit after the point, only 0.5 is finite."
+ },
+ "2021S-A-07": {
+  "answer": "c",
+  "question": "Data A, B, C, D arrive in that order. Which of the following sequences can be obtained using a single stack?",
+  "options": {
+   "a": "A, D, B, C",
+   "b": "B, D, A, C",
+   "c": "C, B, D, A",
+   "d": "D, C, A, B"
+  },
+  "terms": [
+   {
+    "term": "stack",
+    "ru": "stack: last in, first out structure"
+   },
+   {
+    "term": "LIFO",
+    "full": "Last In, First Out",
+    "ru": "last in, first out"
+   },
+   {
+    "term": "push / pop",
+    "ru": "put on top of/take off top of stack"
+   },
+   {
+    "term": "queue (FIFO)",
+    "full": "First In, First Out",
+    "ru": "queue: first in, first out"
+   }
+  ],
+  "solution": "Stack task (LIFO). Items arrive in strict order A, B, C, D; at any time you can put the next one on (push) or remove the top one (pop). We check each option by simulating the stack.\n**Option c) C, B, D, A:** push A, push B, push C → pop **C** → pop **B** (stack: A) → push D → pop **D** → pop **A**. It worked - the sequence is possible.\nThe rest break down on the same thing: under the removed element lies the wrong one that is needed next (see analysis of options).\nQuick check: after printing any X, all elements that arrived before X and have not yet been printed are on the stack and must be exited in the reverse order of arrival → c).",
+  "why": {
+   "a": "push A → pop **A**; push B, C, D → pop **D**. Now C is on top, but B is needed - it lies under C. Impossible.",
+   "b": "push A, B → pop **B**; push C, D → pop **D**. C is on top, but you need A - it's on the bottom. Impossible.",
+   "c": "**Correct.** push A, B, C → pop C → pop B → push D → pop D → pop A: the desired element ends up on top every time.",
+   "d": "push A, B, C, D → pop **D** → pop **C**. Above is B, but A is needed. Impossible: after D, C, elements A and B can only come out as B, A."
+  },
+  "memo": "Stack - a stack of plates: only the top one can be removed. Rule check: elements that came earlier and are still on the stack come out **strictly in reverse order**. Therefore, the prohibited pattern is “large, then smallest, then medium” (like D ... A ... B in option d or D ... B ... C in option a). From 4 elements through one stack you can get 14 sequences out of 24."
+ },
+ "2021S-A-09": {
+  "answer": "a",
+  "question": "Which of the following explains the purpose of a recursive call?",
+  "options": {
+   "a": "Allow the function to use itself within your body",
+   "b": "Execute processes by events (event-driven), rather than in a predefined order",
+   "c": "Store a function in memory after execution for reuse",
+   "d": "Cancel a process if it fails"
+  },
+  "terms": [
+   {
+    "term": "recursive call",
+    "ru": "recursive call: a function calls itself"
+   },
+   {
+    "term": "recursive program",
+    "ru": "recursive program"
+   },
+   {
+    "term": "event-driven",
+    "ru": "event driven"
+   },
+   {
+    "term": "reusable program",
+    "ru": "reusable program: works without reboot"
+   },
+   {
+    "term": "rollback",
+    "ru": "rollback: undoing changes to a failed transaction"
+   },
+   {
+    "term": "stack (LIFO)",
+    "full": "Last In, First Out",
+    "ru": "stack - stores the state of each recursion level"
+   }
+  ],
+  "solution": "Definition question. Recursive (from the Latin recurrere - “go back”) is a function that **calls itself** inside its body, solving the same problem for smaller data until it reaches a simple base case. Example: n! = n × (n − 1)!, and 0! = 1 - calls are stopped.\nThe state of each uncompleted call (return address, local variables) is stored on the stack (LIFO), so after the deepest call, execution returns in turn.\nWe are looking for “function uses itself from within its body” → a).",
+  "why": {
+   "a": "**Correct.** A recursive call is a function calling itself from its own body; This is how factorial, tree traversal, and quick sort are naturally written.",
+   "b": "This is event-driven programming: the code runs when an event occurs (a mouse click, a message arrives), and not in a predetermined sequence. It has nothing to do with calling a function itself.",
+   "c": "This is the property of a reusable program: loaded once and executed again without being loaded into memory again. Recursion means calling yourself, not storing it in memory.",
+   "d": "This is a rollback: if a transaction fails, its changes are canceled and the data is returned to the state before processing began. Does not apply to recursion."
+  },
+  "memo": "Recursive - from recur, “repeat, return”: the function “returns” to itself again and again until it reaches the base case. Programmers' joke: \"To understand recursion, you must first understand recursion.\" If a variant contains “calls itself” / “uses itself”, it is recursive."
+ },
+ "2021S-A-14": {
+  "answer": "b",
+  "question": "Which of the following descriptions of USB 3.0 (Universal Serial Bus) is correct?",
+  "options": {
+   "a": "It is a serial interface that uses isochronous transmission, suitable for audio and video, and has a broadcast transmission mode.",
+   "b": "This is a serial interface with a 5 Gbit/s data transfer mode, called super speed.",
+   "c": "This is a serialized ATA (Advanced Technology Attachment) specification that connects a PC to a peripheral device.",
+   "d": "It is an interface that uses four (4) pairs of signal lines, transmits two (2) bits of information in one (1) clock cycle and has a maximum throughput of 1 Gbit/s."
+  },
+  "terms": [
+   {
+    "term": "USB",
+    "full": "Universal Serial Bus",
+    "ru": "universal serial bus"
+   },
+   {
+    "term": "SuperSpeed",
+    "ru": "USB 3.0 mode at 5 Gbit/s speed"
+   },
+   {
+    "term": "isochronous transmission",
+    "ru": "isochronous transmission: guaranteed bandwidth for audio and video"
+   },
+   {
+    "term": "IEEE 1394",
+    "ru": "serial interface for digital video (FireWire)"
+   },
+   {
+    "term": "Serial ATA",
+    "ru": "SATA - serial drive interface"
+   },
+   {
+    "term": "1000BASE-T",
+    "ru": "Gigabit Ethernet over twisted pair (4 pairs)"
+   }
+  ],
+  "solution": "A question about comparing serial interfaces: in each option there is a “calling card” of one of them, and for USB you need to remember the generation speeds:\n• USB 1.1 - Low Speed 1.5 Mbit/s and Full Speed 12 Mbit/s;\n• USB 2.0 - High Speed ​​480 Mbit/s;\n• USB 3.0 - **SuperSpeed ​​5 Gbit/s** (later renamed USB 3.1 Gen 1 and USB 3.2 Gen 1).\nThe option with “5 Gbit/s, super speed” is USB 3.0 → b).",
+  "why": {
+   "a": "This is IEEE 1394 (FireWire, i.LINK) - a serial interface for digital video and audio, where isochronous transmission is combined with broadcast mode. USB also has isochronous transfers, but there is no broadcasting: the exchange is always controlled by the host, which accesses the devices one at a time.",
+   "b": "**Correct.** USB 3.0 added SuperSpeed mode to the previous speeds - 5 Gbit/s; the maximum USB 2.0 was 480 Mbit/s (High Speed).",
+   "c": "This is Serial ATA (SATA) - a serial replacement for the parallel ATA (IDE) interface for connecting storage devices: HDD, SSD, optical drives. Has nothing to do with USB.",
+   "d": "This is 1000BASE-T - gigabit Ethernet over twisted pair: all four pairs are used, each transmits 2 bits per clock cycle, 125 million cycles/s × 2 bits × 4 pairs = 1 Gbit/s. This is a network interface, not USB."
+  },
+  "memo": "USB 3.0 = **5** Gbit/s = SuperSpeed (USB 2.0 - High Speed 480 Mbit/s). Find out the rest of the options from the “business card”: isochronous + broadcast → IEEE 1394; ATA → drives (SATA); 4 pairs and 1 Gbit/s → 1000BASE-T."
+ },
+ "2021S-A-17": {
+  "answer": "c",
+  "question": "Which of the following combinations of OS processing in steps A through C is correct for the multiprogramming process switching procedure shown in the figure below?\n[There are three columns in the figure. On the left is the State of process A: process A is in the Running state, an Interrupt arrives, and A goes into the Ready state. In the middle is OS processing: sequential steps A → B → C. On the right is the State of process B: process B was in the Ready state and after step C goes into the Running state. Steps A, B, C are operating stages of the OS and should not be confused with processes A and B.]",
+  "options": {
+   "a": "A—restoration of the running state; B—selection of the process; C - saving of the running state",
+   "b": "A - saving execution state; B—restoring the execution state; C - process selection",
+   "c": "A - saving execution state; B—process selection; C - Restore Running State",
+   "d": "A—process selection; B—restoring the execution state; C - save execution state"
+  },
+  "terms": [
+   {
+    "term": "context switch",
+    "ru": "switching context (processes)"
+   },
+   {
+    "term": "running / ready / waiting state",
+    "ru": "running/ready/waiting states"
+   },
+   {
+    "term": "dispatcher",
+    "ru": "dispatcher - selects a ready process and gives it CPU"
+   },
+   {
+    "term": "PCB",
+    "full": "Process Control Block",
+    "ru": "process control block - the saved context is stored there"
+   },
+   {
+    "term": "interrupt",
+    "ru": "interrupt"
+   },
+   {
+    "term": "multiprogramming",
+    "ru": "multiprogramming - several programs in turn on one CPU"
+   }
+  ],
+  "solution": "Context switch task. The order of steps follows from simple logic:\n**Step A.** The interrupt stopped process A. Before giving the processor to another, the OS **saves the execution state** of process A (program counter, registers) - otherwise A will not continue later. A goes into a state of readiness.\n**Step B.** The dispatcher **selects a process** from those ready to run - here it is process B.\n**Step C.** The OS **restores the running state** of the selected process B (loads its previously stored values into the registers), and B enters the running state.\nResult: save → select → restore → c).",
+  "why": {
+   "a": "Restoring at the beginning and saving at the end is the opposite order: until the process is selected, it is not known whose state to restore, and saving at the very end would have already recorded state B, and state A would have been lost.",
+   "b": "Restoring before selecting a process is impossible: the OS does not yet know whose state to restore. Process selection (dispatch) must precede recovery.",
+   "c": "**Correct.** Save the state of the interrupted process A → select the next process (B) → restore its state and run it.",
+   "d": "You cannot start with selection and recovery: the state of the interrupted process A has not yet been saved, and recovery of B would overwrite its registers. Saving at step C would have saved state B."
+  },
+  "memo": "Switching context is like changing a driver: first write down where the first one stopped (save), then select the next one (select, dispatch), then put him exactly where he stopped last time (restore). Save → Select → Restore."
+ },
+ "2021S-A-18": {
+  "answer": "d",
+  "question": "Which of the following page replacement methods for virtual memory management is an LRU management method?",
+  "options": {
+   "a": "A reference flag and a change flag are added to each page, and pages that have not been accessed or changed are replaced first.",
+   "b": "One of the pages in main memory is randomly selected with equal probability and replaced.",
+   "c": "The page that has been stored in main memory the longest is replaced.",
+   "d": "The page that has not been accessed for the longest time is replaced."
+  },
+  "terms": [
+   {
+    "term": "LRU",
+    "full": "Least Recently Used",
+    "ru": "the page with the oldest last request is displaced"
+   },
+   {
+    "term": "FIFO",
+    "full": "First-In First-Out",
+    "ru": "“first in, first out”: the one loaded before everyone else is forced out"
+   },
+   {
+    "term": "LFU",
+    "full": "Least Frequently Used",
+    "ru": "the page with the least number of hits is evicted"
+   },
+   {
+    "term": "NRU",
+    "full": "Not Recently Used",
+    "ru": "selecting a victim based on access and change bits"
+   },
+   {
+    "term": "page fault",
+    "ru": "page fault: the required page is not in memory"
+   }
+  ],
+  "solution": "Question about page replacement algorithms. When the required page is not in main memory (page fault), and there are no free frames left, the OS selects a “victim” - a page that it will unload to free up space.\nLRU stands for **Least Recently Used** - “least recently used”. The **last access time** is compared: the page that has not been accessed for the longest time is evicted. Idea (locality principle): if a page has not been accessed for a long time, most likely it will not be needed in the near future.\nSign in the option: “has not been referenced the longest time” → d).",
+  "why": {
+   "a": "This is NRU (Not Recently Used): the page has a reference bit and a modified, dirty bit, and pages without accesses and without changes are evicted first. This is a rough approximation of the LRU based on two flags, rather than taking into account the time of the last access.",
+   "b": "Random replacement: the victim is selected at random, the history of requests is not taken into account at all.",
+   "c": "This is FIFO (First-In First-Out - “first in, first out”): the page that is loaded **earliest** is evicted, even if it is constantly accessed. Looks at the loading time, and not at the time of the last access.",
+   "d": "**Correct.** LRU evicts the page whose last access was earlier than all others (not referenced for the longest time)."
+  },
+  "memo": "Distinguish by **what time** is being compared: FIFO - **load time** (which is stored the longest in memory, stored the longest), LRU - time of **last access** (Least Recently - “least recently”, not referenced the longest), LFU - **number** of accesses (Least Frequently - “least often”)."
+ },
+ "2021S-A-19": {
+  "answer": "c",
+  "question": "Which of the following is a proper linker function?",
+  "options": {
+   "a": "Load a load module into main memory before execution",
+   "b": "Monitor program execution and record execution results for each step",
+   "c": "Allow cross references and create one (1) load module from multiple object modules",
+   "d": "Register the created program in the library"
+  },
+  "terms": [
+   {
+    "term": "linker (linkage editor)",
+    "ru": "linker, link editor"
+   },
+   {
+    "term": "object module",
+    "ru": "object module - the result of compiling one module"
+   },
+   {
+    "term": "load module",
+    "ru": "boot (executable) module"
+   },
+   {
+    "term": "loader",
+    "ru": "loader - places the load module in memory and runs"
+   },
+   {
+    "term": "cross reference",
+    "ru": "cross reference - reference to another module"
+   },
+   {
+    "term": "tracer",
+    "ru": "tracer - logs execution step by step"
+   }
+  ],
+  "solution": "Question about the chain of preparing a program for execution: source program → compiler → **object modules** (object modules) → **linker (linkage editor)** → **load module** (load module) → loader → execution in memory.\nThe compiler translates each module separately, and calls to other modules and library functions remain unresolved addresses. The linker resolves these cross references and assembles several object modules into one executable load module → c).",
+  "why": {
+   "a": "This is the function of the loader: it places a ready-made load module into main memory and runs it. The linker works first - it creates this module.",
+   "b": "This is a tracer - a debugging tool that monitors the execution of the program and logs the result of each step (trace).",
+   "c": "**Correct.** Allowing cross-references between modules and assembling one load module from several object ones is the definition of a linker (linkage editor).",
+   "d": "Registering programs in the library is the job of the library manager (librarian, library manager). The library linker only uses: it takes the necessary modules from them and integrates them into the load module."
+  },
+  "memo": "link = “link”: linker links modules together (resolves links), and the result is load module. load = \"load\": loader loads this module into memory. The order is: compiler → linker → loader."
+ },
+ "2021S-A-21": {
+  "answer": "a",
+  "question": "The half adder in the diagram below adds two (2) single-digit binary numbers x and y and outputs z (the first bit of the sum) and c (the carry bit). Which combination of gate devices A and B is appropriate?\n[In the diagram, inputs x and y are fed simultaneously to both elements A and B; the output of element A is z (the first digit of the sum), the output of element B is c (carry bit).]",
+  "options": {
+   "a": "A - exclusive OR (exclusive logical sum, XOR); B - logical AND (logical product, AND)",
+   "b": "A - logical AND (logical product, AND); B - logical OR (logical sum, OR)",
+   "c": "A - NAND (negative logical product, NAND); B - NOR (negative logical sum, NOR)",
+   "d": "A - OR-NOT (negative logical sum, NOR); B - exclusive OR (exclusive logical sum, XOR)"
+  },
+  "terms": [
+   {
+    "term": "half adder",
+    "ru": "half adder: adding two bits without input carry"
+   },
+   {
+    "term": "full adder",
+    "ru": "full adder: two bits + carry from least significant bit"
+   },
+   {
+    "term": "carry",
+    "ru": "transfer to senior rank"
+   },
+   {
+    "term": "exclusive logical sum (XOR)",
+    "ru": "exclusive OR"
+   },
+   {
+    "term": "logical product (AND)",
+    "ru": "logical AND (conjunction)"
+   },
+   {
+    "term": "negative logical product (NAND)",
+    "ru": "NAND: ¬(x AND y)"
+   }
+  ],
+  "solution": "Half-adder task: build a truth table for adding two bits and find out the elements in the columns.\n**Step 1.** x + y for all inputs:\nx | y | amount | z | c\n0 | 0 | 0 | 0 | 0\n0 | 1 | 1 | 1 | 0\n1 | 0 | 1 | 1 | 0\n1 | 1 | 10 (binary) | 0 | 1\n**Step 2.** Column z = 0, 1, 1, 0 is one only when the inputs are **different** → it is XOR: z = x XOR y.\n**Step 3.** Column c = 0, 0, 0, 1 is one only when **both** inputs are 1 → it is AND: c = x AND y.\nA = XOR, B = AND → a).",
+  "why": {
+   "a": "**Correct.** z = x XOR y (0, 1, 1, 0) and c = x AND y (0, 0, 0, 1) is a classic half-adder circuit.",
+   "b": "AND as z: when x = 0, y = 1 gives 0, and the sum is 1; at 1 + 1 it gives 1, and the first digit of the sum is 0. OR as c: gives a carry of 1 already at 0 + 1, although there is no carry. Both elements are incorrect.",
+   "c": "NAND = ¬(x AND y) with x = y = 0 produces z = 1, and 0 + 0 = 0. NOR = ¬(x OR y) with 0 + 0 produces c = 1 - a false carry, and with 1 + 1 produces 0 - lost carry.",
+   "d": "NOR as z at 0 + 0 produces 1 (and should be 0) and at 0 + 1 produces 0 (and should be 1). XOR as c gives carry at 0 + 1 and loses it at 1 + 1. XOR in this circuit is needed in place of A, not B."
+  },
+  "memo": "Half-adder = XOR + AND: “sum - when the bits are different (XOR), carry - when both are ones (AND).” Full adder = two half adders + OR for combining carries."
+ },
+ "2021S-A-27": {
+  "answer": "d",
+  "question": "The ID (identifier) of the student, his name (name) and class ID are stored in the Student table. Which of the following SQL (Structured Query Language) queries returns the records of all students whose names begin with A?",
+  "options": {
+   "a": "SELECT * FROM Student WHERE name LIKE '%A';",
+   "b": "SELECT * FROM Student WHERE name LIKE '%A_';",
+   "c": "SELECT * FROM Student WHERE name LIKE 'A_';",
+   "d": "SELECT * FROM Student WHERE name LIKE 'A%';"
+  },
+  "terms": [
+   {
+    "term": "SQL",
+    "full": "Structured Query Language",
+    "ru": "structured query language"
+   },
+   {
+    "term": "LIKE",
+    "ru": "string-pattern comparison operator"
+   },
+   {
+    "term": "wildcard",
+    "ru": "wildcard metacharacter (% or _)"
+   },
+   {
+    "term": "%",
+    "ru": "any number of any characters, including zero"
+   },
+   {
+    "term": "_",
+    "ru": "exactly one any character"
+   }
+  ],
+  "solution": "Problem on LIKE operator templates. The template contains two metacharacters (wildcard):\n• **%** — any sequence of characters, including empty ones;\n• **_** (underscore) – exactly one character.\nThe remaining symbols must match literally and in their position. \"Starts with A\" = first character A, followed by anything of any length → pattern 'A%'. It corresponds, for example, to “ANNA”, “AL” and even “A” → d).",
+  "why": {
+   "a": "'%A' - A is the last character: the name **ends** with A (“LENA”, “ANNA”). The name \"ALEX\" cannot be found.",
+   "b": "'%A_' - A is the **penultimate** character (exactly one character after A): “ALAN”, “AL”. The name \"ANNA\" cannot be found.",
+   "c": "'A_' is a name of exactly **two** characters, the first of which is A: “AL”, “AN”. The name \"ANNA\" cannot be found - _ replaces exactly one character.",
+   "d": "**Correct.** 'A%' is the first character of A, then any line (including empty): all names starting with A."
+  },
+  "memo": "% - “as many characters as you like” (like * when searching for files), _ - “exactly one character” (like ?). The letter stands where it is placed relative to %: 'A%' - at the beginning, '%A' - at the end, '%A%' - anywhere."
+ },
+ "2021S-A-37": {
+  "answer": "a",
+  "question": "Biometric authentication includes a verification method that extracts physical characteristics and another verification method that extracts behavioral characteristics. Which of the following methods uses behavioral characteristics?",
+  "options": {
+   "a": "Authentication based on characteristics derived from pen speed and pressure when signing",
+   "b": "Authentication by characteristics extracted from the bifurcation angle at blood vessel branch points or from the distance between adjacent branch points",
+   "c": "Authentication by extracting characteristic points, called minutia, from a pattern formed by papillary lines (ridges)",
+   "d": "Authentication based on the characteristics of chaotic folds of the eye extending outward from the pupil"
+  },
+  "terms": [
+   {
+    "term": "biometric authentication",
+    "ru": "biometric authentication"
+   },
+   {
+    "term": "behavioral characteristics",
+    "ru": "behavioral signs: how a person acts"
+   },
+   {
+    "term": "physical characteristics",
+    "ru": "physical (anatomical) signs of the body"
+   },
+   {
+    "term": "minutia",
+    "ru": "minutia: ending or branching of a papillary line"
+   },
+   {
+    "term": "iris",
+    "ru": "iris of the eye"
+   },
+   {
+    "term": "vein authentication",
+    "ru": "vein pattern authentication"
+   }
+  ],
+  "solution": "We divide signs into two types:\n• **physical** - what a person has on his body: fingerprint, vein pattern, iris, face, palm shape;\n• **behavioral** - how **how** a person does something: signature dynamics, typing rhythm, gait.\nIn option a) it is not the type of signature that is measured, but the process of its execution - pen speed and pressure. This behavior is difficult to fake, even by copying the signature itself. In b), c), d) - anatomical features of the veins, fingers and eyes.\n→ a)",
+  "why": {
+   "a": "**Correct.** Signature dynamics—pen speed and pressure—is a behavioral characteristic.",
+   "b": "Vein authentication: the branching angle and distance between the branching points of the vessels - for example, in the palm or finger. This is anatomy, a physical characteristic.",
+   "c": "Fingerprint authentication: minutiae - endings and branches of papillary lines. Physical characteristics.",
+   "d": "Iris authentication: The pattern of folds of the iris around the pupil. Physical characteristics. Not to be confused with the retina (retina) - the pattern of blood vessels in the fundus of the eye."
+  },
+  "memo": "Physical - what you **have** (finger, veins, eye, face); behavioral - what are you **doing** (signing, typing, walking). I saw in the option speed, pressure, rhythm, when performing an action - this is behavioral."
+ },
+ "2021S-A-39": {
+  "answer": "b",
+  "question": "Some application only performs the functions of retrieving and displaying user information from the database in which this information is stored. Given information security management, which of the following database access rights should be assigned to the account that the application uses when accessing the database? The names and scope of rights are given below.\n[Names and scope of rights]\nReference right: allows you to select records\nUpdate right: Allows you to insert, update, and drop records.\nAdministrator right: allows you to view, create, alter, and drop tables",
+  "options": {
+   "a": "Administrator right",
+   "b": "Reference right",
+   "c": "update right",
+   "d": "update right and reference right"
+  },
+  "terms": [
+   {
+    "term": "principle of least privilege",
+    "ru": "principle of least privilege"
+   },
+   {
+    "term": "access right",
+    "ru": "right of access"
+   },
+   {
+    "term": "reference right",
+    "ru": "read permission (record selection, SELECT)"
+   },
+   {
+    "term": "GRANT",
+    "ru": "SQL statement for issuing account rights"
+   },
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection - injection of SQL code through input"
+   }
+  ],
+  "solution": "Objective for the **principle of least privilege**: an account is given only those rights without which it cannot perform its work - and not a single one that is unnecessary.\nThe application only **retrieving and displaying** - retrieves and displays data, that is, it only performs a selection (SELECT). This means that he has enough read rights (reference right).\nWhy restrict: if the application is hacked (for example, through SQL injection; SQL - Structured Query Language), the attacker will receive exactly the rights of his account. With one read right, he will not be able to change or delete records, much less delete tables.\n→ b).",
+  "why": {
+   "a": "The administrator right is operations on the structure of tables (DDL - Data Definition Language, data definition language: CREATE, ALTER, DROP TABLE). An application that only reads does not need them, and if hacked by such an account, entire tables can be destroyed.",
+   "b": "**Correct.** The application only selects records (SELECT) - the read right is sufficient, and this is the minimum necessary right.",
+   "c": "The update right (insert, change, delete records) is a data record that the application does not need. Moreover, by condition, it does not include sampling, so with it alone, the application will not even be able to read the data.",
+   "d": "The application will work with update and read rights, but the update right is superfluous - the principle of minimum privileges is violated: if hacked through the application, it will be possible to replace or erase records."
+  },
+  "memo": "Least privilege: “what functions are the same rights.” The verb in the condition suggests the right: retrieve / display / refer → reference (SELECT); insert / update / delete → update; create / alter / drop table → administrator. The option that gives more “just in case” is incorrect."
+ },
+ "2021S-A-41": {
+  "answer": "d",
+  "question": "Which of the following is used between a client and a web server to validate data sent by the client to the web server and block attacks such as SQL injection (SQL - Structured Query Language)?",
+  "options": {
+   "a": "Cluster configuration",
+   "b": "load balancing function",
+   "c": "SSL-VPN function (SSL - Secure Sockets Layer, secure sockets protocol; VPN - Virtual Private Network, virtual private network)",
+   "d": "WAF (Web Application Firewall - firewall for web applications)"
+  },
+  "terms": [
+   {
+    "term": "WAF",
+    "full": "Web Application Firewall",
+    "ru": "web application firewall"
+   },
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection"
+   },
+   {
+    "term": "load balancer",
+    "ru": "load balancer"
+   },
+   {
+    "term": "cluster",
+    "ru": "cluster: a group of servers as one system"
+   },
+   {
+    "term": "SSL-VPN",
+    "full": "Secure Sockets Layer Virtual Private Network",
+    "ru": "VPN over SSL/TLS, remote access via browser"
+   }
+  ],
+  "solution": "Signs in the condition: the device stands **between the client and the web server**, **checks the contents** of requests and **blocks attacks** on the web application (SQL injection, XSS - Cross-Site Scripting, cross-site scripting). This is WAF (Web Application Firewall).\nA regular firewall filters packets by IP addresses and ports and does not see what is inside the HTTP request; WAF parses the HTTP request itself (parameters, forms, cookies), compares it with attack signatures and blocks it if there is a match.\nThe remaining options address accessibility, performance, and encryption concerns rather than content verification → d).",
+  "why": {
+   "a": "Cluster configuration - several servers working as one system for the sake of fault tolerance and performance: if one fails, the other continues to work (failover). The contents of requests are not checked.",
+   "b": "Load balancing is the distribution of client requests among several servers so that none is overloaded. Improves performance and availability, but does not detect attacks.",
+   "c": "SSL-VPN - secure remote access to an internal network via an encrypted SSL/TLS channel, usually directly from the browser. Encrypts traffic from interception, but does not check it for attacks: SQL injection will also pass through an encrypted channel.",
+   "d": "**Correct.** WAF analyzes HTTP traffic to a web application and blocks application-level attacks such as SQL injection and XSS."
+  },
+  "memo": "WAF = Web Application Firewall: firewall looks “at the envelope” (IP, port), WAF looks “at the letter” (contents of the HTTP request). If in the question “inspect data to web server, block SQL injection / XSS” - this is WAF."
+ },
+ "2021S-A-43": {
+  "answer": "c",
+  "question": "Which of the following descriptions is true for SPF (Sender Policy Framework) in email communication?",
+  "options": {
+   "a": "It is the policy of the public relations department to designate a specific employee who sends emails.",
+   "b": "This is an email sent without permission from a spoofed email address.",
+   "c": "It matches the IP address of the sender's mail server with information from the domain server and accepts or rejects the letter.",
+   "d": "It sends an email to one specific person's address instead of sending to multiple email addresses."
+  },
+  "terms": [
+   {
+    "term": "SPF",
+    "full": "Sender Policy Framework",
+    "ru": "checking that the sending server IP is allowed by the domain"
+   },
+   {
+    "term": "sender domain authentication",
+    "ru": "sender domain authentication"
+   },
+   {
+    "term": "spoofing",
+    "ru": "forgery (sender address, IP, etc.)"
+   },
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "domain name system"
+   },
+   {
+    "term": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "ru": "simple mail transfer protocol"
+   }
+  ],
+  "solution": "The task is to determine postal security technology. SPF is a method of **sender domain authentication**, protection against letters with a forged address.\n• The domain owner publishes in advance a record in DNS with a list of IP addresses of servers that are allowed to send mail on behalf of this domain (for example, v=spf1 ip4:203.0.113.10 -all).\n• The receiving server takes the domain from the sender's address, queries this record in DNS and compares the list with the IP address of the server that actually transmits the letter.\n• Matched—the letter is accepted; does not match - rejected or marked as suspicious.\nThe option has all the signs: **IP address + domain server + accepts or rejects** → c).",
+  "why": {
+   "a": "Not a technical term: the option plays on the word Policy from the title - the internal regulations of the PR department about who sends out letters. This is an organizational rule, not a mechanism for checking mail.",
+   "b": "This is a description of email spoofing itself - an email with a forged sender address, typical of spam and phishing. SPF is a means of protection against such letters, not the letter itself.",
+   "c": "**Correct.** Checking the IP address of the sending server against the list published by the domain in DNS and making an accept/reject decision is SPF.",
+   "d": "Regular targeted sending to one recipient, as opposed to mass mailing (mailing list, broadcast). It has nothing to do with sender authentication."
+  },
+  "memo": "Sender Policy - “sender policy”: the domain itself declares in the DNS which IPs are allowed to send its letters, and the recipient checks this. You see in the option IP address + domain (DNS) + accept/reject - this is SPF."
+ },
+ "2021S-A-45": {
+  "answer": "c",
+  "question": "Which of the following UML (Unified Modeling Language) class diagrams shows a generalization relationship?",
+  "options": {
+   "a": "[The Automobile and Automobile inspection certificate classes are connected by a simple solid line without arrows, with multiples of 1 and 1 at the ends.]",
+   "b": "[From the Driver class to the Automobile class there is a dotted line with an open (unfilled, “check”) arrow.]",
+   "c": "[From the Sports car class to the Automobile class there is a solid line with a hollow (unfilled) triangle at Automobile.]",
+   "d": "[The Automobile class is connected to the Tire and Engine classes by lines with a filled diamond at Automobile; multiple of 1 for Automobile and * for Tire and Engine.]"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization – “is-a” relation, inheritance"
+   },
+   {
+    "term": "association",
+    "ru": "association - structural connection between classes"
+   },
+   {
+    "term": "dependency",
+    "ru": "dependency - one class uses another"
+   },
+   {
+    "term": "composition",
+    "ru": "composition - strict “whole - part”"
+   },
+   {
+    "term": "multiplicity",
+    "ru": "multiplicity (1, *, 0..1, 1..*)"
+   }
+  ],
+  "solution": "You need to know the notation: in UML, a **generalization** is drawn as a solid line with a **hollow triangle** pointing towards the general (parent) class.\nThe meaning is the relation “is” (is-a): a sports car is a car, Sports car is a subclass of Automobile.\nThe triangle is only in figure c) → c).",
+  "why": {
+   "a": "A simple solid line with multiples of 1–1 - **association**: each vehicle has one inspection certificate. It is a connection between different entities, not an “is”.",
+   "b": "Dotted line with open arrow - **dependency**: Driver uses Automobile, and changing Automobile may affect Driver. There is no inheritance here - the driver is not the car.",
+   "c": "**Correct.** Solid line with hollow triangle to Automobile - generalization: Sports car is a special case of Automobile and inherits its attributes and operations.",
+   "d": "The filled diamond of the whole is **composition**: tires and engine are parts of the car (has-a, “has”). This is a whole-part relationship, not a generalization."
+  },
+  "memo": "UML tips: hollow triangle ▷ - generalization (“is”, is-a); rhombus ◆/◇ - “whole - part” (filled - composition, hollow - aggregation), the rhombus is placed near the whole; dotted line with arrow - dependence; a simple line is an association. The triangle always faces the parent."
+ },
+ "2021S-A-47": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of the relationship between classes and instances in object orientation?",
+  "options": {
+   "a": "An instance defines the specifications of a class.",
+   "b": "An instance is created based on the class definition.",
+   "c": "One instance corresponds to several classes.",
+   "d": "There is only one (1) instance per class."
+  },
+  "terms": [
+   {
+    "term": "class",
+    "ru": "class - template (description) of objects"
+   },
+   {
+    "term": "instance",
+    "ru": "instance - a specific object created by a class"
+   },
+   {
+    "term": "instantiation",
+    "ru": "instantiation (instantiation)"
+   },
+   {
+    "term": "Singleton",
+    "ru": "pattern “Singleton” - exactly one instance of the class"
+   }
+  ],
+  "solution": "Question on the basic concept of OOP. **Class** is a template (“blueprint”): what attributes and methods objects will have. **Instance** (instance) is a specific object created according to this drawing during program operation (instantiation). You can create as many instances of one class as you like, each with its own attribute values.\nThe direction is from class to instance: the class defines, the instance is created by definition → b).",
+  "why": {
+   "a": "Inverted relationship: the class sets the specifications, and the instance just receives them. “The house is not determined by the drawing - the house is built according to the drawing.”",
+   "b": "**Correct.** An instance is instantiated by the definition of a class—the attributes and methods described in the class.",
+   "c": "Usually it’s the other way around—one class corresponds to many instances. An instance is created from one specific class (given inheritance, it can also be an instance of superclasses, but this is not “corresponding to several classes” in the sense of a variant).",
+   "d": "You can create any number of instances of a class. Exactly one instance is a special constraint, a Singleton pattern, not a general rule."
+  },
+  "memo": "A class is a cookie cutter, an instance is a cookie: there is one mold, as many cookies as you like, and the cookies are made according to the shape, and not vice versa. instance - “case, instance”: instance of a class = “specific instance of a class”."
+ },
+ "2021S-A-48": {
+  "answer": "c",
+  "question": "Which of the following corresponds to the weakest module coupling?",
+  "options": {
+   "a": "Implement as many functions as possible in one module.",
+   "b": "When calling a module, pass arguments that control the logic of another module.",
+   "c": "Pass only necessary data items as arguments between two (2) modules.",
+   "d": "Use global scope to share data items with other modules."
+  },
+  "terms": [
+   {
+    "term": "module coupling",
+    "ru": "cohesion (connectedness) of modules - the degree of their interdependence"
+   },
+   {
+    "term": "data coupling",
+    "ru": "data coupling - only the necessary data is transmitted"
+   },
+   {
+    "term": "control coupling",
+    "ru": "control clutch - a flag that controls the logic is transmitted"
+   },
+   {
+    "term": "common coupling",
+    "ru": "coupling over a common (global) area"
+   },
+   {
+    "term": "cohesion",
+    "ru": "strength (connectivity) of a module - to what extent its parts relate to one task"
+   }
+  ],
+  "solution": "Problem on types of coupling of modules. The goal of good design is **low cohesion** (modules know little about each other) and **strong cohesion** within the module.\nTypes of coupling from strong to weak: content (by content) → common (by general area) → external (by external data) → control (by control) → stamp (by structure) → **data (by data)**.\nThe weakest is when modules exchange only the necessary data elements through arguments → c).",
+  "why": {
+   "a": "This is not a type of adhesion at all, but a poor division into modules: a module that does “everything in a row” has low strength (low cohesion - for example, coincidental cohesion, random strength).",
+   "b": "**control coupling**: The calling module passes a flag that decides which branch the callee will execute. He must know the internal logic of the other module - the coupling is stronger than from the data.",
+   "c": "**Correct.** **Data coupling** - only the necessary data elements are passed as arguments. The weakest, and therefore the most desirable type of clutch.",
+   "d": "**Common coupling**: Modules read and write one global area. An error in one module spoils the data in others - one of the strongest (bad) couplings."
+  },
+  "memo": "The chaining order from worst to best is “Content - Common - External - Control - Stamp - Data” (C-C-E-C-S-D). The less the module knows about other people’s insides, the weaker the adhesion; “only the necessary data in the arguments” is always the weakest. Design rule: low coupling, high cohesion."
+ },
+ "2021S-A-49": {
+  "answer": "b",
+  "question": "Which of the following types of testing tests interfaces between two (2) modules or subsystems?",
+  "options": {
+   "a": "Acceptance test",
+   "b": "Integration testing",
+   "c": "Operational test",
+   "d": "Unit testing"
+  },
+  "terms": [
+   {
+    "term": "unit test",
+    "ru": "unit testing - testing one module"
+   },
+   {
+    "term": "integration test",
+    "ru": "integration testing - checking the interaction of modules"
+   },
+   {
+    "term": "system test",
+    "ru": "system testing - checking the entire system according to requirements"
+   },
+   {
+    "term": "acceptance test",
+    "ru": "acceptance testing by the customer"
+   },
+   {
+    "term": "operational test",
+    "ru": "operational testing under real operating conditions"
+   }
+  ],
+  "solution": "The keyword is **interfaces between modules**. Testing levels go from bottom to top: unit (the module itself) → **integration** (modules are connected and checked whether they correctly transfer data and calls to each other) → system (the entire system) → acceptance (acceptance by the customer).\nChecking the connections between modules is integration testing → b).",
+  "why": {
+   "a": "**Acceptance test** is carried out by the user (customer) to ensure that the system meets his requirements and can be accepted. It does not check interfaces between modules separately.",
+   "b": "**Correct.** Integration testing combines modules (bottom-up, top-down, etc.) and checks the interfaces between them - parameter passing, calls, data exchange.",
+   "c": "**Operational testing** verifies that the system can be operated normally in a real production environment (startup, backup, recovery, performance). Not about module joints.",
+   "d": "**Unit test** tests one module in isolation (with stubs and drivers). The interaction of two modules is not included in it."
+  },
+  "memo": "integrate = “merge”: integration test checks the places where modules are combined, that is, interfaces. The order of levels is: unit → integration → system → acceptance."
+ },
+ "2021S-A-50": {
+  "answer": "c",
+  "question": "Which of the following is a correct explanation of a comprehensive patent cross-license?",
+  "options": {
+   "a": "An agreement is concluded to share the costs necessary to register a patent.",
+   "b": "The source code is published freely on the Internet or elsewhere, and anyone can improve and redistribute the software.",
+   "c": "Companies mutually license each other to use patent rights in certain areas of technology or products.",
+   "d": "To prevent a company from violating a company's patent rights, it exercises the right to require the other party to cease production."
+  },
+  "terms": [
+   {
+    "term": "cross-license",
+    "ru": "cross license - mutual permission to use patents"
+   },
+   {
+    "term": "comprehensive",
+    "ru": "comprehensive, package (for the whole area)"
+   },
+   {
+    "term": "patent right",
+    "ru": "patent law"
+   },
+   {
+    "term": "injunction",
+    "ru": "prohibition (court order to stop the violation)"
+   },
+   {
+    "term": "OSS",
+    "full": "Open Source Software",
+    "ru": "Open source software"
+   }
+  ],
+  "solution": "Let's analyze the term in parts: **cross** - “crosswise”, mutually; **license** - permission to use; **comprehensive** - “comprehensive”, that is, not for one patent, but for an entire area of ​​technologies or products.\nTwo companies, each of which has many patents in one area (for example, smartphone manufacturers), agree: “you can use my patents, and I can use yours.” This eliminates the risk of cross-suits and eliminates the need for negotiations on each patent.\nWe are looking for an option with **mutually licensed** → c).",
+  "why": {
+   "a": "Agreement on sharing the costs of registering a patent - for example, in a joint application. We are talking about the costs of obtaining a patent, not about mutual permission to use.",
+   "b": "Open source software (OSS, open source software): the code is open, anyone can improve and distribute it. This is about software copyright and open licenses, not about the exchange of patents between companies.",
+   "c": "**Correct.** Companies mutually license patents to each other in certain areas of technology or products - this is (batch) cross-licensing.",
+   "d": "Right to injunction: The patent owner prohibits the other party from producing the product. This is patent protection - the opposite of mutual authorization."
+  },
+  "memo": "Cross = “crosswise”: licenses go in both directions (A → B and B → A). Comprehensive = a “package” for an entire field, rather than a separate patent. I saw mutually licensed - this is a cross-license."
+ },
+ "2021S-A-51": {
+  "answer": "a",
+  "question": "Based on the definition of project management process groups in ISO 21500, which of the following activities should be performed in a planning process group among project management processes?",
+  "options": {
+   "a": "To define scope",
+   "b": "To develop a project charter",
+   "c": "To identify stakeholders",
+   "d": "To perform quality assurance"
+  },
+  "terms": [
+   {
+    "term": "ISO 21500",
+    "ru": "international standard guide for project management"
+   },
+   {
+    "term": "process group",
+    "ru": "process group"
+   },
+   {
+    "term": "scope",
+    "ru": "content (framework) of the project"
+   },
+   {
+    "term": "project charter",
+    "ru": "project charter - the document authorizing the project"
+   },
+   {
+    "term": "stakeholder",
+    "ru": "interested party"
+   },
+   {
+    "term": "quality assurance",
+    "ru": "quality assurance"
+   }
+  ],
+  "solution": "Question on ISO 21500 process groups: initiating, planning, implementing, controlling, closing.\n• Develop project charter and Identify stakeholders - the first steps, even before planning: the initiation group.\n• Define scope - determine the goals, results, requirements and boundaries of the project - this is planning.\n• Perform quality assurance - during work: execution group.\n→ a).",
+  "why": {
+   "a": "**Correct.** Define scope is part of the ISO 21500 planning group, as is the PMBOK.",
+   "b": "Develop project charter - initiating group: the charter officially launches the project.",
+   "c": "Identify stakeholders is also an initiating group.",
+   "d": "Perform quality assurance - implementation group: check that work is performed according to quality standards."
+  },
+  "memo": "Charter and stakeholders - “start” (initiating); everything that “define / make a plan / evaluate” (define, plan, estimate, create WBS) - planning; “perform / ensure” (perform, manage, develop team) - execution."
+ },
+ "2021S-A-52": {
+  "answer": "b",
+  "question": "Which of the following descriptions in project time management is appropriate for slack time?",
+  "options": {
+   "a": "This is the period of time between the early start and early end of an operation or between the late start and late end of an operation.",
+   "b": "This is the amount of time that an activity that is not on the critical path can be delayed without delaying the project.",
+   "c": "This is the amount of time that an operation can be delayed without delaying the early start of any subsequent operation and without violating schedule constraints.",
+   "d": "This is the amount of time that an operation can be delayed beyond its late start or late finish."
+  },
+  "terms": [
+   {
+    "term": "slack / total float",
+    "ru": "total time reserve (reserve until the project deadline is missed)"
+   },
+   {
+    "term": "free float",
+    "ru": "free reserve (reserve before shifting successors)"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path"
+   },
+   {
+    "term": "ES / EF / LS / LF",
+    "full": "Early Start / Early Finish / Late Start / Late Finish",
+    "ru": "early start / early finish / late start / late finish"
+   }
+  ],
+  "solution": "Definition question. Slack (aka total float - total reserve) = LS - ES = LF - EF: how much can the operation be shifted so that the **project completion date** does not change. For critical path operations it is equal to 0, so only non-critical operations have “margin”.\nThe key is without delaying the project → b).",
+  "why": {
+   "a": "The difference between early start and early finish (EF − ES = LF − LS) is simply the duration of the operation, not the slack.",
+   "b": "**Correct.** The amount of time a non-critical activity can be delayed without delaying the project is slack (total float).",
+   "c": "This is the definition of free float: a reserve that does not push the early start of the **next** operation. It is no more than the general reserve.",
+   "d": "A delay beyond a late start or late finish, by definition, moves the project deadline - there is no margin there. It looks like a negative float, which means behind schedule."
+  },
+  "memo": "Total float (slack) - “end of project” benchmark; free float is the “next operation” reference point. Slack = LS − ES; on the critical path slack = 0."
+ },
+ "2021S-A-53": {
+  "answer": "a",
+  "question": "When estimating the duration of painting a house, which of the following methods is appropriate for estimating the duration based on the actual duration of similar painting of the same house in the past or other historical data on a similar job?",
+  "options": {
+   "a": "Analogous estimate",
+   "b": "Parametric estimate",
+   "c": "Reserve analysis",
+   "d": "Three-point estimate"
+  },
+  "terms": [
+   {
+    "term": "analogous estimating",
+    "ru": "assessment based on analogues (based on a previous similar project)"
+   },
+   {
+    "term": "parametric estimating",
+    "ru": "parametric estimation (statistical model based on parameters)"
+   },
+   {
+    "term": "reserve analysis",
+    "ru": "reserve analysis (risk reserves)"
+   },
+   {
+    "term": "three-point estimating",
+    "ru": "three-point assessment (optimist, probable, pessimist)"
+   },
+   {
+    "term": "historical data",
+    "ru": "historical data"
+   }
+  ],
+  "solution": "Question on duration estimation methods from PMBOK. Key words - **similar job in the past** and **historical data**: we take the actual duration of the previous similar job in its entirety and transfer it to the current one. This is analogous estimating - fast, but rough, “from top to bottom.”\n→ a).",
+  "why": {
+   "a": "**Correct.** Analogous estimate - an estimate by analogy with previous similar work based on historical data.",
+   "b": "Parametric estimate (parametric estimate) - calculation based on statistical dependence on a parameter: for example, “2 hours per 10 m²” × area of the house. Historical data is also needed, but is used as a specific rate, and not as the duration of an entire similar job.",
+   "c": "Reserve analysis - determination of reserves for unforeseen circumstances (contingency reserve) and management reserves (management reserve) taking into account risks. This is not a method of estimating duration by analogy.",
+   "d": "Three-point estimate (three-point estimate) - taking into account uncertainty through optimistic, most likely and pessimistic estimates: (O + 4M + P) / 6 in the PERT method (Program Evaluation and Review Technique - a method for evaluating and analyzing programs)."
+  },
+  "memo": "Analogous - “analogy”: it was similar → it will be the same. Parametric - “parameter”: rate per unit × number of units. Three-point - three numbers O, M, P."
+ },
+ "2021S-A-54": {
+  "answer": "b",
+  "question": "When developing a system, the relationship between man-months and duration (in months) is represented by the approximate formula below. If the total labor intensity is 4096 man-months, how many months will the job take?\nDuration = 2.5 × person-months^(1/3)",
+  "options": {
+   "a": "16",
+   "b": "40",
+   "c": "64",
+   "d": "160"
+  },
+  "terms": [
+   {
+    "term": "person-month",
+    "ru": "man-month"
+   },
+   {
+    "term": "duration",
+    "ru": "duration (term) of work"
+   }
+  ],
+  "solution": "Formula substitution problem. It resembles the basic COCOMO model (Constructive Cost Model): the period grows approximately like the cube root of labor intensity. The power 1/3 is the cube root.\n**Step 1.** ∛4096: 16 × 16 = 256, 256 × 16 = 4096 → ∛4096 = 16.\n**Step 2.** Duration = 2.5 × 16 = **40** months → b).",
+  "why": {
+   "a": "16 = ∛4096 - they forgot to multiply by a factor of 2.5.",
+   "b": "**Correct.** 2.5 × ∛4096 = 2.5 × 16 = 40 months.",
+   "c": "64 = √4096 - we took the square root instead of the cubic root (and also without the coefficient 2.5).",
+   "d": "160 = 2.5 × 64 - the power of 1/3 is confused with 1/2 (square root instead of cubic root)."
+  },
+  "memo": "Power 1/3 = cube root. Helpful to remember: 4096 = 2¹² = 16³ = 64²."
+ },
+ "2021S-A-55": {
+  "answer": "b",
+  "question": "The IT service is provided under the terms and conditions described below. What is the maximum downtime in hours that will satisfy the SLA (Service Level Agreement) for a one (1) month service period? Here, the number of business days in one (1) month is 30, and there is no maintenance or other scheduled service downtime during the maintenance period.\n[SLA terms]\n• Service time period - from 8:00 to 22:00 (8:00 AM - 10:00 PM) on weekdays.\n• Availability should be 99.5% or more.",
+  "options": {
+   "a": "0.3",
+   "b": "2.1",
+   "c": "3.0",
+   "d": "3.6"
+  },
+  "terms": [
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "availability",
+    "ru": "Availability - the proportion of time the service is operational"
+   },
+   {
+    "term": "downtime",
+    "ru": "downtime"
+   },
+   {
+    "term": "service hours",
+    "ru": "hours (time) of service by agreement"
+   }
+  ],
+  "solution": "The task of calculating availability according to SLA. Availability is considered **only during service hours** and not on a 24-hour calendar basis.\n**Step 1.** Service hours per day: from 8:00 to 22:00 → 14 hours.\n**Step 2.** Per month: 14 × 30 = 420 hours.\n**Step 3.** Allowable downtime percentage: 100% − 99.5% = 0.5% = 0.005.\n**Step 4.** Maximum downtime: 420 × 0.005 = **2.1** hours → b).",
+  "why": {
+   "a": "0.3 = 60 × 0.005: this is obtained if we take 10:00 PM as 10:00 AM and count only 2 hours of service per day (2 × 30 = 60 hours).",
+   "b": "**Correct.** 14 hours × 30 days = 420 hours; 420 × 0.5% = 2.1 hours.",
+   "c": "3.0 = 600 × 0.005 - corresponds to 600 hours of service (for example, 20 hours a day), which does not follow from the condition. Error in calculating service hours.",
+   "d": "3.6 = 24 × 30 × 0.005 = 720 × 0.005: calculation based on 24-hour operation, although the service is provided only 14 hours a day."
+  },
+  "memo": "Allowable downtime = service hours × (1 − availability). First of all, carefully calculate the service hours according to the condition (AM/PM!), and do not take 24 × 30."
+ },
+ "2021S-A-56": {
+  "answer": "d",
+  "question": "What is the main purpose of a system migration test?",
+  "options": {
+   "a": "Ensure that the new system has all the required features",
+   "b": "Ensure that the new system provides sufficient performance when working with a copy of the existing system's real data",
+   "c": "Make sure the interface is compatible between the program of another existing system and the newly developed program",
+   "d": "Check the switch procedure from the existing system to the new one, as well as the problems that this switch may cause, in terms of reliability and efficiency."
+  },
+  "terms": [
+   {
+    "term": "migration test",
+    "ru": "migration test - a rehearsal for the transition to a new system; in the textbook - transition test"
+   },
+   {
+    "term": "functional test",
+    "ru": "functional test: are all required functions implemented?"
+   },
+   {
+    "term": "performance test",
+    "ru": "performance test: response time, throughput"
+   },
+   {
+    "term": "integration test",
+    "ru": "integration test: whether related modules and their interfaces work correctly"
+   },
+   {
+    "term": "existing system",
+    "ru": "existing (old) system"
+   }
+  ],
+  "solution": "The key is the word **migration**: transition (moving) from the old system to the new one. The migration test is a dress rehearsal for this transition before the real switch: data transfer and transformation, switching steps, their execution time, the ability to roll back.\nThey check two things: whether the procedure itself works and what problems it can cause - from the point of view of **reliability** (data is not lost or corrupted, there is a rollback path) and **efficiency** (the transition fits within the allotted window, for example on the weekend).\nOnly one option talks about the switching procedure from the existing system to the new system → d).",
+  "why": {
+   "a": "This is a functional test within the framework of system testing: whether all the functions from the requirements are implemented. We are talking about the maintenance of the new system, and not about the transition to it.",
+   "b": "This is a performance test: whether the requirements for response time and throughput are met. A copy of the real data from the old system is just a way to get a realistic volume - a trap that sounds like \"migration\".",
+   "c": "This is an integration test at the interface with an external system: are the formats and protocols of exchange between programs compatible? The connection between systems is checked, not the transition from one to another.",
+   "d": "**Correct.** The migration test checks the procedure for switching from an old system to a new one and the possible problems of this switch in terms of reliability and efficiency."
+  },
+  "memo": "migration - “moving”, migration test - rehearsal of the move. In the options, look for switch / transfer from existing to new - this is migration. The rest are recognized by the keyword: functions → functional test, performance (response time) → performance test, interface → integration test."
+ },
+ "2021S-A-57": {
+  "answer": "b",
+  "question": "Which of the following in IT service management is handled under incident management?",
+  "options": {
+   "a": "Question about the functionality or use of an IT service or system",
+   "b": "Long delay in application response",
+   "c": "Request for the provision of IT services to a new division (site) of the company",
+   "d": "Request for training of new employees in working with an IT service"
+  },
+  "terms": [
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or reduction in service quality"
+   },
+   {
+    "term": "incident management",
+    "ru": "incident management - speedy restoration of normal service operation"
+   },
+   {
+    "term": "service request",
+    "ru": "service request - standard user request (information, access, training)"
+   },
+   {
+    "term": "request fulfilment",
+    "ru": "fulfilling service requests"
+   },
+   {
+    "term": "change management",
+    "ru": "change management"
+   }
+  ],
+  "solution": "The key is the definition of an **incident**: an unplanned interruption of a service **or a reduction in its quality** (reduction in quality). This means that an incident is not only a complete failure, but also a significant slowdown in work.\nSevere delay in application response—decreased service quality → incident. The remaining options are not failures, but user requests: questions, training - service requests, connecting a new site - change/new service.\n→ b)",
+  "why": {
+   "a": "A question about function and use is a request for information or advice, that is, a service request, not a failure.",
+   "b": "**Correct.** A long delay in response is a decrease in the quality of service, by definition it is an incident.",
+   "c": "Providing a service to a new site - changing or connecting a new service: change management / service level management, not disaster recovery.",
+   "d": "Training of new employees - planned user request, service request; nothing is broken."
+  },
+  "memo": "Incident = “something **broke or got worse**” (interruption or degradation). If nothing is broken, and the user asks for something, this is a service request or change."
+ },
+ "2021S-A-58": {
+  "answer": "d",
+  "question": "If the PDCA (Plan-Do-Check-Act) methodology is applied to a service management system, which of the following corresponds to the Act phase?",
+  "options": {
+   "a": "Creation, documentation and approval of a service management system",
+   "b": "Implementation and operation of a service management system for design, transition, delivery and improvement of services",
+   "c": "Monitoring, measuring and analyzing the service and service management system for compliance with policies, objectives, plans and service requirements, and reporting the results",
+   "d": "Taking actions to continuously improve the effectiveness of the service and service management system"
+  },
+  "terms": [
+   {
+    "term": "PDCA",
+    "full": "Plan-Do-Check-Act",
+    "ru": "Deming cycle: plan - do - check - act"
+   },
+   {
+    "term": "SMS",
+    "full": "Service Management System",
+    "ru": "service management system (ISO/IEC 20000)"
+   },
+   {
+    "term": "continual improvement",
+    "ru": "continuous improvement"
+   },
+   {
+    "term": "ISO/IEC 20000",
+    "ru": "international standard for IT service management"
+   }
+  ],
+  "solution": "PDCA cycle stages matching task. ISO/IEC 20000 applies the PDCA cycle to a service management system as follows:\n• **Plan** - establish, document and agree on SMS → a);\n• **Do** — implement and operate SMS → b);\n• **Check** - monitor, measure, analyze and report → c);\n• **Act** - take action for **continuous improvement** → d).\n→ d)",
+  "why": {
+   "a": "Creation, documentation and approval - stage **Plan** (planning).",
+   "b": "Implementation and operation - stage **Do** (implementation).",
+   "c": "Monitoring, measuring, analyzing and reporting results - **Check** stage.",
+   "d": "**Correct.** Continuous improvement actions based on audit results - **Act** stage."
+  },
+  "memo": "Look for the verb: establish/document → Plan; implement/operate → Do; monitor/measure/review → Check; improve → Act."
+ },
+ "2021S-A-59": {
+  "answer": "d",
+  "question": "Which of the following at the system design stage is an item that should be checked during an audit of control aimed at reducing the risk of non-fulfillment of user requirements?",
+  "options": {
+   "a": "All programming must be performed in accordance with established standards and conventions.",
+   "b": "Program specifications should be created based on system design documents.",
+   "c": "The test plan must be created based on the system test requirements and must also be approved by the person in charge of the system operations department.",
+   "d": "The user department should participate in the review of the system design."
+  },
+  "terms": [
+   {
+    "term": "audit of control",
+    "ru": "control audit - checking whether a control measure works against a risk"
+   },
+   {
+    "term": "user requirements",
+    "ru": "user requirements"
+   },
+   {
+    "term": "user department",
+    "ru": "user department (system customer)"
+   },
+   {
+    "term": "design review",
+    "ru": "review (review) of the project"
+   },
+   {
+    "term": "program specifications",
+    "ru": "program specifications"
+   },
+   {
+    "term": "conventions",
+    "ru": "agreements (on coding, design)"
+   }
+  ],
+  "solution": "Question from a system audit: the auditor checks whether there is a control measure that covers a specific risk at a specific stage. We compare two conditions:\n• **risk** — “the system will not fulfill user requirements” → feedback from the users themselves is needed;\n• **stage** - system design → verification should concern design documents.\nBoth conditions are met only by the participation of the user department in the project review: the users themselves confirm that the project reflects their requirements, even before programming begins. → d)",
+  "why": {
+   "a": "This is control of the programming stage: adherence to coding standards and conventions reduces the risk of low quality and poor maintainability of code. It has nothing to do with user requirements and the system design stage.",
+   "b": "This is a control of consistency (traceability) between design levels: the program specification is derived from the system design. If the project itself does not reflect user requirements, the error will simply pass on - users are not involved in this verification.",
+   "c": "This is control of the testing phase: the test plan and its approval by the operations department ensure the system is ready for operation (operability). The operations department is not the users, and the stage is not the same.",
+   "d": "**Correct.** User participation in a system design review is a direct way to ensure at the design stage that their requirements are taken into account."
+  },
+  "memo": "The system audit question template is the “risk ↔ control” pair. Risk “user requirements are not met” → control “users participate in reviews / approve” (user department participates). Discard options about another stage (programming, test) or another department (operations)."
+ },
+ "2021S-A-60": {
+  "answer": "d",
+  "question": "If IT controls are classified into preventive controls and detective controls, which of the following should be classified as detective controls?",
+  "options": {
+   "a": "A data entry manual is created and staff responsible for data entry are trained.",
+   "b": "The data entry screen is designed so that operational errors are unlikely.",
+   "c": "Access rights are granted only to the employee responsible for data entry.",
+   "d": "The output list resulting from data entry is checked against the input form (source document)."
+  },
+  "terms": [
+   {
+    "term": "IT control",
+    "ru": "IT control, control procedure in IT"
+   },
+   {
+    "term": "preventive control",
+    "ru": "preventive control - prevents errors from occurring"
+   },
+   {
+    "term": "detective control",
+    "ru": "detective control - detects an error that has already occurred"
+   },
+   {
+    "term": "cross-check",
+    "ru": "cross-check"
+   }
+  ],
+  "solution": "Question about types of controls. Preventive control works **before** an error occurs - it reduces the chance that it will occur. Detective - **after**: finds a mistake that has already happened.\nChecking the printout of the entered data with the original form does not prevent anything - it reveals input errors that have already entered the system → d).",
+  "why": {
+   "a": "Operator guidance and training - preventive control: reduces the likelihood of input errors in advance.",
+   "b": "A convenient input screen that makes mistakes difficult (error-proof principle, fool-proof / poka-yoke) - preventive control.",
+   "c": "Differentiation of access rights (access control) - preventive control: an outsider simply will not be able to enter or change data.",
+   "d": "**Correct.** Checking the output list against the input form finds errors that have already occurred - this is detective control."
+  },
+  "memo": "Detective - “detective”: investigates what has already happened (reconciliation, checking logs, auditing). Preventive - “prevent”: training, access rights, user-friendly interface, input validation. The third type is corrective: correct the consequences."
+ },
+ "2021S-A-61": {
+  "answer": "b",
+  "question": "Which of the following is an explanation of CRM (Customer Relationship Management)?",
+  "options": {
+   "a": "This is a business approach that can significantly improve the efficiency of the entire supply chain by exchanging real-time information about production, inventory, purchasing, sales, distribution, etc.",
+   "b": "This is the concept of optimizing customer loyalty through the exchange of information across all customer channels within the company and increasing customer satisfaction by increasing the level of service.",
+   "c": "This is a method of increasing business efficiency through effective and comprehensive planning and management of enterprise resources throughout the company.",
+   "d": "It is a method by which wholesalers or manufacturers increase the volume of business with retail stores, supporting their operations and increasing their sales and profits."
+  },
+  "terms": [
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "customer loyalty",
+    "ru": "customer loyalty"
+   },
+   {
+    "term": "retail support",
+    "ru": "retail support (wholesaler assistance to retail stores)"
+   }
+  ],
+  "solution": "Decipher the acronym: Customer Relationship Management - everything about the **client** and **long-term relationship** with him.\nCRM collects information about the client from all channels (sales, call center, website) in one place so that any employee can see the client’s history, provide better service, and thereby increase satisfaction and loyalty.\nWe are looking for an option with the words **customer loyalty**, **all customer channels**, **customer satisfaction** → b).",
+  "why": {
+   "a": "SCM (Supply Chain Management): exchange of information about production, inventory, purchasing and sales for the sake of efficiency of the entire chain.",
+   "b": "**Correct.** General information about customers in all channels, increasing satisfaction and loyalty - the definition of CRM.",
+   "c": "ERP (Enterprise Resource Planning): comprehensive management of resources (money, people, materials) of the entire company.",
+   "d": "Retail support: A wholesaler or manufacturer helps retail stores sell more so that they can sell more to them."
+  },
+  "memo": "Find out by the main word: Customer → CRM (customers, loyalty); Supply Chain → SCM (production-inventory-purchasing-sales); Enterprise Resource → ERP (resources of the entire company)."
+ },
+ "2021S-A-62": {
+  "answer": "a",
+  "question": "Which of the following is an explanation of BPO (Business Process Outsourcing)?",
+  "options": {
+   "a": "The company transfers to an external supplier all the work processes of a certain department - for example, a management department or a call center - along with the operation of its work system.",
+   "b": "The company reduces the cost of software development by using temporary employment agency employees with lower personnel costs.",
+   "c": "The company leases part of the computing power and storage capacity of servers owned by a telecommunications service provider and operates the systems without owning its own servers.",
+   "d": "The Company uses software functions provided by an external vendor through the network without owning the software."
+  },
+  "terms": [
+   {
+    "term": "BPO",
+    "full": "Business Process Outsourcing",
+    "ru": "business process outsourcing"
+   },
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "software as a service"
+   },
+   {
+    "term": "hosting service",
+    "ru": "hosting: rental of provider server resources"
+   },
+   {
+    "term": "temporary employment agency",
+    "ru": "temporary employment agency (outstaffing)"
+   }
+  ],
+  "solution": "Decipher the abbreviation: Business **Process** Outsourcing - it is not the server or the program that is outsourced, but the **entire business process** (accounting, HR, call center), along with the people and systems that carry it out.\nWe are looking for an option where **all work processes** of a specific department are transferred to an external supplier → a).",
+  "why": {
+   "a": "**Correct.** All processes of the department (management department, call center), along with the operation of the system, are transferred to an external contractor - this is a BPO.",
+   "b": "Attracting temporary staff from a recruitment agency (temporary staffing, outstaffing): people work under the management of the company itself, the process is not transferred to anyone.",
+   "c": "Hosting service, close to IaaS (Infrastructure as a Service): they rent the resources of someone else’s server. They only give away the infrastructure, not the business process.",
+   "d": "SaaS (Software as a Service) / ASP (Application Service Provider): use the functions of other people's software via the network. This is a rental program, and the company performs the process itself."
+  },
+  "memo": "According to the last word in “as a Service / Outsourcing”: IaaS - hardware, SaaS - software, BPO - **Process**, that is, the entire work itself (department, call center)."
+ },
+ "2021S-A-63": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of a chatbot?",
+  "options": {
+   "a": "Software that uses image processing techniques and is used in applications to describe the details of an image to a person.",
+   "b": "Software that uses natural language processing techniques and is used in human communication applications.",
+   "c": "Software that uses signal processing techniques and is used in applications to convert human voice into text.",
+   "d": "Software that uses speech processing techniques and is used in applications to automatically create subtitles that a person reads while watching a video."
+  },
+  "terms": [
+   {
+    "term": "chatbot",
+    "ru": "chatbot - interlocutor program"
+   },
+   {
+    "term": "NLP",
+    "full": "Natural Language Processing",
+    "ru": "natural language processing"
+   },
+   {
+    "term": "speech recognition",
+    "ru": "speech recognition (speech → text)"
+   },
+   {
+    "term": "image captioning",
+    "ru": "automatic image description"
+   }
+  ],
+  "solution": "The key is in the word itself: chatbot = **chat** (correspondence, conversation) + **bot** (robot, program). The chatbot conducts a dialogue with a person: it understands his question, written in ordinary language, and answers in the same way. This requires natural language processing, NLP (Natural Language Processing).\nWe are looking for **natural language processing + communicate with a human** → b).",
+  "why": {
+   "a": "Automatic description of images (image captioning) based on computer vision: the program “looks” at the picture and tells what is in it. This is not a dialogue.",
+   "b": "**Correct.** NLP + human communication is the definition of a chatbot.",
+   "c": "Speech recognition (speech-to-text): voice is converted into text. Can be an input for a voice assistant, but does not conduct a conversation in itself.",
+   "d": "Automatic captioning: speech from the video turns into captions on the screen. One-way process, no communication."
+  },
+  "memo": "Chat + bot = “chat robot.” Key words: natural language + communicate / conversation. The remaining options are “translation” of one type of data into another (picture → description, voice → text, speech → subtitles), and not dialogue."
+ },
+ "2021S-A-64": {
+  "answer": "d",
+  "question": "Which of the following is a method that performs optimal resource allocation for a computerization investment in each category based on risk similarity and investment value?",
+  "options": {
+   "a": "3C analysis (3C analysis: Customer, Competitor, Company - client, competitor, company)",
+   "b": "Benchmarking",
+   "c": "enterprise architecture",
+   "d": "IT portfolio"
+  },
+  "terms": [
+   {
+    "term": "IT portfolio",
+    "ru": "IT portfolio: managing IT investments as a set of assets"
+   },
+   {
+    "term": "3C analysis",
+    "full": "Customer, Competitor, Company",
+    "ru": "analysis of the client, competitors and your company"
+   },
+   {
+    "term": "benchmarking",
+    "ru": "comparison with best practices of other companies"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "resource allocation",
+    "ru": "resource allocation"
+   }
+  ],
+  "solution": "The key is the idea of a **portfolio**, like an investor: dividing investments into groups based on similar risk levels and expected returns, and then deciding how much money to allocate to each group so that the overall outcome is optimal.\nIT portfolio (IT portfolio management) transfers this to IT projects and systems: for example, “strategic” (high risk, high value), “infrastructure”, “information”, “transactional” - and each category has its own share of the budget.\nThe features in the question are **categories + risks + investment value + resource allocation** → d).",
+  "why": {
+   "a": "3C analysis (3C analysis) - analysis of the market environment according to three “Cs”: Customer (clients), Competitor (competitors), Company (own company). Used for marketing and strategy purposes, not for allocating IT investments to risk categories.",
+   "b": "Benchmarking - comparing your processes and indicators with the best companies (best practice) in order to find what to improve. There is no classification of investments by risk here.",
+   "c": "Enterprise Architecture (EA - Enterprise Architecture) - a description of the company's business, data, applications and technologies to optimize the entire organization. This is a “how it works” model, not a method of allocating budgets to risk groups.",
+   "d": "**Correct.** IT portfolio - classification of IT investments according to similarity of risks and value and optimal allocation of resources between categories."
+  },
+  "memo": "Investor's portfolio: don't put all your eggs in one basket - distribute your money between assets with different risks and returns. IT portfolio is the same for IT projects. You see in the question risk + investment value + allocation - this is a portfolio."
+ },
+ "2021S-A-65": {
+  "answer": "c",
+  "question": "When verifying stakeholder requirements, which of the following indicates the ability to track the process through to the implementation of a change request?",
+  "options": {
+   "a": "Interoperability",
+   "b": "Maintainability",
+   "c": "Traceability",
+   "d": "Usability"
+  },
+  "terms": [
+   {
+    "term": "traceability",
+    "ru": "traceability of requirements - from source to implementation and back"
+   },
+   {
+    "term": "stakeholder requirements",
+    "ru": "stakeholder requirements"
+   },
+   {
+    "term": "change request",
+    "ru": "change request"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - ease of software changes"
+   },
+   {
+    "term": "interoperability",
+    "ru": "system interoperability"
+   }
+  ],
+  "solution": "The key is the words **keep track** (“track, keep track”): in English “trace” is trace, hence traceability.\nRequirements traceability is the ability to follow the chain in both directions: request (requirement, change request) → design solutions → code → tests → implementation, and back. Thanks to it, it is clear that each change request is actually taken into account and implemented, and it is possible to assess what will be affected by the change (impact analysis).\nThe remaining options are quality characteristics of the system itself, and not requirements management properties → c).",
+  "why": {
+   "a": "Interoperability is the ability of a system to exchange data and work collaboratively with other systems. This is about the interaction of systems, and not about tracking a request to implementation.",
+   "b": "Maintainability is a characteristic of software quality: how easy it is to fix, change and improve it. It is related to changes, but it speaks about the ease of modifying the code, and not about the ability to trace the path of the request.",
+   "c": "**Correct.** Traceability is the ability to follow a requirement or change request through all stages until it is implemented.",
+   "d": "Usability - how easy it is for the user to understand, master and use the system. Does not apply to change tracking."
+  },
+  "memo": "trace - “trace” → traceability - “you can follow the trace”: requirement → project → code → test. You see in the question keep track / trace back - this is traceability. The remaining -abilities are read from the root: inter-operate - to work together, maintain - to accompany, use - to use."
+ },
+ "2021S-A-66": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of core competence?",
+  "options": {
+   "a": "Basic worldview and guiding principles of action that underlie management activities",
+   "b": "Business opportunities and threats in the external environment surrounding the company",
+   "c": "Managerial resources that constitute a source of competitive advantage over other companies",
+   "d": "Goals to be achieved as a result of the implementation of the business strategy"
+  },
+  "terms": [
+   {
+    "term": "core competence",
+    "ru": "core competency - a unique strength of the company"
+   },
+   {
+    "term": "competitive advantage",
+    "ru": "competitive advantage"
+   },
+   {
+    "term": "management philosophy",
+    "ru": "management philosophy, corporate values"
+   },
+   {
+    "term": "management resources",
+    "ru": "management resources (people, things, money, information)"
+   }
+  ],
+  "solution": "A core competency (Prahalad and Hamel's term) is what a company can do **better than competitors and is difficult to copy**: technology, know-how, people skills. It is this that becomes **a source of competitive advantage** and the basis for new products (like miniaturization for Sony or engines for Honda).\nWe are looking for “source of competitive advantage over other companies” → c).",
+  "why": {
+   "a": "This is a management philosophy - the values and principles that guide the company. It asks “how we behave,” and not “in what ways we are stronger than others.”",
+   "b": "This is an external analysis - opportunities and threats from the SWOT analysis. Core competence is an internal resource of the company, not the external environment.",
+   "c": "**Correct.** Resources that serve as a source of competitive advantage over other companies are core competence.",
+   "d": "These are the goals (objectives) of a business strategy - what the company strives for, and not what its strength is based on."
+  },
+  "memo": "core = “core”: the core of the company’s strength, what competitors do not have and what is difficult to replicate. I saw competitive advantage + unique resources/skills → core competence."
+ },
+ "2021S-A-67": {
+  "answer": "d",
+  "question": "Which of the following stages of the product life cycle is the stage at which demand peaks, some companies exit the market, and a decision must be made about whether it will be possible to gain a strong foothold?",
+  "options": {
+   "a": "Decline stage",
+   "b": "Growth stage",
+   "c": "Introduction stage",
+   "d": "Maturity stage"
+  },
+  "terms": [
+   {
+    "term": "PLC",
+    "full": "Product Life Cycle",
+    "ru": "product life cycle"
+   },
+   {
+    "term": "introduction stage",
+    "ru": "implementation stage (marketing)"
+   },
+   {
+    "term": "growth stage",
+    "ru": "growth stage"
+   },
+   {
+    "term": "maturity stage",
+    "ru": "maturity stage"
+   },
+   {
+    "term": "decline stage",
+    "ru": "decline stage"
+   }
+  ],
+  "solution": "Product life cycle: introduction → growth → maturity → decline. You need to recognize the stage by signs:\n• **demand peaks** — demand is at its peak and does not grow further;\n• **withdrawal of some companies** - the market has stopped expanding, competition has intensified, weak players are leaving;\n• you need to decide whether you will be able to gain a foothold (maintain a share) or also leave.\nPeak demand + elimination of competitors - this is maturity → d).",
+  "why": {
+   "a": "Decline: demand is already falling, most companies are curtailing the product or “milking” it. The peak of demand is behind us.",
+   "b": "Growth: demand is growing rapidly, new competitors **come** to the market but do not leave. There is no peak yet.",
+   "c": "Introduction: the product has just appeared, demand is low, investments in advertising and awareness are needed. No peak, no departure of competitors.",
+   "d": "**Correct.** Maturity: demand is at its peak, the market is saturated, weak companies are leaving, the remaining ones need to decide whether they can gain a foothold."
+  },
+  "memo": "The PLC curve is like a hill: introduction - the rise begins, growth - a steep climb (competitors enter), maturity - the top (competitors leave), decline - descent. Peak = maturity."
+ },
+ "2021S-A-68": {
+  "answer": "d",
+  "question": "The IT supplier uses a Balanced Scorecard to promote its solution business. Which of the following is an example of a target KPI (Key Performance Indicator) in the learning and growth perspective? Here, “solution” means “supporting the client through information technology and professional services provided by experts so that the client can achieve its management goals.”",
+  "options": {
+   "a": "Increase the number of proposals to clients by 1.5 times compared to last year, preparing an environment for reuse of proposals to increase the number of registered solution examples.",
+   "b": "Increase sales in the information strategy planning and systems planning consulting business to account for 15% or more of the company's total sales.",
+   "c": "Achieve an average satisfaction rating of 3.5 out of five (5) or higher in a satisfaction survey of clients to whom the service is provided.",
+   "d": "Train 30 employees as IT professionals to focus on information strategy consulting services."
+  },
+  "terms": [
+   {
+    "term": "BSC",
+    "full": "Balanced Scorecard",
+    "ru": "balanced scorecard"
+   },
+   {
+    "term": "KPI",
+    "full": "Key Performance Indicator",
+    "ru": "key performance indicator"
+   },
+   {
+    "term": "learning and growth perspective",
+    "ru": "training and development perspective (personnel, knowledge)"
+   },
+   {
+    "term": "internal business process perspective",
+    "ru": "internal business process perspective"
+   },
+   {
+    "term": "customer perspective",
+    "ru": "customer perspective"
+   },
+   {
+    "term": "financial perspective",
+    "ru": "financial perspective"
+   }
+  ],
+  "solution": "BSC evaluates strategy from four perspectives: finance, customers, internal business processes, and learning and growth.\nThe learning and growth perspective is about **people and their competencies**: training, skills, qualifications, employee motivation. It is the foundation on which processes, customers and finances are built.\nIn the options, we are looking for a goal about employee training: **train 30 employees as IT professionals** → d).",
+  "why": {
+   "a": "Internal business process perspective: Create an environment for proposal reuse to make the proposal process more productive.",
+   "b": "Financial perspective (financial): the goal is the share of consulting sales in total revenue.",
+   "c": "Customer perspective (customer): the goal is to assess customer satisfaction.",
+   "d": "**Correct.** Training 30 employees as IT specialists is personnel development, that is, a training and development perspective."
+  },
+  "memo": "Four BSC perspectives from the bottom up: people learn (learning and growth) → improve processes (internal process) → delight customers (customer) → money grows (financial). You see train / skills / employees - this is learning and growth."
+ },
+ "2021S-A-69": {
+  "answer": "c",
+  "question": "Which of the following descriptions of concurrent engineering is correct?",
+  "options": {
+   "a": "A new product development method in which processes such as product design, manufacturing, and sales are carried out sequentially",
+   "b": "A method in which the target system is analyzed and its specifications clarified",
+   "c": "A method in which processes such as product design and production planning are carried out in parallel during the new product development procedure",
+   "d": "A method that attempts to find the optimal combination of features and costs and add value through systematic procedures."
+  },
+  "terms": [
+   {
+    "term": "concurrent engineering",
+    "ru": "parallel design: development stages occur simultaneously"
+   },
+   {
+    "term": "sequential engineering",
+    "ru": "consistent development: stage by stage"
+   },
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering: restoring specifications from a finished system"
+   },
+   {
+    "term": "VE",
+    "full": "Value Engineering",
+    "ru": "value engineering (functional cost analysis)"
+   }
+  ],
+  "solution": "The key is the word **concurrent** (“simultaneous”, as in concurrency - parallel execution). Concurrent engineering is an approach to the development of a new product in which design, preparation and production planning, procurement and other work are carried out not strictly one after another, but simultaneously, with overlap, by a common team of different departments. The goal is to reduce the time to market for a product and identify production problems at the design stage.\nWe are looking for an option with the words **in parallel** - this is c).",
+  "why": {
+   "a": "Sequential engineering is a classic “relay race” approach: the next stage begins only after the completion of the previous one (as in the cascade model, waterfall). This is the exact opposite of concurrent engineering.",
+   "b": "Reverse engineering: Analyzing an existing system or product to reconstruct its design and specifications. It has nothing to do with the parallel execution of stages.",
+   "c": "**Correct.** Design and production planning are carried out in parallel during product development - this is concurrent engineering.",
+   "d": "Value engineering, or functional-cost analysis (VE - Value Engineering): systematically searches for the best combination of functions and costs, increasing value V = F ÷ C (Value = Function ÷ Cost)."
+  },
+  "memo": "concurrent = “simultaneously” → stages run in parallel. The four “-engineering” from this question differ in the keyword: concurrent - in parallel, sequential - in turn, reverse - “backwards”, from the finished product to the specification, value - functions ÷ cost."
+ },
+ "2021S-A-70": {
+  "answer": "b",
+  "question": "Which of the following is a true description of telemedicine?",
+  "options": {
+   "a": "Treatment of patients using computer technology, when the doctor and patients are physically together in the hospital.",
+   "b": "Treatment of patients using electronic means of communication, when the doctor and patients are not in the same place.",
+   "c": "Treatment of patients using electronic means of communication, when the doctor and patients are physically together in the patient's home.",
+   "d": "Treatment of patients without the use of computer technology, when the doctor and patients are physically together in the doctor's clinic."
+  },
+  "terms": [
+   {
+    "term": "telemedicine",
+    "ru": "telemedicine - treatment at a distance"
+   },
+   {
+    "term": "electronic communication technologies",
+    "ru": "electronic communications"
+   },
+   {
+    "term": "home visit",
+    "ru": "doctor's home visit"
+   }
+  ],
+  "solution": "The key is in the prefix **tele-** (Greek “far”): telephone, television, telework. Telemedicine is the provision of medical care **at a distance** using communication means: video consultations, remote monitoring of indicators, transfer of images to a specialist.\nBoth signs are needed: electronic communication **and** the doctor and the patient are not in the same location → b).",
+  "why": {
+   "a": "Routine hospital care using computer technology (eg, electronic health record). The doctor and the patient are close - there is no distance, which means this is not telemedicine.",
+   "b": "**Correct.** Electronic communications + doctor and patient in different locations is the definition of telemedicine.",
+   "c": "Doctor's home visit using electronic means. The doctor and patient are physically together, so “tele-” (at a distance) is not performed.",
+   "d": "Traditional face-to-face appointment in a clinic without computer technology. There is no distance, no means of communication."
+  },
+  "memo": "Tele- = “far” (telephone - “distant sound”, television - “see from afar”). Telemedicine - “treatment from afar.” In the options, look for not in the same location; everything where we are physically together is not telemedicine."
+ },
+ "2021S-A-71": {
+  "answer": "c",
+  "question": "The figure below shows the relationships between the components of Product A; the numbers in parentheses indicate the quantity of a component required to produce one unit of the upstream product or component. How many units of component C must be ordered when producing 10 units of product A? There are currently five units of component C in stock here.\n[The figure shows the product composition tree: A consists of B(2) and C(1); B, in turn, consists of D(1), E(1) and C(1).]",
+  "options": {
+   "a": "15",
+   "b": "20",
+   "c": "25",
+   "d": "30"
+  },
+  "terms": [
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "product specification (composition)"
+   },
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "gross requirement",
+    "ru": "gross (total) need"
+   },
+   {
+    "term": "net requirement",
+    "ru": "net demand = gross − stock"
+   },
+   {
+    "term": "inventory",
+    "ru": "stock in warehouse"
+   }
+  ],
+  "solution": "The task of calculating the requirements for the product composition tree (BOM, Bill of Materials) - MRP logic. Component C appears **twice** in the tree: directly below A and inside B.\n**Step 1.** C directly to A: 10 × 1 = 10.\n**Step 2.** C through B: you need B = 10 × 2 = 20 pieces, in each B - 1 C → 20 × 1 = 20.\n**Step 3.** Gross requirement: 10 + 20 = 30.\n**Step 4.** 5 pcs. is already in stock, we order only what is missing: net requirement = 30 − 5 = **25** → c).",
+  "why": {
+   "a": "15 = 20 − 5: only C inside B is taken into account, and straight C within A is forgotten. Or 10 + 10 − 5 - if you forget the factor of 2 for B.",
+   "b": "20 - requirement only for C within B (10 × 2 × 1) without direct C from A and without deducting stock; or 10 + 10, if you forget the factor of 2 for B.",
+   "c": "**Correct.** Gross requirement 30 minus 5 units. in stock = 25 pcs. to order.",
+   "d": "30 - gross requirement without deduction of 5 pcs. from warehouse. You only need to order what is missing."
+  },
+  "memo": "MRP template: gross requirement = sum over all paths in the tree, where quantities are multiplied from top to bottom (A → B(2) → C(1): 10 × 2 × 1); net demand = gross − stock. The main trap is a component that appears several times in the tree."
+ },
+ "2021S-A-72": {
+  "answer": "b",
+  "question": "The figure below shows a transaction model using an escrow service, which is used in online auctions and other similar transactions. Which of the following actions corresponds to (5) in this figure? Here (1)–(6) denote a sequence of operations, and each of the numbers from (3) to (6) corresponds to one of the actions a)–d).\n[In the picture there are three participants: Escrow service company (escrow company) at the top, Seller (seller) at the bottom left, Buyer (buyer) at the bottom right. Arrows:\n• Seller ↔ Buyer: (1) Agreement of sale (sale agreement) - two-sided;\n• Seller → Buyer: (4);\n• Buyer → Escrow service company: (2) Payment for purchase (payment for purchase) and (5);\n• Escrow service company → Seller: (3) and (6).]",
+  "options": {
+   "a": "Notice of payment deposit",
+   "b": "Notice of product receipt",
+   "c": "Shipment of product",
+   "d": "Transfer of payment"
+  },
+  "terms": [
+   {
+    "term": "escrow service",
+    "ru": "Escrow service: the intermediary holds payment until the goods are received"
+   },
+   {
+    "term": "C to C",
+    "full": "Consumer to Consumer",
+    "ru": "e-commerce between individuals"
+   },
+   {
+    "term": "payment deposit",
+    "ru": "making (depositing) payment"
+   },
+   {
+    "term": "product receipt",
+    "ru": "receipt of goods"
+   }
+  ],
+  "solution": "Escrow logic problem. An escrow company is a trusted intermediary: the buyer pays not the seller, but her; she keeps the money and transfers it to the seller only after the buyer confirms receipt of the goods. So no one risks: the buyer - pay and be left without the goods, the seller - send the goods and be left without money.\nWe restore order according to the directions of the arrows:\n• (1) seller ↔ buyer - agreed on a deal;\n• (2) buyer → escrow - paid for the purchase;\n• (3) escrow → seller - **notification of receipt of payment**: money has been deposited and can be sent;\n• (4) seller → buyer - **dispatch of goods**;\n• (5) buyer → escrow - **notification of receipt of goods**;\n• (6) escrow → seller - **payment transfer**.\nArrow (5) goes from the buyer to the escrow company after delivery → b).",
+  "why": {
+   "a": "Notice of Payment is (3): The escrow company tells the seller that the buyer has paid. The arrow goes from escrow to the seller, and not from the buyer.",
+   "b": "**Correct.** (5) - the buyer informs the escrow company that the goods have been received; only after that does she release the money to the seller.",
+   "c": "Dispatch of goods is (4), the only arrow from the seller to the buyer. The escrow company does not transfer the goods.",
+   "d": "Transfer of payment is (6), the last step: the escrow company transfers the money to the seller. The arrow goes from escrow to the seller."
+  },
+  "memo": "Escrow - “escrow”: the money is held by a third party until the condition is met. Chain: agreed → buyer paid the intermediary → intermediary to the seller: “there is money” → seller sent → buyer to the intermediary: “received” → intermediary pays the seller. Money goes to the seller only after confirmation of receipt."
+ },
+ "2021S-A-73": {
+  "answer": "a",
+  "question": "Which of the following explanations for HEMS is correct?",
+  "options": {
+   "a": "It is a system that connects several household appliances via a network in order to visualize energy consumption and manage it optimally.",
+   "b": "This is a system that converts electricity generated by a solar power plant and a household fuel cell so that it can be used in households, etc.",
+   "c": "It is a system that recycles useful parts of household appliances discarded by households and offices to reduce waste and promote efficient use of resources.",
+   "d": "This is an electric hot water supply system, which, using a heat pump, produces a significant amount of heat with a relatively small energy consumption."
+  },
+  "terms": [
+   {
+    "term": "HEMS",
+    "full": "Home Energy Management System",
+    "ru": "home energy management system"
+   },
+   {
+    "term": "BEMS",
+    "full": "Building Energy Management System",
+    "ru": "the same for the building (office)"
+   },
+   {
+    "term": "smart meter",
+    "ru": "“smart” meter with data transmission over the network"
+   },
+   {
+    "term": "power conditioner",
+    "ru": "inverter: direct current of solar panels → alternating current"
+   },
+   {
+    "term": "heat pump",
+    "ru": "heat pump"
+   },
+   {
+    "term": "smart grid",
+    "ru": "smart grid with supply and demand management"
+   }
+  ],
+  "solution": "Decipher the abbreviation: HEMS = **Home Energy Management System** - energy management system in the house.\nIts essence is **management**: household appliances, solar panels, batteries and a meter are connected by a home network; HEMS shows how much energy is being used where (visualization) and automatically controls appliances to reduce consumption.\nIn other options, there are individual devices or processes around energy and technology, but not a control system. Network + visualization + optimal control - only in a) → a).",
+  "why": {
+   "a": "**Correct.** HEMS connects devices into a home network, visualizes energy consumption and optimally manages it - this is energy management.",
+   "b": "A power converter is described - **power conditioner** (PCS, Power Conditioning System - power conversion system): converts direct current from solar panels and a fuel cell into alternating current for the home. This is one device, not a consumption management system.",
+   "c": "**recycling of household appliances** (home appliance recycling) is described - in Japan it is regulated by the Home Appliance Recycling Law. It's about waste and resources, not energy management.",
+   "d": "A **heat pump water heater** (known in Japan as EcoCute) is described: it takes heat from the air and uses little electricity. It is an energy efficient device, but not a control system."
+  },
+  "memo": "Read the abbreviation by letter: H - Home, EMS - Energy Management System. Management = see (visualization) and manage. Family: HEMS - house, BEMS - building, FEMS - Factory, CEMS - District (Community)."
+ },
+ "2021S-A-74": {
+  "answer": "a",
+  "question": "If real-time systems are divided into hard real-time and soft real-time systems, which of the following systems is classified as a hard real-time system?",
+  "options": {
+   "a": "Airbag control system",
+   "b": "Bank ATM system (ATM - Automated Teller Machine, ATM)",
+   "c": "Seat reservation system",
+   "d": "Web delivery system"
+  },
+  "terms": [
+   {
+    "term": "hard real-time system",
+    "ru": "hard real time: being late is unacceptable, leads to disaster"
+   },
+   {
+    "term": "soft real-time system",
+    "ru": "soft real time: being late only degrades the quality"
+   },
+   {
+    "term": "deadline",
+    "ru": "system response deadline"
+   },
+   {
+    "term": "ATM",
+    "full": "Automated Teller Machine",
+    "ru": "ATM"
+   }
+  ],
+  "solution": "The division criterion is **what happens if the system does not meet the response deadline (deadline)**.\n• **Hard real-time** - the deadline is strict: being late is equal to a refusal and threatens the death of people or serious damage. The answer “true, but late” is useless.\n• **Soft real-time** — the deadline is desirable: being late is unpleasant (the client waits longer, the picture slows down), but there is no catastrophe.\nThe airbag must inflate within tens of milliseconds after the impact; revealed later - the person was already injured. This is a classic example of hard real-time → a).",
+  "why": {
+   "a": "**Correct.** Airbag control: Failure to do it in milliseconds means failure to protect the person. Being late is fatal - hard real-time.",
+   "b": "ATMs are an online transaction processing system (OLTP, On-Line Transaction Processing). If the response is delayed for a couple of seconds, the client will wait - this is soft real-time.",
+   "c": "Reserving seats is a textbook example of soft real-time: there is a limit on response time, but the delay does not harm anyone.",
+   "d": "Delivery of web content (including video): delay worsens the user experience (long loading times, slowdowns), but does not lead to disaster - soft real-time."
+  },
+  "memo": "Hard - “late = killed” (airbag, ABS brakes, pacemaker, airplane autopilot). Soft - “late = they will wait” (ATM, reservation, video, web). Ask yourself: Is being one second late dangerous to someone’s life? Yes - hard."
+ },
+ "2021S-A-75": {
+  "answer": "d",
+  "question": "Which of the following organizational structures of a corporation is created temporarily from specialists from different departments to achieve a specific goal in a limited time and operates independently of all other standing organizations?",
+  "options": {
+   "a": "Company system organization",
+   "b": "Divisional system organization",
+   "c": "Functional organization",
+   "d": "Project organization"
+  },
+  "terms": [
+   {
+    "term": "project organization",
+    "ru": "project organization - temporary team for a purpose"
+   },
+   {
+    "term": "company system organization",
+    "ru": "in-house company system"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional organization (by product/region)"
+   },
+   {
+    "term": "functional organization",
+    "ru": "functional organization"
+   },
+   {
+    "term": "standing organization",
+    "ru": "permanent unit"
+   }
+  ],
+  "solution": "Question on types of organizational structures. Signs in the condition: **temporarily** (temporarily), **specialists from each department** (specialists from different departments), **specific goal over a limited period** (specific goal, limited period).\nThis is the definition of a project: a temporary undertaking with a unique purpose, beginning and end. A team from different departments is assembled under it, and after achieving the goal it is disbanded → d).",
+  "why": {
+   "a": "System of internal companies (company system, in-house company): divisions work almost like independent companies - with their own capital, reporting and full responsibility for the result. This is a permanent structure, not a temporary one.",
+   "b": "Divisional organization: Permanent divisions by product, customer, or region, each with its own functions and revenue responsibilities.",
+   "c": "Functional organization: permanent departments by type of work - purchasing, production, sales, finance.",
+   "d": "**Correct.** A project organization is a temporary team of specialists from different departments for a specific purpose for a limited period, independent of the permanent structure."
+  },
+  "memo": "Temporary + limited period + specific goal = project (according to PMBOK, a project is “a temporary enterprise to create a unique result”). All other types are standing structures."
+ },
+ "2021S-A-76": {
+  "answer": "c",
+  "question": "There are several quality control tools, which are used mainly in production departments and technical control departments. Which of the following is a combination graph containing a bar graph showing the numerical values ​​of individual items in descending order and a line graph showing the cumulative total of the composition ratios of those values?",
+  "options": {
+   "a": "Control chart",
+   "b": "Histogram",
+   "c": "Pareto chart",
+   "d": "Scatter diagram"
+  },
+  "terms": [
+   {
+    "term": "QC seven tools",
+    "ru": "seven quality control tools"
+   },
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart - descending columns + cumulative line"
+   },
+   {
+    "term": "control chart",
+    "ru": "control card (Shewhart card)"
+   },
+   {
+    "term": "histogram",
+    "ru": "histogram - distribution by intervals"
+   },
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot - relationship between two variables"
+   },
+   {
+    "term": "cumulative total",
+    "ru": "accumulated (cumulative) total"
+   }
+  ],
+  "solution": "Question on seven quality control tools (QC seven tools). Signs: **bar graph in descending order** (columns in descending order) + **line graph of cumulative total** (accumulated total line).\nThis is a Pareto chart: the columns are the types of defects (or causes) from the most frequent to the rarest, the line is the accumulated percentage. It immediately shows the “few important” reasons that cause the bulk of the problems (Pareto principle 80/20) → c).",
+  "why": {
+   "a": "Control chart: A line graph of process values over time with a center line and upper/lower control limits. Shows whether the process is stable - without columns or sorting.",
+   "b": "Histogram: A bar chart of a distribution—how many values fall into each interval. The columns are in interval order rather than descending, and there is no cumulative total line.",
+   "c": "**Correct.** Pareto chart - descending columns + accumulated interest line.",
+   "d": "Scatter diagram: points on a plane for two variables, showing whether there is a correlation between them."
+  },
+  "memo": "Pareto = 80/20 rule: to find the 20% of causes that cause 80% of the problems, sort the columns in descending order and add an accumulated percentage line. Descending bars + cumulative line → Pareto."
+ },
+ "2021S-A-77": {
+  "answer": "d",
+  "question": "Which of the following can be used during sampling inspection to determine the probability of acceptance of a lot with a certain defective ratio?",
+  "options": {
+   "a": "Bathtub curve",
+   "b": "Gompertz curve",
+   "c": "Logistic curve",
+   "d": "OC curve (OC curve; OC - Operating Characteristic, operational characteristic)"
+  },
+  "terms": [
+   {
+    "term": "sampling inspection",
+    "ru": "selective batch quality control"
+   },
+   {
+    "term": "OC curve",
+    "full": "Operating Characteristic curve",
+    "ru": "operational characteristics of the control plan"
+   },
+   {
+    "term": "lot",
+    "ru": "batch of products"
+   },
+   {
+    "term": "defective ratio",
+    "ru": "share of defects (defective products)"
+   },
+   {
+    "term": "bathtub curve",
+    "ru": "failure rate curve over time"
+   },
+   {
+    "term": "reliability growth curve",
+    "ru": "reliability growth curve (error curve)"
+   }
+  ],
+  "solution": "We are looking for a graph whose axes have exactly what is asked: **proportion of defects in the batch → probability of acceptance**.\nDuring sampling, n products are taken from a batch; if there are no more than m defective ones, the batch is accepted. The higher the defect rate p, the lower the chance of passing the inspection. Graph of acceptance probability L(p) versus p - **OC-curve** (Operating Characteristic curve, operational characteristic). It falls from 1 (no marriage) to 0.\nThe remaining curves are plotted along the time axis and describe failures or growth, rather than acceptance of the batch → d).",
+  "why": {
+   "a": "Bathtub curve: the rate of equipment failures over time - high during the running-in period (early failure), low and flat during the period of random failures (random failure), increases again during wear-out failure. Does not apply to acceptance of the batch.",
+   "b": "Gompertz curve: asymmetrical S-shaped growth curve; in IT it is used as a reliability growth curve - the accumulated number of errors found over testing time. The x-axis is time, not the percentage of defects.",
+   "c": "Logistic curve: symmetrical S-shaped growth curve with saturation (product distribution, accumulation of errors found). Also dependent on time, it does not show the probability of acceptance.",
+   "d": "**Correct.** The OC curve shows for each defective rate p the probability that the lot will pass the sampling inspection."
+  },
+  "memo": "OC = Operating Characteristic - “characteristic of the control plan”: on the x-axis - the proportion of defects, on the y-axis - the chance of acceptance. The other three curves are functions of time: “bathtub” - equipment failures, Gompertz and logistic - S-curves of accumulation (errors, sales)."
+ },
+ "2021S-A-78": {
+  "answer": "b",
+  "question": "Which of the following expressions is used to calculate the cost of sold goods (or cost of sales) of a manufacturing company?",
+  "options": {
+   "a": "Material costs for the current period + Labor costs for the current period + Other expenses for the current period",
+   "b": "Inventory of finished goods at the beginning of the period + Production cost of production for the current period − Inventory of finished goods at the end of the period",
+   "c": "Inventory of finished goods at the beginning of the period + Production cost of production for the current period − Work in progress (work in process) at the end of the period",
+   "d": "Work in progress at the beginning of the period + Production cost of production for the current period − Work in progress at the end of the period"
+  },
+  "terms": [
+   {
+    "term": "COGS",
+    "full": "Cost of Goods Sold",
+    "ru": "cost of goods sold (cost of sales)"
+   },
+   {
+    "term": "product manufacturing cost",
+    "ru": "production cost of finished products for the period"
+   },
+   {
+    "term": "WIP",
+    "full": "Work In Process",
+    "ru": "work in progress"
+   },
+   {
+    "term": "product inventory",
+    "ru": "finished goods stock"
+   },
+   {
+    "term": "total manufacturing cost",
+    "ru": "total production costs for the period (materials + labor + expenses)"
+   }
+  ],
+  "solution": "Problem for the “inventory formula”: initial balance + receipts − final balance = disposal. It is applied to each warehouse separately.\n**Step 1.** Finished goods warehouse: at the beginning there is a stock, during the period finished goods are received from the workshop in the amount of “production cost of production for the period”, at the end there remains a stock.\n**Step 2.** Everything that left the finished goods warehouse was sold: cost of sales = beginning finished goods inventory + production cost for the period − ending finished goods inventory → b).\nImportant: in one formula, all three terms must belong to the **same** warehouse.",
+  "why": {
+   "a": "Materials + labor + other costs for the period are the total manufacturing costs for the period. They do not take into account either work in progress or finished goods inventories, so they are not equal to cost of sales.",
+   "b": "**Correct.** Beginning finished goods inventory + period produced − ending finished goods inventory = cost of goods sold.",
+   "c": "Two different warehouses are mixed: they start with finished goods and subtract work in progress (WIP). Work in progress in the workshop and the movement of finished products is not included.",
+   "d": "It looks like the formula for cost of goods manufactured: WIP at the beginning + total production costs for the period − WIP at the end. But here, instead of total costs, a ready-made cost is substituted, and the result describes the workshop, not sales."
+  },
+  "memo": "Two “warehouses” - two formulas of the same type “beginning + arrival - end”:\n• Shop (WIP): WIP start. + period costs (materials + labor + expenses) − WIP con. = cost of production.\n• Finished products warehouse: beginning stock. + manufactured products − consignment stock. = cost of sales (COGS).\nThe output of the first formula is the input of the second."
+ },
+ "2021S-A-79": {
+  "answer": "c",
+  "question": "The break-even point, BEP (Break-even point), is the level at which total costs equal total revenue. The table below shows fixed costs, variable costs per unit, price per unit and BEP in units of production. Which of the following is the unit price?\nFixed costs, $: 100,000\nVariable cost per unit, $: 2\nPrice per unit, $: (not specified)\nBEP in units of production: 10,000",
+  "options": {
+   "a": "4",
+   "b": "8",
+   "c": "12",
+   "d": "16"
+  },
+  "terms": [
+   {
+    "term": "BEP",
+    "full": "Break-Even Point",
+    "ru": "break-even point"
+   },
+   {
+    "term": "fixed cost",
+    "ru": "fixed costs"
+   },
+   {
+    "term": "variable cost",
+    "ru": "variable costs"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "marginal profit per unit (price − variable costs)"
+   }
+  ],
+  "solution": "The task is to find the break-even point, we are looking for a price.\nBEP (units) = fixed costs / (price − variable costs per unit).\n**Step 1.** Contribution per unit = fixed costs / BEP = 100,000 / 10,000 = 10.\n**Step 2.** Price − 2 = 10 → price = **12**.\n**Step 3.** Check: at price 12, revenue is 10,000 × 12 = 120,000; costs 100,000 + 10,000 × 2 = 120,000 - equal → c).",
+  "why": {
+   "a": "At price 4: contribution margin 4 − 2 = 2, BEP = 100,000 / 2 = 50,000 units, not 10,000.",
+   "b": "At price 8: contribution margin 6, BEP = 100,000 / 6 ≈ 16,667 units. Doesn't match.",
+   "c": "**Correct.** Contribution margin 12 − 2 = 10, BEP = 100,000 / 10 = 10,000 units.",
+   "d": "At price 16: contribution margin 14, BEP = 100,000 / 14 ≈ 7,143 units. Doesn't match."
+  },
+  "memo": "BEP (pieces) = Fixed / (Price − Variable). To find the price: Price = Variable + Fixed / BEP. A common pitfall is to answer 10 (that's margin per unit, not price): Don't forget to add variable costs."
+ },
+ "2021S-A-80": {
+  "answer": "a",
+  "question": "Which of the following intellectual property rights does not require registration to receive protection in WTO (World Trade Organization) member states?",
+  "options": {
+   "a": "Copyright",
+   "b": "Industrial design",
+   "c": "Patent",
+   "d": "Trademark"
+  },
+  "terms": [
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization (WTO)"
+   },
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "WTO Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "copyright",
+    "ru": "copyright - arises automatically"
+   },
+   {
+    "term": "industrial design",
+    "ru": "industrial design (appearance of the product)"
+   },
+   {
+    "term": "Berne Convention",
+    "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+   }
+  ],
+  "solution": "Question about intellectual property rights. We divide them into two groups:\n• **Arise automatically** - copyright: protection appears at the moment of creation of a work (text, music, program), without applications and registration. This is a principle of the Berne Convention, and WTO members are bound by it under the TRIPS agreement.\n• **Registration required** - industrial property rights: patent, industrial design, trademark. Protection appears only after filing an application and registering with the patent office.\n→ a).",
+  "why": {
+   "a": "**Correct.** Copyright arises automatically from the moment the work is created, no registration is needed (principle of no formalities, Berne Convention + TRIPS).",
+   "b": "An industrial design protects the appearance of a product (shape, pattern, color). For protection, registration with the patent office is required.",
+   "c": "A patent protects an invention. Issued only after submitting an application, examination and registration.",
+   "d": "A trademark protects the designation of goods and services (logo, name). For full protection, registration is required."
+  },
+  "memo": "Copyright is the “right of the author”: you wrote a program or a book - the rights are already yours, without papers. Patent, industrial design, trademark - industrial rights: “no registration - no protection.”"
+ }
+}

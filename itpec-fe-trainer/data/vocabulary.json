@@ -1,0 +1,7115 @@
+{
+ "prefix notation": {
+  "ru": "prefix (Polish) notation: operator before operands"
+ },
+ "infix notation": {
+  "ru": "infix notation: operator between operands"
+ },
+ "rpn": {
+  "ru": "reverse Polish (postfix) notation: operator after operands"
+ },
+ "operand": {
+  "ru": "operand is what the operation is performed on"
+ },
+ "octal number": {
+  "ru": "octal number (base 8)"
+ },
+ "decimal": {
+  "ru": "decimal (base 10)"
+ },
+ "radix": {
+  "ru": "number base"
+ },
+ "radix point": {
+  "ru": "radix point"
+ },
+ "queuing theory": {
+  "ru": "the study of waiting lines and service systems"
+ },
+ "arrival rate": {
+  "ru": "arrival rate λ: applications per unit time"
+ },
+ "service rate": {
+  "ru": "service intensity μ: requests served per unit time"
+ },
+ "utilization": {
+  "ru": "utilization factor (load) ρ = λ/μ"
+ },
+ "m/m/1": {
+  "ru": "Queue model: Poisson flow, exponential service, single channel"
+ },
+ "regex": {
+  "ru": "regular expression - a pattern for searching strings"
+ },
+ "quantifier": {
+  "ru": "quantifier - how many times the element is repeated ({m,n}, +, *)"
+ },
+ "anchor": {
+  "ru": "anchor: ^ - start of line, $ - end of line"
+ },
+ "\\d": {
+  "ru": "any decimal digit 0–9"
+ },
+ "postfix notation": {
+  "ru": "postfix notation: operator after operands"
+ },
+ "stack": {
+  "ru": "stack - last-in-first-out structure"
+ },
+ "bst": {
+  "ru": "binary search tree: left is less, right is more"
+ },
+ "node": {
+  "ru": "tree node"
+ },
+ "left child / right child": {
+  "ru": "left/right child (child node)"
+ },
+ "leaf": {
+  "ru": "leaf - node without children"
+ },
+ "inorder traversal": {
+  "ru": "symmetric traversal: left subtree → node → right"
+ },
+ "mod": {
+  "ru": "remainder of division"
+ },
+ "recursive function": {
+  "ru": "recursive function - calls itself"
+ },
+ "euclidean algorithm": {
+  "ru": "Euclidean algorithm - finding gcd"
+ },
+ "gcd": {
+  "ru": "greatest common divisor (GCD)"
+ },
+ "oop": {
+  "ru": "object-oriented programming"
+ },
+ "constructor": {
+  "ru": "constructor is a special method for initializing a new object"
+ },
+ "instantiation": {
+  "ru": "creating an instance (object) of a class"
+ },
+ "class-based oop": {
+  "ru": "Class-based OOP (Java, C++, C#)"
+ },
+ "subclass": {
+  "ru": "subclass (descendant class)"
+ },
+ "ir": {
+  "ru": "command register - stores the current command"
+ },
+ "pc": {
+  "ru": "program counter - address of the next command"
+ },
+ "instruction decoder": {
+  "ru": "command decoder - decrypts the operation code"
+ },
+ "accumulator": {
+  "ru": "accumulator - register for ALU operands and results"
+ },
+ "fetch": {
+  "ru": "fetching a command from memory"
+ },
+ "alu": {
+  "ru": "arithmetic logic unit (ALU)"
+ },
+ "cache memory": {
+  "ru": "cache memory - small fast memory between the CPU and RAM"
+ },
+ "cache hit": {
+  "ru": "cache hit: the required data is in the cache"
+ },
+ "cache miss": {
+  "ru": "cache miss: no data in cache"
+ },
+ "hit ratio": {
+  "ru": "hit ratio - the proportion of hits found in the cache"
+ },
+ "rom": {
+  "ru": "read-only memory (ROM)"
+ },
+ "data transfer rate": {
+  "ru": "baud rate"
+ },
+ "external data bus": {
+  "ru": "external processor data bus"
+ },
+ "bus cycle": {
+  "ru": "bus cycle - one data transfer on the bus"
+ },
+ "input clock": {
+  "ru": "input clock frequency"
+ },
+ "mhz": {
+  "ru": "megahertz - million cycles per second"
+ },
+ "raid": {
+  "ru": "redundant array of independent disks"
+ },
+ "nas": {
+  "ru": "network storage"
+ },
+ "fault tolerance": {
+  "ru": "fault tolerance - operation when a component fails"
+ },
+ "mirroring": {
+  "ru": "mirroring (RAID 1)"
+ },
+ "striping": {
+  "ru": "striping blocks across disks (RAID 0)"
+ },
+ "parity": {
+  "ru": "parity - control data for recovery"
+ },
+ "capacity planning": {
+  "ru": "capacity (resource) planning for future load"
+ },
+ "capacity management": {
+  "ru": "capacity management (ITIL process)"
+ },
+ "operating status": {
+  "ru": "operating state of the system during operation"
+ },
+ "parallel distributed processing": {
+  "ru": "parallel distributed processing"
+ },
+ "cpu utilization": {
+  "ru": "CPU load (utilization factor)"
+ },
+ "i/o wait time": {
+  "ru": "I/O wait time"
+ },
+ "multiprogramming": {
+  "ru": "multiprogramming - several tasks on one CPU"
+ },
+ "job": {
+  "ru": "job (unit of work for OS)"
+ },
+ "round robin": {
+  "ru": "cyclic service with time slicing"
+ },
+ "time slice": {
+  "ru": "time quantum"
+ },
+ "waiting time": {
+  "ru": "waiting time in the queue of ready processes"
+ },
+ "turnaround time": {
+  "ru": "turnaround time: from receipt to completion"
+ },
+ "sjf": {
+  "ru": "shortest task first"
+ },
+ "fcfs": {
+  "ru": "first come, first served"
+ },
+ "linker": {
+  "ru": "linker, link editor"
+ },
+ "object module": {
+  "ru": "object module - the result of compilation"
+ },
+ "load module": {
+  "ru": "boot (executable) module"
+ },
+ "loader": {
+  "ru": "loader - places the program into memory"
+ },
+ "interpreter": {
+  "ru": "interpreter - line-by-line execution of source code"
+ },
+ "and": {
+  "ru": "logical AND (conjunction)"
+ },
+ "nand": {
+  "ru": "NAND, inversion of AND (Schaeffer stroke)"
+ },
+ "or": {
+  "ru": "logical OR (disjunction)"
+ },
+ "xor": {
+  "ru": "exclusive OR (addition modulo 2)"
+ },
+ "truth table": {
+  "ru": "truth table"
+ },
+ "check digit": {
+  "ru": "check digit"
+ },
+ "weight": {
+  "ru": "weight coefficient (weight) of the category"
+ },
+ "base number": {
+  "ru": "base (module) for division"
+ },
+ "remainder": {
+  "ru": "remainder of division"
+ },
+ "modulus 11": {
+  "ru": "modulo 11 method (as in ISBN-10)"
+ },
+ "relation": {
+  "ru": "relation is a set of tuples; in the DBMS - table"
+ },
+ "tuple": {
+  "ru": "motorcade; in the DBMS - row (row)"
+ },
+ "attribute": {
+  "ru": "attribute; in the DBMS - column (column)"
+ },
+ "domain": {
+  "ru": "domain - set of valid attribute values"
+ },
+ "mapping": {
+  "ru": "correspondence, mapping one to another"
+ },
+ "normalization": {
+  "ru": "normalization - splitting tables to eliminate redundancy"
+ },
+ "repeating group": {
+  "ru": "repeating group (violates 1NF)"
+ },
+ "partial dependency": {
+  "ru": "partial dependence - on part of a composite key (violates 2NF)"
+ },
+ "transitive dependency": {
+  "ru": "transitive dependency: key → nonkey → nonkey (violates 3NF)"
+ },
+ "candidate key": {
+  "ru": "candidate key - the minimum set of attributes that uniquely identifies a string"
+ },
+ "functional dependency": {
+  "ru": "functional dependence X → Y: X uniquely determines Y"
+ },
+ "superkey": {
+  "ru": "superkey - defines all attributes, not necessarily minimal"
+ },
+ "closure": {
+  "ru": "closure X⁺ - all attributes derived from X"
+ },
+ "sql": {
+  "ru": "structured query language"
+ },
+ "like": {
+  "ru": "string-pattern comparison operator"
+ },
+ "wildcard": {
+  "ru": "wildcard metacharacter (% or _)"
+ },
+ "%": {
+  "ru": "any number of any characters, including zero"
+ },
+ "_": {
+  "ru": "exactly one any character"
+ },
+ "dbms": {
+  "ru": "database management system (DBMS)"
+ },
+ "log file / journal": {
+  "ru": "log - sequential recording of database changes"
+ },
+ "before image": {
+  "ru": "image before change - for rollback (UNDO)"
+ },
+ "after image": {
+  "ru": "image after change - for rollover (REDO)"
+ },
+ "rollback / roll forward": {
+  "ru": "rollback/forward on recovery"
+ },
+ "checkpoint": {
+  "ru": "checkpoint - flushing memory buffers to disk"
+ },
+ "nat": {
+  "ru": "network address translation"
+ },
+ "napt": {
+  "ru": "address and port translation (IP masquerade)"
+ },
+ "private ip address": {
+  "ru": "private address, not routed on the Internet"
+ },
+ "global ip address": {
+  "ru": "global (public) address, unique on the Internet"
+ },
+ "proxy server": {
+  "ru": "proxy server, intermediary (including caching)"
+ },
+ "ids": {
+  "ru": "intrusion detection system"
+ },
+ "data link layer": {
+  "ru": "data link layer - layer 2 of the OSI model"
+ },
+ "flow control": {
+  "ru": "flow control - the receiver regulates the sender's speed"
+ },
+ "congestion control": {
+  "ru": "network congestion control"
+ },
+ "error control": {
+  "ru": "Error control (CRC, retransmission)"
+ },
+ "mac": {
+  "ru": "media access control"
+ },
+ "sliding window": {
+  "ru": "sliding window - flow control mechanism"
+ },
+ "dns": {
+  "ru": "domain name system: name ↔ IP address"
+ },
+ "name resolution": {
+  "ru": "name resolution (searching for an IP address by name)"
+ },
+ "dhcp": {
+  "ru": "Dynamic host configuration protocol, issues IP addresses"
+ },
+ "rpc": {
+  "ru": "remote procedure call"
+ },
+ "lte": {
+  "ru": "4G cellular standard"
+ },
+ "3gpp": {
+  "ru": "consortium developing cellular communication standards"
+ },
+ "ieee 802.11": {
+  "ru": "wireless local area network (Wi-Fi) standards"
+ },
+ "wlan": {
+  "ru": "wireless LAN"
+ },
+ "nfc": {
+  "ru": "contactless communication over a few centimeters"
+ },
+ "uwb": {
+  "ru": "short-range ultra-wideband"
+ },
+ "mfa": {
+  "ru": "multi-factor authentication"
+ },
+ "otp": {
+  "ru": "one-time password (code)"
+ },
+ "something you know / have / are": {
+  "ru": "knowledge/possession/inherent factors"
+ },
+ "biometrics": {
+  "ru": "biometrics: fingerprint, face, iris"
+ },
+ "security question": {
+  "ru": "control (secret) question"
+ },
+ "cia triad": {
+  "ru": "triad “confidentiality - integrity - availability”"
+ },
+ "integrity": {
+  "ru": "integrity: accuracy and completeness"
+ },
+ "confidentiality": {
+  "ru": "Confidentiality: no disclosure to outsiders"
+ },
+ "availability": {
+  "ru": "accessibility: can be used whenever needed"
+ },
+ "isms": {
+  "ru": "information security management system"
+ },
+ "information asset": {
+  "ru": "information asset"
+ },
+ "trojan horse": {
+  "ru": "Trojan horse, Trojan: malware disguised as a useful program"
+ },
+ "malware": {
+  "ru": "malware"
+ },
+ "brute force attack": {
+  "ru": "brute force attack on passwords or keys"
+ },
+ "backdoor": {
+  "ru": "backdoor, hidden login"
+ },
+ "password cracker": {
+  "ru": "password cracking program"
+ },
+ "ransomware": {
+  "ru": "ransomware (ransom - ransom)"
+ },
+ "adware": {
+  "ru": "adware that displays intrusive advertisements"
+ },
+ "spyware": {
+  "ru": "spyware that secretly collects data"
+ },
+ "freeware": {
+  "ru": "free software (not necessarily malware)"
+ },
+ "mac address": {
+  "ru": "physical address of the network interface"
+ },
+ "rng": {
+  "ru": "random number generator"
+ },
+ "risk avoidance": {
+  "ru": "avoidance (avoidance) of risk"
+ },
+ "risk mitigation": {
+  "ru": "risk reduction"
+ },
+ "risk sharing / transfer": {
+  "ru": "risk sharing/transfer"
+ },
+ "risk acceptance": {
+  "ru": "risk taking"
+ },
+ "beta testing": {
+  "ru": "beta testing on real users"
+ },
+ "csirt": {
+  "ru": "computer security incident response team"
+ },
+ "security incident": {
+  "ru": "information security incident"
+ },
+ "ietf": {
+  "ru": "Internet Engineering Council issues RFC"
+ },
+ "rfc": {
+  "ru": "Internet standards series"
+ },
+ "icann": {
+  "ru": "coordination of IP addresses, domain names and DNS"
+ },
+ "hacktivism": {
+  "ru": "hacktivism - attacks for political purposes"
+ },
+ "sql injection": {
+  "ru": "SQL injection - injection of SQL code through an input field"
+ },
+ "drop table": {
+  "ru": "deleting the entire table (structure and data)"
+ },
+ "prepared statement": {
+  "ru": "parameterized request (placeholder) - injection protection"
+ },
+ "xss": {
+  "ru": "cross-site scripting"
+ },
+ "uml": {
+  "ru": "unified modeling language"
+ },
+ "actor": {
+  "ru": "actor - external participant (user or system)"
+ },
+ "use case diagram": {
+  "ru": "use case diagram"
+ },
+ "activity diagram": {
+  "ru": "activity diagram - flow of activities"
+ },
+ "communication diagram": {
+  "ru": "communication diagram - objects and messages between them"
+ },
+ "interaction overview diagram": {
+  "ru": "interaction overview diagram"
+ },
+ "design pattern": {
+  "ru": "design pattern"
+ },
+ "structural pattern": {
+  "ru": "structural pattern - how to arrange classes and objects"
+ },
+ "adapter": {
+  "ru": "adapter - adapter between incompatible interfaces"
+ },
+ "creational pattern": {
+  "ru": "generative pattern - how to create objects"
+ },
+ "behavioral pattern": {
+  "ru": "behavioral pattern - how objects interact"
+ },
+ "encapsulation": {
+  "ru": "encapsulation - data + methods in one object, hidden from the outside"
+ },
+ "information hiding": {
+  "ru": "hiding information"
+ },
+ "inheritance": {
+  "ru": "inheritance"
+ },
+ "generalization": {
+  "ru": "generalization - highlighting the base class"
+ },
+ "classification": {
+  "ru": "classification - grouping similar objects into a class"
+ },
+ "base class / subclass": {
+  "ru": "base class/subclass (derived class)"
+ },
+ "adaptive maintenance": {
+  "ru": "adaptive support - to suit the changed environment"
+ },
+ "corrective maintenance": {
+  "ru": "corrective support - error correction"
+ },
+ "perfective maintenance": {
+  "ru": "improving support - improvements and improvements"
+ },
+ "preventive maintenance": {
+  "ru": "preventive support - elimination of hidden defects"
+ },
+ "agile": {
+  "ru": "Agile development - short iterations, frequent feedback"
+ },
+ "cross-functional team": {
+  "ru": "cross-functional team (all required skills internally)"
+ },
+ "prototyping model": {
+  "ru": "prototyping model - clarifying requirements through a layout"
+ },
+ "spiral model": {
+  "ru": "spiral model - iterations with risk analysis"
+ },
+ "waterfall model": {
+  "ru": "cascade model - stages strictly in order"
+ },
+ "cmmi": {
+  "ru": "integrated capability maturity model"
+ },
+ "maturity level": {
+  "ru": "level of maturity of the organization's processes"
+ },
+ "optimizing": {
+  "ru": "optimized - 5th, highest level"
+ },
+ "quantitatively managed": {
+  "ru": "quantitatively controlled - level 4"
+ },
+ "defined": {
+  "ru": "certain - 3rd level"
+ },
+ "managed": {
+  "ru": "managed - 2nd level"
+ },
+ "subject group": {
+  "ru": "subject group (ISO 21500), analogue of the PMBOK knowledge area"
+ },
+ "scope": {
+  "ru": "content (framework) of the project"
+ },
+ "deliverable": {
+  "ru": "delivered result"
+ },
+ "define scope / control scope": {
+  "ru": "content definition / content control"
+ },
+ "fp": {
+  "ru": "function point - a unit of software functional size"
+ },
+ "person-month": {
+  "ru": "man-month"
+ },
+ "productivity": {
+  "ru": "productivity (volume of work per man-month)"
+ },
+ "mission-critical system": {
+  "ru": "critical system - its failure is unacceptable"
+ },
+ "failure": {
+  "ru": "failure, failure"
+ },
+ "indispensable": {
+  "ru": "indispensable, indispensable"
+ },
+ "on a trial basis": {
+  "ru": "in trial (pilot) mode"
+ },
+ "full-scale installation": {
+  "ru": "full-scale implementation"
+ },
+ "trend analysis": {
+  "ru": "trend analysis: usage history → forecast"
+ },
+ "baseline model": {
+  "ru": "baseline current performance model"
+ },
+ "simulation modelling": {
+  "ru": "simulation"
+ },
+ "analytical modelling": {
+  "ru": "analytical (mathematical) modeling"
+ },
+ "queueing theory": {
+  "ru": "queuing theory"
+ },
+ "sla": {
+  "ru": "service level agreement"
+ },
+ "downtime": {
+  "ru": "downtime"
+ },
+ "information security audit": {
+  "ru": "information security audit"
+ },
+ "bpr": {
+  "ru": "business process reengineering"
+ },
+ "bpm": {
+  "ru": "business process management"
+ },
+ "bpa": {
+  "ru": "business process automation"
+ },
+ "sfa": {
+  "ru": "automation of the sales department"
+ },
+ "in-basket exercise": {
+  "ru": "“in-basket” exercise with a stack of documents"
+ },
+ "case study": {
+  "ru": "case method, analysis of a specific situation"
+ },
+ "role-playing": {
+  "ru": "role play"
+ },
+ "purchase order": {
+  "ru": "purchase order"
+ },
+ "rfi": {
+  "ru": "request information from suppliers"
+ },
+ "rfp": {
+  "ru": "request for commercial proposals"
+ },
+ "proposal": {
+  "ru": "supplier proposal (technical and commercial)"
+ },
+ "orderer": {
+  "ru": "customer"
+ },
+ "procurement": {
+  "ru": "purchase"
+ },
+ "synergy effect": {
+  "ru": "synergistic effect, “1 + 1 > 2”"
+ },
+ "cross-selling": {
+  "ru": "cross-selling to existing customers"
+ },
+ "acquisition": {
+  "ru": "acquisition (absorption) of a company"
+ },
+ "horizontal integration": {
+  "ru": "merger with a company in the same industry segment"
+ },
+ "vertical integration": {
+  "ru": "combining links of one supply chain"
+ },
+ "market penetration": {
+  "ru": "market penetration (Ansoff matrix)"
+ },
+ "franchising": {
+  "ru": "franchising - a business under someone else’s brand with support"
+ },
+ "franchisor / franchisee": {
+  "ru": "franchisor (brand owner) / franchisee (point owner)"
+ },
+ "royalty": {
+  "ru": "royalty - regular payment for the right to use"
+ },
+ "licensing": {
+  "ru": "licensing - sale of IP rights"
+ },
+ "direct distribution": {
+  "ru": "direct distribution without intermediaries"
+ },
+ "wholesaling": {
+  "ru": "wholesale trade"
+ },
+ "bsc": {
+  "ru": "balanced scorecard"
+ },
+ "kpi": {
+  "ru": "key performance indicator"
+ },
+ "internal business processes": {
+  "ru": "internal business process perspective"
+ },
+ "learning and growth": {
+  "ru": "learning and development perspective"
+ },
+ "backlog of orders": {
+  "ru": "portfolio (balance) of unfulfilled orders"
+ },
+ "trial production": {
+  "ru": "trial (pilot) production"
+ },
+ "outsourcing": {
+  "ru": "transfer of work to an external contractor"
+ },
+ "in-house": {
+  "ru": "on our own, within the company"
+ },
+ "smart grid": {
+  "ru": "intelligent (“smart”) power grid"
+ },
+ "renewable energy": {
+  "ru": "renewable energy (recyclable energy in question)"
+ },
+ "smart meter": {
+  "ru": "smart electricity meter"
+ },
+ "demand response": {
+  "ru": "electricity demand management"
+ },
+ "telematics": {
+  "ru": "telematics - information services in the car"
+ },
+ "telework": {
+  "ru": "remote work"
+ },
+ "machine learning": {
+  "ru": "machine learning - the system itself improves based on data"
+ },
+ "reinforcement learning": {
+  "ru": "Reinforcement learning - trial and error"
+ },
+ "experience curve": {
+  "ru": "learning curve"
+ },
+ "real time": {
+  "ru": "real time - reaction without delay"
+ },
+ "deep learning": {
+  "ru": "deep learning - multilayer neural networks"
+ },
+ "image recognition": {
+  "ru": "image recognition"
+ },
+ "driver assistance system": {
+  "ru": "driver assistance system (ADAS)"
+ },
+ "idling stop": {
+  "ru": "Automatic engine stop at idle (start-stop)"
+ },
+ "ota": {
+  "ru": "wireless software update over the air"
+ },
+ "tqm": {
+  "ru": "total quality management"
+ },
+ "customer focus": {
+  "ru": "customer orientation"
+ },
+ "empowerment": {
+  "ru": "delegation of powers, empowerment of employees"
+ },
+ "continuous improvement": {
+  "ru": "continuous improvement (kaizen)"
+ },
+ "total (company-wide) involvement": {
+  "ru": "involvement of all employees and departments"
+ },
+ "work sharing": {
+  "ru": "division of work: fewer hours per person - more people employed"
+ },
+ "cafeteria plan": {
+  "ru": "flexible social package: benefits to choose from a “menu”"
+ },
+ "free agent system": {
+  "ru": "internal “free agent”: the employee offers himself to other departments"
+ },
+ "work-life balance": {
+  "ru": "work-life balance"
+ },
+ "monte carlo analysis": {
+  "ru": "Monte Carlo method - multiple random simulation"
+ },
+ "linear programming": {
+  "ru": "linear programming - optimization under linear constraints"
+ },
+ "scenario analysis": {
+  "ru": "Scenario analysis - several specified scenarios"
+ },
+ "sensitivity analysis": {
+  "ru": "sensitivity analysis - influence of one variable"
+ },
+ "contingency budget": {
+  "ru": "contingency budget"
+ },
+ "fixed costs": {
+  "ru": "fixed costs"
+ },
+ "variable costs per unit": {
+  "ru": "variable costs per unit"
+ },
+ "contribution margin": {
+  "ru": "contribution margin per unit (price - variables)"
+ },
+ "general and administrative expense": {
+  "ru": "general and administrative expenses"
+ },
+ "interest expense": {
+  "ru": "interest expenses"
+ },
+ "selling expense": {
+  "ru": "selling expenses (selling expenses)"
+ },
+ "wto": {
+  "ru": "World Trade Organization"
+ },
+ "tbt agreement": {
+  "ru": "Agreement on Technical Barriers to Trade"
+ },
+ "iso": {
+  "ru": "International Organization for Standardization"
+ },
+ "ansi": {
+  "ru": "US national standards body"
+ },
+ "bsi": {
+  "ru": "UK national standards body"
+ },
+ "fcc": {
+  "ru": "US Communications and Radio Frequency Regulator"
+ },
+ "bit mask": {
+  "ru": "bit mask - a pattern that specifies which bits to affect"
+ },
+ "most significant bits": {
+  "ru": "most significant bits (left)"
+ },
+ "bitwise and": {
+  "ru": "bitwise AND: 1 only if both bits are 1"
+ },
+ "binary fraction": {
+  "ru": "binary fraction (a number with a binary dot)"
+ },
+ "decimal fraction": {
+  "ru": "decimal"
+ },
+ "radix conversion": {
+  "ru": "translation between number systems"
+ },
+ "ai": {
+  "ru": "artificial intelligence"
+ },
+ "expert system": {
+  "ru": "expert system - inference from the expert knowledge base"
+ },
+ "artificial life": {
+  "ru": "artificial life - modeling of living and evolutionary processes"
+ },
+ "lms": {
+  "ru": "learning management system (e-learning)"
+ },
+ "photo-reflective sensor": {
+  "ru": "photoreflective sensor: shines and measures reflected light"
+ },
+ "revolution speed": {
+  "ru": "rotation speed (rpm) of the motor"
+ },
+ "feedback control": {
+  "ru": "feedback control"
+ },
+ "control unit": {
+  "ru": "control unit"
+ },
+ "breadth-first": {
+  "ru": "walk in width - by level, from left to right"
+ },
+ "pre-order": {
+  "ru": "forward traversal: node → left → right"
+ },
+ "in-order": {
+  "ru": "symmetrical traversal: left → node → right"
+ },
+ "post-order": {
+  "ru": "reverse traversal: left → right → node"
+ },
+ "binary search tree": {
+  "ru": "binary search tree"
+ },
+ "dfs": {
+  "ru": "depth-first search (traversal)"
+ },
+ "bfs": {
+  "ru": "breadth first search"
+ },
+ "queue": {
+  "ru": "queue - FIFO, “first in, first out”"
+ },
+ "backtracking": {
+  "ru": "getting back from a dead end"
+ },
+ "hash table": {
+  "ru": "hash table: cell address is calculated from the key"
+ },
+ "open addressing": {
+  "ru": "open addressing: in case of a collision, another cell of the same table is searched"
+ },
+ "linear probing": {
+  "ru": "linear testing: check the next cell (+1)"
+ },
+ "collision": {
+  "ru": "collision: two keys with one hash address"
+ },
+ "mips": {
+  "ru": "million instructions per second"
+ },
+ "cpi": {
+  "ru": "average number of clock cycles per instruction"
+ },
+ "clock frequency": {
+  "ru": "clock frequency (cycles per second)"
+ },
+ "clock cycle": {
+  "ru": "tact; cycle time = 1 ÷ frequency"
+ },
+ "push / pop": {
+  "ru": "put on stack / remove from stack"
+ },
+ "lifo": {
+  "ru": "“last in, first out” (stack principle)"
+ },
+ "sp": {
+  "ru": "stack pointer - address of the top of the stack"
+ },
+ "miss ratio": {
+  "ru": "miss ratio = 1 − hit ratio"
+ },
+ "effective access time": {
+  "ru": "effective (average) memory access time"
+ },
+ "iaas": {
+  "ru": "infrastructure as a service: servers, network, storage"
+ },
+ "paas": {
+  "ru": "platform as a service: + OS, middleware, runtime environment"
+ },
+ "saas": {
+  "ru": "software as a service: ready-made application"
+ },
+ "on-premises": {
+  "ru": "locally, on the company’s own equipment"
+ },
+ "parallel system": {
+  "ru": "parallel (redundant) system: one working device is enough"
+ },
+ "series system": {
+  "ru": "Serial system: all devices must work"
+ },
+ "virtual address": {
+  "ru": "virtual address - the address used by the program"
+ },
+ "physical address": {
+  "ru": "physical address in RAM"
+ },
+ "virtual page": {
+  "ru": "virtual page - a block of virtual space"
+ },
+ "page frame": {
+  "ru": "page frame - a block of physical memory the size of a page"
+ },
+ "offset": {
+  "ru": "offset within page"
+ },
+ "page table": {
+  "ru": "page table: page → frame"
+ },
+ "preemptive": {
+  "ru": "preemptive: the higher priority process immediately takes over the CPU"
+ },
+ "non-preemptive": {
+  "ru": "non-preemptive: the current process runs until the end of the packet"
+ },
+ "priority scheduling": {
+  "ru": "priority planning"
+ },
+ "cpu": {
+  "ru": "central processing unit"
+ },
+ "cpu burst": {
+  "ru": "continuous segment of process operation on the processor"
+ },
+ "24-bit color": {
+  "ru": "24 bits (3 bytes) per pixel, full color"
+ },
+ "ns": {
+  "ru": "nanosecond, 10⁻⁹ s"
+ },
+ "ms": {
+  "ru": "millisecond, 10⁻³ s"
+ },
+ "overhead": {
+  "ru": "overhead"
+ },
+ "actuator": {
+  "ru": "actuator (drive): signal → movement"
+ },
+ "sensor": {
+  "ru": "sensor: physical quantity → electrical signal"
+ },
+ "controller": {
+  "ru": "regulator (controller): compares target and measurement"
+ },
+ "amplifier": {
+  "ru": "signal booster"
+ },
+ "translational motion": {
+  "ru": "forward motion"
+ },
+ "logical check": {
+  "ru": "logical check (validity check): whether the value is meaningful"
+ },
+ "format check": {
+  "ru": "checking data recording format"
+ },
+ "duplication check": {
+  "ru": "check for repeated input (duplicates)"
+ },
+ "sequence check": {
+  "ru": "sequence check: in order, without gaps"
+ },
+ "business day": {
+  "ru": "working day"
+ },
+ "access rights": {
+  "ru": "user access rights (privileges) to data"
+ },
+ "referential constraint": {
+  "ru": "reference constraint (foreign key -> existing record)"
+ },
+ "exclusive lock": {
+  "ru": "exclusive locking - for the duration of the update"
+ },
+ "conceptual design": {
+  "ru": "conceptual design: what to store, without reference to the DBMS"
+ },
+ "logical design": {
+  "ru": "logical design: tables, keys, normalization"
+ },
+ "physical design": {
+  "ru": "physical design: storage, indexes, types"
+ },
+ "conceptual schema": {
+  "ru": "conceptual diagram - the logical structure of the entire database"
+ },
+ "e-r diagram": {
+  "ru": "entity-relationship diagram"
+ },
+ "multiplicity": {
+  "ru": "multiplicity - how many objects are involved in the connection"
+ },
+ "0..*": {
+  "ru": "zero or more"
+ },
+ "1..*": {
+  "ru": "one or more"
+ },
+ "association class / link entity": {
+  "ru": "binder class (allows many-to-many relationships)"
+ },
+ "group by": {
+  "ru": "grouping rows by column value"
+ },
+ "having": {
+  "ru": "group selection condition (after grouping)"
+ },
+ "where": {
+  "ru": "row selection condition (before grouping)"
+ },
+ "aggregate function": {
+  "ru": "aggregate function: SUM, COUNT, AVG, MAX, MIN"
+ },
+ "clause": {
+  "ru": "clause (part) of an SQL statement"
+ },
+ "granularity of locks": {
+  "ru": "lock granularity - the size of the data unit being locked"
+ },
+ "lock": {
+  "ru": "blocking data while the transaction is running"
+ },
+ "shared lock": {
+  "ru": "shared lock (shared read)"
+ },
+ "throughput": {
+  "ru": "throughput - work per unit of time"
+ },
+ "transaction": {
+  "ru": "transaction - a logical unit of work with a database"
+ },
+ "router": {
+  "ru": "router - forwards packets between networks (layer 3)"
+ },
+ "routing table": {
+  "ru": "routing table: destination network → where to send"
+ },
+ "ip address": {
+  "ru": "logical address of a node in the network (level 3)"
+ },
+ "next hop": {
+  "ru": "next node (router) on the path"
+ },
+ "destination / source": {
+  "ru": "destination (to) / source (from)"
+ },
+ "osi": {
+  "ru": "reference seven-level model of network interaction"
+ },
+ "routing": {
+  "ru": "routing - choosing the path of a packet between networks"
+ },
+ "datagram": {
+  "ru": "datagram - an independent packet without establishing a connection"
+ },
+ "network layer": {
+  "ru": "network layer (layer 3): IP, router"
+ },
+ "host": {
+  "ru": "node - a computer or device on a network"
+ },
+ "arp": {
+  "ru": "determining the MAC address from the IP address"
+ },
+ "rarp": {
+  "ru": "reverse ARP: IP address by MAC address"
+ },
+ "arp cache": {
+  "ru": "ARP cache - IP ↔ MAC mapping table"
+ },
+ "resolve": {
+  "ru": "resolve (address) - find a match"
+ },
+ "ping": {
+  "ru": "host reachability check (ICMP Echo Request/Reply)"
+ },
+ "traceroute / tracert": {
+  "ru": "trace - list of routers on the path"
+ },
+ "netstat": {
+  "ru": "connections, ports, network statistics of your node"
+ },
+ "icmp": {
+  "ru": "control message protocol"
+ },
+ "ttl": {
+  "ru": "packet lifetime - hop count"
+ },
+ "reachability": {
+  "ru": "reachability - whether a node responds over the network"
+ },
+ "dns cache poisoning": {
+  "ru": "DNS cache poisoning - substitution of cache entries"
+ },
+ "recursive query": {
+  "ru": "recursive query: “find the entire answer for me”"
+ },
+ "zone transfer": {
+  "ru": "zone forwarding - copying the entire zone to a secondary server"
+ },
+ "dnssec": {
+  "ru": "DNS extensions with digitally signed responses"
+ },
+ "principle of least privilege": {
+  "ru": "principle of least privilege"
+ },
+ "access right": {
+  "ru": "right of access"
+ },
+ "reference right": {
+  "ru": "read permission (record selection, SELECT)"
+ },
+ "grant": {
+  "ru": "SQL statement for issuing account rights"
+ },
+ "system construction": {
+  "ru": "building (development and deployment) of the system"
+ },
+ "ic card": {
+  "ru": "chip card, smart card"
+ },
+ "pin": {
+  "ru": "personal identification number"
+ },
+ "two-factor authentication": {
+  "ru": "two-factor authentication"
+ },
+ "possession / knowledge factor": {
+  "ru": "factor of possession (what you have) / knowledge (what you know)"
+ },
+ "deactivate": {
+  "ru": "deactivate, block (card)"
+ },
+ "hash value": {
+  "ru": "hash value - a “fingerprint” of data of a fixed length"
+ },
+ "unauthorized change / tampering": {
+  "ru": "unauthorized change, substitution"
+ },
+ "web defacement": {
+  "ru": "deface - substitution of website pages"
+ },
+ "buffer overflow": {
+  "ru": "buffer overflow"
+ },
+ "waf": {
+  "ru": "firewall for web applications"
+ },
+ "firewall": {
+  "ru": "firewall (filters by addresses and ports)"
+ },
+ "authentication / authorization": {
+  "ru": "authentication (who you are) / authorization (what you can do)"
+ },
+ "spf": {
+  "ru": "checking that the sending server IP is allowed by the domain"
+ },
+ "sender domain authentication": {
+  "ru": "sender domain authentication"
+ },
+ "spoofing": {
+  "ru": "forgery (sender address, IP, etc.)"
+ },
+ "smtp": {
+  "ru": "simple mail transfer protocol"
+ },
+ "microservices": {
+  "ru": "microservices: many small independent services"
+ },
+ "loosely coupled": {
+  "ru": "loosely coupled, with minimal dependencies"
+ },
+ "api": {
+  "ru": "application programming interface"
+ },
+ "soa": {
+  "ru": "service-oriented architecture"
+ },
+ "eda": {
+  "ru": "event-driven architecture"
+ },
+ "faas": {
+  "ru": "function as a service (serverless basis)"
+ },
+ "association": {
+  "ru": "association - structural connection between classes"
+ },
+ "dependency": {
+  "ru": "dependency - one class uses another"
+ },
+ "composition": {
+  "ru": "composition - strict “whole - part”"
+ },
+ "static testing": {
+  "ru": "static testing - without running the program"
+ },
+ "dynamic testing": {
+  "ru": "dynamic testing - with program execution"
+ },
+ "static analysis tool": {
+  "ru": "static source code analysis tool"
+ },
+ "profiler": {
+  "ru": "profiler: measuring call frequency and execution time"
+ },
+ "coverage": {
+  "ru": "Code coverage with tests (operators, branches)"
+ },
+ "test data generator": {
+  "ru": "test data generator"
+ },
+ "decision condition coverage (branch coverage)": {
+  "ru": "decision coverage: each branch (Yes and No) at least once"
+ },
+ "condition coverage": {
+  "ru": "coverage of conditions: each condition at least times T and F"
+ },
+ "multiple-condition coverage": {
+  "ru": "combinatorial coverage: all T/F combinations of all conditions"
+ },
+ "white box test": {
+  "ru": "white box testing (using internal logic)"
+ },
+ "test case": {
+  "ru": "test case (test case)"
+ },
+ "integration test": {
+  "ru": "integration testing - checking the interaction of modules"
+ },
+ "unit test": {
+  "ru": "unit (block) testing of a separate module"
+ },
+ "functional test": {
+  "ru": "functional testing - checking that functions do what is required"
+ },
+ "performance test": {
+  "ru": "performance testing (speed, load)"
+ },
+ "interface": {
+  "ru": "interface - the point of interaction between parts of the system"
+ },
+ "reverse engineering": {
+  "ru": "reverse engineering: from code to models and specifications"
+ },
+ "forward engineering": {
+  "ru": "direct design: from models to code"
+ },
+ "re-engineering": {
+  "ru": "reengineering: analysis and redesign of the existing system"
+ },
+ "sprint": {
+  "ru": "sprint - iteration of a fixed length (up to 1 month)"
+ },
+ "increment": {
+  "ru": "increment - a ready-to-use addition to a product"
+ },
+ "daily scrum": {
+  "ru": "daily scrum - 15-minute team meeting"
+ },
+ "product backlog": {
+  "ru": "product backlog - an ordered list of work on a product"
+ },
+ "scrum team": {
+  "ru": "Scrum team: Product Owner, Scrum Master, developers"
+ },
+ "ev": {
+  "ru": "mastered volume - budget cost of work performed"
+ },
+ "pv": {
+  "ru": "planned volume - budget of planned work"
+ },
+ "ac": {
+  "ru": "actual costs"
+ },
+ "bac": {
+  "ru": "budget upon completion (entire project budget)"
+ },
+ "cost baseline": {
+  "ru": "basic cost plan"
+ },
+ "cocomo": {
+  "ru": "constructive cost model (Boehm)"
+ },
+ "effort": {
+  "ru": "labor costs, in man-months"
+ },
+ "duration": {
+  "ru": "duration (term) of the project"
+ },
+ "kloc": {
+  "ru": "thousands of lines of source code"
+ },
+ "function point": {
+  "ru": "function point - a measure of software size by function"
+ },
+ "service hours": {
+  "ru": "hours (time) of service by agreement"
+ },
+ "mtd": {
+  "ru": "maximum allowed downtime"
+ },
+ "rto": {
+  "ru": "recovery time target"
+ },
+ "rpo": {
+  "ru": "recovery point target (tolerable data loss)"
+ },
+ "bcp": {
+  "ru": "business continuity plan"
+ },
+ "system audit": {
+  "ru": "information systems audit"
+ },
+ "control": {
+  "ru": "control (measure that reduces risk)"
+ },
+ "information leakage": {
+  "ru": "information leak"
+ },
+ "unauthorized use": {
+  "ru": "unauthorized use"
+ },
+ "it portfolio": {
+  "ru": "IT portfolio: managing IT investments as a set of assets"
+ },
+ "3c analysis": {
+  "ru": "analysis of the client, competitors and your company"
+ },
+ "benchmarking": {
+  "ru": "comparison with best practices of other companies"
+ },
+ "ea": {
+  "ru": "enterprise architecture"
+ },
+ "resource allocation": {
+  "ru": "resource allocation"
+ },
+ "omg": {
+  "ru": "consortium standardizing UML"
+ },
+ "dfd": {
+  "ru": "data flow diagram"
+ },
+ "doa": {
+  "ru": "data driven approach"
+ },
+ "hybrid cloud": {
+  "ru": "hybrid cloud: a combination of private and public"
+ },
+ "private cloud": {
+  "ru": "private cloud - only for one organization"
+ },
+ "public cloud": {
+  "ru": "public cloud - common to all clients"
+ },
+ "community cloud": {
+  "ru": "community cloud - for a group of organizations"
+ },
+ "interoperable": {
+  "ru": "interoperable, compatible"
+ },
+ "green procurement": {
+  "ru": "“green” (ecological) procurement"
+ },
+ "environmental burden": {
+  "ru": "environmental burden"
+ },
+ "green power certificate": {
+  "ru": "green electricity certificate"
+ },
+ "environmental label": {
+  "ru": "environmental labeling (ISO 14020)"
+ },
+ "product life cycle": {
+  "ru": "product life cycle"
+ },
+ "introduction stage": {
+  "ru": "implementation stage (marketing)"
+ },
+ "growth stage": {
+  "ru": "growth stage"
+ },
+ "maturity stage": {
+  "ru": "maturity stage"
+ },
+ "decline stage": {
+  "ru": "decline stage"
+ },
+ "distribution channel": {
+  "ru": "sales (distribution) channel"
+ },
+ "cost-plus pricing": {
+  "ru": "cost-plus pricing"
+ },
+ "margin / markup": {
+  "ru": "markup, margin over cost"
+ },
+ "going-rate pricing": {
+  "ru": "pricing based on current (market) prices"
+ },
+ "target-return pricing": {
+  "ru": "pricing based on target profit"
+ },
+ "perceived-value pricing": {
+  "ru": "pricing by perceived value"
+ },
+ "scm": {
+  "ru": "supply chain management"
+ },
+ "total optimization": {
+  "ru": "general (end-to-end) optimization of the entire chain"
+ },
+ "crm": {
+  "ru": "customer relationship management"
+ },
+ "talent management": {
+  "ru": "talent management (personnel potential)"
+ },
+ "knowledge management": {
+  "ru": "knowledge management"
+ },
+ "mot": {
+  "ru": "technology management, technology management"
+ },
+ "product innovation": {
+  "ru": "product innovation - new product"
+ },
+ "process innovation": {
+  "ru": "process innovation - a new way of producing/working"
+ },
+ "differentiation": {
+  "ru": "differentiation, difference from competitors"
+ },
+ "mrp": {
+  "ru": "material requirements planning"
+ },
+ "bom": {
+  "ru": "product specification (composition of components)"
+ },
+ "mps": {
+  "ru": "main (main) production plan"
+ },
+ "concurrent engineering": {
+  "ru": "parallel (combined) design"
+ },
+ "kanban": {
+  "ru": "Kanban - instruction cards in the just-in-time system"
+ },
+ "affiliate program": {
+  "ru": "affiliate program (payment for results)"
+ },
+ "advertiser": {
+  "ru": "advertiser"
+ },
+ "ec": {
+  "ru": "e-commerce"
+ },
+ "success fee": {
+  "ru": "reward for results"
+ },
+ "amr": {
+  "ru": "automatic remote reading"
+ },
+ "peak power": {
+  "ru": "peak load, peak consumption"
+ },
+ "auxiliary power source": {
+  "ru": "auxiliary (backup) power supply"
+ },
+ "facilitator": {
+  "ru": "facilitator - neutral leader of the discussion"
+ },
+ "facilitation": {
+  "ru": "facilitation - helping a group come up with a solution"
+ },
+ "chairperson": {
+  "ru": "chairman"
+ },
+ "neutral and impartial": {
+  "ru": "neutral and impartial"
+ },
+ "minutes": {
+  "ru": "minutes of the meeting"
+ },
+ "cause and effect diagram": {
+  "ru": "cause and effect diagram"
+ },
+ "fishbone diagram": {
+  "ru": "fishbone diagram (Ishikawa diagram)"
+ },
+ "ishikawa diagram": {
+  "ru": "Ishikawa diagram - same thing"
+ },
+ "process mining": {
+  "ru": "analysis of business processes using event logs"
+ },
+ "data mining": {
+  "ru": "data mining, pattern search"
+ },
+ "event log": {
+  "ru": "event log: instance, action, time"
+ },
+ "depreciation": {
+  "ru": "depreciation (depreciation of fixed assets)"
+ },
+ "straight-line method": {
+  "ru": "linear method: equal amounts each year"
+ },
+ "original cost": {
+  "ru": "initial cost"
+ },
+ "salvage value": {
+  "ru": "liquidation (residual) value at the end of the term"
+ },
+ "useful life": {
+  "ru": "useful life"
+ },
+ "ieee 754": {
+  "ru": "binary floating point standard"
+ },
+ "single precision": {
+  "ru": "single precision: 32 bits = 1 + 8 + 23"
+ },
+ "exponent": {
+  "ru": "order (power of two), stored with offset"
+ },
+ "fraction": {
+  "ru": "fractional part of the mantissa (without hidden unit)"
+ },
+ "bias": {
+  "ru": "order offset: 127 for single"
+ },
+ "floating point": {
+  "ru": "floating point (comma)"
+ },
+ "two's complement": {
+  "ru": "two's complement code (representation of negative numbers)"
+ },
+ "bit shifting": {
+  "ru": "bit shift"
+ },
+ "shift left": {
+  "ru": "left shift: multiply by 2 for each bit"
+ },
+ "arithmetic shift": {
+  "ru": "arithmetic shift: sign bit preserved"
+ },
+ "probability": {
+  "ru": "probability"
+ },
+ "permutation": {
+  "ru": "permutation (placement taking into account order), n!"
+ },
+ "combination": {
+  "ru": "combination (choice without regard to order), C(n, r)"
+ },
+ "at random": {
+  "ru": "randomly, all options are equally likely"
+ },
+ "automaton": {
+  "ru": "automaton (finite state machine), pl. part automata"
+ },
+ "state transition diagram": {
+  "ru": "state transition diagram"
+ },
+ "initial state": {
+  "ru": "initial state"
+ },
+ "input string / output string": {
+  "ru": "input/output string"
+ },
+ "mealy machine": {
+  "ru": "Mili machine: the output is written on the arcs"
+ },
+ "list structure": {
+  "ru": "list structure (linked list)"
+ },
+ "bidirectional list": {
+  "ru": "bidirectional (doubly linked) list"
+ },
+ "pointer": {
+  "ru": "pointer - address of another element"
+ },
+ "next / previous pointer": {
+  "ru": "pointer to next/previous element"
+ },
+ "unidirectional list": {
+  "ru": "unidirectional (simply linked) list"
+ },
+ "flowchart": {
+  "ru": "block diagram"
+ },
+ "overriding": {
+  "ru": "overriding a superclass method in a subclass"
+ },
+ "overloading": {
+  "ru": "overload - same name, different parameters"
+ },
+ "superclass": {
+  "ru": "superclass (parent class)"
+ },
+ "type signature": {
+  "ru": "signature - method name, types of parameters (and result)"
+ },
+ "interrupt": {
+  "ru": "interrupt"
+ },
+ "multiplex (multiple) interrupts": {
+  "ru": "nested interrupts: the handler itself can be interrupted"
+ },
+ "interrupt priority": {
+  "ru": "interrupt priority"
+ },
+ "hdd": {
+  "ru": "hard drive"
+ },
+ "rpm": {
+  "ru": "rpm"
+ },
+ "seek time": {
+  "ru": "seek time: moving the head to the track"
+ },
+ "rotational latency": {
+  "ru": "rotation delay: waiting for the desired sector"
+ },
+ "transfer time": {
+  "ru": "data transfer time"
+ },
+ "controller overhead": {
+  "ru": "delay (overhead) of the controller"
+ },
+ "3d printer": {
+  "ru": "3D printer - layer-by-layer production of an object according to a model"
+ },
+ "fff": {
+  "ru": "filament fusion manufacturing (same as FDM)"
+ },
+ "additive manufacturing": {
+  "ru": "additive manufacturing - layer-by-layer addition of material"
+ },
+ "3d scanner": {
+  "ru": "3D scanner - reads the shape of an object into 3D data"
+ },
+ "thermal printer": {
+  "ru": "thermal printer - printing by heating on thermal paper"
+ },
+ "projection mapping": {
+  "ru": "projection mapping on volumetric surfaces"
+ },
+ "edge computing": {
+  "ru": "peripheral (edge) computing"
+ },
+ "real-time": {
+  "ru": "in real time, with minimal delay"
+ },
+ "iot": {
+  "ru": "internet of things"
+ },
+ "grid computing": {
+  "ru": "grid computing: many computers as one"
+ },
+ "serverless computing": {
+  "ru": "serverless computing: resources only for processing time"
+ },
+ "lan": {
+  "ru": "local area network"
+ },
+ "scheduling algorithm": {
+  "ru": "algorithm for planning (dispatching) processes"
+ },
+ "direct organization file": {
+  "ru": "direct organization file: access record by address calculated from key"
+ },
+ "indirect addressing": {
+  "ru": "indirect addressing: the address is calculated from the key using a hash function"
+ },
+ "superposition / folding": {
+  "ru": "overlay (roll): parts of the key are folded"
+ },
+ "division (division-remainder)": {
+  "ru": "division method: remainder when dividing the key by a prime number"
+ },
+ "synonym (collision)": {
+  "ru": "synonym (collision): different keys gave the same address"
+ },
+ "lru": {
+  "ru": "the page that has not been accessed for the longest time is evicted"
+ },
+ "fifo": {
+  "ru": "the page that is loaded the earliest is pushed out"
+ },
+ "lfu": {
+  "ru": "the page with the least number of hits is evicted"
+ },
+ "page fault": {
+  "ru": "page fault: the required page is not in memory"
+ },
+ "page replacement": {
+  "ru": "replacement (eviction) of pages"
+ },
+ "logical circuit": {
+  "ru": "logic circuit"
+ },
+ "nor": {
+  "ru": "NOR: inverse of disjunction, ¬(X + Y)"
+ },
+ "de morgan's laws": {
+  "ru": "de Morgan's laws: ¬(X + Y) = ¬X · ¬Y, ¬(X · Y) = ¬X + ¬Y"
+ },
+ "anti-aliasing": {
+  "ru": "smoothing stepped edges"
+ },
+ "aliasing / jaggies": {
+  "ru": "gradation, “ladder” on inclined lines"
+ },
+ "bump mapping": {
+  "ru": "imitation of surface topography without changing geometry"
+ },
+ "shading": {
+  "ru": "shading - calculation of brightness from lighting"
+ },
+ "texture mapping": {
+  "ru": "overlaying a 2D image onto a 3D surface"
+ },
+ "lcd": {
+  "ru": "liquid crystal display"
+ },
+ "relational model": {
+  "ru": "relational data model"
+ },
+ "transitive functional dependency": {
+  "ru": "transitive dependence: A → B and B → C, which means A → C through B"
+ },
+ "full functional dependency": {
+  "ru": "complete dependence: on the entire composite key"
+ },
+ "partial functional dependency": {
+  "ru": "partial dependency: on part of a composite key"
+ },
+ "3nf": {
+  "ru": "third normal form: no transitive dependencies"
+ },
+ "distributed database": {
+  "ru": "distributed database: parts on different nodes, logically - one database"
+ },
+ "rdbms": {
+  "ru": "relational database management system"
+ },
+ "nosql": {
+  "ru": "non-relational databases (key-value, document, etc.)"
+ },
+ "location transparency": {
+  "ru": "location transparency: the user does not know where the data is located"
+ },
+ "two-phase commit": {
+  "ru": "two-phase transaction commit on multiple nodes"
+ },
+ "subquery": {
+  "ru": "subquery: SELECT inside another query"
+ },
+ "in": {
+  "ru": "true if the value is among the results of the subquery"
+ },
+ "not in": {
+  "ru": "true if the value is not among the results of the subquery"
+ },
+ "= all": {
+  "ru": "true if the value is equal to each subquery result"
+ },
+ "= any": {
+  "ru": "true if value equals at least one result (same as IN)"
+ },
+ "acid": {
+  "ru": "four transaction properties"
+ },
+ "atomicity": {
+  "ru": "atomicity: all or nothing"
+ },
+ "consistency": {
+  "ru": "consistency: only valid data"
+ },
+ "isolation": {
+  "ru": "isolation: transactions do not interfere with each other"
+ },
+ "durability": {
+  "ru": "durability: the commit result is not lost"
+ },
+ "qos": {
+  "ru": "quality of service: traffic prioritization"
+ },
+ "latency": {
+  "ru": "data transfer delay"
+ },
+ "aaa": {
+  "ru": "authentication, authorization, accounting"
+ },
+ "poe": {
+  "ru": "powering devices via Ethernet cable"
+ },
+ "rtp": {
+  "ru": "real-time audio and video transmission protocol"
+ },
+ "broadcast": {
+  "ru": "broadcast to all nodes on the segment"
+ },
+ "unicast": {
+  "ru": "address transmission - to one specific node"
+ },
+ "arp request / arp reply": {
+  "ru": "ARP request (to everyone) / ARP response (only to the person asking)"
+ },
+ "ssh": {
+  "ru": "secure remote access protocol"
+ },
+ "gateway": {
+  "ru": "gateway - layers 4–7, protocol conversion"
+ },
+ "bridge": {
+  "ru": "bridge - layer 2, forwarding frames to MAC addresses"
+ },
+ "repeater": {
+  "ru": "repeater - level 1, amplifies the signal"
+ },
+ "protocol conversion": {
+  "ru": "conversion (translation) of protocols"
+ },
+ "mime": {
+  "ru": "multi-purpose Internet mail extensions"
+ },
+ "mhs": {
+  "ru": "message processing system (ITU-T X.400 standard)"
+ },
+ "html": {
+  "ru": "hypertext markup language for web pages"
+ },
+ "content-type": {
+  "ru": "MIME header field: content type (text/plain, image/jpeg…)"
+ },
+ "base64": {
+  "ru": "encoding binary data into text characters"
+ },
+ "social engineering": {
+  "ru": "social engineering - an attack through deception of a person"
+ },
+ "baiting": {
+  "ru": "“bait” attack (infected media, “free” file)"
+ },
+ "phishing": {
+  "ru": "phishing - fake emails and sites to lure out data"
+ },
+ "pretexting": {
+  "ru": "pretexting - luring out data under a fictitious pretext"
+ },
+ "identity theft": {
+  "ru": "identity theft - using someone else's personal data"
+ },
+ "digital signature": {
+  "ru": "digital (electronic) signature"
+ },
+ "public key cryptography": {
+  "ru": "public key cryptography (asymmetric)"
+ },
+ "private key": {
+  "ru": "private (secret) key - only the owner has it"
+ },
+ "public key": {
+  "ru": "public key - available to everyone"
+ },
+ "message digest": {
+  "ru": "message digest (hash)"
+ },
+ "dns cache server": {
+  "ru": "caching DNS server - remembers received responses"
+ },
+ "fqdn": {
+  "ru": "host fully qualified domain name (www.example.com)"
+ },
+ "fraud triangle": {
+  "ru": "Fraud Triangle: Pressure, Opportunity, Rationalization"
+ },
+ "pressure (incentive, motivation)": {
+  "ru": "pressure, motive - what pushes to fraud"
+ },
+ "opportunity": {
+  "ru": "opportunity - conditions that allow fraud to be committed"
+ },
+ "rationalization": {
+  "ru": "rationalization - self-justification of a fraudster"
+ },
+ "internal control": {
+  "ru": "internal control"
+ },
+ "ips": {
+  "ru": "intrusion prevention system (blocks)"
+ },
+ "nids / hids": {
+  "ru": "network/node IDS"
+ },
+ "fuzzing": {
+  "ru": "fuzzing - searching for vulnerabilities by submitting unusual data"
+ },
+ "intrusion": {
+  "ru": "intrusion - unauthorized entry"
+ },
+ "port scanning": {
+  "ru": "port scanning - searching for open ports and services"
+ },
+ "port": {
+  "ru": "port - the number on which the network service accepts connections"
+ },
+ "reconnaissance": {
+  "ru": "reconnaissance - collecting information about a target before an attack"
+ },
+ "privilege escalation": {
+  "ru": "privilege escalation"
+ },
+ "ssl accelerator": {
+  "ru": "SSL accelerator - takes care of SSL/TLS encryption and decryption"
+ },
+ "https": {
+  "ru": "HTTP over SSL/TLS - encrypted"
+ },
+ "state machine diagram": {
+  "ru": "state diagram (state machine)"
+ },
+ "sequence diagram": {
+  "ru": "sequence diagram"
+ },
+ "software architecture design": {
+  "ru": "software architecture design: top-level structure and components"
+ },
+ "software item": {
+  "ru": "software element (software configuration unit)"
+ },
+ "software component": {
+  "ru": "software component - a large functional piece of software"
+ },
+ "top-level structure": {
+  "ru": "top level structure"
+ },
+ "software requirements definition": {
+  "ru": "determination of software requirements"
+ },
+ "software detailed design": {
+  "ru": "detailed software design (down to modules ready for coding)"
+ },
+ "state transition test": {
+  "ru": "state transition testing"
+ },
+ "event": {
+  "ru": "transition triggering event"
+ },
+ "decision table": {
+  "ru": "decision table (conditions → actions)"
+ },
+ "acceptance test": {
+  "ru": "acceptance testing: user/customer testing before acceptance"
+ },
+ "uat": {
+  "ru": "user acceptance testing"
+ },
+ "system test": {
+  "ru": "system testing (in SLCP - qualification test, qualification)"
+ },
+ "business needs": {
+  "ru": "business needs of the customer"
+ },
+ "k steps": {
+  "ru": "thousands of steps - thousands of lines of code (KLOC, kilo lines of code)"
+ },
+ "potential defect": {
+  "ru": "potential (hidden) defect"
+ },
+ "defect density": {
+  "ru": "defect density: defects per 1,000 lines"
+ },
+ "discovery rate": {
+  "ru": "percentage of detected defects"
+ },
+ "expected value": {
+  "ru": "expected value, mathematical expectation"
+ },
+ "refactoring": {
+  "ru": "refactoring - improving code structure without changing behavior"
+ },
+ "maintainability": {
+  "ru": "maintainability - ease of changing and fixing software"
+ },
+ "pair programming": {
+  "ru": "pair programming"
+ },
+ "prototyping": {
+  "ru": "prototyping"
+ },
+ "tdd": {
+  "ru": "test-driven development (tests first, code later)"
+ },
+ "xp": {
+  "ru": "extreme programming (agile methodology)"
+ },
+ "cross-licensing": {
+  "ru": "cross-licensing - mutual permission to use patents"
+ },
+ "comprehensive": {
+  "ru": "comprehensive, package (for the whole area)"
+ },
+ "patent right": {
+  "ru": "patent law"
+ },
+ "injunction": {
+  "ru": "prohibition (court order to stop the violation)"
+ },
+ "oss": {
+  "ru": "Open source software"
+ },
+ "critical path": {
+  "ru": "critical path - the longest path from start to finish"
+ },
+ "arrow diagram": {
+  "ru": "arrow diagram (network diagram)"
+ },
+ "dummy": {
+  "ru": "dummy job: zero duration, dependency only"
+ },
+ "milestone": {
+  "ru": "control point (milestone)"
+ },
+ "three-point estimate": {
+  "ru": "three-point estimate"
+ },
+ "pert": {
+  "ru": "program evaluation and analysis method"
+ },
+ "beta distribution": {
+  "ru": "beta distribution"
+ },
+ "optimistic / most likely / pessimistic": {
+  "ru": "optimistic / most likely / pessimistic estimate"
+ },
+ "incident": {
+  "ru": "incident - unplanned interruption or deterioration of service"
+ },
+ "problem": {
+  "ru": "problem - unknown cause of one or more incidents"
+ },
+ "known error": {
+  "ru": "known error - problem with an identified cause"
+ },
+ "kedb": {
+  "ru": "known bug database"
+ },
+ "cross-reference": {
+  "ru": "cross reference"
+ },
+ "user requirements": {
+  "ru": "user requirements"
+ },
+ "user department": {
+  "ru": "user department (system customer)"
+ },
+ "design review": {
+  "ru": "review (review) of the project"
+ },
+ "program specifications": {
+  "ru": "program specifications"
+ },
+ "conventions": {
+  "ru": "agreements (on coding, design)"
+ },
+ "feasibility study": {
+  "ru": "feasibility analysis (feasibility study) of the project"
+ },
+ "economic feasibility": {
+  "ru": "economic feasibility: will the system pay for itself?"
+ },
+ "cost-benefit analysis": {
+  "ru": "cost-benefit analysis"
+ },
+ "operational feasibility": {
+  "ru": "operational feasibility: will the system take root in operation?"
+ },
+ "technical feasibility": {
+  "ru": "technical feasibility: will there be enough technology and skills"
+ },
+ "scheduling feasibility": {
+  "ru": "feasibility in terms of timing: will they be able to meet the required date?"
+ },
+ "subcontractor": {
+  "ru": "contractor, contractor"
+ },
+ "erd": {
+  "ru": "entity-relationship diagram"
+ },
+ "data store": {
+  "ru": "data store (DFD element)"
+ },
+ "external entity": {
+  "ru": "external entity - source or recipient of data outside the system"
+ },
+ "class diagram": {
+  "ru": "UML class diagram"
+ },
+ "best practice": {
+  "ru": "best practice"
+ },
+ "erp": {
+  "ru": "enterprise resource planning"
+ },
+ "core competence": {
+  "ru": "core competency"
+ },
+ "relationship marketing": {
+  "ru": "relationship marketing"
+ },
+ "gps": {
+  "ru": "global positioning system"
+ },
+ "ltv": {
+  "ru": "customer lifetime value"
+ },
+ "retail support": {
+  "ru": "retail support by manufacturer/wholesaler"
+ },
+ "de facto standard": {
+  "ru": "de facto standard (established in the market)"
+ },
+ "foundry": {
+  "ru": "foundry: semiconductor contract manufacturer"
+ },
+ "predictive maintenance": {
+  "ru": "predictive maintenance (based on equipment condition)"
+ },
+ "rfid": {
+  "ru": "radio frequency identification, contactless radio reading"
+ },
+ "ic tag": {
+  "ru": "IC tag: memory chip + antenna"
+ },
+ "ic": {
+  "ru": "integrated circuit, microcircuit"
+ },
+ "magnetic card": {
+  "ru": "magnetic card (with magnetic stripe)"
+ },
+ "sharing economy": {
+  "ru": "sharing economy"
+ },
+ "smart city": {
+  "ru": "\"smart city\""
+ },
+ "new economy": {
+  "ru": "“new economy” - growth without inflation due to IT"
+ },
+ "click and mortar": {
+  "ru": "combination of offline store and online sales"
+ },
+ "green it": {
+  "ru": "\"green\" IT - reducing the environmental load in IT and with the help of IT"
+ },
+ "green of it": {
+  "ru": "environmental friendliness of the IT itself (energy efficient equipment)"
+ },
+ "green by it": {
+  "ru": "reducing environmental burden with IT"
+ },
+ "thin client": {
+  "ru": "thin client - a terminal with a minimum of resources, computing on the server"
+ },
+ "web conferencing": {
+  "ru": "web conferences, online meetings"
+ },
+ "cio": {
+  "ru": "Director of Information Technology"
+ },
+ "computerization strategy": {
+  "ru": "information strategy (IT strategy)"
+ },
+ "it investment": {
+  "ru": "IT investments"
+ },
+ "service desk": {
+  "ru": "customer support"
+ },
+ "oc curve": {
+  "ru": "operational characteristics of the control plan"
+ },
+ "acceptance sampling": {
+  "ru": "selective acceptance inspection"
+ },
+ "acceptance number (c)": {
+  "ru": "acceptance number - how many defects in the sample are acceptable"
+ },
+ "percent defective": {
+  "ru": "percentage (share) of marriage"
+ },
+ "lot": {
+  "ru": "batch of products"
+ },
+ "sample size (n)": {
+  "ru": "sample size"
+ },
+ "balance sheet": {
+  "ru": "balance sheet (statement of financial position)"
+ },
+ "assets": {
+  "ru": "assets"
+ },
+ "liabilities": {
+  "ru": "liabilities (borrowed funds, debts)"
+ },
+ "net assets": {
+  "ru": "net assets = equity"
+ },
+ "income statement": {
+  "ru": "profit and loss report"
+ },
+ "statement of cash flows": {
+  "ru": "cash flow statement"
+ },
+ "shrink-wrap license": {
+  "ru": "license accepted upon opening the package"
+ },
+ "shrink wrap": {
+  "ru": "shrink film"
+ },
+ "click-wrap license": {
+  "ru": "license accepted by clicking “Agree” on the screen"
+ },
+ "license agreement": {
+  "ru": "license agreement"
+ },
+ "hexadecimal": {
+  "ru": "hexadecimal number system (base 16)"
+ },
+ "octal": {
+  "ru": "octal number system (base 8)"
+ },
+ "polish notation (prefix)": {
+  "ru": "Polish (prefix) notation: + a b"
+ },
+ "feedforward control": {
+  "ru": "feedforward control - based on measured disturbance"
+ },
+ "sequence control": {
+  "ru": "sequential control - steps in a given order"
+ },
+ "open-loop control": {
+  "ru": "open-loop control - no output measurement"
+ },
+ "disturbance": {
+  "ru": "disturbance - external influence on an object"
+ },
+ "target value": {
+  "ru": "target value (setpoint)"
+ },
+ "post-order traversal": {
+  "ru": "reverse traversal: left → right → node"
+ },
+ "pre-order traversal": {
+  "ru": "forward traversal: node → left → right"
+ },
+ "in-order traversal": {
+  "ru": "symmetrical traversal: left → node → right"
+ },
+ "level-order (breadth-first) traversal": {
+  "ru": "walk in width - by levels"
+ },
+ "loop": {
+  "ru": "cycle"
+ },
+ "termination condition": {
+  "ru": "loop exit condition"
+ },
+ "trace": {
+  "ru": "tracing - manual scrolling of the algorithm"
+ },
+ "bubble sort": {
+  "ru": "bubble sort - exchange of neighboring elements"
+ },
+ "swap": {
+  "ru": "swapping two elements"
+ },
+ "reverse order": {
+  "ru": "reverse order (descending instead of ascending)"
+ },
+ "worst case": {
+  "ru": "worst case"
+ },
+ "o(n²)": {
+  "ru": "quadratic computational complexity (order of growth)"
+ },
+ "instruction mix": {
+  "ru": "mixture of commands - shares of different commands in the program"
+ },
+ "clock speed (clock frequency)": {
+  "ru": "clock frequency"
+ },
+ "average access time": {
+  "ru": "average access time"
+ },
+ "usb": {
+  "ru": "universal serial bus"
+ },
+ "hdmi": {
+  "ru": "digital video and audio interface"
+ },
+ "sata": {
+  "ru": "serial drive interface"
+ },
+ "displayport": {
+  "ru": "digital video interface for monitors"
+ },
+ "hub": {
+  "ru": "hub - USB port splitter"
+ },
+ "foolproof": {
+  "ru": "“fool proof” – against operator errors"
+ },
+ "fault tolerant": {
+  "ru": "fault tolerance due to redundancy"
+ },
+ "fail-safe": {
+  "ru": "safe failure - stop in a safe state"
+ },
+ "fail-soft": {
+  "ru": "soft degradation - working with reduced functions"
+ },
+ "redundant configuration": {
+  "ru": "redundant (redundant) configuration"
+ },
+ "buffer": {
+  "ru": "buffer - intermediate memory between sender and receiver"
+ },
+ "transmission speed": {
+  "ru": "baud rate"
+ },
+ "hashing": {
+  "ru": "hashing: the address of a record is calculated from its key"
+ },
+ "hash function": {
+  "ru": "hash function: rule “key → address”"
+ },
+ "collision (synonym)": {
+  "ru": "collision: different keys gave the same address; such keys are synonyms"
+ },
+ "thesaurus search": {
+  "ru": "search with thesaurus - with synonym substitution"
+ },
+ "and / or": {
+  "ru": "logical AND / logical OR"
+ },
+ "logic circuit": {
+  "ru": "logic circuit"
+ },
+ "motion capture": {
+  "ru": "motion capture: recording real movements with sensors and cameras"
+ },
+ "key frame": {
+  "ru": "keyframe; intermediate frames are completed automatically"
+ },
+ "morphing": {
+  "ru": "morphing: smooth transformation of one image into another"
+ },
+ "pixel shader": {
+  "ru": "pixel shader: GPU program that calculates the color of a pixel"
+ },
+ "cg": {
+  "ru": "computer graphics"
+ },
+ "relational database": {
+  "ru": "relational database: data is stored in tables"
+ },
+ "entity": {
+  "ru": "entity - an object about which data is stored"
+ },
+ "network diagram": {
+  "ru": "network diagram (network diagram or project work schedule)"
+ },
+ "e-r model": {
+  "ru": "entity-relationship model"
+ },
+ "cardinality": {
+  "ru": "cardinality (power) of communication: 1:1, 1:N, M:N"
+ },
+ "one-to-many": {
+  "ru": "one-to-many (1:N)"
+ },
+ "dependent": {
+  "ru": "dependent, supported family member"
+ },
+ "foreign key": {
+  "ru": "foreign key - a reference to a key of another table"
+ },
+ "composite primary key": {
+  "ru": "composite primary key (multiple columns)"
+ },
+ "order by": {
+  "ru": "sort the result (default ASC)"
+ },
+ "ascending order": {
+  "ru": "Ascending (ASC); descending - DESC"
+ },
+ "avg": {
+  "ru": "aggregate function: average"
+ },
+ "as": {
+  "ru": "specifies an alias for a column"
+ },
+ "deadlock": {
+  "ru": "deadlock: transactions wait indefinitely for each other"
+ },
+ "rollback": {
+  "ru": "rollback - undoing changes to an unfinished transaction"
+ },
+ "roll forward": {
+  "ru": "roll forward - reapply changes from the log"
+ },
+ "commit": {
+  "ru": "commit - successful completion of a transaction"
+ },
+ "journal (log) file": {
+  "ru": "transaction log: images of data before and after the change"
+ },
+ "frame": {
+  "ru": "frame - link layer data unit"
+ },
+ "switching hub": {
+  "ru": "switch, L2 switch (L2 switch)"
+ },
+ "repeater hub": {
+  "ru": "repeater hub, level 1"
+ },
+ "broadcast address": {
+  "ru": "broadcast address: all host bits = 1"
+ },
+ "network address": {
+  "ru": "network address: all node bits = 0"
+ },
+ "cidr": {
+  "ru": "classless addressing, /n entry"
+ },
+ "subnet mask": {
+  "ru": "subnet mask"
+ },
+ "mimo": {
+  "ru": "transmission and reception by several antennas simultaneously"
+ },
+ "packet switching": {
+  "ru": "packet switching"
+ },
+ "mdm": {
+  "ru": "corporate mobile device management"
+ },
+ "tcp": {
+  "ru": "transmission control protocol (transport layer)"
+ },
+ "symmetric encryption": {
+  "ru": "symmetric encryption (shared secret key)"
+ },
+ "plaintext / ciphertext": {
+  "ru": "plaintext/ciphertext"
+ },
+ "differential cryptanalysis": {
+  "ru": "differential cryptanalysis"
+ },
+ "linear cryptanalysis": {
+  "ru": "linear cryptanalysis"
+ },
+ "algebraic attack": {
+  "ru": "algebraic attack"
+ },
+ "rootkit": {
+  "ru": "rootkit - a set of tools for secretly maintaining access"
+ },
+ "tkip": {
+  "ru": "Wi-Fi encryption protocol in WPA"
+ },
+ "web beacon": {
+  "ru": "web beacon - invisible image for tracking"
+ },
+ "public-key cryptography": {
+  "ru": "public key cryptography (asymmetric)"
+ },
+ "rsa": {
+  "ru": "asymmetric cipher; persistence - complexity of factorization"
+ },
+ "aes": {
+  "ru": "symmetric block cipher (shared secret key)"
+ },
+ "dh": {
+  "ru": "key exchange; discrete logarithm problem"
+ },
+ "dsa": {
+  "ru": "digital signature standard; discrete logarithm"
+ },
+ "factoring (prime factorization)": {
+  "ru": "factoring a number into prime factors"
+ },
+ "seo": {
+  "ru": "search engine optimization - website promotion in search results"
+ },
+ "seo poisoning": {
+  "ru": "SEO poisoning - promotion of a malicious site in search results"
+ },
+ "timestamp service": {
+  "ru": "time stamp service"
+ },
+ "tsa": {
+  "ru": "authority (center) for issuing time stamps"
+ },
+ "modified / falsified": {
+  "ru": "changed/tampered data"
+ },
+ "biometric authentication": {
+  "ru": "authentication based on physical characteristics of a person"
+ },
+ "ntp": {
+  "ru": "network clock synchronization protocol"
+ },
+ "soc": {
+  "ru": "center for monitoring and responding to information security threats"
+ },
+ "noc": {
+  "ru": "Network Operations Center: Availability and Performance"
+ },
+ "imc": {
+  "ru": "incident command center (unsettled term)"
+ },
+ "security posture": {
+  "ru": "state (level) of security of the organization"
+ },
+ "cybersecurity incident": {
+  "ru": "cybersecurity incident"
+ },
+ "permission": {
+  "ru": "access right (permission) to the file"
+ },
+ "read / write / execute": {
+  "ru": "read/write/execute"
+ },
+ "bit": {
+  "ru": "binary digit (0 or 1)"
+ },
+ "state (machine) diagram": {
+  "ru": "state diagram (state machine)"
+ },
+ "state": {
+  "ru": "object state"
+ },
+ "transition": {
+  "ru": "transition between states by event"
+ },
+ "message": {
+  "ru": "communication between objects (interaction diagrams)"
+ },
+ "activity": {
+  "ru": "activity - activity diagram element"
+ },
+ "class": {
+  "ru": "class - description (template) of attributes and methods"
+ },
+ "object": {
+  "ru": "object - a specific instance of a class"
+ },
+ "instance": {
+  "ru": "copy"
+ },
+ "behavior": {
+  "ru": "behavior - methods (operations) of an object"
+ },
+ "blueprint / template": {
+  "ru": "drawing / template"
+ },
+ "polymorphism": {
+  "ru": "polymorphism - one interface, different implementations"
+ },
+ "abstraction": {
+  "ru": "abstraction - highlight the essential, discard the unimportant"
+ },
+ "boundary value analysis": {
+  "ru": "boundary value analysis"
+ },
+ "equivalence partitioning": {
+  "ru": "partitioning into equivalence classes"
+ },
+ "valid / invalid equivalence class": {
+  "ru": "valid/invalid input value class"
+ },
+ "black box testing": {
+  "ru": "black box testing - according to specification"
+ },
+ "qualification test": {
+  "ru": "qualification testing for compliance with requirements"
+ },
+ "reengineering": {
+  "ru": "reengineering - analysis of old software and its restructuring"
+ },
+ "specification": {
+  "ru": "specification - a description of what the system does"
+ },
+ "sdlc": {
+  "ru": "software development life cycle"
+ },
+ "requirements analysis": {
+  "ru": "requirements analysis"
+ },
+ "deployment": {
+  "ru": "deployment, commissioning"
+ },
+ "maintenance": {
+  "ru": "support (support) after input"
+ },
+ "dummy activity": {
+  "ru": "fictitious work of zero duration, sets only a dependency"
+ },
+ "earliest start time": {
+  "ru": "earliest start time"
+ },
+ "latest start time": {
+  "ru": "latest start time"
+ },
+ "total float": {
+  "ru": "full operating time reserve"
+ },
+ "evm": {
+  "ru": "earned value management"
+ },
+ "itil": {
+  "ru": "library of IT service management best practices"
+ },
+ "service strategy": {
+  "ru": "service strategy - what services and why to provide"
+ },
+ "service design": {
+  "ru": "service design"
+ },
+ "service transition": {
+  "ru": "transformation (implementation) of services - transfer to the working environment"
+ },
+ "service operation": {
+  "ru": "service operation - day-to-day support"
+ },
+ "csi": {
+  "ru": "continuous improvement of services"
+ },
+ "service request": {
+  "ru": "service request - standard user request (access, information, replacement)"
+ },
+ "system auditor": {
+  "ru": "system auditor"
+ },
+ "audit evidence": {
+  "ru": "audit evidence"
+ },
+ "audited department": {
+  "ru": "department being audited (audit object)"
+ },
+ "interviewee": {
+  "ru": "interviewee, respondent"
+ },
+ "improvement recommendation": {
+  "ru": "recommendation for improvement"
+ },
+ "pattern recognition": {
+  "ru": "recognition of patterns (patterns) in data"
+ },
+ "accumulated data": {
+  "ru": "accumulated data (call history)"
+ },
+ "escalation": {
+  "ru": "escalation - transfer of a request to a more experienced specialist"
+ },
+ "role play training": {
+  "ru": "role training"
+ },
+ "flat organization": {
+  "ru": "flat organizational structure"
+ },
+ "system vendor": {
+  "ru": "system vendor, IT solutions provider"
+ },
+ "leader": {
+  "ru": "market leader - largest share"
+ },
+ "challenger": {
+  "ru": "challenger - attacks the leader, fights for a share"
+ },
+ "follower": {
+  "ru": "follower - copies the leader, avoids conflict"
+ },
+ "nicher": {
+  "ru": "niche - specializes in a narrow segment"
+ },
+ "competitive advantage": {
+  "ru": "competitive advantage"
+ },
+ "telemarketing": {
+  "ru": "telemarketing - sales and surveys by telephone"
+ },
+ "direct marketing": {
+  "ru": "direct marketing - targeted communication to the client"
+ },
+ "direct-mail marketing": {
+  "ru": "direct mail"
+ },
+ "online marketing": {
+  "ru": "internet marketing"
+ },
+ "mobile marketing": {
+  "ru": "mobile marketing (SMS, push notifications)"
+ },
+ "technology s curve": {
+  "ru": "technology S-curve: slow → fast → saturation"
+ },
+ "hype cycle": {
+  "ru": "Gartner technology hype (maturity) cycle"
+ },
+ "diffusion of innovations": {
+  "ru": "diffusion (spread) of innovations in the market"
+ },
+ "penetration rate": {
+  "ru": "market penetration level"
+ },
+ "network topology": {
+  "ru": "network topology - node connection diagram"
+ },
+ "m2m": {
+  "ru": "machine-to-machine interaction without human intervention"
+ },
+ "product mix": {
+  "ru": "range (structure) of product output"
+ },
+ "limiting factor / bottleneck": {
+  "ru": "limiting resource, bottleneck"
+ },
+ "profit per unit": {
+  "ru": "profit per unit"
+ },
+ "upper limit of demand": {
+  "ru": "upper limit of demand"
+ },
+ "cgm": {
+  "ru": "media whose content is created by consumers themselves"
+ },
+ "ugc": {
+  "ru": "user-generated content (close synonym for CGM)"
+ },
+ "sns": {
+  "ru": "social network"
+ },
+ "word of mouth": {
+  "ru": "word of mouth, rumor"
+ },
+ "constraint": {
+  "ru": "limitation"
+ },
+ "objective function": {
+  "ru": "objective function"
+ },
+ "feasible region": {
+  "ru": "region of feasible solutions"
+ },
+ "variable costs": {
+  "ru": "variable costs"
+ },
+ "list price": {
+  "ru": "list price"
+ },
+ "demand": {
+  "ru": "demand - how many units will be bought"
+ },
+ "linear equation": {
+  "ru": "linear equation (direct relationship y = a + bx)"
+ },
+ "demand curve": {
+  "ru": "demand curve"
+ },
+ "gpl": {
+  "ru": "GNU General Public License"
+ },
+ "copyleft": {
+  "ru": "\"copyleft\": derivatives must retain the same free license"
+ },
+ "derivative work": {
+  "ru": "derivative work (modified version)"
+ },
+ "static linking": {
+  "ru": "static linking (incorporating code into the executable)"
+ },
+ "lgpl": {
+  "ru": "a “lightweight” GPL that allows closed-source linking"
+ },
+ "proposition": {
+  "ru": "statement (true/false statement)"
+ },
+ "truth value": {
+  "ru": "truth value: True or False"
+ },
+ "logical sum (or)": {
+  "ru": "logical sum, disjunction, “OR”"
+ },
+ "negation (not)": {
+  "ru": "negation, \"NOT\""
+ },
+ "implication": {
+  "ru": "implication “if X then Y”; X → Y ≡ (not X) or Y"
+ },
+ "heapsort": {
+  "ru": "heap sort (heap sort)"
+ },
+ "heap": {
+  "ru": "heap (pyramid): a binary tree where parent ≥ children"
+ },
+ "computational complexity": {
+  "ru": "computational complexity (increasing number of operations with n)"
+ },
+ "big o notation": {
+  "ru": "O-notation - asymptotic estimate of the “order of growth”"
+ },
+ "adjacency matrix": {
+  "ru": "adjacency matrix: 1 - vertices are connected by an edge"
+ },
+ "undirected graph": {
+  "ru": "undirected graph: edges without direction"
+ },
+ "node (vertex)": {
+  "ru": "vertex, graph node"
+ },
+ "edge": {
+  "ru": "edge - connection between two vertices"
+ },
+ "degree": {
+  "ru": "the degree of a vertex is the number of its edges"
+ },
+ "binary tree": {
+  "ru": "binary tree: a node has at most two children"
+ },
+ "base case": {
+  "ru": "the base case is the condition for exiting the recursion (here n ≤ 1)"
+ },
+ "natural number": {
+  "ru": "natural number: 1, 2, 3, …"
+ },
+ "selection sort": {
+  "ru": "selection sort"
+ },
+ "quick sort": {
+  "ru": "quick sort (pivot + split)"
+ },
+ "shell sort": {
+  "ru": "Shell sort (insertions with decreasing step)"
+ },
+ "pivot": {
+  "ru": "support element in quick sort"
+ },
+ "pipeline": {
+  "ru": "pipeline: command execution overlap"
+ },
+ "conditional branch": {
+  "ru": "conditional jump"
+ },
+ "main memory": {
+  "ru": "main (RAM) memory"
+ },
+ "amat": {
+  "ru": "average (effective) memory access time"
+ },
+ "fragmentation": {
+  "ru": "fragmentation - the file is scattered across non-contiguous areas of the disk"
+ },
+ "defragmentation": {
+  "ru": "defragmentation - collecting file fragments into contiguous areas"
+ },
+ "ibg": {
+  "ru": "interblock gap - service gap between physical blocks"
+ },
+ "blocking factor": {
+  "ru": "blocking ratio - the number of records in one block"
+ },
+ "fool-proof": {
+  "ru": "protection against user errors (“fool proof”)"
+ },
+ "failover": {
+  "ru": "automatic switching to backup system"
+ },
+ "series connection": {
+  "ru": "serial connection - works only if all are working"
+ },
+ "parallel connection": {
+  "ru": "parallel connection - works if at least one is working"
+ },
+ "major page fault": {
+  "ru": "large (hard) - the page is not in RAM, it needs to be loaded from disk"
+ },
+ "minor page fault": {
+  "ru": "small (soft) - the page is already in RAM, only the page table is edited"
+ },
+ "virtual memory": {
+  "ru": "virtual memory - RAM augmented with disk space"
+ },
+ "swap / page file": {
+  "ru": "swap area (file) on disk"
+ },
+ "rtos": {
+  "ru": "real time operating system"
+ },
+ "preemptive scheduling": {
+  "ru": "preemptive scheduling - the OS can take away the CPU from a task"
+ },
+ "running": {
+  "ru": "execution - the task takes CPU"
+ },
+ "ready": {
+  "ru": "ready - the task is waiting only for the CPU to become free"
+ },
+ "waiting (blocked)": {
+  "ru": "waiting (blocking) - the task waits for an event or I/O"
+ },
+ "arrival time": {
+  "ru": "time of arrival of ready processes to the queue"
+ },
+ "burst time": {
+  "ru": "execution time (CPU burst) - how much CPU a process needs"
+ },
+ "ready queue": {
+  "ru": "queue of ready processes"
+ },
+ "mux": {
+  "ru": "multiplexer - selects one of the inputs based on a selection signal"
+ },
+ "select line": {
+  "ru": "selection line (control input) of the multiplexer"
+ },
+ "logic gate": {
+  "ru": "logical element (gate)"
+ },
+ "sampling": {
+  "ru": "sampling - measuring a signal at regular intervals"
+ },
+ "sampling rate": {
+  "ru": "sampling rate - number of samples per second"
+ },
+ "sample": {
+  "ru": "count - one measured signal value"
+ },
+ "quantization": {
+  "ru": "quantization - recording a sample as an n-bit number"
+ },
+ "pcm": {
+  "ru": "pulse code modulation - digitization of sound by samples"
+ },
+ "hierarchical database": {
+  "ru": "hierarchical database - parent-child tree"
+ },
+ "network database": {
+  "ru": "network database - a graph of records linked by pointers"
+ },
+ "object-oriented database": {
+  "ru": "object-oriented database - stores objects with methods"
+ },
+ "er diagram": {
+  "ru": "entity-relationship diagram"
+ },
+ "minus": {
+  "ru": "set difference (Oracle); in the SQL standard - EXCEPT"
+ },
+ "null": {
+  "ru": "missing (unknown) value"
+ },
+ "log file": {
+  "ru": "transaction log"
+ },
+ "backup": {
+  "ru": "backup"
+ },
+ "prefix length": {
+  "ru": "prefix length - number of network bits"
+ },
+ "snmp": {
+  "ru": "simple network management protocol"
+ },
+ "mib": {
+  "ru": "database of control information on the device"
+ },
+ "telnet": {
+  "ru": "remote terminal protocol (no encryption)"
+ },
+ "tethering": {
+  "ru": "tethering - distributing the Internet from a phone (“modem mode”)"
+ },
+ "hotspot": {
+  "ru": "Internet access point via Wi-Fi"
+ },
+ "pppoe": {
+  "ru": "PPP over Ethernet - login to the provider by login"
+ },
+ "upnp": {
+  "ru": "auto-detection and configuration of devices on the local network"
+ },
+ "mitm": {
+  "ru": "man-in-the-middle attack - interception and substitution"
+ },
+ "drive-by download": {
+  "ru": "hidden download of malware when clicking on a link"
+ },
+ "stream cipher": {
+  "ru": "stream cipher - encrypts data bit by bit"
+ },
+ "keystream": {
+  "ru": "key stream - pseudo-random sequence of bits"
+ },
+ "one-time pad": {
+  "ru": "one-time pad - XOR with message-length key"
+ },
+ "asymmetric encryption": {
+  "ru": "asymmetric encryption, public key encryption"
+ },
+ "pre-shared key": {
+  "ru": "pre-agreed shared (symmetric) key"
+ },
+ "intercept": {
+  "ru": "intercept data in a communication channel"
+ },
+ "credential stuffing": {
+  "ru": "substitution of stolen login/password pairs on other sites"
+ },
+ "password reuse": {
+  "ru": "same password on different sites"
+ },
+ "dictionary attack": {
+  "ru": "dictionary attack - passwords from a dictionary"
+ },
+ "reverse brute force attack": {
+  "ru": "reverse search: one password - many IDs"
+ },
+ "siem": {
+  "ru": "collection and correlation analysis of security logs"
+ },
+ "log": {
+  "ru": "event log (log)"
+ },
+ "sandbox": {
+  "ru": "sandbox - an isolated environment for running suspicious files"
+ },
+ "c&c server": {
+  "ru": "a server that issues commands to infected machines"
+ },
+ "sdn": {
+  "ru": "software defined network - centralized management"
+ },
+ "ngfw": {
+  "ru": "next generation firewall, recognizes applications"
+ },
+ "behavioral diagram": {
+  "ru": "UML behavior diagram"
+ },
+ "trigger": {
+  "ru": "trigger - an event that causes a transition"
+ },
+ "delegation": {
+  "ru": "delegation - an object delegates work to another object"
+ },
+ "aggregation": {
+  "ru": "aggregation - a whole made of parts (part-of)"
+ },
+ "propagation": {
+  "ru": "propagating an operation to related objects"
+ },
+ "white box testing": {
+  "ru": "\"white box\" testing - based on the internal structure of the code"
+ },
+ "condition testing": {
+  "ru": "testing conditions (logical conditions in branches)"
+ },
+ "orthogonal array testing": {
+  "ru": "testing with orthogonal arrays (parameter combinations)"
+ },
+ "stub": {
+  "ru": "stub - replaces the called (lower) module"
+ },
+ "driver": {
+  "ru": "driver - replaces the calling (upper) module"
+ },
+ "top-down / bottom-up testing": {
+  "ru": "top-down/bottom-up testing"
+ },
+ "scrum": {
+  "ru": "Agile development framework in short iterations (sprints)"
+ },
+ "sprint review": {
+  "ru": "sprint review - showing the result to stakeholders"
+ },
+ "sprint retrospective": {
+  "ru": "retrospective - improving the work of the team itself"
+ },
+ "impediment": {
+  "ru": "obstacle hindering the team"
+ },
+ "planning game": {
+  "ru": "planning game - collaborative planning of releases and iterations"
+ },
+ "coding standard": {
+  "ru": "coding standard - uniform rules for writing code"
+ },
+ "wbs": {
+  "ru": "hierarchical work structure"
+ },
+ "work package": {
+  "ru": "work package - lower level WBS"
+ },
+ "gantt chart": {
+  "ru": "Gantt chart"
+ },
+ "crashing": {
+  "ru": "compressing deadlines by adding resources"
+ },
+ "scope creep": {
+  "ru": "sprawl (uncontrolled growth) of content"
+ },
+ "project scope management": {
+  "ru": "project scope management"
+ },
+ "scope change": {
+  "ru": "change in project content"
+ },
+ "slm": {
+  "ru": "service level management"
+ },
+ "service catalog": {
+  "ru": "service catalog - list of services provided"
+ },
+ "budgeting and accounting for services": {
+  "ru": "budgeting and cost accounting for services"
+ },
+ "service continuity and availability management": {
+  "ru": "service continuity and availability management"
+ },
+ "mtbf": {
+  "ru": "average time between failures (hours per failure)"
+ },
+ "mttr": {
+  "ru": "average recovery time after failure"
+ },
+ "failure rate": {
+  "ru": "failure rate: λ = 1 ÷ MTBF"
+ },
+ "audit interview": {
+  "ru": "audit interview (survey)"
+ },
+ "ba": {
+  "ru": "business architecture: processes and information flows"
+ },
+ "da": {
+  "ru": "data architecture: content, connections, data structure"
+ },
+ "aa": {
+  "ru": "application architecture: functions and composition of systems"
+ },
+ "ta": {
+  "ru": "technological architecture: hardware and software components"
+ },
+ "bpo": {
+  "ru": "business process outsourcing"
+ },
+ "core business": {
+  "ru": "main (core) business"
+ },
+ "non-functional requirements": {
+  "ru": "non-functional requirements: quality, limitations, technologies"
+ },
+ "functional requirements": {
+  "ru": "functional requirements: what the system does"
+ },
+ "technical requirements": {
+  "ru": "technical requirements (platform, language, standards)"
+ },
+ "development standards": {
+  "ru": "development standards (coding rules, naming rules, etc.)"
+ },
+ "diversity management": {
+  "ru": "workforce diversity management"
+ },
+ "mbo": {
+  "ru": "management by objectives"
+ },
+ "labor-management cooperation": {
+  "ru": "cooperation between employees and employer"
+ },
+ "innovators": {
+  "ru": "innovators - the first 2.5% of buyers"
+ },
+ "early adopters": {
+  "ru": "early followers - opinion leaders, 13.5%"
+ },
+ "early majority": {
+  "ru": "early majority, 34%"
+ },
+ "late majority": {
+  "ru": "later majority are skeptics, 34%"
+ },
+ "laggards": {
+  "ru": "laggards - the most conservative, 16%"
+ },
+ "eip": {
+  "ru": "corporate information portal"
+ },
+ "sequential engineering": {
+  "ru": "consistent development: stage by stage"
+ },
+ "ve": {
+  "ru": "value engineering (functional cost analysis)"
+ },
+ "blockchain": {
+  "ru": "blockchain - a chain of blocks connected by hashes"
+ },
+ "distributed ledger": {
+  "ru": "distributed ledger (DLT)"
+ },
+ "p2p": {
+  "ru": "peer-to-peer network (all nodes are equal)"
+ },
+ "ledger": {
+  "ru": "register, ledger"
+ },
+ "cryptocurrency": {
+  "ru": "cryptocurrency"
+ },
+ "pdm": {
+  "ru": "product data management (drawings, versions)"
+ },
+ "high-mix, low-volume production": {
+  "ru": "multi-item small-scale production"
+ },
+ "cell production": {
+  "ru": "cell production: a small team assembles the entire product"
+ },
+ "line production": {
+  "ru": "continuous (conveyor) production"
+ },
+ "high-mix low-volume": {
+  "ru": "multi-item small-scale production"
+ },
+ "division of labor": {
+  "ru": "division of labor"
+ },
+ "data warehouse": {
+  "ru": "data warehouse for analysis and decision making"
+ },
+ "data dictionary": {
+  "ru": "data dictionary: description of data elements (metadata)"
+ },
+ "association rule": {
+  "ru": "associative rule: “if A buys, B will also buy”"
+ },
+ "scatter diagram": {
+  "ru": "scatterplot (one of the 7 quality tools)"
+ },
+ "correlation coefficient": {
+  "ru": "correlation coefficient r, from −1 to +1"
+ },
+ "regression": {
+  "ru": "regression: an equation for estimating one quantity from another"
+ },
+ "quadratic regression": {
+  "ru": "quadratic regression: y = a + bx + cx²"
+ },
+ "negative correlation": {
+  "ru": "negative (inverse) correlation"
+ },
+ "procurable quantity": {
+  "ru": "quantity available for purchase"
+ },
+ "variable cost ratio": {
+  "ru": "share of variable costs in revenue"
+ },
+ "break-even point": {
+  "ru": "break-even point"
+ },
+ "target profit": {
+  "ru": "target (desired) profit"
+ },
+ "volume license": {
+  "ru": "corporate (wholesale) license for many installations"
+ },
+ "site license": {
+  "ru": "license for an object (site) without limit on the number"
+ },
+ "rightsholder": {
+  "ru": "copyright holder"
+ },
+ "enq (enqueue)": {
+  "ru": "add element to end of queue"
+ },
+ "deq (dequeue)": {
+  "ru": "remove an element from the beginning of the queue"
+ },
+ "java servlet": {
+  "ru": "Java program running on a web server"
+ },
+ "java applet": {
+  "ru": "Java program downloaded and executed in the client's browser"
+ },
+ "server-side": {
+  "ru": "server-side"
+ },
+ "client-side": {
+  "ru": "executed on the client side (in the browser)"
+ },
+ "dynamic processing": {
+  "ru": "dynamic processing - the page is generated upon request"
+ },
+ "internal interrupt (trap)": {
+  "ru": "internal interrupt - the reason is in the program being executed"
+ },
+ "external interrupt": {
+  "ru": "external interrupt - a reason outside the program being executed"
+ },
+ "program interrupt": {
+  "ru": "software interrupt: division by zero, overflow"
+ },
+ "machine check interrupt": {
+  "ru": "machine control interrupt: equipment failure, power failure"
+ },
+ "svc": {
+  "ru": "calling the supervisor (OS) by the program"
+ },
+ "outline font": {
+  "ru": "outline (vector) font: the outline of the character is defined by curves"
+ },
+ "bitmap font": {
+  "ru": "raster (dot) font: symbol - matrix of dots"
+ },
+ "jaggies": {
+  "ru": "“ladder”, teeth on the edges when the raster is enlarged"
+ },
+ "monospace (fixed-width) font": {
+  "ru": "monospace font: all characters are the same width"
+ },
+ "scale factor": {
+  "ru": "scaling factor"
+ },
+ "rdb": {
+  "ru": "relational database - data in two-dimensional tables"
+ },
+ "relation / tuple / attribute": {
+  "ru": "relation (table) / tuple (row) / attribute (column)"
+ },
+ "hdb": {
+  "ru": "hierarchical database (parent - children)"
+ },
+ "ndb": {
+  "ru": "network database (many-to-many relationships)"
+ },
+ "oodb": {
+  "ru": "object-oriented database"
+ },
+ "xml database": {
+  "ru": "XML database - stores tagged documents"
+ },
+ "conceptual data model": {
+  "ru": "conceptual data model"
+ },
+ "index": {
+  "ru": "index - an auxiliary structure for quickly searching strings"
+ },
+ "primary key": {
+  "ru": "primary key - uniquely identifies a row"
+ },
+ "unique constraint": {
+  "ru": "column value uniqueness constraint"
+ },
+ "referential integrity": {
+  "ru": "referential integrity"
+ },
+ "partitioning": {
+  "ru": "partitioning - splitting a table into parts"
+ },
+ "ale": {
+  "ru": "expected annual risk losses"
+ },
+ "sle": {
+  "ru": "expected damage from one incident"
+ },
+ "aro": {
+  "ru": "how many times per year is an incident expected?"
+ },
+ "ef": {
+  "ru": "proportion of an asset's value lost during an incident"
+ },
+ "av": {
+  "ru": "asset value"
+ },
+ "residual risk": {
+  "ru": "residual risk: remains after risk treatment"
+ },
+ "risk treatment": {
+  "ru": "risk treatment: selection and application of measures"
+ },
+ "inherent risk": {
+  "ru": "inherent (initial) risk: before any measures"
+ },
+ "risk identification": {
+  "ru": "identification (detection) of risks"
+ },
+ "honeypot": {
+  "ru": "bait trap for studying the actions of attackers"
+ },
+ "packet filtering": {
+  "ru": "packet filtering - passing/blocking packets by addresses and ports"
+ },
+ "source / destination port number": {
+  "ru": "sender/receiver port number"
+ },
+ "well-known port number": {
+  "ru": "well-known service port number (HTTP - 80)"
+ },
+ "ephemeral port": {
+  "ru": "temporary client port allocated by the OS (1024 and higher)"
+ },
+ "smtp-auth": {
+  "ru": "checking user ID and password when sending"
+ },
+ "pop3": {
+  "ru": "protocol for receiving mail from the server"
+ },
+ "apop": {
+  "ru": "POP with the password transmitted as a hash (not in clear text)"
+ },
+ "pop3s": {
+  "ru": "receiving mail via an encrypted channel"
+ },
+ "s/mime": {
+  "ru": "encryption and electronic signature of the letter itself"
+ },
+ "structured analysis": {
+  "ru": "structural analysis (De Marco, Jordan)"
+ },
+ "process": {
+  "ru": "process: converts input to output (circle)"
+ },
+ "data flow": {
+  "ru": "data flow (arrow)"
+ },
+ "portability": {
+  "ru": "portability to another platform or environment"
+ },
+ "changeability": {
+  "ru": "mutability - ease of making changes"
+ },
+ "interoperability": {
+  "ru": "interoperability, ability to interact with other systems"
+ },
+ "usability": {
+  "ru": "ease of use"
+ },
+ "iso/iec 9126 / 25010": {
+  "ru": "software quality model standards"
+ },
+ "error embedding method": {
+  "ru": "method of introducing (seeding) errors"
+ },
+ "error seeding": {
+  "ru": "the same: “seeding” the program with known errors"
+ },
+ "embedded error": {
+  "ru": "introduced (intentionally added) error"
+ },
+ "latent error": {
+  "ru": "hidden, not yet found error"
+ },
+ "branch coverage": {
+  "ru": "branch coverage: each solution is TRUE and FALSE at least once"
+ },
+ "decision coverage": {
+  "ru": "decision coverage is the same as branch coverage"
+ },
+ "statement coverage": {
+  "ru": "statement coverage: each statement is executed at least once"
+ },
+ "white-box test": {
+  "ru": "white box testing based on internal code structure"
+ },
+ "stakeholder": {
+  "ru": "interested party"
+ },
+ "internal / external stakeholder": {
+  "ru": "internal/external stakeholder"
+ },
+ "spi": {
+  "ru": "deadline index = EV / PV"
+ },
+ "analogous estimating": {
+  "ru": "assessment based on analogues (past similar projects)"
+ },
+ "standard task method": {
+  "ru": "method of standard tasks - the sum of standards for tasks"
+ },
+ "person-hour": {
+  "ru": "man-hour - unit of labor costs"
+ },
+ "service retirement": {
+  "ru": "decommissioning of an IT service"
+ },
+ "asset": {
+  "ru": "asset - equipment, software, licenses, etc."
+ },
+ "shared asset": {
+  "ru": "shared asset (across multiple services)"
+ },
+ "fallback": {
+  "ru": "transition to a reduced mode while maintaining the main functions"
+ },
+ "degraded operation": {
+  "ru": "working with reduced functionality (fail-soft)"
+ },
+ "checkpoint restart": {
+  "ru": "restarting a program from a checkpoint"
+ },
+ "journal file (log file)": {
+  "ru": "database change log for recovery"
+ },
+ "restore": {
+  "ru": "restoring data from backup"
+ },
+ "information system department": {
+  "ru": "information systems department: enters and processes data"
+ },
+ "business operations department": {
+  "ru": "business unit: data owner, issues forms"
+ },
+ "data sheet": {
+  "ru": "form (form) of initial data for input"
+ },
+ "processing results list": {
+  "ru": "list of processing results for reconciliation"
+ },
+ "due date": {
+  "ru": "processing time"
+ },
+ "detective control": {
+  "ru": "detective control: finds errors that have already occurred"
+ },
+ "rpa": {
+  "ru": "robotic process automation (software robots)"
+ },
+ "routine activities": {
+  "ru": "routine (typical, repeating) operations"
+ },
+ "clerical staff": {
+  "ru": "office workers, clerks"
+ },
+ "fa": {
+  "ru": "production automation"
+ },
+ "real-time control system": {
+  "ru": "real time control system"
+ },
+ "digital divide": {
+  "ru": "digital inequality, digital divide"
+ },
+ "universal service": {
+  "ru": "universal service (communication for everyone at an affordable price)"
+ },
+ "e-democracy": {
+  "ru": "e-democracy, citizen participation via the Internet"
+ },
+ "one-stop service": {
+  "ru": "services based on the “one window” principle"
+ },
+ "ict literacy": {
+  "ru": "ICT literacy, ability to use IT"
+ },
+ "comprehensive evaluation bidding": {
+  "ru": "bidding with a comprehensive assessment (price + quality)"
+ },
+ "target price": {
+  "ru": "target (limit) purchase price"
+ },
+ "successful bidder": {
+  "ru": "winning bidder"
+ },
+ "bidding price": {
+  "ru": "bid price"
+ },
+ "sustainable procurement": {
+  "ru": "sustainable procurement"
+ },
+ "crowdfunding": {
+  "ru": "crowdfunding - collecting money from many people via the Internet"
+ },
+ "crowdsourcing": {
+  "ru": "crowdsourcing - transferring work to many performers via the Internet"
+ },
+ "account aggregation": {
+  "ru": "account aggregation - summary of accounts of different banks"
+ },
+ "affiliate marketing": {
+  "ru": "partner (affiliate) marketing"
+ },
+ "market segmentation": {
+  "ru": "market segmentation"
+ },
+ "tacit knowledge": {
+  "ru": "tacit (hidden) knowledge - experience, skills, intuition"
+ },
+ "explicit knowledge": {
+  "ru": "explicit knowledge - recorded in documents"
+ },
+ "seci model": {
+  "ru": "Nonaka–Takeuchi model: transformation of tacit knowledge into explicit knowledge and vice versa"
+ },
+ "core technology": {
+  "ru": "key (core) technology of the company"
+ },
+ "idle reduction": {
+  "ru": "start-stop system (turns off the engine when idling)"
+ },
+ "alliance": {
+  "ru": "alliance, union of companies"
+ },
+ "production capacity": {
+  "ru": "production capacity (how many watches or pieces can be produced)"
+ },
+ "manufacturing time per unit": {
+  "ru": "production time for one unit"
+ },
+ "bottleneck": {
+  "ru": "bottleneck - a process that limits the output of an entire line"
+ },
+ "mining": {
+  "ru": "mining - “extraction” of cryptocurrency by checking blocks"
+ },
+ "pow": {
+  "ru": "proof of work (computation)"
+ },
+ "capital gain": {
+  "ru": "capital gain, income from an increase in the price of an asset"
+ },
+ "brick-and-mortar store": {
+  "ru": "regular physical store"
+ },
+ "digital signage": {
+  "ru": "digital signs, electronic advertising screens"
+ },
+ "digital watermark": {
+  "ru": "digital watermark"
+ },
+ "closed network": {
+  "ru": "closed (isolated) network"
+ },
+ "a/d conversion": {
+  "ru": "analog-to-digital conversion"
+ },
+ "ojt": {
+  "ru": "on-the-job training"
+ },
+ "off-jt": {
+  "ru": "off-the-job training (courses, seminars)"
+ },
+ "competency": {
+  "ru": "competence - knowledge and skills for work"
+ },
+ "corporate governance": {
+  "ru": "corporate governance - supervision of company management"
+ },
+ "ci": {
+  "ru": "corporate identity, corporate style"
+ },
+ "transparency": {
+  "ru": "transparency"
+ },
+ "abc analysis": {
+  "ru": "ABC analysis - division into groups A/B/C by contribution"
+ },
+ "pareto principle": {
+  "ru": "Pareto principle (“80/20”)"
+ },
+ "cumulative ratio": {
+  "ru": "accumulated share"
+ },
+ "gross margin / gross profit": {
+  "ru": "gross margin/gross profit"
+ },
+ "panel survey": {
+  "ru": "panel study - repeated survey of the same people"
+ },
+ "cross tabulation": {
+  "ru": "cross-tabulation, contingency table"
+ },
+ "qc seven tools": {
+  "ru": "seven quality control tools"
+ },
+ "control chart": {
+  "ru": "control card (Shewhart card)"
+ },
+ "histogram": {
+  "ru": "histogram - frequency distribution"
+ },
+ "pareto chart": {
+  "ru": "Pareto chart"
+ },
+ "correlation": {
+  "ru": "correlation, connection between two quantities"
+ },
+ "fixed cost": {
+  "ru": "fixed costs (do not depend on volume)"
+ },
+ "variable cost": {
+  "ru": "variable costs (increase with volume)"
+ },
+ "ieee": {
+  "ru": "International Association of Engineers (802.x standards)"
+ },
+ "decimal form": {
+  "ru": "decimal number"
+ },
+ "carry": {
+  "ru": "transfer to the most significant digit during addition"
+ },
+ "precedence": {
+  "ru": "priority of operations"
+ },
+ "push": {
+  "ru": "put an element on top of the stack"
+ },
+ "pop": {
+  "ru": "remove element from top (with deletion)"
+ },
+ "read (peek, top)": {
+  "ru": "read a vertex without deleting it"
+ },
+ "knapsack problem": {
+  "ru": "knapsack problem"
+ },
+ "0-1 knapsack": {
+  "ru": "the item is taken entirely or not taken at all"
+ },
+ "greedy algorithm": {
+  "ru": "greedy algorithm - take the “best now” every time"
+ },
+ "dynamic programming": {
+  "ru": "dynamic programming - exact solution to the knapsack problem"
+ },
+ "xml": {
+  "ru": "extensible markup language - custom tags"
+ },
+ "sgml": {
+  "ru": "standard generalized markup language, parent of XML and HTML"
+ },
+ "dtd": {
+  "ru": "document type definition - description of valid tags"
+ },
+ "xsl": {
+  "ru": "styling language for XML display/transformation"
+ },
+ "program counter": {
+  "ru": "program counter: next instruction address"
+ },
+ "instruction register": {
+  "ru": "command register: the selected command itself"
+ },
+ "index register": {
+  "ru": "index register: index for address modification"
+ },
+ "flynn's taxonomy": {
+  "ru": "Flynn classification: by command and data flows"
+ },
+ "sisd": {
+  "ru": "one command stream, one data stream"
+ },
+ "simd": {
+  "ru": "one command - a lot of data"
+ },
+ "misd": {
+  "ru": "many command streams - one data stream"
+ },
+ "mimd": {
+  "ru": "many command streams - many data streams"
+ },
+ "ecc": {
+  "ru": "error correction code"
+ },
+ "redundant bit": {
+  "ru": "redundant (check) bit"
+ },
+ "data bus": {
+  "ru": "data bus"
+ },
+ "hamming code": {
+  "ru": "Hamming code - corrects single-bit errors"
+ },
+ "sec-ded": {
+  "ru": "fixing one and detecting two errors"
+ },
+ "virtualization": {
+  "ru": "virtualization: emulating physical devices in software"
+ },
+ "real-time system": {
+  "ru": "real-time system: strict restrictions on response time"
+ },
+ "hpc": {
+  "ru": "high performance computing"
+ },
+ "paging": {
+  "ru": "paging memory organization"
+ },
+ "virtual address space": {
+  "ru": "virtual address space"
+ },
+ "page-in / page-out": {
+  "ru": "paging to RAM / eviction to disk"
+ },
+ "segmentation fault": {
+  "ru": "Segmentation fault: invalid address or access"
+ },
+ "time quantum / time slice": {
+  "ru": "processor time slice for one process"
+ },
+ "interval-timer interrupt": {
+  "ru": "interval timer interrupt"
+ },
+ "ready state": {
+  "ru": "ready state: only the processor is waiting"
+ },
+ "spt": {
+  "ru": "shortest tasks first"
+ },
+ "archiver": {
+  "ru": "archiver: packing several files into one and unpacking them back"
+ },
+ "utility program": {
+  "ru": "utility (service) program"
+ },
+ "formatting": {
+  "ru": "formatting: disk layout for data and service structures"
+ },
+ "copy protection": {
+  "ru": "copy protection"
+ },
+ "sequential circuit": {
+  "ru": "sequential circuit - circuit with memory"
+ },
+ "combinational circuit": {
+  "ru": "combinational circuit - the output depends only on the inputs"
+ },
+ "flip-flop": {
+  "ru": "trigger - stores 1 bit, two stable states"
+ },
+ "adder": {
+  "ru": "adder (half adder, full adder)"
+ },
+ "nand gate": {
+  "ru": "NAND gate, ¬(A·B)"
+ },
+ "capacitor": {
+  "ru": "capacitor - stores charge (DRAM cell)"
+ },
+ "psu": {
+  "ru": "power supply"
+ },
+ "rated output power": {
+  "ru": "rated (nameplate) output power"
+ },
+ "efficiency": {
+  "ru": "Efficiency is the fraction of input power that reaches the output"
+ },
+ "input power": {
+  "ru": "input (consumed from the network) power"
+ },
+ "encoding": {
+  "ru": "encoding: level -> binary code"
+ },
+ "schema": {
+  "ru": "schema - description of the database structure"
+ },
+ "ddl": {
+  "ru": "data definition language (CREATE, ALTER, DROP)"
+ },
+ "data integrity": {
+  "ru": "integrity (consistency) of data"
+ },
+ "exclusive control": {
+  "ru": "exclusive access control (blocking)"
+ },
+ "data redundancy": {
+  "ru": "redundancy (duplication) of data"
+ },
+ "update anomaly": {
+  "ru": "update anomaly due to duplicate data"
+ },
+ "query optimizer": {
+  "ru": "query optimizer: selects execution plan"
+ },
+ "execution plan": {
+  "ru": "query execution plan (indexes, order and method of joins)"
+ },
+ "result set": {
+  "ru": "result set of query rows"
+ },
+ "parse": {
+  "ru": "parsing the request text"
+ },
+ "log file (journal)": {
+  "ru": "DBMS update (transaction) log"
+ },
+ "rollforward": {
+  "ru": "roll forward - re-applying committed changes"
+ },
+ "switching hub / l2 switch": {
+  "ru": "2nd (channel) level switch"
+ },
+ "ftp": {
+  "ru": "file transfer protocol"
+ },
+ "ppp": {
+  "ru": "point-to-point protocol"
+ },
+ "asymmetric key encryption": {
+  "ru": "asymmetric encryption (public key)"
+ },
+ "ca": {
+  "ru": "certification authority that issues public key certificates"
+ },
+ "trial-and-error": {
+  "ru": "trial and error"
+ },
+ "dos": {
+  "ru": "denial of service"
+ },
+ "sniffing": {
+  "ru": "interception (listening) of network packets"
+ },
+ "authenticity": {
+  "ru": "authenticity - the data is really from the stated author"
+ },
+ "non-repudiation": {
+  "ru": "non-repudiation - the author cannot recant"
+ },
+ "cia": {
+  "ru": "triad of basic information security properties"
+ },
+ "key logger": {
+  "ru": "keylogger - records keystrokes"
+ },
+ "browser hijacker": {
+  "ru": "Browser hijacker—unauthorized changes to browser settings"
+ },
+ "pki": {
+  "ru": "public key infrastructure"
+ },
+ "digital certificate": {
+  "ru": "digital certificate - public key + owner data + CA signature"
+ },
+ "public key / private key": {
+  "ru": "public key / private (secret) key"
+ },
+ "tapping / eavesdropping": {
+  "ru": "listening (interception) of transmitted data"
+ },
+ "leakage": {
+  "ru": "information leak"
+ },
+ "encryption": {
+  "ru": "encryption"
+ },
+ "access control": {
+  "ru": "access control (restriction)"
+ },
+ "vpn": {
+  "ru": "virtual private network, encrypted tunnel"
+ },
+ "dmz": {
+  "ru": "demilitarized zone for public servers"
+ },
+ "voip": {
+  "ru": "IP telephony"
+ },
+ "ipsec": {
+  "ru": "a set of network-level encryption protocols, the basis of many VPNs"
+ },
+ "penetration test": {
+  "ru": "penetration test, imitation of a real attack"
+ },
+ "regression test": {
+  "ru": "recheck after changes"
+ },
+ "inspection": {
+  "ru": "formal review led by a moderator"
+ },
+ "walk-through": {
+  "ru": "review conducted by the author himself"
+ },
+ "vulnerability": {
+  "ru": "vulnerability"
+ },
+ "ssl/tls": {
+  "ru": "secure connection protocols (HTTPS)"
+ },
+ "top-down test": {
+  "ru": "top-down testing - from upper modules to lower ones"
+ },
+ "bottom-up test": {
+  "ru": "upward testing - from lower modules to upper ones"
+ },
+ "emulator": {
+  "ru": "emulator - imitation of other equipment/system"
+ },
+ "external design": {
+  "ru": "external design - the system through the eyes of the user"
+ },
+ "internal design": {
+  "ru": "internal design - how the system is arranged internally"
+ },
+ "screen layout": {
+  "ru": "screen layout"
+ },
+ "physical data design": {
+  "ru": "physical data design"
+ },
+ "program flowchart": {
+  "ru": "program block diagram"
+ },
+ "unit test / acceptance test": {
+  "ru": "unit test / acceptance test"
+ },
+ "one-on-one meeting": {
+  "ru": "one on one meeting"
+ },
+ "communication channels": {
+  "ru": "communication channels, n(n − 1) / 2"
+ },
+ "bug curve / reliability growth curve": {
+  "ru": "error curve / reliability growth curve"
+ },
+ "cumulative number of bugs": {
+  "ru": "accumulated (total) number of errors found"
+ },
+ "completed test items": {
+  "ru": "completed test items (scenarios)"
+ },
+ "logistic curve": {
+  "ru": "logistic S-curve with saturation"
+ },
+ "inflection point": {
+  "ru": "inflection point"
+ },
+ "person-day": {
+  "ru": "man-day"
+ },
+ "staff member": {
+  "ru": "employee (performer)"
+ },
+ "float (slack)": {
+  "ru": "work reserve time"
+ },
+ "cpm": {
+  "ru": "critical path method"
+ },
+ "service level": {
+  "ru": "service level (quality targets)"
+ },
+ "penalty": {
+  "ru": "fine, penalty for violation of service level"
+ },
+ "big bang migration": {
+  "ru": "instantaneous transition (“big bang”)"
+ },
+ "parallel migration": {
+  "ru": "parallel transition (old and new work together)"
+ },
+ "phased migration": {
+  "ru": "phased (gradual) transition"
+ },
+ "pilot migration": {
+  "ru": "pilot crossing (first on one section)"
+ },
+ "itsm": {
+  "ru": "IT service management"
+ },
+ "problem management": {
+  "ru": "problem management - finding and eliminating the causes of incidents"
+ },
+ "proactive": {
+  "ru": "proactive - acting in advance, before the event"
+ },
+ "reactive": {
+  "ru": "reactive - acting in response to something that has already happened"
+ },
+ "cold start": {
+  "ru": "cold start - restart from scratch, with initial boot"
+ },
+ "warm start": {
+  "ru": "warm start - restart from a saved state"
+ },
+ "ipl": {
+  "ru": "initial loading of programs (OS loading)"
+ },
+ "before / after image": {
+  "ru": "copy of data before/after update in log"
+ },
+ "audit work paper": {
+  "ru": "auditor working papers"
+ },
+ "audit procedure": {
+  "ru": "audit procedure"
+ },
+ "audit opinion": {
+  "ru": "auditor's report (opinion)"
+ },
+ "audit report": {
+  "ru": "audit report"
+ },
+ "due professional care": {
+  "ru": "due professional care"
+ },
+ "promissory letter": {
+  "ru": "written commitment (confidentiality undertaking)"
+ },
+ "system audit team": {
+  "ru": "system audit group"
+ },
+ "person requesting the audit": {
+  "ru": "audit client (usually senior management)"
+ },
+ "independence": {
+  "ru": "independence of the auditor from the audited entity"
+ },
+ "business operations audit": {
+  "ru": "audit of business operations (operational audit)"
+ },
+ "user's department": {
+  "ru": "system user department"
+ },
+ "payout period": {
+  "ru": "payback period (same as payback period)"
+ },
+ "amount of investment": {
+  "ru": "investment amount"
+ },
+ "annual profit": {
+  "ru": "annual profit"
+ },
+ "pdca": {
+  "ru": "“plan-do-check-act” cycle"
+ },
+ "xbrl": {
+  "ru": "XML financial reporting language"
+ },
+ "service provider": {
+  "ru": "service provider"
+ },
+ "bi": {
+  "ru": "business analytics: data analysis for decision making"
+ },
+ "olap": {
+  "ru": "operational analytical processing"
+ },
+ "workflow system": {
+  "ru": "document flow and approval system"
+ },
+ "e-learning": {
+  "ru": "e-learning"
+ },
+ "sow": {
+  "ru": "description of work (technical specifications)"
+ },
+ "evaluation criteria": {
+  "ru": "evaluation criteria"
+ },
+ "weighting": {
+  "ru": "weighing - assigning weights to criteria"
+ },
+ "plc": {
+  "ru": "product life cycle"
+ },
+ "growth matrix": {
+  "ru": "Ansoff product-market growth matrix"
+ },
+ "ppm": {
+  "ru": "product portfolio management (BCG matrix)"
+ },
+ "c to c (c2c)": {
+  "ru": "trade between consumers"
+ },
+ "online auction": {
+  "ru": "online auction"
+ },
+ "idc": {
+  "ru": "internet data center"
+ },
+ "banner advertisement": {
+  "ru": "banner advertising"
+ },
+ "cad": {
+  "ru": "computer-aided design, creation of drawings"
+ },
+ "cam": {
+  "ru": "automated production (machine control)"
+ },
+ "cae": {
+  "ru": "engineering analysis and computer simulation"
+ },
+ "e-marketplace": {
+  "ru": "electronic trading platform"
+ },
+ "edi": {
+  "ru": "electronic data exchange between companies"
+ },
+ "o2o": {
+  "ru": "from online to offline - attraction to a real store"
+ },
+ "disintermediation": {
+  "ru": "elimination of intermediaries"
+ },
+ "ciso": {
+  "ru": "information security director"
+ },
+ "cco": {
+  "ru": "Compliance Director"
+ },
+ "coo": {
+  "ru": "operations director"
+ },
+ "in-basket": {
+  "ru": "in-tray exercise method"
+ },
+ "maximin": {
+  "ru": "maximin criterion (best of worst outcomes)"
+ },
+ "maximax": {
+  "ru": "maximax criterion (best of the best outcomes)"
+ },
+ "ending inventory": {
+  "ru": "ending stock (balance at the end of the period)"
+ },
+ "cost of goods available for sale": {
+  "ru": "value of goods available for sale"
+ },
+ "weighted average method": {
+  "ru": "weighted average cost method"
+ },
+ "shareholders’ equity": {
+  "ru": "share capital"
+ },
+ "statement of profit or loss": {
+  "ru": "profit and loss report"
+ },
+ "trips": {
+  "ru": "Agreement on Trade-Related Aspects of Intellectual Property Rights"
+ },
+ "single license": {
+  "ru": "single license - for one installation"
+ },
+ "licensee": {
+  "ru": "licensee - recipient of a license"
+ },
+ "backup copy": {
+  "ru": "backup"
+ },
+ "two-dimensional array": {
+  "ru": "two-dimensional array: an element is specified by two indices"
+ },
+ "element": {
+  "ru": "array element"
+ },
+ "index (subscript)": {
+  "ru": "index - element number by dimension"
+ },
+ "quotient": {
+  "ru": "quotient (result of integer division)"
+ },
+ "non-negative integer": {
+  "ru": "non-negative integer"
+ },
+ "exchange (swap)": {
+  "ru": "swapping two elements"
+ },
+ "inversion": {
+  "ru": "inversion - a pair of elements in the wrong order"
+ },
+ "clock rate": {
+  "ru": "clock frequency - cycles per second"
+ },
+ "ghz": {
+  "ru": "gigahertz, 10⁹ cycles per second"
+ },
+ "hit rate (hit ratio)": {
+  "ru": "hit rate: the proportion of hits found in the cache"
+ },
+ "nfp": {
+  "ru": "miss probability = 1 − hit ratio"
+ },
+ "dpi": {
+  "ru": "dpi - screen or printer resolution"
+ },
+ "point": {
+  "ru": "point - printing unit, here 1/72 inch"
+ },
+ "bitmap": {
+  "ru": "raster: an image as a collection of dots"
+ },
+ "square font": {
+  "ru": "square cell font: height = width"
+ },
+ "ha cluster": {
+  "ru": "high availability cluster"
+ },
+ "hot standby": {
+  "ru": "hot reserve: the reserve is launched and immediately picks up work"
+ },
+ "load balancer": {
+  "ru": "load balancer: distributes requests between servers"
+ },
+ "primary / secondary server": {
+  "ru": "main/backup server"
+ },
+ "non-availability": {
+  "ru": "unavailability factor = 1 − availability"
+ },
+ "real-time os": {
+  "ru": "Real Time OS (RTOS): Guaranteed response time"
+ },
+ "embedded system": {
+  "ru": "embedded system that controls the device"
+ },
+ "deadline": {
+  "ru": "deadline by which processing must be completed"
+ },
+ "gui": {
+  "ru": "graphical user interface"
+ },
+ "d/a conversion": {
+  "ru": "digital-to-analog conversion"
+ },
+ "lock granularity": {
+  "ru": "lock granularity - the size of the unit being locked"
+ },
+ "lock contention": {
+  "ru": "conflict (competition) for blocking, waiting for someone else's blocking"
+ },
+ "row-level lock": {
+  "ru": "row-level locking"
+ },
+ "table-level lock": {
+  "ru": "table level locking"
+ },
+ "b+ tree": {
+  "ru": "balanced search tree, data in linked leaves"
+ },
+ "bitmap index": {
+  "ru": "bit index: a string of bits per column value"
+ },
+ "inverted index": {
+  "ru": "inverted index: word → document list"
+ },
+ "private / global ip address": {
+  "ru": "private (online only) / global (unique on the Internet) address"
+ },
+ "onu": {
+  "ru": "optical network terminal at the subscriber"
+ },
+ "encoded at 192 kbit/s": {
+  "ru": "encoding bitrate: how many bits are consumed for 1 second of sound"
+ },
+ "buffering": {
+  "ru": "buffering - accumulation of data before playback starts"
+ },
+ "communication speed": {
+  "ru": "network transmission speed"
+ },
+ "kbit/s": {
+  "ru": "kilobits per second (1 kbit = 1,000 bits)"
+ },
+ "line utilization rate": {
+  "ru": "line utilization factor"
+ },
+ "leased line": {
+  "ru": "dedicated (leased) communication line"
+ },
+ "header": {
+  "ru": "header - service data during transmission"
+ },
+ "mbit/s": {
+  "ru": "megabits per second, 1 Mbit/s = 1,000,000 bits/s"
+ },
+ "ipv4": {
+  "ru": "Internet Protocol Version 4, 32-bit addresses"
+ },
+ "network prefix": {
+  "ru": "network prefix - bits of the network number (length /n)"
+ },
+ "host part": {
+  "ru": "host part of the address - node number on the network"
+ },
+ "rip": {
+  "ru": "hop-based routing protocol"
+ },
+ "man-in-the-middle": {
+  "ru": "“man in the middle” attack - interception and spoofing of traffic"
+ },
+ "keylogger": {
+  "ru": "keylogger - a program that records keystrokes"
+ },
+ "placeholder / prepared statement": {
+  "ru": "parameterized query - the main protection against SQL injection"
+ },
+ "key pair": {
+  "ru": "key pair: open (public) and private (private)"
+ },
+ "hash / message digest": {
+  "ru": "hash function/fixed length message digest"
+ },
+ "bot / botnet": {
+  "ru": "bot—infected computer; botnet - a network of such bots"
+ },
+ "compromised computer": {
+  "ru": "compromised (hacked, infected) computer"
+ },
+ "on-premise": {
+  "ru": "local, hosted by the organization itself"
+ },
+ "apt": {
+  "ru": "complex persistent threat - long hidden targeted attack"
+ },
+ "persistent": {
+  "ru": "permanent, long-lasting, persistent"
+ },
+ "sophisticated": {
+  "ru": "sophisticated, technically complex"
+ },
+ "targeted attack": {
+  "ru": "targeted attack on a specific organization"
+ },
+ "bios": {
+  "ru": "basic input/output system, motherboard firmware"
+ },
+ "footprinting": {
+  "ru": "gathering information about the target before an attack"
+ },
+ "osint": {
+  "ru": "open source intelligence"
+ },
+ "digital forensics": {
+  "ru": "digital forensics - collection and analysis of evidence"
+ },
+ "reliability": {
+  "ru": "reliability: consistently intended behavior and results"
+ },
+ "lan analyzer": {
+  "ru": "network analyzer: intercepts and shows packets"
+ },
+ "mirror port": {
+  "ru": "mirror port: receives a copy of the traffic of other ports"
+ },
+ "port mirroring": {
+  "ru": "port mirroring on a switch"
+ },
+ "wiretapping": {
+  "ru": "eavesdropping, interception of transmitted data"
+ },
+ "misuse / abuse": {
+  "ru": "misuse/abuse"
+ },
+ "external segment": {
+  "ru": "external segment - Internet side"
+ },
+ "internal segment": {
+  "ru": "internal segment - local network of the company"
+ },
+ "front end processing": {
+  "ru": "receiving user requests before transferring them to the database"
+ },
+ "unauthorized access": {
+  "ru": "unauthorized access"
+ },
+ "botnet": {
+  "ru": "a network of infected computers controlled by an attacker"
+ },
+ "assertion": {
+  "ru": "assertion - a condition that must be true"
+ },
+ "code trace": {
+  "ru": "tracing - recording the progress of a program"
+ },
+ "snapshot dump": {
+  "ru": "snapshot (dump) of memory or variables at a given point"
+ },
+ "test coverage": {
+  "ru": "test coverage - the proportion of code performed by tests"
+ },
+ "software reengineering": {
+  "ru": "software reengineering - reworking an existing system"
+ },
+ "source code translation": {
+  "ru": "translation of source code into another programming language"
+ },
+ "program structure improvement": {
+  "ru": "improving the control structure of the code (refactoring)"
+ },
+ "program modularization": {
+  "ru": "dividing a program into modules, grouping related parts"
+ },
+ "decomposition": {
+  "ru": "decomposition: breaking into parts"
+ },
+ "project scope statement": {
+  "ru": "description of the project scope"
+ },
+ "three-point estimating": {
+  "ru": "three point assessment"
+ },
+ "triangular distribution": {
+  "ru": "triangular distribution: (O + M + P) / 3"
+ },
+ "beta distribution (pert)": {
+  "ru": "beta distribution (PERT): (O + 4M + P) / 6"
+ },
+ "expected duration": {
+  "ru": "expected duration"
+ },
+ "response time": {
+  "ru": "response time"
+ },
+ "management limit": {
+  "ru": "management (control) limit, threshold"
+ },
+ "incident management": {
+  "ru": "incident management"
+ },
+ "spoc": {
+  "ru": "single point of contact"
+ },
+ "supplier": {
+  "ru": "external supplier, provider contractor"
+ },
+ "service management": {
+  "ru": "service management (set of capabilities and processes)"
+ },
+ "software patch": {
+  "ru": "software patch, software fix"
+ },
+ "master data": {
+  "ru": "master data, reference data (customers, products)"
+ },
+ "it control": {
+  "ru": "IT control - internal control implemented in and through information systems"
+ },
+ "accuracy": {
+  "ru": "accuracy (correctness) of data"
+ },
+ "approval": {
+  "ru": "approval, agreement"
+ },
+ "fsp": {
+  "ru": "loyalty program"
+ },
+ "automated warehouse": {
+  "ru": "automated warehouse"
+ },
+ "roi": {
+  "ru": "return on investment"
+ },
+ "npv": {
+  "ru": "net present value"
+ },
+ "present value": {
+  "ru": "present value"
+ },
+ "cash inflow / outflow": {
+  "ru": "cash inflow/outflow"
+ },
+ "csr": {
+  "ru": "corporate social responsibility"
+ },
+ "csr procurement": {
+  "ru": "responsible procurement - taking into account the environment, human rights, ethics"
+ },
+ "business domain": {
+  "ru": "area (domain) of the company's activity"
+ },
+ "compliance": {
+  "ru": "compliance with laws and regulations"
+ },
+ "differentiation strategy": {
+  "ru": "differentiation strategy - to be different from competitors"
+ },
+ "total demand": {
+  "ru": "general (aggregate) market demand"
+ },
+ "pos": {
+  "ru": "sales accounting system at the point of sale"
+ },
+ "customer loyalty": {
+  "ru": "customer loyalty"
+ },
+ "gross requirements": {
+  "ru": "total (gross) need"
+ },
+ "net requirements": {
+  "ru": "net requirement = total − available supplies"
+ },
+ "lead time": {
+  "ru": "lead time, delivery time"
+ },
+ "safety stock": {
+  "ru": "safety stock"
+ },
+ "rf tag": {
+  "ru": "radio tag: microcircuit with antenna (in the textbook - IC tag)"
+ },
+ "reader/writer": {
+  "ru": "reader/writer"
+ },
+ "passive tag": {
+  "ru": "passive tag: no battery, powered by the reader field"
+ },
+ "mesh network": {
+  "ru": "mesh network: nodes are connected to each other directly"
+ },
+ "error correcting code": {
+  "ru": "error correction code"
+ },
+ "hems": {
+  "ru": "home energy management system"
+ },
+ "cems": {
+  "ru": "energy management at the district/city level"
+ },
+ "connected car": {
+  "ru": "connected car, telematics"
+ },
+ "accountability": {
+  "ru": "accountability: the duty to report and explain"
+ },
+ "environmental accounting": {
+  "ru": "environmental accounting"
+ },
+ "expected value principle": {
+  "ru": "expected value criterion: choice to maximize Σ(outcome × probability)"
+ },
+ "sales forecast": {
+  "ru": "sales forecast"
+ },
+ "lp": {
+  "ru": "linear programming"
+ },
+ "constraints": {
+  "ru": "model limitations"
+ },
+ "non-negativity constraint": {
+  "ru": "non-negativity condition (x ≥ 0, y ≥ 0)"
+ },
+ "cash flow": {
+  "ru": "cash flow (cash flow)"
+ },
+ "accounts receivable": {
+  "ru": "accounts receivable - we owe"
+ },
+ "accounts payable": {
+  "ru": "accounts payable - we must"
+ },
+ "notes receivable": {
+  "ru": "bills receivable"
+ },
+ "notes payable": {
+  "ru": "bills payable (bills issued)"
+ },
+ "hamming distance": {
+  "ru": "Hamming distance: number of mismatched bits"
+ },
+ "bit string": {
+  "ru": "bit string"
+ },
+ "row-major order": {
+  "ru": "placement by row: first the entire 1st row, then the 2nd..."
+ },
+ "column-major order": {
+  "ru": "placement by columns: first the entire 1st column..."
+ },
+ "average instruction execution time": {
+  "ru": "average execution time per command"
+ },
+ "platter": {
+  "ru": "drive plate (disk)"
+ },
+ "surface": {
+  "ru": "working surface of the plate (the plate has two of them)"
+ },
+ "track": {
+  "ru": "track - a concentric ring on the surface"
+ },
+ "sector": {
+  "ru": "sector - the minimum unit of read/write on a track"
+ },
+ "mask rom": {
+  "ru": "Mask ROM: contents are specified at manufacture"
+ },
+ "ram": {
+  "ru": "RAM: read/write, volatile"
+ },
+ "flash memory": {
+  "ru": "flash memory, a type of EEPROM"
+ },
+ "non-volatility": {
+  "ru": "non-volatile: data is not lost without power"
+ },
+ "task scheduling": {
+  "ru": "task planning: who to allocate the CPU to"
+ },
+ "priority order method": {
+  "ru": "priority method: the CPU gets the highest priority ready task"
+ },
+ "idle time": {
+  "ru": "CPU idle time"
+ },
+ "i/o contention": {
+  "ru": "task competition for I/O device"
+ },
+ "strain gage (gauge)": {
+  "ru": "strain gauge - measures strain"
+ },
+ "strain": {
+  "ru": "deformation (tension, compression)"
+ },
+ "gyro (gyroscope)": {
+  "ru": "gyroscope - measures angular velocity"
+ },
+ "hall element": {
+  "ru": "Hall sensor - measures the magnetic field"
+ },
+ "thermistor": {
+  "ru": "thermistor - temperature sensor"
+ },
+ "sram": {
+  "ru": "static RAM: flip-flop cell, no regeneration"
+ },
+ "dram": {
+  "ru": "dynamic RAM: charge in capacitor, needs regeneration"
+ },
+ "refresh": {
+  "ru": "regeneration: periodically rewriting charge to DRAM"
+ },
+ "sdram": {
+  "ru": "DRAM running synchronously with the bus clock"
+ },
+ "eeprom": {
+  "ru": "Electrically erasable ROM"
+ },
+ "ar": {
+  "ru": "augmented reality - digital over real"
+ },
+ "vr": {
+  "ru": "virtual reality - a completely artificial world"
+ },
+ "mr": {
+  "ru": "mixed reality - virtual objects interact with real ones"
+ },
+ "head-mounted display": {
+  "ru": "head-mounted display, VR helmet or glasses"
+ },
+ "immersive": {
+  "ru": "immersive, creating an immersive effect"
+ },
+ "reorganization": {
+  "ru": "database reorganization - eliminates fragmentation"
+ },
+ "dml": {
+  "ru": "data manipulation language: SELECT, INSERT, UPDATE, DELETE"
+ },
+ "alter table": {
+  "ru": "change the structure of an existing table"
+ },
+ "drop": {
+  "ru": "delete schema object (table, column, view)"
+ },
+ "delete": {
+  "ru": "delete rows (records) from a table"
+ },
+ "received order": {
+  "ru": "received (accepted) order"
+ },
+ "person in charge": {
+  "ru": "responsible person, client manager"
+ },
+ "x-wise": {
+  "ru": "“for each X”, in the context of X"
+ },
+ "l2 switch": {
+  "ru": "link layer switch: forwards frames over MAC"
+ },
+ "default gateway": {
+  "ru": "default gateway: router port on its network"
+ },
+ "slash notation": {
+  "ru": "record /N - number of unit bits of the mask (prefix)"
+ },
+ "congestion window": {
+  "ru": "TCP congestion window"
+ },
+ "udp": {
+  "ru": "transport protocol without connection and acknowledgment"
+ },
+ "ddos": {
+  "ru": "distributed denial of service attack"
+ },
+ "website defacement": {
+  "ru": "deface - replacing pages of a hacked site"
+ },
+ "shoulder surfing": {
+  "ru": "sneaking a password or PIN from behind your back"
+ },
+ "symmetric (common key) cryptography": {
+  "ru": "symmetric encryption: one key encrypts and decrypts"
+ },
+ "key exchange": {
+  "ru": "key exchange - developing a shared secret"
+ },
+ "pharming": {
+  "ru": "pharming - redirection to a fake website via DNS spoofing"
+ },
+ "security policy": {
+  "ru": "Security policy is the top document of an organization's information security"
+ },
+ "tls": {
+  "ru": "Transport Layer Security Protocol, successor to SSL"
+ },
+ "ssl": {
+  "ru": "predecessor of TLS"
+ },
+ "sha": {
+  "ru": "family of hash functions"
+ },
+ "impersonation": {
+  "ru": "impersonation"
+ },
+ "falsification (tampering)": {
+  "ru": "falsification, illegal change of data"
+ },
+ "tapping (wiretapping)": {
+  "ru": "interception, listening to transmitted data"
+ },
+ "destruction": {
+  "ru": "destruction or erasure of data"
+ },
+ "masquerading": {
+  "ru": "impersonating someone else (masquerade)"
+ },
+ "frr": {
+  "ru": "proportion of false refusals: they didn’t let us in"
+ },
+ "far": {
+  "ru": "proportion of false admissions: a stranger was allowed in"
+ },
+ "malware definition file": {
+  "ru": "antivirus signature file (= pattern file)"
+ },
+ "falsification / tampering": {
+  "ru": "forgery, unauthorized modification of data"
+ },
+ "common key": {
+  "ru": "common (symmetric) key of the sender and recipient"
+ },
+ "utm": {
+  "ru": "single device with a set of protection functions"
+ },
+ "wpa2": {
+  "ru": "Wi-Fi security standard with AES encryption"
+ },
+ "component diagram": {
+  "ru": "component diagram - composition of a system of components"
+ },
+ "lifeline": {
+  "ru": "lifeline of an object in a sequence diagram"
+ },
+ "stack trace": {
+  "ru": "stack trace - chain of active calls"
+ },
+ "call stack": {
+  "ru": "subroutine call stack"
+ },
+ "stack frame": {
+  "ru": "stack frame: return address, parameters, local variables"
+ },
+ "debugging": {
+  "ru": "debugging - finding and fixing errors"
+ },
+ "memory dump": {
+  "ru": "memory dump - a snapshot of the contents of memory"
+ },
+ "early start / late start": {
+  "ru": "early/late start of surgery"
+ },
+ "raci": {
+  "ru": "executes, responds, advises, is informed - type of RAM"
+ },
+ "stakeholder engagement assessment matrix": {
+  "ru": "stakeholder engagement assessment matrix"
+ },
+ "terms of reference": {
+  "ru": "terms of reference, terms of reference (ToR)"
+ },
+ "group decision-making techniques": {
+  "ru": "group decision making methods"
+ },
+ "delphi technique": {
+  "ru": "Delphi method - anonymous multiple survey of experts"
+ },
+ "nominal group technique": {
+  "ru": "nominal group method - ideas + voting/ranking"
+ },
+ "expert judgment": {
+  "ru": "expert assessment"
+ },
+ "reserve analysis": {
+  "ru": "reserve analysis"
+ },
+ "parametric estimating": {
+  "ru": "parametric estimation"
+ },
+ "bia": {
+  "ru": "business impact analysis"
+ },
+ "mtpd": {
+  "ru": "maximum permissible interruption period"
+ },
+ "findings": {
+  "ru": "conclusions, identified audit facts"
+ },
+ "access control policy": {
+  "ru": "access control policy"
+ },
+ "service": {
+  "ru": "service - a business function with an open interface"
+ },
+ "structured programming": {
+  "ru": "structured programming"
+ },
+ "computerization planning": {
+  "ru": "automation (system) planning - pre-development stage"
+ },
+ "slcp": {
+  "ru": "software life cycle processes"
+ },
+ "requirements definition": {
+  "ru": "requirements definition"
+ },
+ "modification request": {
+  "ru": "change request"
+ },
+ "maintenance / operation": {
+  "ru": "maintenance / operation"
+ },
+ "ansoff growth matrix": {
+  "ru": "Ansoff growth matrix: product × market"
+ },
+ "market development": {
+  "ru": "market development: old product, new market"
+ },
+ "product development": {
+  "ru": "product development: new product, old market"
+ },
+ "diversification": {
+  "ru": "diversification: new product, new market"
+ },
+ "pest": {
+  "ru": "political, economic, social, technological factors"
+ },
+ "external environment": {
+  "ru": "external (macro) environment of the company"
+ },
+ "swot": {
+  "ru": "strengths, weaknesses, opportunities, threats"
+ },
+ "technology s-curve": {
+  "ru": "S-curve of technology development"
+ },
+ "bathtub curve": {
+  "ru": "“bathtub” curve—failure rate over time"
+ },
+ "learning curve": {
+  "ru": "learning curve (experience)"
+ },
+ "jit": {
+  "ru": "“just in time” - what you need, in the right quantity, when you need it"
+ },
+ "pull system": {
+  "ru": "pull system - the next process takes from the previous one"
+ },
+ "intermediate stock": {
+  "ru": "intermediate inventories, work in progress"
+ },
+ "competitive bidding": {
+  "ru": "competitive bidding"
+ },
+ "freemium": {
+  "ru": "freemium: basic free, advanced - paid"
+ },
+ "escrow": {
+  "ru": "escrow: the intermediary holds the money until the goods are received"
+ },
+ "bto": {
+  "ru": "production to order"
+ },
+ "matrix organization": {
+  "ru": "matrix organizational structure"
+ },
+ "functional organization": {
+  "ru": "functional structure (departments by function)"
+ },
+ "project organization": {
+  "ru": "project structure (teams for projects)"
+ },
+ "divisional organization": {
+  "ru": "divisional structure (divisions by product/region)"
+ },
+ "line and staff organization": {
+  "ru": "line-staff structure"
+ },
+ "brainstorming": {
+  "ru": "brainstorming - generating ideas in a group"
+ },
+ "decision tree": {
+  "ru": "decision tree"
+ },
+ "document analysis": {
+  "ru": "analysis of existing documentation"
+ },
+ "z chart": {
+  "ru": "Z-chart: monthly values + running total + moving annual"
+ },
+ "cumulative total": {
+  "ru": "running (cumulative) total"
+ },
+ "moving average": {
+  "ru": "moving average"
+ },
+ "radar chart": {
+  "ru": "radar (radar) diagram"
+ },
+ "sd": {
+  "ru": "semantic differential - assessment based on pairs of antonyms"
+ },
+ "disposal loss": {
+  "ru": "loss from write-off (disposal) of unsold"
+ },
+ "purchased units": {
+  "ru": "purchased quantity"
+ },
+ "sold units": {
+  "ru": "quantity sold"
+ },
+ "source program (source code)": {
+  "ru": "source program - text in a programming language"
+ },
+ "object program (object code)": {
+  "ru": "object program - machine code after compilation"
+ },
+ "literary work": {
+  "ru": "literary work - status of programs in copyright law"
+ },
+ "berne convention": {
+  "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+ },
+ "finite fraction": {
+  "ru": "final fraction - the final number of digits after the point"
+ },
+ "recurring (repeating) fraction": {
+  "ru": "periodic (infinite) fraction"
+ },
+ "queue (fifo)": {
+  "ru": "queue: first in, first out"
+ },
+ "recursive call": {
+  "ru": "recursive call: a function calls itself"
+ },
+ "recursive program": {
+  "ru": "recursive program"
+ },
+ "event-driven": {
+  "ru": "event driven"
+ },
+ "reusable program": {
+  "ru": "reusable program: works without reboot"
+ },
+ "stack (lifo)": {
+  "ru": "stack - stores the state of each recursion level"
+ },
+ "superspeed": {
+  "ru": "USB 3.0 mode at 5 Gbit/s speed"
+ },
+ "isochronous transmission": {
+  "ru": "isochronous transmission: guaranteed bandwidth for audio and video"
+ },
+ "ieee 1394": {
+  "ru": "serial interface for digital video (FireWire)"
+ },
+ "serial ata": {
+  "ru": "SATA - serial drive interface"
+ },
+ "1000base-t": {
+  "ru": "Gigabit Ethernet over twisted pair (4 pairs)"
+ },
+ "context switch": {
+  "ru": "switching context (processes)"
+ },
+ "running / ready / waiting state": {
+  "ru": "running/ready/waiting states"
+ },
+ "dispatcher": {
+  "ru": "dispatcher - selects a ready process and gives it CPU"
+ },
+ "pcb": {
+  "ru": "process control block - the saved context is stored there"
+ },
+ "nru": {
+  "ru": "selecting a victim based on access and change bits"
+ },
+ "linker (linkage editor)": {
+  "ru": "linker, link editor"
+ },
+ "cross reference": {
+  "ru": "cross reference - reference to another module"
+ },
+ "tracer": {
+  "ru": "tracer - logs execution step by step"
+ },
+ "half adder": {
+  "ru": "half adder: adding two bits without input carry"
+ },
+ "full adder": {
+  "ru": "full adder: two bits + carry from least significant bit"
+ },
+ "exclusive logical sum (xor)": {
+  "ru": "exclusive OR"
+ },
+ "logical product (and)": {
+  "ru": "logical AND (conjunction)"
+ },
+ "negative logical product (nand)": {
+  "ru": "NAND: ¬(x AND y)"
+ },
+ "behavioral characteristics": {
+  "ru": "behavioral signs: how a person acts"
+ },
+ "physical characteristics": {
+  "ru": "physical (anatomical) signs of the body"
+ },
+ "minutia": {
+  "ru": "minutia: ending or branching of a papillary line"
+ },
+ "iris": {
+  "ru": "iris of the eye"
+ },
+ "vein authentication": {
+  "ru": "vein pattern authentication"
+ },
+ "cluster": {
+  "ru": "cluster: a group of servers as one system"
+ },
+ "ssl-vpn": {
+  "ru": "VPN over SSL/TLS, remote access via browser"
+ },
+ "singleton": {
+  "ru": "pattern “Singleton” - exactly one instance of the class"
+ },
+ "module coupling": {
+  "ru": "cohesion (connectedness) of modules - the degree of their interdependence"
+ },
+ "data coupling": {
+  "ru": "data coupling - only the necessary data is transmitted"
+ },
+ "control coupling": {
+  "ru": "control clutch - a flag that controls the logic is transmitted"
+ },
+ "common coupling": {
+  "ru": "coupling over a common (global) area"
+ },
+ "cohesion": {
+  "ru": "strength (connectivity) of a module - to what extent its parts relate to one task"
+ },
+ "operational test": {
+  "ru": "operational testing under real operating conditions"
+ },
+ "cross-license": {
+  "ru": "cross license - mutual permission to use patents"
+ },
+ "iso 21500": {
+  "ru": "international standard guide for project management"
+ },
+ "process group": {
+  "ru": "process group"
+ },
+ "project charter": {
+  "ru": "project charter - the document authorizing the project"
+ },
+ "quality assurance": {
+  "ru": "quality assurance"
+ },
+ "slack / total float": {
+  "ru": "total time reserve (reserve until the project deadline is missed)"
+ },
+ "free float": {
+  "ru": "free reserve (reserve before shifting successors)"
+ },
+ "es / ef / ls / lf": {
+  "ru": "early start / early finish / late start / late finish"
+ },
+ "historical data": {
+  "ru": "historical data"
+ },
+ "migration test": {
+  "ru": "migration test - a rehearsal for the transition to a new system; in the textbook - transition test"
+ },
+ "existing system": {
+  "ru": "existing (old) system"
+ },
+ "request fulfilment": {
+  "ru": "fulfilling service requests"
+ },
+ "change management": {
+  "ru": "change management"
+ },
+ "sms": {
+  "ru": "service management system (ISO/IEC 20000)"
+ },
+ "continual improvement": {
+  "ru": "continuous improvement"
+ },
+ "iso/iec 20000": {
+  "ru": "international standard for IT service management"
+ },
+ "audit of control": {
+  "ru": "control audit - checking whether a control measure works against a risk"
+ },
+ "preventive control": {
+  "ru": "preventive control - prevents errors from occurring"
+ },
+ "cross-check": {
+  "ru": "cross-check"
+ },
+ "hosting service": {
+  "ru": "hosting: rental of provider server resources"
+ },
+ "temporary employment agency": {
+  "ru": "temporary employment agency (outstaffing)"
+ },
+ "chatbot": {
+  "ru": "chatbot - interlocutor program"
+ },
+ "nlp": {
+  "ru": "natural language processing"
+ },
+ "speech recognition": {
+  "ru": "speech recognition (speech → text)"
+ },
+ "image captioning": {
+  "ru": "automatic image description"
+ },
+ "traceability": {
+  "ru": "traceability of requirements - from source to implementation and back"
+ },
+ "stakeholder requirements": {
+  "ru": "stakeholder requirements"
+ },
+ "change request": {
+  "ru": "change request"
+ },
+ "management philosophy": {
+  "ru": "management philosophy, corporate values"
+ },
+ "management resources": {
+  "ru": "management resources (people, things, money, information)"
+ },
+ "learning and growth perspective": {
+  "ru": "training and development perspective (personnel, knowledge)"
+ },
+ "internal business process perspective": {
+  "ru": "internal business process perspective"
+ },
+ "customer perspective": {
+  "ru": "customer perspective"
+ },
+ "financial perspective": {
+  "ru": "financial perspective"
+ },
+ "telemedicine": {
+  "ru": "telemedicine - treatment at a distance"
+ },
+ "electronic communication technologies": {
+  "ru": "electronic communications"
+ },
+ "home visit": {
+  "ru": "doctor's home visit"
+ },
+ "gross requirement": {
+  "ru": "gross (total) need"
+ },
+ "net requirement": {
+  "ru": "net demand = gross − stock"
+ },
+ "inventory": {
+  "ru": "stock in warehouse"
+ },
+ "escrow service": {
+  "ru": "Escrow service: the intermediary holds payment until the goods are received"
+ },
+ "c to c": {
+  "ru": "e-commerce between individuals"
+ },
+ "payment deposit": {
+  "ru": "making (depositing) payment"
+ },
+ "product receipt": {
+  "ru": "receipt of goods"
+ },
+ "bems": {
+  "ru": "the same for the building (office)"
+ },
+ "power conditioner": {
+  "ru": "inverter: direct current of solar panels → alternating current"
+ },
+ "heat pump": {
+  "ru": "heat pump"
+ },
+ "hard real-time system": {
+  "ru": "hard real time: being late is unacceptable, leads to disaster"
+ },
+ "soft real-time system": {
+  "ru": "soft real time: being late only degrades the quality"
+ },
+ "atm": {
+  "ru": "ATM"
+ },
+ "company system organization": {
+  "ru": "in-house company system"
+ },
+ "standing organization": {
+  "ru": "permanent unit"
+ },
+ "sampling inspection": {
+  "ru": "selective batch quality control"
+ },
+ "defective ratio": {
+  "ru": "share of defects (defective products)"
+ },
+ "reliability growth curve": {
+  "ru": "reliability growth curve (error curve)"
+ },
+ "cogs": {
+  "ru": "cost of goods sold (cost of sales)"
+ },
+ "product manufacturing cost": {
+  "ru": "production cost of finished products for the period"
+ },
+ "wip": {
+  "ru": "work in progress"
+ },
+ "product inventory": {
+  "ru": "finished goods stock"
+ },
+ "total manufacturing cost": {
+  "ru": "total production costs for the period (materials + labor + expenses)"
+ },
+ "bep": {
+  "ru": "break-even point"
+ },
+ "copyright": {
+  "ru": "copyright - arises automatically"
+ },
+ "industrial design": {
+  "ru": "industrial design (appearance of the product)"
+ },
+ "union (∪)": {
+  "ru": "union - elements of at least one set"
+ },
+ "intersection (∩)": {
+  "ru": "intersection - elements common to sets"
+ },
+ "distributive law": {
+  "ru": "distributive law"
+ },
+ "venn diagram": {
+  "ru": "Venn diagram"
+ },
+ "enqueue / dequeue (enq / deq)": {
+  "ru": "put at the end of the queue / take from the beginning"
+ },
+ "mccarthy 91 function": {
+  "ru": "McCarthy function 91: for n ≤ 100 always 91"
+ },
+ "multi-core processor": {
+  "ru": "multiple processor cores on one chip"
+ },
+ "risc": {
+  "ru": "shorthand computer"
+ },
+ "vliw": {
+  "ru": "extra long command word"
+ },
+ "fetch / decode / execute": {
+  "ru": "fetch / decode / execute command"
+ },
+ "full backup": {
+  "ru": "full backup of all data"
+ },
+ "differential backup": {
+  "ru": "differential: changes since last full"
+ },
+ "incremental backup": {
+  "ru": "incremental: changes since the last copy of any kind"
+ },
+ "generation management": {
+  "ru": "generation management (storing multiple copies)"
+ },
+ "multiplexed backup": {
+  "ru": "multiplexing: multiple streams per device"
+ },
+ "absorption law": {
+  "ru": "absorption law: A ∨ (A ∧ B) = A, A ∧ (A ∨ B) = A"
+ },
+ "watt-hour (wh)": {
+  "ru": "watt-hour: power 1 W for 1 hour"
+ },
+ "effective value": {
+  "ru": "effective (root mean square, RMS) value"
+ },
+ "power factor": {
+  "ru": "power factor (cos φ)"
+ },
+ "accessibility": {
+  "ru": "accessibility for people with different abilities"
+ },
+ "adaptability": {
+  "ru": "adaptability to other environments"
+ },
+ "effectiveness / efficiency / satisfaction": {
+  "ru": "effectiveness / efficiency / satisfaction"
+ },
+ "clipping": {
+  "ru": "clipping: remove everything outside the output window"
+ },
+ "rendering": {
+  "ru": "rendering - building the final image"
+ },
+ "1..1": {
+  "ru": "exactly one"
+ },
+ "commit / rollback": {
+  "ru": "commit/rollback transaction"
+ },
+ "openflow": {
+  "ru": "communication protocol between SDN controller and switches"
+ },
+ "control plane / data plane": {
+  "ru": "control plane/data forwarding plane"
+ },
+ "cdn": {
+  "ru": "content delivery network"
+ },
+ "common key cryptography": {
+  "ru": "shared (symmetric) key encryption"
+ },
+ "vlan": {
+  "ru": "virtual LAN - a logical subnet inside a physical one"
+ },
+ "broadcast domain": {
+  "ru": "broadcast domain"
+ },
+ "software architectural design": {
+  "ru": "software architecture design: top-level structure and components"
+ },
+ "external specification": {
+  "ru": "external specification - inputs, outputs, functions"
+ },
+ "iteration / sprint": {
+  "ru": "iteration/sprint – short cycle 1–4 weeks"
+ },
+ "epic": {
+  "ru": "epic - a large user story for several iterations"
+ },
+ "release": {
+  "ru": "release - release of a product to users"
+ },
+ "project manager": {
+  "ru": "project manager"
+ },
+ "etc": {
+  "ru": "cost forecast for remaining work"
+ },
+ "eac": {
+  "ru": "forecast of the total cost of the project"
+ },
+ "lag": {
+  "ru": "delay - a mandatory pause before the follower"
+ },
+ "lead": {
+  "ru": "advance - the follower starts earlier"
+ },
+ "predecessor / successor": {
+  "ru": "previous / subsequent operation"
+ },
+ "swot analysis": {
+  "ru": "analysis of strengths/weaknesses, opportunities and threats"
+ },
+ "system migration": {
+  "ru": "system migration - transition from an old system to a new one"
+ },
+ "fallback / rollback": {
+  "ru": "return to the old system in case of failure"
+ },
+ "parallel operation": {
+  "ru": "parallel operation of old and new systems"
+ },
+ "tco": {
+  "ru": "total cost of ownership"
+ },
+ "initial cost": {
+  "ru": "initial costs (purchase, implementation)"
+ },
+ "running cost": {
+  "ru": "current (operating) costs"
+ },
+ "post-update copy (after-image)": {
+  "ru": "the data image after the update is written to the log"
+ },
+ "pre-update copy (before-image)": {
+  "ru": "the data image before the update is written to the log"
+ },
+ "production environment": {
+  "ru": "industrial (working) environment"
+ },
+ "cpa": {
+  "ru": "certified public accountant (chartered accountant)"
+ },
+ "preliminary evaluation": {
+  "ru": "preliminary assessment (ex ante, before the investment decision)"
+ },
+ "interim evaluation": {
+  "ru": "intermediate evaluation (during runtime)"
+ },
+ "a posteriori evaluation": {
+  "ru": "follow-up assessment (ex post, after completion)"
+ },
+ "effect goal": {
+  "ru": "target effect, target result indicator"
+ },
+ "staffing company": {
+  "ru": "recruitment agency (outstaffing, temporary staff)"
+ },
+ "five forces analysis": {
+  "ru": "Porter's five forces of competition model"
+ },
+ "value chain analysis": {
+  "ru": "Porter's value chain analysis"
+ },
+ "prestige pricing": {
+  "ru": "prestigious pricing - high price as a sign of quality"
+ },
+ "cost plus pricing": {
+  "ru": "“cost plus” - cost + markup"
+ },
+ "differential pricing": {
+  "ru": "differentiated prices for different segments"
+ },
+ "trial calculation": {
+  "ru": "trial (preliminary) calculation"
+ },
+ "product line": {
+  "ru": "product line"
+ },
+ "existing customers": {
+  "ru": "existing clients"
+ },
+ "prospective purchasers": {
+  "ru": "future (potential) buyers"
+ },
+ "tms": {
+  "ru": "transport and transportation management system"
+ },
+ "wms": {
+  "ru": "warehouse management system"
+ },
+ "oms": {
+  "ru": "order management system"
+ },
+ "tracking": {
+  "ru": "cargo tracking in transit"
+ },
+ "bom / parts list": {
+  "ru": "specification, product composition"
+ },
+ "crp": {
+  "ru": "planning capacity requirements"
+ },
+ "ico": {
+  "ru": "initial placement of tokens (coins) for cryptocurrency"
+ },
+ "ipo": {
+  "ru": "initial public offering"
+ },
+ "fundraising": {
+  "ru": "raising funds, financing"
+ },
+ "token": {
+  "ru": "token - digital asset on the blockchain"
+ },
+ "cfo": {
+  "ru": "financial director"
+ },
+ "cto": {
+  "ru": "technical director (technology and R&D)"
+ },
+ "ceo": {
+  "ru": "general director"
+ },
+ "r&d": {
+  "ru": "R&D - research and development"
+ },
+ "bcm": {
+  "ru": "business continuity management"
+ },
+ "supply chain": {
+  "ru": "supply chain (partners, contractors)"
+ },
+ "constraint (condition)": {
+  "ru": "problem constraint"
+ },
+ "exposure": {
+  "ru": "reach, audience contact with advertising"
+ },
+ "at least / at most": {
+  "ru": "no less (≥) / no more (≤)"
+ },
+ "early failure period": {
+  "ru": "period of early failures (burn-in, “infant mortality”)"
+ },
+ "random failure period": {
+  "ru": "period of random failures (normal operation)"
+ },
+ "wear-out failure period": {
+  "ru": "period of wear failures (aging)"
+ },
+ "condition-based maintenance": {
+  "ru": "service based on actual condition"
+ },
+ "virtual storage": {
+  "ru": "virtual memory"
+ },
+ "thrashing": {
+  "ru": "slippage: the system almost only pumps up pages"
+ },
+ "replacement algorithm": {
+  "ru": "block/page replacement algorithm"
+ },
+ "eprom": {
+  "ru": "UV erasable programmable ROM"
+ },
+ "radio button": {
+  "ru": "switch, radio button - select exactly one"
+ },
+ "check box": {
+  "ru": "checkbox - independent selection, several possible"
+ },
+ "combo box": {
+  "ru": "combo box: list + input field"
+ },
+ "drop-down list": {
+  "ru": "dropdown list"
+ },
+ "mutually exclusive": {
+  "ru": "mutually exclusive"
+ },
+ "back door": {
+  "ru": "backdoor, “back door” to bypass authentication"
+ },
+ "escape processing": {
+  "ru": "escaping special characters"
+ },
+ "placeholder / bind mechanism": {
+  "ru": "placeholder in prepared query: input - data only"
+ },
+ "directory traversal": {
+  "ru": "directory traversal via ../"
+ },
+ "software maintenance": {
+  "ru": "software support"
+ },
+ "scope baseline": {
+  "ru": "basic content plan"
+ },
+ "wbs dictionary": {
+  "ru": "WBS dictionary - description of each WBS element"
+ },
+ "control scope": {
+  "ru": "content control (PMBOK process)"
+ },
+ "function point method": {
+  "ru": "function point method"
+ },
+ "ei / eo / eq": {
+  "ru": "external input / external output / external request"
+ },
+ "ilf": {
+  "ru": "internal logical file"
+ },
+ "eif": {
+  "ru": "frontend file"
+ },
+ "availability management": {
+  "ru": "availability management"
+ },
+ "mtrs": {
+  "ru": "average service recovery time"
+ },
+ "mtbsi": {
+  "ru": "average time between service incidents (MTBF + MTRS)"
+ },
+ "spd": {
+  "ru": "Surge protection device"
+ },
+ "surge": {
+  "ru": "surge voltage, power surge"
+ },
+ "over-voltage": {
+  "ru": "overvoltage"
+ },
+ "lightning strike": {
+  "ru": "lightning strike"
+ },
+ "private power generator": {
+  "ru": "own (backup) generator - from power outages"
+ },
+ "ups": {
+  "ru": "uninterruptible power supply"
+ },
+ "business architecture": {
+  "ru": "business architecture: processes, functions, organization"
+ },
+ "data architecture": {
+  "ru": "data architecture: what data is connected and how"
+ },
+ "application architecture": {
+  "ru": "application architecture: composition of information systems"
+ },
+ "technology architecture": {
+  "ru": "technological architecture: equipment, networks, platforms"
+ },
+ "weighted comprehensive evaluation method": {
+  "ru": "weighted comprehensive assessment method"
+ },
+ "weighting factor": {
+  "ru": "weighting coefficient - the importance of the criterion"
+ },
+ "evaluation item": {
+  "ru": "evaluation criterion (item)"
+ },
+ "labor savings": {
+  "ru": "labor saving"
+ },
+ "improvement proposal": {
+  "ru": "proposal for improvement"
+ },
+ "byod": {
+  "ru": "use of employees' personal devices for work"
+ },
+ "cope": {
+  "ru": "corporate device authorized for personal use"
+ },
+ "personally-owned device": {
+  "ru": "personal device (employee property)"
+ },
+ "external factor": {
+  "ru": "external factor (environment around the company)"
+ },
+ "internal factor": {
+  "ru": "internal factor (resources of the company itself)"
+ },
+ "new entrant": {
+  "ru": "new market participant, new competitor"
+ },
+ "continuous production": {
+  "ru": "continuous production (mass)"
+ },
+ "profit responsibility": {
+  "ru": "responsibility for profit"
+ },
+ "welfare services": {
+  "ru": "social benefits, social package"
+ },
+ "net profit": {
+  "ru": "net profit (income minus investments)"
+ },
+ "public domain": {
+  "ru": "public domain - no copyright"
+ },
+ "shareware": {
+  "ru": "shareware (trial period, then payment)"
+ },
+ "osd": {
+  "ru": "definition of open source software - 10 criteria"
+ },
+ "redistribution": {
+  "ru": "redistribution"
+ },
+ "derived works": {
+  "ru": "derivative works (modified versions)"
+ },
+ "royalty / license fee": {
+  "ru": "royalty, license fee"
+ },
+ "csrf": {
+  "ru": "cross-site request forgery"
+ },
+ "placeholder (prepared statement)": {
+  "ru": "placeholder, prepared request - injection protection"
+ },
+ "worm": {
+  "ru": "worm - self-propagating malicious program"
+ },
+ "state-machine diagram": {
+  "ru": "state diagram (state machine)"
+ },
+ "coupling": {
+  "ru": "coupling - the degree of dependence between modules"
+ },
+ "content coupling": {
+  "ru": "content adhesion - direct access to the inside of the module"
+ },
+ "pmbok": {
+  "ru": "project management body of knowledge"
+ },
+ "project resource management": {
+  "ru": "project resource management"
+ },
+ "appearance of independence": {
+  "ru": "external (organizational) independence - independence “in form”"
+ },
+ "independence of mind": {
+  "ru": "independence of thought - objectivity, impartiality “in essence”"
+ },
+ "internal audit department": {
+  "ru": "internal audit department (service)"
+ },
+ "professional competence": {
+  "ru": "professional competence of the auditor"
+ },
+ "sam": {
+  "ru": "software asset management"
+ },
+ "software license": {
+  "ru": "software license"
+ },
+ "license certificate": {
+  "ru": "certificate (confirmation) of license"
+ },
+ "database partitioning": {
+  "ru": "database partitioning"
+ },
+ "market leader": {
+  "ru": "market leader"
+ },
+ "market challenger": {
+  "ru": "challenger to leader"
+ },
+ "market follower": {
+  "ru": "follower"
+ },
+ "market nicher": {
+  "ru": "niche specialist - a specialist in a narrow segment"
+ },
+ "prm": {
+  "ru": "partner relationship management"
+ },
+ "help desk": {
+  "ru": "customer support"
+ },
+ "cti": {
+  "ru": "integration of telephony with computer (call centers)"
+ },
+ "manufacturing department": {
+  "ru": "production department"
+ },
+ "hr": {
+  "ru": "personnel management, personnel department"
+ },
+ "finance / accounting department": {
+  "ru": "financial department, accounting"
+ },
+ "sales department": {
+  "ru": "sales department"
+ },
+ "inventory valuation": {
+  "ru": "inventory valuation (cost per unit in warehouse)"
+ },
+ "moving average method": {
+  "ru": "moving average method"
+ },
+ "periodic average method": {
+  "ru": "period average method"
+ },
+ "final acquisition cost method": {
+  "ru": "valuation based on last purchase price"
+ },
+ "operating profit": {
+  "ru": "operating profit (from core activities)"
+ },
+ "non-operating revenue / expense": {
+  "ru": "non-operating income/expenses (interest, dividends)"
+ },
+ "ordinary profit": {
+  "ru": "ordinary profit (from ordinary activities)"
+ },
+ "extraordinary profit / loss": {
+  "ru": "extraordinary gains/losses (one-time)"
+ },
+ "nist": {
+  "ru": "US National Institute of Standards and Technology"
+ },
+ "dual system": {
+  "ru": "dual system: two systems do the same thing and compare the results"
+ },
+ "duplex system": {
+  "ru": "duplex system: the main one is working, the backup one is waiting"
+ },
+ "cold standby": {
+  "ru": "cold reserve: the reserve is occupied by another or is switched off"
+ },
+ "fault tolerant system": {
+  "ru": "fault-tolerant system"
+ },
+ "spool": {
+  "ru": "spooling: disk buffer for slow devices"
+ },
+ "auxiliary storage device": {
+  "ru": "auxiliary (external) storage device, usually a disk"
+ },
+ "swap-in / swap-out": {
+  "ru": "returning the program to memory / dumping the entire program to disk"
+ },
+ "hidden-surface removal": {
+  "ru": "removal of invisible (hidden) surfaces"
+ },
+ "z-buffer": {
+  "ru": "depth buffer - a typical algorithm for removing hidden surfaces"
+ },
+ "wireframe model": {
+  "ru": "rib frame model"
+ },
+ "host address": {
+  "ru": "node (host) address in the subnet"
+ },
+ "private key cryptography": {
+  "ru": "here: secret key cryptography = symmetric"
+ },
+ "time stamp service": {
+  "ru": "time stamp service"
+ },
+ "falsified / modified": {
+  "ru": "falsified/changed data"
+ },
+ "float / slack": {
+  "ru": "operation time reserve"
+ },
+ "bottom-up estimating": {
+  "ru": "“bottom-up” assessment - the sum of estimates for small jobs"
+ },
+ "random-access medium": {
+  "ru": "random access media (disk)"
+ },
+ "sequential access": {
+  "ru": "serial access (magnetic tape)"
+ },
+ "self-review": {
+  "ru": "self-audit - audit of one’s own work or one’s department"
+ },
+ "general affairs department": {
+  "ru": "administrative and economic (general) department"
+ },
+ "entrance and exit control": {
+  "ru": "physical access control (entrance/exit)"
+ },
+ "object diagram": {
+  "ru": "object diagram - snapshot of instances"
+ },
+ "workflow": {
+  "ru": "work process, work flow"
+ },
+ "environmental assessment": {
+  "ru": "environmental impact assessment"
+ },
+ "pest analysis": {
+  "ru": "analysis of the macroenvironment by four factors"
+ },
+ "push strategy": {
+  "ru": "push strategy: from manufacturer to market"
+ },
+ "pull strategy": {
+  "ru": "pull strategy: based on customer demand"
+ },
+ "one-to-one marketing": {
+  "ru": "one-on-one personalized marketing"
+ },
+ "its": {
+  "ru": "intelligent transport systems"
+ },
+ "standalone": {
+  "ru": "stand-alone, not connected to the network"
+ },
+ "mail magazine / mailing list": {
+  "ru": "e-mail newsletter by subscription"
+ },
+ "online shopping mall": {
+  "ru": "online shopping center, cybermall"
+ },
+ "long tail": {
+  "ru": "long tail - total sales of rare goods"
+ },
+ "drop shipping": {
+  "ru": "direct delivery from the manufacturer without its own warehouse"
+ },
+ "cms": {
+  "ru": "website content management system"
+ },
+ "cash flow statement": {
+  "ru": "cash flow statement"
+ },
+ "irr": {
+  "ru": "internal rate of return: the rate at which NPV = 0"
+ },
+ "pbp": {
+  "ru": "investment payback period"
+ },
+ "discount rate": {
+  "ru": "discount rate"
+ },
+ "convention on cybercrime": {
+  "ru": "Convention on Cybercrime (Budapest, Council of Europe, 2001)"
+ },
+ "misuse of devices": {
+  "ru": "misuse of devices and programs (Article 6)"
+ },
+ "intent": {
+  "ru": "intent: the act was committed consciously, with the aim of"
+ },
+ "without right": {
+  "ru": "unlawfully, without legal basis"
+ },
+ "write-through": {
+  "ru": "write-through: directly to cache and to main memory"
+ },
+ "write-back": {
+  "ru": "writeback: to main memory - when evicted from cache"
+ },
+ "redundancy": {
+  "ru": "redundancy, duplication of components"
+ },
+ "journal / log": {
+  "ru": "change log for database recovery"
+ },
+ "in series": {
+  "ru": "sequentially: all devices needed"
+ },
+ "in parallel": {
+  "ru": "parallel: one device is enough"
+ },
+ "memory leak": {
+  "ru": "memory leak: used memory is not freed"
+ },
+ "overlay": {
+  "ru": "overlay: loading modules one by one into one area"
+ },
+ "garbage collection": {
+  "ru": "garbage collection: automatic memory release"
+ },
+ "absolute path name": {
+  "ru": "absolute path - from root"
+ },
+ "relative path name": {
+  "ru": "relative path - from the current directory"
+ },
+ "root directory": {
+  "ru": "root directory, top of tree (/)"
+ },
+ "current directory": {
+  "ru": "current (working) directory"
+ },
+ "home directory": {
+  "ru": "user home directory"
+ },
+ "optimization": {
+  "ru": "compiler code optimization"
+ },
+ "object code": {
+  "ru": "object code - the result of compilation"
+ },
+ "ide": {
+  "ru": "integrated development environment"
+ },
+ "gcc": {
+  "ru": "GNU compiler suite"
+ },
+ "servlet container": {
+  "ru": "servlet container (Java web application runtime)"
+ },
+ "exists / not exists": {
+  "ru": "true if the subquery returned at least one row / none"
+ },
+ "correlated subquery": {
+  "ru": "correlated subquery - refers to an outer query string"
+ },
+ "falsification": {
+  "ru": "falsification, forgery (tampering)"
+ },
+ "tapping": {
+  "ru": "listening, interception (wiretapping)"
+ },
+ "session hijacking": {
+  "ru": "session interception"
+ },
+ "override": {
+  "ru": "overriding a superclass method in a subclass"
+ },
+ "review and revision": {
+  "ru": "checking and revision"
+ },
+ "project management": {
+  "ru": "project management (here - labor costs for it)"
+ },
+ "pareto diagram": {
+  "ru": "Pareto chart: descending columns + accumulated line"
+ },
+ "local service desk": {
+  "ru": "local service desk close to users"
+ },
+ "centralized service desk": {
+  "ru": "centralized service desk in one place"
+ },
+ "virtual service desk": {
+  "ru": "virtual service desk: distributed employees, single view"
+ },
+ "follow the sun": {
+  "ru": "“following the sun” - around the clock across time zones"
+ },
+ "recommendation": {
+  "ru": "recommendation for improvement"
+ },
+ "follow-up": {
+  "ru": "follow-up monitoring of recommendations implementation"
+ },
+ "maintenance cost": {
+  "ru": "maintenance/support costs"
+ },
+ "paas / iaas": {
+  "ru": "platform/infrastructure as a service"
+ },
+ "information literacy": {
+  "ru": "information literacy - the ability to find and use information"
+ },
+ "business requirements": {
+  "ru": "business requirements - what the business needs from the system"
+ },
+ "fit-gap analysis": {
+  "ru": "Compliance and gap analysis (package and requirements)"
+ },
+ "operational requirements": {
+  "ru": "operational requirements (operating mode, redundancy, monitoring)"
+ },
+ "new entry": {
+  "ru": "entry of a new competitor into the market"
+ },
+ "value chain": {
+  "ru": "value chain (M. Porter)"
+ },
+ "primary activities": {
+  "ru": "main activities"
+ },
+ "support activities": {
+  "ru": "auxiliary activities"
+ },
+ "3c": {
+  "ru": "client, competitor, company"
+ },
+ "five forces": {
+  "ru": "Porter's five competitive forces"
+ },
+ "van": {
+  "ru": "value-added network (storage, conversion)"
+ },
+ "eos": {
+  "ru": "electronic ordering system"
+ },
+ "web-edi": {
+  "ru": "EDI over the Internet instead of leased lines"
+ },
+ "osi basic reference model": {
+  "ru": "OSI Basic Reference Model (7 layers)"
+ },
+ "reverse auction": {
+  "ru": "reverse auction: sellers reduce the price in the competition for a buyer"
+ },
+ "bid": {
+  "ru": "bid, price request"
+ },
+ "b to b": {
+  "ru": "e-commerce between companies"
+ },
+ "g to c": {
+  "ru": "interaction between the state and citizens"
+ },
+ "virtual mall": {
+  "ru": "online platform with many stores"
+ },
+ "regression analysis": {
+  "ru": "regression analysis - dependence and forecast"
+ },
+ "cluster analysis": {
+  "ru": "cluster analysis - grouping similar objects"
+ },
+ "delphi method": {
+  "ru": "Delphi method - multi-stage survey of experts"
+ },
+ "pareto analysis": {
+  "ru": "Pareto analysis (ABC analysis), 80/20 rule"
+ },
+ "static test": {
+  "ru": "static testing - testing without running the program"
+ },
+ "dynamic test": {
+  "ru": "dynamic testing - testing with program execution"
+ },
+ "tcp port 80": {
+  "ru": "standard HTTP port - normal web browsing"
+ },
+ "external coupling": {
+  "ru": "connectivity based on external (global) data"
+ },
+ "obs": {
+  "ru": "organizational structure of project breakdown"
+ },
+ "pbs": {
+  "ru": "product breakdown structure"
+ },
+ "sponsor": {
+  "ru": "sponsor - provides resources and support to the project"
+ },
+ "pmo": {
+  "ru": "project management office"
+ },
+ "performing organization": {
+  "ru": "implementing organization"
+ },
+ "iso/iec 20000-1": {
+  "ru": "standard requirements for an IT service management system"
+ },
+ "management review": {
+  "ru": "management review"
+ },
+ "cmdb": {
+  "ru": "configuration management database"
+ },
+ "configuration management": {
+  "ru": "configuration management"
+ },
+ "release and deployment management": {
+  "ru": "release and deployment management"
+ },
+ "operations audit": {
+  "ru": "operational audit (audit of business operations)"
+ },
+ "data migration": {
+  "ru": "data migration (transfer)"
+ },
+ "hosting": {
+  "ru": "hosting software on a server"
+ },
+ "housing service (colocation)": {
+  "ru": "housing, colocation - placement of your server with a supplier"
+ },
+ "dedicated server": {
+  "ru": "dedicated server (for one client)"
+ },
+ "shared server": {
+  "ru": "shared server (virtual hosting)"
+ },
+ "operations management": {
+  "ru": "operations management"
+ },
+ "bcg matrix": {
+  "ru": "Boston Consulting Group Matrix"
+ },
+ "market share": {
+  "ru": "market share"
+ },
+ "market growth rate": {
+  "ru": "market growth rate"
+ },
+ "competitive position": {
+  "ru": "competitive position (according to Kotler)"
+ },
+ "affinity diagram": {
+  "ru": "affinity diagram (KJ method)"
+ },
+ "new 7 qc tools": {
+  "ru": "seven new quality management tools"
+ },
+ "relations diagram (association diagram)": {
+  "ru": "connection diagram - cause and effect with arrows"
+ },
+ "tree diagram": {
+  "ru": "tree diagram: goal → means → measures"
+ },
+ "pdpc": {
+  "ru": "program process diagram"
+ },
+ "kj method": {
+  "ru": "KJ method (Kawakita Jiro) - grouping cards"
+ },
+ "sales revenue": {
+  "ru": "sales revenue"
+ },
+ "addressing mode": {
+  "ru": "way to address an operand in an instruction"
+ },
+ "effective address": {
+  "ru": "executive (effective) address - where the data actually lies"
+ },
+ "direct addressing": {
+  "ru": "direct addressing: address part = data address"
+ },
+ "benchmark test": {
+  "ru": "benchmark test: running a standard program and measuring"
+ },
+ "benchmark program": {
+  "ru": "benchmark program for measuring performance"
+ },
+ "simulation": {
+  "ru": "simulation"
+ },
+ "monitoring": {
+  "ru": "monitoring: measuring a running system using built-in tools"
+ },
+ "determinant": {
+  "ru": "determinant - attribute to the left of the arrow"
+ },
+ "third normal form (3nf)": {
+  "ru": "third normal form: no transitive dependencies"
+ },
+ "primary key / foreign key": {
+  "ru": "primary key/foreign key (reference to another table)"
+ },
+ "debit / credit": {
+  "ru": "debit / credit - two sides of the transaction"
+ },
+ "double-entry bookkeeping": {
+  "ru": "double entry: each operation is on two accounts"
+ },
+ "association class": {
+  "ru": "association class (attributes of the association itself)"
+ },
+ "account title": {
+  "ru": "account name"
+ },
+ "black box test": {
+  "ru": "“black box” testing - according to the specification, without knowledge of the code"
+ },
+ "redundant code": {
+  "ru": "redundant (superfluous, unreachable) code"
+ },
+ "branch instruction": {
+  "ru": "branch command"
+ },
+ "coverage rate": {
+  "ru": "degree of code coverage by tests"
+ },
+ "critical path activity": {
+  "ru": "critical path operation"
+ },
+ "operations department": {
+  "ru": "system operation (maintenance) department"
+ },
+ "migration": {
+  "ru": "transition (migration) to a new system/service"
+ },
+ "finding": {
+  "ru": "audit note, identified deficiency"
+ },
+ "segregation of duties": {
+  "ru": "separation of duties"
+ },
+ "operation record": {
+  "ru": "log (record) of operational work"
+ },
+ "exception handling": {
+  "ru": "handling exceptional (non-standard) situations"
+ },
+ "audit work papers": {
+  "ru": "auditor working papers"
+ },
+ "customer visit hours": {
+  "ru": "time spent with clients"
+ },
+ "other operation": {
+  "ru": "other (office) operations"
+ },
+ "big data": {
+  "ru": "big data"
+ },
+ "3v (volume, variety, velocity)": {
+  "ru": "volume, variety, speed - signs of big data"
+ },
+ "unstructured data": {
+  "ru": "unstructured data (texts, images)"
+ },
+ "social media": {
+  "ru": "social networks and media"
+ },
+ "sales profit ratio": {
+  "ru": "return on sales (profit/revenue)"
+ },
+ "eai": {
+  "ru": "enterprise application integration"
+ },
+ "decision-making": {
+  "ru": "decision making"
+ },
+ "requirement analysis": {
+  "ru": "requirements analysis: collecting and studying needs"
+ },
+ "requirement definition": {
+  "ru": "defining requirements: documenting them"
+ },
+ "requirement specification": {
+  "ru": "requirements specification: detailed technical description"
+ },
+ "requirements validation": {
+  "ru": "verification (validation) of requirements"
+ },
+ "threat": {
+  "ru": "threat - external unfavorable factor"
+ },
+ "omnidirectional (full-line) strategy": {
+  "ru": "comprehensive strategy, covering all segments"
+ },
+ "contingency fee": {
+  "ru": "performance-based reward"
+ },
+ "payback period": {
+  "ru": "payback period"
+ },
+ "initial investment": {
+  "ru": "initial investment"
+ },
+ "(100)": {
+  "ru": "number in brackets - negative value, outflow of money"
+ },
+ "journal (journal book)": {
+  "ru": "journal of business transactions (chronological entries)"
+ },
+ "general ledger": {
+  "ru": "general ledger (account entries)"
+ },
+ "trial balance": {
+  "ru": "trial balance, balance sheet"
+ },
+ "work sheet": {
+  "ru": "period closing worksheet"
+ },
+ "financial statements": {
+  "ru": "financial statements"
+ },
+ "closing accounts": {
+  "ru": "closing accounts (end of the accounting period)"
+ },
+ "project integration management": {
+  "ru": "project integration management"
+ },
+ "integrated change control": {
+  "ru": "integrated change control"
+ },
+ "knowledge area": {
+  "ru": "PMBOK knowledge area"
+ },
+ "eft": {
+  "ru": "earliest time to finish the operation"
+ },
+ "lst": {
+  "ru": "the latest allowable start time for the operation"
+ },
+ "ems": {
+  "ru": "electronics contract manufacturing"
+ },
+ "fabless": {
+  "ru": "company without its own factories (development only)"
+ },
+ "oem": {
+  "ru": "manufacturer of products sold under another brand"
+ },
+ "brand image": {
+  "ru": "brand image"
+ },
+ "pareto principle (80:20 rule)": {
+  "ru": "Pareto principle, 80/20 rule"
+ },
+ "metcalfe's law": {
+  "ru": "Metcalfe's law - network value ∝ n²"
+ },
+ "economies of scope": {
+  "ru": "diversity scale effect (synergy of several businesses)"
+ },
+ "opportunity loss": {
+  "ru": "lost profit, loss of sales opportunity"
+ },
+ "inventory value": {
+  "ru": "cost of inventory (balance)"
+ },
+ "purchase price / selling price": {
+  "ru": "purchase price/sale price"
+ },
+ "idea–expression dichotomy": {
+  "ru": "distinction between ideas and forms of expression"
+ },
+ "compilation of data": {
+  "ru": "data compilation (database as an object of protection)"
+ },
+ "free software": {
+  "ru": "free software (distributed under a free license)"
+ },
+ "compiler": {
+  "ru": "compiler - converts source code into object code"
+ },
+ "intermediate code": {
+  "ru": "intermediate code (eg bytecode)"
+ },
+ "cross compiler": {
+  "ru": "cross-compiler - code for a different architecture"
+ },
+ "trace / snapshot": {
+  "ru": "trace/snapshot - debug output when executed"
+ },
+ "cyber security incident": {
+  "ru": "cybersecurity incident"
+ },
+ "source / destination address": {
+  "ru": "Sender/Recipient IP Address"
+ },
+ "first match": {
+  "ru": "the first suitable rule works, the rest do not work"
+ },
+ "tcp port 25": {
+  "ru": "SMTP port - email transfer"
+ },
+ "restructuring": {
+  "ru": "restructuring - transforming code at the same level of abstraction"
+ },
+ "executing process group": {
+  "ru": "execution process group"
+ },
+ "quality control": {
+  "ru": "quality control (verification of results, monitoring and control)"
+ },
+ "qualitative risk analysis": {
+  "ru": "qualitative risk analysis"
+ },
+ "total float (slack)": {
+  "ru": "total time reserve"
+ },
+ "activity duration": {
+  "ru": "duration of operation"
+ },
+ "earliest event time": {
+  "ru": "early date of occurrence of an event (node)"
+ },
+ "risk transfer": {
+  "ru": "transfer of risk to a third party"
+ },
+ "risk exploitation": {
+  "ru": "exploiting an opportunity (strategy for positive risk)"
+ },
+ "weighting coefficient": {
+  "ru": "function type weighting factor"
+ },
+ "correction coefficient of complexity": {
+  "ru": "difficulty correction factor"
+ },
+ "internal logical file": {
+  "ru": "internal logical file - data maintained by the system itself"
+ },
+ "external interface file": {
+  "ru": "external interface file - data from someone else's system, readable only"
+ },
+ "external inquiry": {
+  "ru": "external request - input with immediate output without processing"
+ },
+ "avr": {
+  "ru": "automatic voltage stabilizer"
+ },
+ "cvcf": {
+  "ru": "stabilized source (constant voltage and frequency)"
+ },
+ "emergency contact list": {
+  "ru": "emergency contact list"
+ },
+ "spof": {
+  "ru": "single point of failure"
+ },
+ "profit center": {
+  "ru": "profit center - a department responsible for profit"
+ },
+ "strategic alliance": {
+  "ru": "strategic alliance of companies"
+ },
+ "rebate": {
+  "ru": "retro bonus, return of part of the payment to the intermediary"
+ },
+ "distributor": {
+  "ru": "distributor, wholesale intermediary"
+ },
+ "marketing mix": {
+  "ru": "marketing mix, marketing complex"
+ },
+ "4p": {
+  "ru": "product, price, place, promotion - seller's view"
+ },
+ "4c": {
+  "ru": "value, cost, convenience, communication - the buyer's perspective"
+ },
+ "cost plus approach": {
+  "ru": "Cost-plus pricing: price = costs + markup"
+ },
+ "margin": {
+  "ru": "markup, margin - profit included in the price"
+ },
+ "manufacturing cost": {
+  "ru": "production cost"
+ },
+ "business expenses": {
+  "ru": "commercial and administrative expenses"
+ },
+ "competition-oriented pricing": {
+  "ru": "competitive pricing"
+ },
+ "stockholder's equity": {
+  "ru": "own (share) capital"
+ },
+ "common stock": {
+  "ru": "ordinary shares - capital contributed by shareholders"
+ },
+ "fixed assets": {
+  "ru": "fixed assets (non-current assets)"
+ },
+ "statement of shareholders' equity": {
+  "ru": "statement of changes in equity"
+ },
+ "financial position": {
+  "ru": "financial situation"
+ },
+ "business strategy": {
+  "ru": "business strategy"
+ },
+ "business-it alignment": {
+  "ru": "alignment of IT with business"
+ },
+ "pm": {
+  "ru": "project manager"
+ },
+ "internal network": {
+  "ru": "internal network - company local network"
+ },
+ "bottom-up testing": {
+  "ru": "upward testing - from lower modules to upper ones"
+ },
+ "top-down testing": {
+  "ru": "top-down testing - from upper modules to lower ones"
+ },
+ "scope management": {
+  "ru": "project scope management"
+ },
+ "man-hour": {
+  "ru": "man-hour (labor costs)"
+ },
+ "work efficiency": {
+  "ru": "productivity (efficiency) of work"
+ },
+ "communication overhead": {
+  "ru": "communication losses when working together"
+ },
+ "round up": {
+  "ru": "round up"
+ },
+ "loc": {
+  "ru": "lines of code (KLOC - thousands of lines)"
+ },
+ "cost driver": {
+  "ru": "cost factor - labor intensity correction factor"
+ },
+ "object point": {
+  "ru": "object point - measure across screens, reports, modules"
+ },
+ "root cause": {
+  "ru": "first cause, root cause"
+ },
+ "mto": {
+  "ru": "maximum permissible downtime"
+ },
+ "sdo": {
+  "ru": "emergency service level"
+ },
+ "business model": {
+  "ru": "business model - model of enterprise processes and data"
+ },
+ "business process": {
+  "ru": "business process"
+ },
+ "data class": {
+  "ru": "data class - a group of logically related data"
+ },
+ "information model": {
+  "ru": "information model (data model)"
+ },
+ "bsp": {
+  "ru": "IBM information systems planning methodology"
+ },
+ "question mark": {
+  "ru": "\"question mark\" / \"problem child\""
+ },
+ "star": {
+  "ru": "\"star\""
+ },
+ "cash cow": {
+  "ru": "\"cash cow\""
+ },
+ "dog": {
+  "ru": "\"dog\""
+ },
+ "market share / market growth": {
+  "ru": "market share/market growth rate"
+ },
+ "inbound logistics": {
+  "ru": "inbound logistics - receipt and storage of raw materials"
+ },
+ "outbound logistics": {
+  "ru": "outbound logistics - delivery of finished products"
+ },
+ "demand-oriented pricing": {
+  "ru": "demand-driven pricing"
+ },
+ "cumulative percentage": {
+  "ru": "accumulated interest (cumulative total)"
+ },
+ "seven qc tools": {
+  "ru": "7 Quality Control Tools"
+ },
+ "carryover": {
+  "ru": "balance carried over from period to period"
+ },
+ "open source": {
+  "ru": "open source"
+ },
+ "eclipse": {
+  "ru": "open IDE with plugins (originally for Java)"
+ },
+ "php": {
+  "ru": "server-side scripting language for web development"
+ },
+ "perl": {
+  "ru": "scripting language for text processing"
+ },
+ "ruby": {
+  "ru": "object-oriented scripting language"
+ },
+ "automated testing": {
+  "ru": "automated testing"
+ },
+ "temporary endeavor": {
+  "ru": "temporary enterprise (undertaking)"
+ },
+ "program": {
+  "ru": "program - a group of related projects"
+ },
+ "program management": {
+  "ru": "program management"
+ },
+ "portfolio": {
+  "ru": "portfolio - projects and programs for strategic purposes"
+ },
+ "immediate predecessor": {
+  "ru": "immediately preceding work"
+ },
+ "es / ef": {
+  "ru": "early start / early finish"
+ },
+ "make-or-buy decision": {
+  "ru": "“make it yourself or buy it” decision"
+ },
+ "t&m contract": {
+  "ru": "“time and materials” contract (payment at a rate for time + materials)"
+ },
+ "bidder": {
+  "ru": "bidder (bidder)"
+ },
+ "operational testing": {
+  "ru": "operational (experimental) testing"
+ },
+ "business procedures": {
+  "ru": "business procedures (order of work)"
+ },
+ "operational procedures": {
+  "ru": "operational procedures (regulations for working with the system)"
+ },
+ "batch processing": {
+  "ru": "batch processing"
+ },
+ "customer visit time": {
+  "ru": "time spent with clients"
+ },
+ "other working time": {
+  "ru": "other working (office) time"
+ },
+ "strategic investment": {
+  "ru": "strategic investments - in new business and growth"
+ },
+ "mass media": {
+  "ru": "media (one-way communication)"
+ },
+ "business value": {
+  "ru": "business value"
+ },
+ "it governance": {
+  "ru": "IT corporate governance"
+ },
+ "green purchasing": {
+  "ru": "green purchasing - priority for environmentally friendly goods"
+ },
+ "disclosure": {
+  "ru": "information disclosure"
+ },
+ "whistleblowing": {
+  "ru": "reporting violations within the company"
+ },
+ "oecd": {
+  "ru": "Organization for Economic Cooperation and Development (OECD)"
+ },
+ "collection limitation principle": {
+  "ru": "collection limitation principle"
+ },
+ "purpose specification principle": {
+  "ru": "goal determination principle"
+ },
+ "use limitation principle": {
+  "ru": "principle of limitation of use"
+ },
+ "data quality principle": {
+  "ru": "data quality principle"
+ },
+ "openness principle": {
+  "ru": "principle of openness"
+ },
+ "tiff": {
+  "ru": "tagged image file format"
+ },
+ "jpeg": {
+  "ru": "Joint Photographic Experts Group; lossy compressed photo format"
+ },
+ "gif": {
+  "ru": "graphics interchange format; 256 colors, animation"
+ },
+ "png": {
+  "ru": "portable network graphics; lossless compression"
+ },
+ "lossless / lossy": {
+  "ru": "lossless/lossy compression"
+ },
+ "use case": {
+  "ru": "use case (precedent) - oval"
+ },
+ "deming cycle": {
+  "ru": "Deming cycle (also known as PDCA)"
+ },
+ "dmaic": {
+  "ru": "process improvement cycle in Six Sigma"
+ },
+ "csa": {
+  "ru": "configuration status accounting"
+ },
+ "perform integrated change control": {
+  "ru": "integrated change control (PMBOK process)"
+ },
+ "process groups": {
+  "ru": "process groups: initiation, planning, execution, monitoring and control, closing"
+ },
+ "integration management": {
+  "ru": "project integration management"
+ },
+ "workaround": {
+  "ru": "workaround"
+ },
+ "metered rate": {
+  "ru": "tariff based on actual volume (payment per unit of use)"
+ },
+ "declining metered rate": {
+  "ru": "decreasing tariff: the larger the volume, the cheaper the unit"
+ },
+ "usage charge": {
+  "ru": "usage fee"
+ },
+ "flat rate": {
+  "ru": "fixed (subscription) fee"
+ },
+ "audit working paper": {
+  "ru": "auditor working papers"
+ },
+ "weighted overall evaluation": {
+  "ru": "weighted overall (comprehensive) assessment"
+ },
+ "labor saving": {
+  "ru": "labor saving"
+ },
+ "cause-and-effect diagram": {
+  "ru": "cause-and-effect diagram (fishbone diagram, Ishikawa diagram)"
+ },
+ "linear expression": {
+  "ru": "linear expression (direct relationship y = a + bx)"
+ },
+ "cross-section method": {
+  "ru": "cross section method"
+ },
+ "monte carlo method": {
+  "ru": "Monte Carlo method - random number simulation"
+ },
+ "task force": {
+  "ru": "target (operational) group for a specific task"
+ },
+ "functional department": {
+  "ru": "functional division (department by function)"
+ },
+ "pattern file": {
+  "ru": "virus signature file for antivirus"
+ },
+ "heuristics": {
+  "ru": "heuristics: searching for new viruses based on code features"
+ },
+ "sanitizing": {
+  "ru": "neutralization of dangerous characters in input data"
+ },
+ "inventory-taking": {
+  "ru": "inventory count"
+ },
+ "stress test": {
+  "ru": "stress testing - work at the limit and beyond the load limit"
+ },
+ "usability test": {
+  "ru": "usability testing"
+ },
+ "review": {
+  "ru": "check, review"
+ },
+ "planned outage": {
+  "ru": "planned service shutdown"
+ },
+ "service delivery processes": {
+  "ru": "service delivery processes"
+ },
+ "configuration item": {
+  "ru": "configuration item (CI)"
+ },
+ "control processes": {
+  "ru": "control processes"
+ },
+ "assurance": {
+  "ru": "assurance, confirmation (audit guarantee)"
+ },
+ "advice": {
+  "ru": "consulting, recommendations"
+ },
+ "asp": {
+  "ru": "application as a service provider"
+ },
+ "temporary staffing": {
+  "ru": "temporary staff from a recruitment agency"
+ },
+ "acid test ratio": {
+  "ru": "quick ratio (also known as quick ratio)"
+ },
+ "current ratio": {
+  "ru": "current ratio"
+ },
+ "current assets": {
+  "ru": "current (current) assets"
+ },
+ "current liabilities": {
+  "ru": "short-term liabilities"
+ },
+ "contribution margin per unit": {
+  "ru": "contribution margin per unit: price minus variable costs"
+ },
+ "selling price": {
+  "ru": "sale price"
+ }
+}

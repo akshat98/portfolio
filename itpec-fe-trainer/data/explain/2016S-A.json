@@ -1,0 +1,1198 @@
+{
+ "2016S-A-10": {
+  "answer": "b",
+  "question": "What is the value of the arithmetic expression obtained by in-order traversal of the binary tree shown below?\n[The figure shows a binary tree: root “/” (division); its left child is “−”, its right child is 2. “−” has its left child “*” (multiplication), its right child is 10. “*” has its left child “+”, its right child is 10. “+” has its left child 2, its right child 3.]",
+  "options": {
+   "a": "11",
+   "b": "20",
+   "c": "27",
+   "d": "45"
+  },
+  "terms": [
+   {
+    "term": "binary tree",
+    "ru": "binary tree: a node has at most two children"
+   },
+   {
+    "term": "in-order traversal",
+    "ru": "symmetric traversal: left subtree → node → right"
+   },
+   {
+    "term": "pre-order traversal",
+    "ru": "forward traversal: node → left → right"
+   },
+   {
+    "term": "post-order traversal",
+    "ru": "reverse traversal: left → right → node"
+   }
+  ],
+  "solution": "Expression tree: leaves are numbers, internal nodes are operations. In-order traversal gives the usual infix notation, and **each subtree is an expression in brackets**: the order of calculations is determined by the shape of the tree, and not the usual priority of operations.\nExpression: ((2 + 3) * 10 − 10) / 2. We count from bottom to top:\n**Step 1.** “+” node: 2 + 3 = 5.\n**Step 2.** Knot “*”: 5 * 10 = 50.\n**Step 3.** Knot “−”: 50 − 10 = 40.\n**Step 4.** Root “/”: 40 / 2 = **20** → b).",
+  "why": {
+   "a": "11 will be obtained if you lose parentheses only from the bottom subtree: 2 + 3 * 10 = 32 (multiplication before addition), then (32 − 10) / 2 = 11.",
+   "b": "**Correct.** ((2 + 3) * 10 − 10) / 2 = (50 − 10) / 2 = 20.",
+   "c": "27 is the result if we write out the traversal without parentheses “2 + 3 * 10 − 10 / 2” and count according to the usual priorities: 2 + 30 − 5 = 27. The tree requires first calculating the subtrees.",
+   "d": "45 - parentheses are taken into account for (2 + 3) * 10 = 50, but the division is applied only to the last 10: 50 − 10 / 2 = 45. The root “/” divides the entire left subtree."
+  },
+  "memo": "Traversal name = root location: **pre**-order - root **before** subtrees (prefix notation), **in**-order - root **between** them (infix, regular), **post**-order - root **after** (postfix, reverse Polish). In an expression tree, each subtree is parentheses."
+ },
+ "2016S-A-34": {
+  "answer": "c",
+  "question": "Which of the following is a function of the data link layer that allows receivers to control the amount of data received from senders?",
+  "options": {
+   "a": "Congestion control",
+   "b": "Error control",
+   "c": "Flow control",
+   "d": "Media access control"
+  },
+  "terms": [
+   {
+    "term": "data link layer",
+    "ru": "data link layer - layer 2 of the OSI model"
+   },
+   {
+    "term": "flow control",
+    "ru": "flow control - the receiver regulates the sender's speed"
+   },
+   {
+    "term": "congestion control",
+    "ru": "network congestion control"
+   },
+   {
+    "term": "error control",
+    "ru": "Error control (CRC, retransmission)"
+   },
+   {
+    "term": "MAC",
+    "full": "Media Access Control",
+    "ru": "media access control"
+   },
+   {
+    "term": "sliding window",
+    "ru": "sliding window - flow control mechanism"
+   }
+  ],
+  "solution": "Keywords - **receiver** controls the amount of data from the **sender**: the receiver controls how much data the sender sends. This is flow control. Its goal is not to overflow the slow receiver's buffer: the sender waits for confirmation of each frame (stop-and-wait) or sends no more than the window size (sliding window); in Ethernet, the recipient can send a PAUSE frame. At the data link layer (data link layer - level 2 of the OSI model, Open Systems Interconnection - interaction of open systems) this is done between neighboring nodes of the same channel. → c).",
+  "why": {
+   "a": "Congestion control does not protect a specific recipient, but the **network** - routers and links - from overload; a classic example is slow start in TCP (Transmission Control Protocol) at the transport layer. Flow control - based on the capabilities of the recipient, congestion control - based on the network state.",
+   "b": "Error control: detection of distorted frames (CRC - Cyclic Redundancy Check, cyclic redundancy code) and their retransmission (ARQ - Automatic Repeat reQuest, automatic retransmission request). Does not control transmission volume.",
+   "c": "**Correct.** Flow control allows the receiver to slow down the sender to avoid overflowing its buffer.",
+   "d": "Media access control (MAC sublayer of the data link layer) decides who and when can transmit to the common medium: CSMA / CD (Carrier Sense Multiple Access with Collision Detection - multiple access with carrier sensing and collision detection), token transmission. It's about sharing the medium between stations, not about the speed of the sender."
+  },
+  "memo": "Flow - “flow” between two ends: the recipient screws on the faucet to the sender. Congestion is a traffic jam in the network as a whole. Error - errors (CRC, ARQ). Media access is a “who speaks” queue in a common environment (CSMA/CD)."
+ },
+ "2016S-A-45": {
+  "answer": "d",
+  "question": "There is a network divided by one (1) firewall into three (3) segments: an external segment, a demilitarized zone (DMZ) and an internal network. If this network publishes a service to users on the Internet using a system of a Web server and a DB (Database) server containing critical data, which of the following server placement methods is most appropriate to protect critical data from unauthorized access from the Internet? Here, the firewall allows only a specific protocol for communication between the external segment and the DMZ, and between the DMZ and the internal network; communication between the external segment and the internal network is not allowed.",
+  "options": {
+   "a": "The web server and DB server are hosted on the internal network.",
+   "b": "The web server and DB server are hosted in the DMZ.",
+   "c": "The web server is located in the external segment, and the DB server is located in the DMZ.",
+   "d": "The web server is hosted in the DMZ and the DB server is hosted on the internal network."
+  },
+  "terms": [
+   {
+    "term": "DMZ",
+    "full": "DeMilitarized Zone",
+    "ru": "demilitarized zone: segment for public servers"
+   },
+   {
+    "term": "firewall",
+    "ru": "firewall: filters traffic between segments"
+   },
+   {
+    "term": "external segment",
+    "ru": "external segment - Internet side"
+   },
+   {
+    "term": "internal network",
+    "ru": "internal network - company local network"
+   },
+   {
+    "term": "unauthorized access",
+    "ru": "unauthorized access"
+   }
+  ],
+  "solution": "The task of placing servers in network zones. Let's see who needs access from the Internet and who doesn't.\n**Step 1.** Internet users must reach the web server. There is no connection from the external segment to the internal segment, and in the external segment the server is not covered by anything - which means we put the web server in the DMZ.\n**Step 2.** No one works directly with the database server from the Internet: user requests are received by the web server and it then accesses the database. The DMZ → internal segment connection is allowed according to a certain protocol, so the database with critical data is transferred to the internal segment.\n**Step 3.** To get to the data, the attacker will first have to hack the web server in the DMZ, and then go through the firewall between the DMZ and the internal segment - this is the point of the DMZ.\nThe web server is in the DMZ, the database is in the internal segment → d).",
+  "why": {
+   "a": "Both servers are in the internal segment: the data is protected, but the service does not work - direct communication from the external segment to the internal segment is prohibited, and users from the Internet will not be able to reach the web server.",
+   "b": "Both servers are in the DMZ: the service is running, but the database with critical data is in a zone where traffic from the Internet is allowed. If a web server is hacked, there will not be a single firewall between it and the data - the protection is weaker than the correct option.",
+   "c": "Worst placement: the web server in the external segment is not covered by a firewall at all, and the database in the DMZ is located where traffic from the Internet is allowed. Each server is protected one step worse than necessary.",
+   "d": "**Correct.** The web server in the DMZ is accessible from the Internet using the allowed protocol, and the database in the internal segment is accessible only from the DMZ. There are two barriers between the Internet and data: the web server itself and the DMZ firewall → internal segment."
+  },
+  "memo": "Rule: **public - in the DMZ, valuable - inside.** The DMZ contains what is accessed from the Internet (web, mail, DNS, FTP, proxy), and databases and internal services are located on the internal network. The DMZ is like a factory entrance: visitors are allowed there, not into the workshop.\nIn the options, look for the pair “web → DMZ, DB → internal”. “Everything is inside” - the service is unavailable, “everything is in the DMZ” - data without a second barrier, “web outside” is the worst."
+ },
+ "2016S-A-50": {
+  "answer": "b",
+  "question": "Which of the following unit testing activities is considered white box testing?",
+  "options": {
+   "a": "Boundary value analysis",
+   "b": "Condition testing",
+   "c": "Equivalence partitioning",
+   "d": "Testing with orthogonal arrays"
+  },
+  "terms": [
+   {
+    "term": "white box testing",
+    "ru": "\"white box\" testing - based on the internal structure of the code"
+   },
+   {
+    "term": "black box testing",
+    "ru": "“black box” testing - according to the specification of inputs and outputs"
+   },
+   {
+    "term": "condition testing",
+    "ru": "testing conditions (logical conditions in branches)"
+   },
+   {
+    "term": "boundary value analysis",
+    "ru": "boundary value analysis"
+   },
+   {
+    "term": "equivalence partitioning",
+    "ru": "partitioning into equivalence classes"
+   },
+   {
+    "term": "orthogonal array testing",
+    "ru": "testing with orthogonal arrays (parameter combinations)"
+   }
+  ],
+  "solution": "The key is the white box/black box distinction.\n• **White box** - the tester sees the code and builds tests according to its structure: operators, branches, conditions, loops.\n• **Black box** - the code is not visible, the tests are built according to the specification: what inputs to submit and what outputs to expect.\nOf the four techniques, only condition testing looks inside the code: tests are selected so that each logical condition in the branches (for example, A > 0 and B = 1 in if) takes both true and false values. The other three are input data selection techniques, i.e. black box. → b)",
+  "why": {
+   "a": "Boundary value analysis is a “black box” technique: values at the boundaries of acceptable input ranges are tested (for example, 0, 1, 99, 100). No code is needed.",
+   "b": "**Correct.** Condition testing tests each logical condition in the code for true and false - this is a code coverage criterion, i.e. a “white box”.",
+   "c": "Equivalence partitioning is a black box technique: inputs are divided into groups that the program must treat equally, and one representative is taken from each group.",
+   "d": "Orthogonal array testing is a “black box” technique for reducing the number of combinations of input parameters (similar to pairwise testing)."
+  },
+  "memo": "If the name of a technique contains “statement, branch, condition, path”, this is a white box: they live in the code. If “values ​​/ classes / combinations of inputs” (boundary, equivalence, decision table, orthogonal array) are black box: they live in the specification."
+ },
+ "2016S-A-51": {
+  "answer": "d",
+  "question": "Which of the following mechanisms allows multiple subclasses of a common parent class to override the same method with different behavior?",
+  "options": {
+   "a": "Aggregation",
+   "b": "Composition",
+   "c": "Inheritance",
+   "d": "Polymorphism"
+  },
+  "terms": [
+   {
+    "term": "override",
+    "ru": "override parent method in subclass"
+   },
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism - one call, different behavior"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance – “is” (is-a) relation"
+   },
+   {
+    "term": "aggregation",
+    "ru": "aggregation – weak “has” (has-a)"
+   },
+   {
+    "term": "composition",
+    "ru": "composition - strong “has”, the part lives with the whole"
+   }
+  ],
+  "solution": "Keywords - **same method + different behaviors**: the same method, but each subclass performs it differently. For example, the Shape class has a draw() method, and Circle and Square override it: calling shape.draw() draws a circle or a square, depending on the actual object. This is polymorphism.\nInheritance only gives subclasses a common method; Different behavior for one call is due to polymorphism. → d)",
+  "why": {
+   "a": "Aggregation is a “whole-part” relationship (has-a), in which a part can exist separately from the whole (the team and its players). Has nothing to do with overriding methods.",
+   "b": "Composition is a strict “whole-part” relationship, in which a part is created and destroyed along with the whole (the house and its rooms). This is a way of constructing objects, and not a mechanism for different behavior of methods.",
+   "c": "Inheritance is an “is-a” relationship: a subclass receives the attributes and methods of the parent. It makes overriding possible, but the mechanism by which the same call behaves differently is called polymorphism.",
+   "d": "**Correct.** Polymorphism - several subclasses override one method, and when called, a version of the class to which the object actually belongs is executed."
+  },
+  "memo": "poly - “many”, morph - “form”: one method - many forms of behavior. Inheritance answers the question “what did the subclass get,” polymorphism answers “why one call works differently.”"
+ },
+ "2016S-A-52": {
+  "answer": "a",
+  "question": "Integration testing of software consisting of a set of modules organized in a hierarchical structure is performed starting with the lowest level module. Which of the following test modules is used as a replacement for a higher-level module in this case?",
+  "options": {
+   "a": "Driver",
+   "b": "Emulator",
+   "c": "Simulator",
+   "d": "Stub"
+  },
+  "terms": [
+   {
+    "term": "integration test",
+    "ru": "integration testing - checking the interaction of modules"
+   },
+   {
+    "term": "bottom-up testing",
+    "ru": "upward testing - from lower modules to upper ones"
+   },
+   {
+    "term": "top-down testing",
+    "ru": "top-down testing - from upper modules to lower ones"
+   },
+   {
+    "term": "driver",
+    "ru": "driver - test module calling the one being tested (replacing the top one)"
+   },
+   {
+    "term": "stub",
+    "ru": "stub - replacement of the called lower module"
+   }
+  ],
+  "solution": "Bottom-up testing is bottom-up integration testing. The lower modules are already ready, but the upper ones, which should **call them**, are not yet there. This means that we need a temporary module that supplies input data, calls the module under test and receives the result - this is a **driver**.\nWith top-down testing, the situation is the opposite: there are not enough lower, **callable** modules, and they are replaced with **stubs**. → a)",
+  "why": {
+   "a": "**Correct.** The driver replaces the missing top-level calling module - it is needed for bottom-up testing.",
+   "b": "An emulator is a hardware or software tool that simulates another system (for example, another processor) so that its programs can be run on it. This is not an integration testing unit test.",
+   "c": "Simulator is a model that reproduces the behavior of a real system or environment for analysis and training (for example, a flight simulator). Does not apply to module replacements during integration.",
+   "d": "A stub replaces the **lower** level module that is called by the module under test. It is needed for top-down testing - a trap for those who confuse the directions."
+  },
+  "memo": "Driver “drives” (calls) the module under test, which means it stands above it: bottom-up → drivers. Stub - “stump, stub” at which the call ends - stands under it: top-down → stubs."
+ },
+ "2016S-A-53": {
+  "answer": "a",
+  "question": "Which of the following structural design patterns allows classes with incompatible interfaces to work together and can be implemented in either of the two forms shown in the diagrams below?\n[Diagram 1 (UML class diagram): Client is associated with the abstract type Expected (method +expectedMethod()). The Object class... (the name in the figure is truncated) implements Expected and stores the field “- StructClass : structClass” - a link to the existing StructClass class (method +void : specificMethod()), the connection is aggregation (diamond). Note: void expectedMethod() { structClass.specificMethod(); }.]\n[Diagram 2: Client associated with Expected (+expectedMethod()). The ClassStructPattern class implements Expected and simultaneously inherits from StructClass (+void : specificMethod()); it has expectedMethod() and specificMethod() methods. Note: void expectedMethod() { specificMethod(); }.]",
+  "options": {
+   "a": "Adapter",
+   "b": "Factory",
+   "c": "Iterator",
+   "d": "Singleton"
+  },
+  "terms": [
+   {
+    "term": "design pattern",
+    "ru": "design pattern"
+   },
+   {
+    "term": "structural pattern",
+    "ru": "structural pattern - how to arrange classes and objects"
+   },
+   {
+    "term": "Adapter",
+    "ru": "adapter - adapter between incompatible interfaces"
+   },
+   {
+    "term": "creational pattern",
+    "ru": "generative pattern - how to create objects"
+   },
+   {
+    "term": "behavioral pattern",
+    "ru": "behavioral pattern - how objects interact"
+   }
+  ],
+  "solution": "The key is **incompatible interfaces to work together**: the client expects the Expected interface with the expectedMethod() method, and the ready-made StructClass class can only use specificMethod(). We need a “transitioner” that takes the call in the expected form and redirects it to an existing method. This is the Adapter template.\nTwo diagrams - two classic adapter forms (GoF, Gang of Four):\n• **object adapter** (object adapter, diagram 1) - holds a reference to StructClass and delegates: structClass.specificMethod();\n• **class adapter** (class adapter, diagram 2) - inherits from StructClass and calls the inherited specificMethod().\n→ a)",
+  "why": {
+   "a": "**Correct.** Adapter is a structural pattern that maps the interface of an existing class to the interface expected by the client; implemented through composition (object adapter) or inheritance (class adapter), as in the two diagrams.",
+   "b": "Factory (Factory Method) is a creational pattern: the creation of objects is placed in a separate method or class, and the client does not know the specific class of the object being created. Interface compatibility doesn't matter.",
+   "c": "Iterator is a behavioral pattern: it gives sequential access to the elements of a collection without revealing its internal structure.",
+   "d": "Singleton is a parenting pattern: it guarantees that a class has exactly one instance and gives it a global access point."
+  },
+  "memo": "Adapter = adapter for socket: plug (client) is the same, socket (class) is the same, between them is an adapter. Three GoF groups: generative “how to create” (Factory, Singleton), structural “how to connect” (Adapter, Facade, Composite), behavioral “how to interact” (Iterator, Observer, Strategy)."
+ },
+ "2016S-A-54": {
+  "answer": "d",
+  "question": "Which of the following terms refers to the process of constructing a UML (Unified Modeling Language) class diagram of a program?",
+  "options": {
+   "a": "Search with return (backtracking)",
+   "b": "Forward engineering",
+   "c": "Re-engineering",
+   "d": "Reverse engineering"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "class diagram",
+    "ru": "class diagram"
+   },
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering: code → model, design"
+   },
+   {
+    "term": "forward engineering",
+    "ru": "direct design: model → code"
+   },
+   {
+    "term": "re-engineering",
+    "ru": "reengineering - analysis and restructuring of the existing system"
+   }
+  ],
+  "solution": "We look at the direction: **from the program (code) → to the model (class diagram)**. The usual development path goes the other way around - from project to code (forward engineering). Moving backwards, from finished code to design information, is called reverse engineering. UML tools can do this automatically: they read the source code and build a class diagram based on it. → d)",
+  "why": {
+   "a": "Backtracking is an algorithmic brute-force technique: we build a solution step by step and roll back when there is a dead end (eight queens problem, labyrinth). Does not apply to modeling.",
+   "b": "Forward engineering is the reverse direction: code is generated from a model (for example, a class diagram). This is the opposite of what is being asked.",
+   "c": "Re-engineering - analysis of an existing system and its restructuring in a new form; reverse engineering is only its first step, followed by modification and forward engineering.",
+   "d": "**Correct.** Reverse engineering is the process of obtaining design information (including UML class diagrams) from a finished program."
+  },
+  "memo": "Forward - “forward”: model → code. Reverse - “back”: code → model. Re-engineering = reverse + change + forward (disassembled, rebuilt, reassembled). The forward + reverse combination in UML tools is called round-trip engineering."
+ },
+ "2016S-A-55": {
+  "answer": "d",
+  "question": "Which of the following is an activity performed during the creation of a WBS (Work Breakdown Structure) as part of project scope management?",
+  "options": {
+   "a": "Defining activities to create deliverables",
+   "b": "Estimating man-hours for a job and then estimating the cost",
+   "c": "Organizing work into a schedule",
+   "d": "Hierarchical decomposition (division) of work"
+  },
+  "terms": [
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work structure"
+   },
+   {
+    "term": "work package",
+    "ru": "work package - lower level WBS"
+   },
+   {
+    "term": "deliverable",
+    "ru": "result (delivered product) of the project"
+   },
+   {
+    "term": "decomposition",
+    "ru": "decomposition - breaking into parts"
+   },
+   {
+    "term": "scope management",
+    "ru": "project scope management"
+   },
+   {
+    "term": "man-hour",
+    "ru": "man-hour (labor costs)"
+   }
+  ],
+  "solution": "Question on the “Create WBS” process from PMBOK. The essence of WBS is in the name: **breakdown** - “breakdown”. The entire content of the project (results and work) is **hierarchically decomposed** into smaller and more manageable parts - right down to work packages.\nFurther steps - defining activities, sequencing, estimating, scheduling - relate to schedule and cost management and are carried out **based** on the WBS.\nHierarchical division of work → d).",
+  "why": {
+   "a": "Define Activities - **schedule management** process: work packages from the WBS are broken down into specific activities. This is the next step after WBS.",
+   "b": "Estimating labor costs and then costs - the processes of estimating duration/resources (schedule management) and estimating costs (Estimate Costs, cost management).",
+   "c": "Sequencing and Scheduling are the processes of Sequence Activities and Develop Schedule in schedule management.",
+   "d": "**Correct.** Creating a WBS = hierarchical decomposition of the entire project scope of work into manageable parts (work packages)."
+  },
+  "memo": "WBS = Work **Breakdown** Structure: break down - “break into parts.” A WBS is a “tree” of work: what to do (scope), not when (schedule) and not how much it costs (budget)."
+ },
+ "2016S-A-56": {
+  "answer": "d",
+  "question": "The arrow diagram below shows the initial project plan.\n[The figure shows an arrow diagram; nodes ①–⑥, on the arrow the name of the work and the number of days required:\n① —A (20)→ ②\n② —B (10)→ ③ (upper node);  ② —C (30)→ ④ (lower node)\n③ —D (15)→ ④\n③ —F (35)→ ⑤;  ④ —E (20)→ ⑤\n⑤—G (10)→ ⑥ (end)]\nIf the project plan changes as shown in the table below, how will this affect the project completion date?\nWorks | Changes\nA, F and G | These works are completed on time as planned.\nB | This work is completed on the 33rd day after the start of the project.\nC | The work is completed 2 days earlier than planned.\nD and E | These works are completed 1 day later than planned.",
+  "options": {
+   "a": "The project completion date is one day closer.",
+   "b": "The project completion date is delayed by 1 day.",
+   "c": "The project completion date is delayed by 3 days.",
+   "d": "The project completion date is neither approaching nor being delayed."
+  },
+  "terms": [
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, work on an arrow)"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest chain of work"
+   },
+   {
+    "term": "float (slack)",
+    "ru": "work reserve time"
+   }
+  ],
+  "solution": "The task is on the critical path, which **changes** after changing the durations. We interpret the changes as durations: B ends on the 33rd day (A ends on the 20th → B lasts 13 days instead of 10), C - 28 days instead of 30, D - 16 instead of 15, E - 21 instead of 20.\n**Step 1.** Initial plan - three ways:\n• A→C→E→G = 20 + 30 + 20 + 10 = **80** (critical)\n• A→B→F→G = 20 + 10 + 35 + 10 = 75\n• A→B→D→E→G = 20 + 10 + 15 + 20 + 10 = 75\n**Step 2.** After changes:\n• A→C→E→G = 20 + 28 + 21 + 10 = 79\n• A→B→F→G = 20 + 13 + 35 + 10 = 78\n• A→B→D→E→G = 20 + 13 + 16 + 21 + 10 = **80**\n**Step 3.** The new critical path is A→B→D→E→G, and it is also 80 days. Check by node: ③ = 33; ④ = max(20 + 28, 33 + 16) = 49; ⑤ = max(33 + 35, 49 + 21) = 70; ⑥ = 80.\nThe project lasted for 80 days and remains the same → d).",
+  "why": {
+   "a": "Trap: Look only at the original critical path A→C→E→G: C −2 and E +1 give 79, i.e., “1 day early.” But the delay of B (+3) and D (+1) made the path A→B→D→E→G length 80 - it became the new critical one.",
+   "b": "This will happen if we take into account only the delay of E by 1 day (80 + 1) and forget that C has accelerated by 2 days.",
+   "c": "This will happen if we assume that delay B by 3 days (plan - 30th day, actual - 33rd) completely shifts the end of the project. But B had a reserve of 5 days and she only ate part of it.",
+   "d": "**Correct.** The longest path after the changes is A→B→D→E→G = 80 days, the same as the original plan."
+  },
+  "memo": "After any changes, recalculate **all** paths: speeding up work on the critical path can make another path critical. Project duration = maximum across all paths, not “old critical path ± changes.”"
+ },
+ "2016S-A-57": {
+  "answer": "c",
+  "question": "The company creates a development plan for Job A. The first developer can complete this job alone in 10 days. Also, the first developer along with the second developer can complete the job in 6 days. How many days will it take for a second developer to complete this job alone? Here, due to communication costs, the work efficiency of each developer is reduced by 10%, and the fractional part must be rounded up.",
+  "options": {
+   "a": "10",
+   "b": "11",
+   "c": "12",
+   "d": "15"
+  },
+  "terms": [
+   {
+    "term": "work efficiency",
+    "ru": "productivity (efficiency) of work"
+   },
+   {
+    "term": "communication overhead",
+    "ru": "communication losses when working together"
+   },
+   {
+    "term": "round up",
+    "ru": "round up"
+   }
+  ],
+  "solution": "Collaboration task with communication losses. We take all work as 1; the 10% loss applies when the developers are working **together**.\n**Step 1.** Speed ​​of the first one alone: ​​1/10 = 0.1 work per day. Together - 0.1 × 0.9 = 0.09 per day.\n**Step 2.** In 6 joint days, the first one will do 6 × 0.09 = 0.54 work. The remainder 1 − 0.54 = 0.46 makes the second one.\n**Step 3.** Speed ​​of the second one together: 0.46 / 6 ≈ 0.0767 per day - this is 90% of his normal speed. Alone: ​​0.0767 / 0.9 ≈ 0.0852 per day.\n**Step 4.** Second solo time: 1 / 0.0852 ≈ 11.74 days → round up → **12** → c).\nCheck with one formula: (1/10 + 1/x) × 0.9 = 1/6 → 1/x = 1/5.4 − 1/10 = 23/270 → x = 270/23 ≈ 11.74.",
+  "why": {
+   "a": "10 is an assumption that the second one is as fast as the first one. But then, together, they would cope with a loss of 10% in 10 / (2 × 0.9) ≈ 5.6 days, and not in 6, which means the second one is slower.",
+   "b": "11 is obtained if 11.74 is rounded **down**. The condition requires rounding up: in 11 days the second one will not have time to complete the work.",
+   "c": "**Correct.** Taking into account the 10% reduction in productivity, the second one needs ≈ 11.74 days → 12 days.",
+   "d": "15 - answer without taking into account communication losses: 1/10 + 1/x = 1/6 → 1/x = 1/15. Trap: forget about the “Here, …” clause about the 10% performance decrease."
+  },
+  "memo": "“Together in N days” tasks: add up **rates** (shares of work per day), not days. Communication loss multiplies the joint speed by (1 − loss). The rounding clause in ITPEC almost always cuts off one of the options."
+ },
+ "2016S-A-58": {
+  "answer": "a",
+  "question": "Which of the following statements most accurately describes the difference between the intermediate COCOMO (Constructive Cost Model) and COCOMO II?",
+  "options": {
+   "a": "Intermediate COCOMO consists of one general model based on the number of lines of code, while COCOMO II consists of three different models chosen depending on how much is known about the product being created.",
+   "b": "COCOMO Intermediate estimates cost based on object points, while COCOMO II estimates cost based on function points.",
+   "c": "Intermediate COCOMO has 11 cost drivers, while COCOMO II has 17 multiplicative cost drivers.",
+   "d": "In intermediate COCOMO, the exponent b varies from 1.01 to 1.26 depending on various model parameters, while in COCOMO II, b takes three different values depending on the mode of the product being created: organic (b=1.05), semi-detached (b=1.12) or embedded (b=1.20)."
+  },
+  "terms": [
+   {
+    "term": "COCOMO",
+    "full": "Constructive Cost Model",
+    "ru": "constructive cost model (Boehm model)"
+   },
+   {
+    "term": "LOC",
+    "full": "Lines of Code",
+    "ru": "lines of code (KLOC - thousands of lines)"
+   },
+   {
+    "term": "cost driver",
+    "ru": "cost factor - labor intensity correction factor"
+   },
+   {
+    "term": "function point",
+    "ru": "functional point - measure of size by function"
+   },
+   {
+    "term": "object point",
+    "ru": "object point - measure across screens, reports, modules"
+   },
+   {
+    "term": "scale factor",
+    "ru": "scale factor - defines the exponent in COCOMO II"
+   }
+  ],
+  "solution": "It is necessary to remember the structure of two generations of the Boehm model.\n• **COCOMO 81** (basic / intermediate / detailed): one size formula in lines of code: effort = a × KLOC^b × EAF. In intermediate there are 15 cost factors, and a and b depend on one of three project modes: organic (b = 1.05), semi-detached (1.12), embedded (1.20).\n• **COCOMO II**: three sub-models for different stages, depending on how much is known about the product: Application Composition (object points, early prototypes) → Early Design (function points) → Post-Architecture (lines of code or function points, 17 cost factors, 5 scale factors).\nIt is this difference—one LOC model versus three stage models—that is described in a). → a)",
+  "why": {
+   "a": "**Correct.** Intermediate COCOMO - one line-of-code model; COCOMO II - three submodels (Application Composition, Early Design, Post-Architecture), selected according to the degree of knowledge about the product.",
+   "b": "The COCOMO middleware works with lines of code, not object points. Object and function points are precisely the inputs of COCOMO II submodels.",
+   "c": "There are 15 cost factors in the intermediate COCOMO, not 11. The number 17 for COCOMO II (Post-Architecture) is correct, but the statement as a whole is wrong.",
+   "d": "The models are swapped: three fixed values of b (1.05 / 1.12 / 1.20 for organic / semi-detached / embedded) are a feature of COCOMO 81, and in COCOMO II the exponent is calculated from five scale factors (in the 1997 version - from 1.01 to 1.26)."
+  },
+  "memo": "In both models there are “three”, but different: in COCOMO 81 there are three **types of projects** (organic, semi-detached, embedded) with a fixed b; in COCOMO II there are three **models by stages** (Application Composition → Early Design → Post-Architecture). I saw organic/semi-detached/embedded - this is COCOMO 81."
+ },
+ "2016S-A-59": {
+  "answer": "b",
+  "question": "Which of the following descriptions of problem management is correct according to ISO/IEC 20000-1 (Information technology — Service management — Part 1: Service management system requirements — Information technology — Service management — Part 1: Service management system requirements)?",
+  "options": {
+   "a": "It is a process used to determine the effect of a change, evaluate its impact or priority, and then approve or reject it.",
+   "b": "It is a process used to identify the root cause of an incident, minimize the adverse impact of the incident, and prevent its reoccurrence.",
+   "c": "It is a process used to provide a single point of contact between IT service users and the service provider.",
+   "d": "This is the process used to restore normal service operation as quickly as possible to minimize the adverse impact of the incident."
+  },
+  "terms": [
+   {
+    "term": "ISO/IEC 20000-1",
+    "ru": "standard requirements for an IT service management system"
+   },
+   {
+    "term": "problem management",
+    "ru": "problem management - finding and eliminating root causes"
+   },
+   {
+    "term": "incident management",
+    "ru": "incident management - fast service recovery"
+   },
+   {
+    "term": "root cause",
+    "ru": "first cause, root cause"
+   },
+   {
+    "term": "change management",
+    "ru": "change management - assessing and approving changes"
+   },
+   {
+    "term": "SPOC",
+    "full": "Single Point of Contact",
+    "ru": "single point of contact (service desk)"
+   }
+  ],
+  "solution": "ITSM process differentiation task. The main pair to remember is incident vs problem:\n• **incident management** — restore work as quickly as possible (we treat the symptom);\n• **problem management** — find the root cause and prevent recurrence (we treat the disease).\nIn the option we are looking for root cause + prevent recurrence → b).",
+  "why": {
+   "a": "Change management: assessing the impact and priority of a change, then approving/rejecting.",
+   "b": "**Correct.** Identifying the root cause, reducing the impact, and preventing recurrence of incidents is problem management.",
+   "c": "Service desk: a single point of contact between users and the service provider. In ITIL, it is a function, not a process, of problem management.",
+   "d": "Incident management: restore normal service operation as soon as possible. The reason is not sought."
+  },
+  "memo": "Incident - “put out the fire” quickly (as soon as possible). Problem - find out why it caught fire (root cause), and to prevent it from happening again (prevent recurrence). You see root cause is problem management."
+ },
+ "2016S-A-60": {
+  "answer": "b",
+  "question": "Which of the following terms refers to the volume of data transactions that can be accepted as lost after downtime occurs?",
+  "options": {
+   "a": "MTO (Maximum Tolerable Outage - maximum downtime)",
+   "b": "RPO (Recovery Point Objective)",
+   "c": "RTO (Recovery Time Objective)",
+   "d": "SDO (Service Delivery Objective - target level of service delivery)"
+  },
+  "terms": [
+   {
+    "term": "RPO",
+    "full": "Recovery Point Objective",
+    "ru": "recovery point target - acceptable data loss"
+   },
+   {
+    "term": "RTO",
+    "full": "Recovery Time Objective",
+    "ru": "recovery time target"
+   },
+   {
+    "term": "MTO",
+    "full": "Maximum Tolerable Outage",
+    "ru": "maximum permissible downtime"
+   },
+   {
+    "term": "SDO",
+    "full": "Service Delivery Objective",
+    "ru": "emergency service level"
+   },
+   {
+    "term": "BCP",
+    "full": "Business Continuity Plan",
+    "ru": "business continuity plan"
+   }
+  ],
+  "solution": "Question on business continuity terms. The key is “amount of data... allowed to be lost.”\n• **RPO**—point in time to which we restore data (for example, the last backup). Everything that came after it is lost. RPO = 1 hour → it is acceptable to lose data for the last hour.\n• **RTO**—how long it takes to restore operation.\nAbout the volume of lost data - RPO → b).",
+  "why": {
+   "a": "MTO (Maximum Tolerable Outage): The longest interruption a business can endure. It's about time, not data.",
+   "b": "**Correct.** RPO determines to what point in the past data is restored, i.e., how much data (transactions) can be lost.",
+   "c": "RTO (Recovery Time Objective): how long after a failure the service should work again. About downtime, not about data loss.",
+   "d": "SDO (Service Delivery Objective - target level of service delivery): what level of service should be maintained in emergency (alternative) mode until full recovery."
+  },
+  "memo": "RPO - Point: point on the time axis back (to the last copy) → how much data we will lose. RTO - Time: forward time until recovery → how long we will be idle. Point - data, Time - simple."
+ },
+ "2016S-A-61": {
+  "answer": "c",
+  "question": "In ITIL (Information Technology Infrastructure Library), the decline in maintainability is cited as an example of a KPI (Key Performance Indicator) for availability management. Which of the following is consistent with this indicator?",
+  "options": {
+   "a": "Mean time between failures",
+   "b": "Mean time between service incidents",
+   "c": "Mean time to restore services",
+   "d": "Number of interruptions (service interruptions) over a fixed period"
+  },
+  "terms": [
+   {
+    "term": "availability management",
+    "ru": "availability management"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - how quickly it recovers after a failure"
+   },
+   {
+    "term": "reliability",
+    "ru": "reliability - how long it works without failures"
+   },
+   {
+    "term": "MTRS",
+    "full": "Mean Time to Restore Service",
+    "ru": "average service recovery time"
+   },
+   {
+    "term": "MTBF",
+    "full": "Mean Time Between Failures",
+    "ru": "mean time between failures"
+   },
+   {
+    "term": "MTBSI",
+    "full": "Mean Time Between Service Incidents",
+    "ru": "average time between service incidents (MTBF + MTRS)"
+   }
+  ],
+  "solution": "ITIL accessibility challenge:\n• **reliability** (reliability) - how long it works without failure → MTBF, MTBSI;\n• **maintainability** (maintainability) - how quickly it can be repaired → MTRS.\nAn indicator of maintainability that is good to **reduce** (lowering) is the recovery time: the less, the faster we repair. This is MTRS → c).",
+  "why": {
+   "a": "MTBF (Mean Time Between Failures) is an indicator of reliability. It should not be reduced, but raised.",
+   "b": "MTBSI (Mean Time Between Service Incidents - the average time between service incidents) = MTBF + MTRS is also an indicator of reliability, which it is advisable to increase.",
+   "c": "**Correct.** MTRS (Mean Time to Restore Service) measures maintainability; its reduction is a KPI for availability management.",
+   "d": "The number of interruptions per period characterizes the frequency of failures, i.e. reliability, and not the speed of recovery."
+  },
+  "memo": "“Between” - time BETWEEN failures → reliability, we want more. “To restore/repair” - time FOR repair → maintainability, we want less. Maintain = to maintain, repair → MTRS."
+ },
+ "2016S-A-62": {
+  "answer": "b",
+  "question": "Which of the following items that a system auditor includes in an audit report is outside the scope of the auditor's job?",
+  "options": {
+   "a": "Assessing the urgency of improvements",
+   "b": "Order (instruction) to carry out improvements",
+   "c": "Indication of necessary improvements",
+   "d": "Recommending improvements"
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "information systems audit"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "recommendation",
+    "ru": "recommendation (to eliminate deficiencies)"
+   },
+   {
+    "term": "finding",
+    "ru": "remark, identified deficiency"
+   },
+   {
+    "term": "independence",
+    "ru": "auditor independence"
+   }
+  ],
+  "solution": "The key is the role of the auditor. The auditor is independent and **does not have managerial powers**: he checks, points out deficiencies, assesses their importance and urgency and recommends improvements. The decision and order to implement improvements is made by management (the audit client or the management of the audited unit), and is implemented by the audited party.\nThe auditor cannot order → b).",
+  "why": {
+   "a": "The auditor can and should assess the urgency (priority) of improvements - this helps management understand what to fix first.",
+   "b": "**Correct.** Ordering improvements is the authority of management, not the auditor. The auditor only makes recommendations, otherwise he will lose independence (he would become a participant in the management, which he himself audits).",
+   "c": "Pointing out problems and shortcomings (pointing out, findings) is the main task of the auditor.",
+   "d": "Recommendation for improvement is a standard part of the audit report."
+  },
+  "memo": "The auditor is “an advisor, not a boss”: point out, judge, recommend - yes; order, implement, decide - no. If in the option the auditor orders something, implements or sets the rules himself, this is going beyond his role."
+ },
+ "2016S-A-63": {
+  "answer": "b",
+  "question": "Which of the following items is most appropriate to examine in a software asset management audit?",
+  "options": {
+   "a": "Checking whether compatibility with existing systems is assessed at the time of installation",
+   "b": "Verifying that evidence, such as a software license certificate, is properly stored",
+   "c": "Checking whether failures are contained using database partitioning or other methods",
+   "d": "Checking whether the organizational and functional structure of the software supplier is taken into account"
+  },
+  "terms": [
+   {
+    "term": "SAM",
+    "full": "Software Asset Management",
+    "ru": "software asset management"
+   },
+   {
+    "term": "software license",
+    "ru": "software license"
+   },
+   {
+    "term": "license certificate",
+    "ru": "certificate (confirmation) of license"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "database partitioning",
+    "ru": "database partitioning"
+   }
+  ],
+  "solution": "The key is what SAM (Software Asset Management) is: accounting for what software is installed and in what quantity and whether there is a legal license for each installation. The main risks are unlicensed use (copyright infringement, fines) and unnecessary expenses for unused licenses.\nTherefore, the SAM auditor checks the actual installations against the licenses and checks whether **evidence of right of use** is stored: license certificates, contracts, purchase documents → b).",
+  "why": {
+   "a": "Assessing compatibility with existing systems during installation is a matter of implementation and change management, i.e. technical quality. Does not apply to accounting for licenses and assets.",
+   "b": "**Correct.** Storing license confirmations (license certificates, contracts, purchase documents) is the main object of verification during a SAM audit: without them, it is impossible to prove the legality of using the software.",
+   "c": "Failure localization through database partitioning is a measure of reliability and availability. This is a matter of system reliability auditing, not software asset management.",
+   "d": "Taking into account the organizational structure of the software supplier is a criterion for vendor selection during procurement. It is not related to the control of licenses within the company."
+  },
+  "memo": "SAM is about the **right** to use software: how much is installed and what is licensed for. In the question about SAM audit, look for the word license: certificates, contracts, reconciliation of “installation vs. licenses.\""
+ },
+ "2016S-A-65": {
+  "answer": "b",
+  "question": "Which of the following is the correct sequence for creating a business model?\nA. Mapping a business process to an existing organization\nB. Clarification (definition) of the business process\nC. Mapping a business process to an information system\nD. Clarification (definition) of the data class (information model)\nE. Mapping a Business Process to a Data Class",
+  "options": {
+   "a": "B → D → C → E → A",
+   "b": "B → D → E → C → A",
+   "c": "D → B → C → E → A",
+   "d": "D → B → E → C → A"
+  },
+  "terms": [
+   {
+    "term": "business model",
+    "ru": "business model - model of enterprise processes and data"
+   },
+   {
+    "term": "business process",
+    "ru": "business process"
+   },
+   {
+    "term": "data class",
+    "ru": "data class - a group of logically related data"
+   },
+   {
+    "term": "information model",
+    "ru": "information model (data model)"
+   },
+   {
+    "term": "BSP",
+    "full": "Business Systems Planning",
+    "ru": "IBM information systems planning methodology"
+   }
+  ],
+  "solution": "A task on the order of steps in business modeling (an approach in the spirit of BSP - Business Systems Planning). Logic “from essence to implementation”:\n**Step 1.** B - First understand **what the business does**: identify business processes.\n**Step 2.** D - determine **what data** these processes need: data classes (information model).\n**Step 3.** E - associate processes with data classes (process × data matrix, which process creates/uses which data).\n**Step 4.** C - using this matrix, group processes and data into **information systems**.\n**Step 5.** A - at the very end, apply the model to the **existing organization**: the organizational structure changes frequently, so the model is built independently of it.\nResult: B → D → E → C → A. → b)",
+  "why": {
+   "a": "Mapping to the system (C) comes before connecting processes to data (E). But systems are just separated from the process × data matrix, so E must come before C.",
+   "b": "**Correct.** Processes → data → connection of processes with data → information systems → existing organization.",
+   "c": "Starts with data (D) before processes (B) and also puts C before E. Data is determined by what processes need, so processes are identified first.",
+   "d": "The order E → C → A is correct, but the beginning D → B is incorrect: the data class is derived from the business processes, not the other way around."
+  },
+  "memo": "The chain “what we are doing → what data → who touches what data → what systems → who is in the organizational structure”: Process → Data → Process×Data → System → Organization. The organization is always the last because the business model should not depend on the current organizational structure."
+ },
+ "2016S-A-68": {
+  "answer": "b",
+  "question": "Which of the following activities is performed when defining nonfunctional requirements?",
+  "options": {
+   "a": "Clarifying the flow of information (i.e. data) between functions that make up business operations",
+   "b": "Creation of development criteria and standards based on the programming language used to develop the system",
+   "c": "Defining the scope of what will be implemented as system functions",
+   "d": "Description of the interface for exchanging information with other systems"
+  },
+  "terms": [
+   {
+    "term": "non-functional requirements",
+    "ru": "non-functional requirements: quality, limitations, technologies"
+   },
+   {
+    "term": "functional requirements",
+    "ru": "functional requirements: what the system does"
+   },
+   {
+    "term": "technical requirements",
+    "ru": "technical requirements (platform, language, standards)"
+   },
+   {
+    "term": "development standards",
+    "ru": "development standards (coding rules, naming rules, etc.)"
+   },
+   {
+    "term": "interface",
+    "ru": "interface: composition and format of data exchange between systems"
+   },
+   {
+    "term": "scope",
+    "ru": "boundaries (scope) of implemented functions"
+   }
+  ],
+  "solution": "A question about the difference between functional and non-functional requirements.\n• **Functional** - **what** the system does: what business functions are automated, what data is transferred between them, what data and in what form goes to other systems, where is the system boundary.\n• **Non-functional** - **how** (how well and within what framework) it does it: performance, reliability, security, maintainability, as well as technical requirements (platform, programming language, development standards, operation and migration requirements).\nThe Common Frame (SLCP-JCF is the Japanese life cycle process model on which the ITPEC syllabus is based) lists data flows between functions, interfaces with other systems, and boundaries of system functions as **functional** requirements work, and the creation of technical requirements for development criteria and standards as **non-functional** work. Standards for the chosen programming language do not add a single function to the system - they set the technical framework. → b)",
+  "why": {
+   "a": "Analysis of data flows between business functions (for example, using a DFD - Data Flow Diagram, data flow diagram) is part of the definition of **functional** requirements: describes what is transferred and where within the business.",
+   "b": "**Correct.** Development criteria and standards for the programming language used are a technical requirement: it does not change the functions of the system, but sets the framework for its creation, and therefore refers to non-functional requirements.",
+   "c": "Defining the scope of system functions is a decision about what functions the system will perform, that is, the basis of **functional** requirements.",
+   "d": "Interface with other systems (what data is transferred, in what format and when) is classified in Common Frame and ITPEC as a **functional** requirement: it describes what the system does when interacting with the environment."
+  },
+  "memo": "Functional = **what** the system does (functions, data flows, interfaces, scope). Non-functional = **how and on what** (performance, reliability, security, programming language, development standards, operation, migration). You see in the variant functions, data flow, scope, interface - these are functional requirements; programming language, standards, performance, security - non-functional."
+ },
+ "2016S-A-69": {
+  "answer": "c",
+  "question": "Which of the following correctly describes the product “Question mark” in the PPM (Product Portfolio Management) matrix?",
+  "options": {
+   "a": "It needs adequate investment to maintain even though it has a large market share and a high market growth rate.",
+   "b": "It needs minimal investment to “harvest” because it has a large market share and a low market growth rate.",
+   "c": "It needs significant investment for development because it has a small market share and a high market growth rate.",
+   "d": "It needs to be taken out of the market because it has low market share and low market growth rate."
+  },
+  "terms": [
+   {
+    "term": "PPM",
+    "full": "Product Portfolio Management",
+    "ru": "product portfolio management (BCG matrix)"
+   },
+   {
+    "term": "Question mark",
+    "ru": "\"question mark\" / \"problem child\""
+   },
+   {
+    "term": "Star",
+    "ru": "\"star\""
+   },
+   {
+    "term": "Cash cow",
+    "ru": "\"cash cow\""
+   },
+   {
+    "term": "Dog",
+    "ru": "\"dog\""
+   },
+   {
+    "term": "market share / market growth",
+    "ru": "market share/market growth rate"
+   }
+  ],
+  "solution": "Problem for the PPM matrix (BCG matrix): two axes - **market share** (market share) and **market growth rate** (market growth).\n• High growth + large share = Star (star).\n• Low growth + high share = Cash cow.\n• High growth + small proportion = **Question mark** (question mark).\n• Short stature + small share = Dog.\n“Question mark” - the market is growing, but we are weak in it; it is unclear whether the product will become a star, so large investments are required to increase share → c).",
+  "why": {
+   "a": "Large share + high growth is a “star”: a leader in a growing market that needs investment to maintain its position.",
+   "b": "Large share + low growth - “Cash cow”: brings money with minimal investment, it is “harvest”.",
+   "c": "**Correct.** Low share + high growth - Question mark: significant investment is needed to grow him into a “star”.",
+   "d": "Small share + low growth - “Dog”: a candidate for leaving the market (withdraw, divest)."
+  },
+  "memo": "A typical product life path: Question mark (invest) → Star (support) → Cash cow (milk) → Dog (leave). “Question” - because it is unclear whether it will grow: the market is good, the position is weak."
+ },
+ "2016S-A-70": {
+  "answer": "b",
+  "question": "A company that produces and sells clothing is evaluated using value chain analysis. If a company's activities are divided into inbound logistics, productions, outbound logistics, sales/marketing and services, which of the following is included in inbound logistics?",
+  "options": {
+   "a": "Delivery of clothes to the buyer.",
+   "b": "Ordering materials, conducting incoming control (inspection) and inventory management.",
+   "c": "Advertising activities.",
+   "d": "Tailoring"
+  },
+  "terms": [
+   {
+    "term": "value chain analysis",
+    "ru": "value chain analysis (according to M. Porter)"
+   },
+   {
+    "term": "inbound logistics",
+    "ru": "inbound logistics - receipt and storage of raw materials"
+   },
+   {
+    "term": "outbound logistics",
+    "ru": "outbound logistics - delivery of finished products"
+   },
+   {
+    "term": "primary activities",
+    "ru": "main activities of the value chain"
+   }
+  ],
+  "solution": "Porter's value chain problem. The main activities follow the material path:\n**inbound logistics** (receive raw materials: purchase, acceptance, storage) → **operations / production** (turn into a product) → **outbound logistics** (deliver the finished product to the client) → **marketing & sales** (promote and sell) → **service** (after-sales service).\nInbound - “inside”: everything related to the receipt of materials into the company. Ordering fabric, checking it upon receipt and managing the raw material warehouse → b).",
+  "why": {
+   "a": "Delivery of clothes to the buyer - outbound logistics: the finished product leaves the company to the client.",
+   "b": "**Correct.** Ordering materials, acceptance control and managing raw material inventories are classic inbound logistics.",
+   "c": "Advertising refers to marketing and sales.",
+   "d": "Sewing is operations/production itself: turning fabric into clothing."
+  },
+  "memo": "in = “inside”: inbound - materials enter the company; out = “out”: outbound - the product goes to the client. The order of the main activities follows the path of the product: input → production → output → sale → service."
+ },
+ "2016S-A-71": {
+  "answer": "b",
+  "question": "Which of the following is a method of setting price based on cost-plus pricing?",
+  "options": {
+   "a": "When calculating a discount for a client, the price is set with an initially added profit margin.",
+   "b": "Based on manufacturing cost and operating expenses, the price is set including the desired margin.",
+   "c": "Based on price analysis, maximum profit and minimum risk are taken into account, and the price is set in stages.",
+   "d": "The price is set based on an assessment of the competitive price in the market."
+  },
+  "terms": [
+   {
+    "term": "cost-plus pricing",
+    "ru": "cost-plus pricing: cost + markup"
+   },
+   {
+    "term": "margin / markup",
+    "ru": "markup, margin"
+   },
+   {
+    "term": "manufacturing cost",
+    "ru": "production cost"
+   },
+   {
+    "term": "demand-oriented pricing",
+    "ru": "demand-driven pricing"
+   },
+   {
+    "term": "going-rate pricing",
+    "ru": "pricing based on market prices (competitors)"
+   }
+  ],
+  "solution": "The clue is in the name: cost-plus = “cost plus”. Price = cost (cost: production costs + operating expenses) + desired margin (margin).\nThree basic approaches to pricing: from costs (cost-oriented - cost-plus), from demand/value for the buyer (demand-oriented) and from competitors (competition-oriented). We are looking for an option where the price is based **on costs** → b).",
+  "why": {
+   "a": "Including a “discount reserve” in the price is a tactic of negotiation (psychological) pricing: the price is inflated in order to then give in to the client. The starting point is expected bargaining, not cost calculations.",
+   "b": "**Correct.** Price = production cost + operating expenses + desired markup - classic cost-plus.",
+   "c": "Step-by-step selection of prices based on the results of price analysis (balance of maximum profit and minimum risk) - an analytical approach focused on demand and market (demand-oriented), and not on costs.",
+   "d": "Price according to the level of competitors - competition-oriented, going-rate pricing."
+  },
+  "memo": "cost-plus = cost + plus: “cost plus markup.” Three approaches: cost-oriented (from costs) ↔ demand-oriented (from demand) ↔ competition-oriented (from competitors, going-rate)."
+ },
+ "2016S-A-73": {
+  "answer": "a",
+  "question": "Which of the following is an explanation of an electronic marketplace (e-marketplace)?",
+  "options": {
+   "a": "This is a method in which many sellers and buyers meet in a marketplace created on the Internet and trade directly, without an intermediate distributor.",
+   "b": "It is a method that aims to achieve overall optimization—from material procurement to product distribution—by sharing information such as orders, inventory, sales and logistics between a company and its business partners.",
+   "c": "This is a method in which information about business transactions is converted into a standardized format and data such as estimates (cost calculations), orders, shipping and delivery, and payments are exchanged electronically between companies.",
+   "d": "This is a method in which a sales promotion campaign is carried out online and then customers are brought into a physical store to encourage them to make a purchase."
+  },
+  "terms": [
+   {
+    "term": "e-marketplace",
+    "ru": "electronic trading platform"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "EDI",
+    "full": "Electronic Data Interchange",
+    "ru": "electronic data exchange between companies"
+   },
+   {
+    "term": "O2O",
+    "full": "Online to Offline",
+    "ru": "from online to offline - attraction to a real store"
+   },
+   {
+    "term": "disintermediation",
+    "ru": "elimination of intermediaries"
+   }
+  ],
+  "solution": "The key is the word **marketplace** (“market square, bazaar”). An e-marketplace is an online marketplace where **many sellers** meet **many buyers** and transact directly, without intermediary wholesalers (often B2B marketplaces, but also marketplaces like Amazon Marketplace).\nSigns in the option: many sellers and buyers + market on the Internet + without intermediate distributor - this is a). → a)",
+  "why": {
+   "a": "**Correct.** Many sellers and buyers on an online market, trading directly without an intermediary - the definition of an e-marketplace.",
+   "b": "This is SCM (Supply Chain Management): exchange of data on orders, inventory, sales and logistics with partners for overall optimization from procurement to sales.",
+   "c": "This is EDI (Electronic Data Interchange): standardized electronic documents (order, delivery note, invoice) between companies.",
+   "d": "This is O2O (Online to Offline - “from online to offline”): online promotions (coupons, promotions) bring the buyer to a physical store."
+  },
+  "memo": "marketplace = “market area”: many shops (sellers) and many buyers (buyers) in one place, without an intermediary. Distinguish: SCM - “purchase → sales” chain; EDI - standard document format; O2O - online advertising leads to an offline store."
+ },
+ "2016S-A-74": {
+  "answer": "a",
+  "question": "Which of the following is an explanation of a smart grid?",
+  "options": {
+   "a": "This is a system aimed at using renewable energy (recyclable energy), stable supply of electricity and optimal regulation of demand through integrated management of electricity generation and consumption based on communication and information processing technologies.",
+   "b": "It is a system that can provide optimal health advice to each person by analyzing data from similar cases, such as medical test results and medications.",
+   "c": "This is a system that, using information equipment installed in cars, allows you to search for information about restaurants and entertainment, send and receive traffic information and report your current location in an emergency.",
+   "d": "It is a system that supports diverse work styles by enabling mutual communication between workers with different work patterns, such as homeworkers and older workers."
+  },
+  "terms": [
+   {
+    "term": "smart grid",
+    "ru": "intelligent (“smart”) power grid"
+   },
+   {
+    "term": "renewable energy",
+    "ru": "renewable energy (recyclable energy in question)"
+   },
+   {
+    "term": "smart meter",
+    "ru": "smart electricity meter"
+   },
+   {
+    "term": "demand response",
+    "ru": "electricity demand management"
+   },
+   {
+    "term": "telematics",
+    "ru": "telematics - information services in the car"
+   },
+   {
+    "term": "telework",
+    "ru": "remote work"
+   }
+  ],
+  "solution": "grid - “network”, in the energy sector - power grid. Smart grid is an electrical network that has become “smarter” due to IT: smart meters (smart meters) and communication channels allow you to see and coordinate production and consumption in real time. This helps to connect intermittent renewable sources (solar, wind), maintain a stable energy supply and smooth out peaks in demand (demand response).\nWe are looking for an option about **electricity: generation + consumption + communications** → a).",
+  "why": {
+   "a": "**Correct.** Integrated management of electricity generation and consumption based on communication and information processing, with renewable sources and demand management - the definition of a smart grid.",
+   "b": "Health advice based on medical data - e-health systems (e-health, healthcare analytics), for example based on PHR (Personal Health Record - personal electronic health record).",
+   "c": "Finding restaurants, traffic information and transmitting location in an emergency from the car - telematics, part of ITS (Intelligent Transport Systems).",
+   "d": "Connecting homeworkers, older workers, and other workers with different schedules—telework and support for flexible work styles. Has nothing to do with energy."
+  },
+  "memo": "grid = power grid. Smart grid - “smart power grid”: look for the options electric power, generation, consumption, renewable energy. Its “sensor” for the consumer is a smart meter."
+ },
+ "2016S-A-75": {
+  "answer": "b",
+  "question": "Products A, B, C and D are planned to be launched into the market. The table below shows the expected profit for each product under three (3) sales forecasts (High, Medium and Low) that are estimated to occur with the probabilities shown in the table. According to the expected value principle, which of the following products should generate the greatest profit?\nProduct | High: profit ($) | probability (%) | Medium: profit ($) | probability (%) | Low: profit ($) | probability (%)\nA | 100,000 | 75 | 20,000 | 20 | -40,000 | 5\nB | 130,000 | 60 | 30,000 | 30 | -20,000 | 10\nC | 150,000 | 50 | 40,000 | 30 | -20,000 | 20\nD | 100,000 | 70 | 10,000 | 20 | -50,000 | 10",
+  "options": {
+   "a": "A",
+   "b": "B",
+   "c": "C",
+   "d": "D"
+  },
+  "terms": [
+   {
+    "term": "expected value",
+    "ru": "expected value (mathematical expectation)"
+   },
+   {
+    "term": "expected value principle",
+    "ru": "expected value criterion: choice to maximize Σ(outcome × probability)"
+   },
+   {
+    "term": "maximax",
+    "ru": "maximax criterion - best of the best outcomes (optimist)"
+   },
+   {
+    "term": "maximin",
+    "ru": "maximin criterion - the best of the worst outcomes (pessimist)"
+   },
+   {
+    "term": "sales forecast",
+    "ru": "sales forecast"
+   }
+  ],
+  "solution": "Expected value problem: for each product we calculate Σ(profit × probability) and choose the maximum.\n**Step 1.** A: 100,000 × 0.75 + 20,000 × 0.20 + (−40,000) × 0.05 = 75,000 + 4,000 − 2,000 = 77,000.\n**Step 2.** B: 130,000 × 0.60 + 30,000 × 0.30 + (−20,000) × 0.10 = 78,000 + 9,000 − 2,000 = 85,000.\n**Step 3.** C: 150,000 × 0.50 + 40,000 × 0.30 + (−20,000) × 0.20 = 75,000 + 12,000 − 4,000 = 83,000.\n**Step 4.** D: 100,000 × 0.70 + 10,000 × 0.20 + (−50,000) × 0.10 = 70,000 + 2,000 − 5,000 = 67,000.\n**Step 5.** Maximum - **85,000 at B** → b). (Check: in each line the probabilities add up to 100%.)",
+  "why": {
+   "a": "77,000 - third place. Pitfall: A has the highest probability of success (75%) and the lowest probability of loss (5%), but the best-case scenario profit is less than B and C.",
+   "b": "**Correct.** Expected profit B = 78,000 + 9,000 − 2,000 = 85,000 is the maximum of the four.",
+   "c": "83,000 - second place. Pitfall: C has the highest profit in the best case scenario (150,000) - this is a choice based on the maximax criterion rather than the expected value; The probability of High for C is only 50%, and Low is 20%.",
+   "d": "67,000 is the minimum: the profit at High is lower, and the loss at Low is the largest (−50,000). According to the maximin criterion, D is also the worst."
+  },
+  "memo": "Expected value = Σ(outcome × probability). For speed, count in thousands: B = 130 × 0.6 + 30 × 0.3 − 20 × 0.1 = 78 + 9 − 2 = 85. Do not confuse the criteria: expected value - weighted average; maximax - the best of the best outcomes (optimist); maximin - the best of the worst (pessimist)."
+ },
+ "2016S-A-76": {
+  "answer": "b",
+  "question": "Which of the following charts is a correct Pareto chart?",
+  "options": {
+   "a": "[Figure] The columns are in ascending order - lowest on the left, highest on the right; the line starts at zero and rises steeper.",
+   "b": "[Figure] Columns are in descending order - tallest on the left; the line starts at zero, passes through the upper right corner of the first column and then grows more and more slowly, reaching almost a plateau.",
+   "c": "[Figure] The columns are in descending order, but a line connects the tops of the columns and goes down - from the top left corner down to the right.",
+   "d": "[Figure] Bell-shaped histogram: low bars at the edges, highest in the middle; the line connects the tops of the columns - rises to the middle and descends to the edges."
+  },
+  "terms": [
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart"
+   },
+   {
+    "term": "cumulative percentage",
+    "ru": "accumulated interest (cumulative total)"
+   },
+   {
+    "term": "histogram",
+    "ru": "histogram - distribution of values over intervals"
+   },
+   {
+    "term": "seven QC tools",
+    "ru": "7 Quality Control Tools"
+   },
+   {
+    "term": "ABC analysis",
+    "ru": "ABC analysis - ranking according to Pareto chart"
+   }
+  ],
+  "solution": "The task is to recognize the Pareto chart - one of the “7 quality control tools” (seven QC tools). It has two mandatory features:\n• **columns are sorted in descending order** – the most common reason (category) on the left;\n• **line—cumulative percentage**: grows from 0 to 100%, steeply at first, then smoother; its first point is the upper right corner of the first column.\nBoth signs are present only in figure b). → b)",
+  "why": {
+   "a": "The columns are in ascending order, so the accumulative line curves upward. The main Pareto rule is violated: categories are sorted in descending order so that the “vital few” are on the left.",
+   "b": "**Correct.** The columns are in descending order, the cumulative total line is growing and flattening - it is clear that the first 2-3 categories give the bulk of the problems.",
+   "c": "The order of the columns is correct, but the line is decreasing. The accumulated sum cannot decrease - it is not a cumulative curve, but a frequency polygon, simply connecting the tops of the columns.",
+   "d": "A histogram with a frequency polygon shows the shape of the distribution of the measured value (for example, the spread of part sizes), rather than a ranking of causes. Another tool from the 7 Quality Tools."
+  },
+  "memo": "Pareto = 80/20 rule: A few root causes cause most of the problems. In the picture, look for a “staircase down” from the columns + a “slide up” from the line reaching the plateau at 100%. A line that falls or rises steeper is not Pareto."
+ },
+ "2016S-A-77": {
+  "answer": "b",
+  "question": "Taking into account the balance carried forward from the previous month and the inventory transaction quantities shown in the table below, what is the unit price for the next period using the periodic average method?\nDate | Operation | Received Quantity | Shipped Quantity | Unit price\n1 | Balance from previous month | 200 | — | 60\n2 | Purchase | 500 | — | 70\n5 | Sale | — | 600 | —\n10 | Purchase | 800 | — | 60\n15 | Sale | — | 400 | —\n20 | Purchase | 500 | — | 70\n30 | Sale | — | 700 | —\n— | Balance for next month | 300 | — | ?",
+  "options": {
+   "a": "64.50",
+   "b": "65.00",
+   "c": "65.40",
+   "d": "70.00"
+  },
+  "terms": [
+   {
+    "term": "periodic average method",
+    "ru": "period weighted average cost method"
+   },
+   {
+    "term": "moving average method",
+    "ru": "moving average method (recalculation after each purchase)"
+   },
+   {
+    "term": "FIFO",
+    "full": "First-In, First-Out",
+    "ru": "FIFO - “first in, first out”"
+   },
+   {
+    "term": "carryover",
+    "ru": "balance carried over from period to period"
+   },
+   {
+    "term": "inventory valuation",
+    "ru": "inventory valuation"
+   }
+  ],
+  "solution": "Inventory valuation problem. The periodic average method gives **one** average price for the entire period: (the cost of the opening balance + the cost of all purchases) ÷ (their total quantity). Sales are not included in the calculation.\n**Step 1.** Cost: 200 × 60 + 500 × 70 + 800 × 60 + 500 × 70 = 12,000 + 35,000 + 48,000 + 35,000 = 130,000.\n**Step 2.** Quantity: 200 + 500 + 800 + 500 = 2,000.\n**Step 3.** Average price = 130,000 ÷ 2,000 = **65.00** - all shipments and the remaining 300 pieces are estimated based on it. for the next month → b).\nChecking the remainder: 2,000 − (600 + 400 + 700) = 300 - agrees with the table.",
+  "why": {
+   "a": "64.50 is not obtained by any standard inventory valuation method - it is a trap number next to the correct answer in case of an arithmetic error.",
+   "b": "**Correct.** 130,000 ÷ 2,000 = 65.00 is the weighted average price for the entire period.",
+   "c": "65.40 is the result of the moving average method, where the average is recalculated after each purchase: before purchasing 500 pcs in the warehouse on the 20th. at ≈30,397, after it - 1,000 pcs. at ≈65,397, i.e. ≈65.40 per piece. The method is not what is asked.",
+   "d": "70.00 - FIFO method (FIFO, First-In, First-Out - “first in, first out”): the latest units remain in the warehouse - from the purchase on the 20th to 70."
+  },
+  "memo": "Periodic (“per period”) - one average for the entire month: we divide everything received (including the initial balance) by the entire quantity, ignoring sales. Moving (“moving”) - the average is recalculated after each purchase, therefore it depends on the order of operations."
+ },
+ "2016S-A-78": {
+  "answer": "b",
+  "question": "The following inventory statement from Build-Up Property Company describes inventory status as of the beginning of 2014. If a company uses the FIFO (first-in-first-out) method of inventory asset valuation, what is the value of inventory at the end of 2014?\nBuild-Up Property Company\nInventory Statement\nFor the year ending 31 December 2014\nArticle | Quantity (Units) | Unit Price | Value\nBeginning inventory as of January 1, 2014 | 100 | 10 | 1,000\nNet Purchases:\nPurchase #1 (purchase #1) | 500 | 14 | 7,000\nPurchase #2 (purchase #2) | 400 | 12 | 4,800\nCost of goods available for sale | — | — | —\nTotal units sold | 400 | — | —\nEnding inventory as of December 31, 2014 | — | — | ?",
+  "options": {
+   "a": "7,080",
+   "b": "7,600",
+   "c": "7,800",
+   "d": "8,000"
+  },
+  "terms": [
+   {
+    "term": "FIFO",
+    "full": "First-In, First-Out",
+    "ru": "FIFO - the earliest batches are written off first"
+   },
+   {
+    "term": "LIFO",
+    "full": "Last-In, First-Out",
+    "ru": "LIFO - the latest batches are written off first"
+   },
+   {
+    "term": "ending inventory",
+    "ru": "ending stock (balance at the end of the period)"
+   },
+   {
+    "term": "cost of goods available for sale",
+    "ru": "value of goods available for sale"
+   },
+   {
+    "term": "weighted average method",
+    "ru": "weighted average cost method"
+   }
+  ],
+  "solution": "The task of estimating inventory using the FIFO method: **the earliest** lots are sold first, which means that the **latest** ones remain in the warehouse.\n**Step 1.** Total available: 100 + 500 + 400 = 1,000 pcs. 400 sold → 600 left.\n**Step 2.** Sales are written off from the oldest batches: 100 pcs. initial stock of 10 + 300 pcs. from Purchase #1 to 14.\n**Step 3.** Remaining 600 pcs. = 200 pcs. from Purchase #1 14 + 400 pcs. from Purchase #2 to 12 = 2,800 + 4,800 = **7,600** → b).\nCheck: cost of available goods 1,000 + 7,000 + 4,800 = 12,800; cost of sales 1,000 + 300 × 14 = 5,200; 12,800 − 5,200 = 7,600.",
+  "why": {
+   "a": "7,080 is not obtained either by FIFO, or by LIFO, or by average - this is a trap number. (The weighted average method would give 600 × 12,800 ÷ 1,000 = 7,680, but there is no such option.)",
+   "b": "**Correct.** Late shipments remaining in inventory: 200 × 14 + 400 × 12 = 7,600.",
+   "c": "7,800 is an incorrect calculation: this will be the amount, for example, if you multiply 600 pcs. at 13 - the simple average of the prices of two purchases (14 and 12). Neither FIFO nor the correct weighted average thinks this way.",
+   "d": "8,000 - LIFO (Last-In, First-Out) method: 400 units sold. are written off from the last Purchase #2, leaving 100 × 10 + 500 × 14 = 8,000 in stock."
+  },
+  "memo": "FIFO: first in - first out → “last in” remains in the warehouse, the freshest batches. Therefore, it is convenient to calculate the FIFO balance immediately “from the end of the purchase list.” LIFO is the opposite: the oldest ones remain in the warehouse."
+ },
+ "2016S-A-79": {
+  "answer": "b",
+  "question": "The company planned to produce a product with a fixed cost of $128,000, a variable cost per unit of $48, and a selling price per unit of $80. Which of the following is the sales volume ($) at which break-even is achieved?",
+  "options": {
+   "a": "240,000",
+   "b": "320,000",
+   "c": "480,000",
+   "d": "560,000"
+  },
+  "terms": [
+   {
+    "term": "break-even point",
+    "ru": "break-even point - revenue at which profit = 0"
+   },
+   {
+    "term": "fixed cost",
+    "ru": "fixed costs (do not depend on volume)"
+   },
+   {
+    "term": "variable cost",
+    "ru": "variable costs (increase with volume)"
+   },
+   {
+    "term": "variable cost ratio",
+    "ru": "share of variable costs in revenue"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "contribution margin = revenue − variable costs"
+   }
+  ],
+  "solution": "Break-even point problem: we are looking for revenue at which profit = 0.\n**Step 1.** Share of variable costs in price (variable cost ratio): 48 ÷ 80 = 0.6.\n**Step 2.** From each dollar of revenue, 1 − 0.6 = 0.4 remains to cover fixed costs (marginal income, contribution margin; per unit - 80 − 48 = $32).\n**Step 3.** Breakeven revenue = fixed costs ÷ (1 − variable share) = 128,000 ÷ 0.4 = **320,000** → b).\nCheck in pieces: 128,000 ÷ 32 = 4,000 pieces; 4,000 x 80 = 320,000.",
+  "why": {
+   "a": "240,000 - below the break-even point: marginal income 0.4 × 240,000 = 96,000 does not cover fixed costs 128,000, loss 32,000.",
+   "b": "**Correct.** 128,000 ÷ (1 − 48/80) = 128,000 ÷ 0.4 = 320,000; with this revenue the profit is exactly 0.",
+   "c": "480,000 - above the break-even point: 0.4 × 480,000 − 128,000 = 64,000 profit.",
+   "d": "560,000 is also above the break-even point: 0.4 × 560,000 − 128,000 = 96,000 profit."
+  },
+  "memo": "Template (FC - fixed costs, VC - variable per unit, P - price): BEP (in money) = FC ÷ (1 − VC/P); BEP (pieces) = FC ÷ (P − VC). Logic: each dollar sold covers fixed costs only with its marginal part (1 − VC/P). Either option is easy to check: profit = revenue × (1 − VC/P) − FC should be 0."
+ }
+}

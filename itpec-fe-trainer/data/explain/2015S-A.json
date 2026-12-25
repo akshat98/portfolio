@@ -1,0 +1,1315 @@
+{
+ "2015S-A-25": {
+  "answer": "d",
+  "question": "Which of the following is a memory module in whose memory cell a flip-flop circuit is used?",
+  "options": {
+   "a": "DRAM (Dynamic Random Access Memory - dynamic random access memory)",
+   "b": "EEPROM (Electrically Erasable Programmable Read-Only Memory - electrically erasable reprogrammable ROM)",
+   "c": "SDRAM (Synchronous DRAM - synchronous dynamic memory)",
+   "d": "SRAM (Static Random Access Memory)"
+  },
+  "terms": [
+   {
+    "term": "flip-flop",
+    "ru": "flip-flop: bistable circuit, stores 1 bit"
+   },
+   {
+    "term": "SRAM",
+    "full": "Static RAM",
+    "ru": "static RAM: flip-flop cell, no regeneration"
+   },
+   {
+    "term": "DRAM",
+    "full": "Dynamic RAM",
+    "ru": "dynamic RAM: charge in capacitor, needs regeneration"
+   },
+   {
+    "term": "refresh",
+    "ru": "regeneration: periodically rewriting charge to DRAM"
+   },
+   {
+    "term": "SDRAM",
+    "full": "Synchronous DRAM",
+    "ru": "DRAM running synchronously with the bus clock"
+   },
+   {
+    "term": "EEPROM",
+    "full": "Electrically Erasable Programmable ROM",
+    "ru": "Electrically erasable ROM"
+   }
+  ],
+  "solution": "Question about the device of a memory cell. **Trigger (flip-flop)** is a logic circuit with two stable states: switched to 0 or 1, it holds this state as long as there is power. The cell on the trigger is a sign of **SRAM** (Static RAM): “static” because the data is stored without recharging.\nBy comparison, in **DRAM** (Dynamic RAM), a bit is a charge in a tiny capacitor. The charge leaks, and it must be periodically rewritten (refresh) - hence the “dynamic”. SDRAM is a type of DRAM.\nTotal: trigger → static → SRAM → d).",
+  "why": {
+   "a": "DRAM (dynamic RAM) stores bits using the charge of a capacitor. The circuit is simple, so the density is high and the memory is cheap - the main memory is made from it, but the charge leaks and regeneration is needed (refresh).",
+   "b": "EEPROM is a non-volatile read-only memory (ROM) that is electrically erased and rewritten; the number of rewrites is limited, flash memory is a type of it. The data in it is saved even without power, and the trigger without power loses its state.",
+   "c": "SDRAM (Synchronous DRAM) - the same DRAM, only operating synchronously with the bus clock signal; the cell is still on the capacitor. Trap: The S here is Synchronous, not Static.",
+   "d": "**Correct.** SRAM builds a cell on a flip-flop: the state is maintained as long as there is power, no regeneration is needed. It is fast, but complex and expensive, so cache memory and registers are made from it."
+  },
+  "memo": "**S**RAM = **S**tatic = “clicked and standing” trigger. **D**RAM = **D**ynamic = capacitor is leaking, needs refresh.\nContrast: SRAM - fast, expensive, small, cache; DRAM - slower, cheaper, a lot of main memory. Be careful: **S**DRAM is **S**ynchronous DRAM, that is, it is still DRAM."
+ },
+ "2015S-A-27": {
+  "answer": "d",
+  "question": "Which of the following is a highly flexible tag-based image file format that can be either lossless or lossy, and is widely used for the exchange of digital images among graphic artists, photographers, and the publishing industry?",
+  "options": {
+   "a": "JPEG",
+   "b": "GIF",
+   "c": "PNG",
+   "d": "TIFF"
+  },
+  "terms": [
+   {
+    "term": "TIFF",
+    "full": "Tagged Image File Format",
+    "ru": "tagged image file format"
+   },
+   {
+    "term": "JPEG",
+    "full": "Joint Photographic Experts Group",
+    "ru": "Joint Photographic Experts Group; lossy compressed photo format"
+   },
+   {
+    "term": "GIF",
+    "full": "Graphics Interchange Format",
+    "ru": "graphics interchange format; 256 colors, animation"
+   },
+   {
+    "term": "PNG",
+    "full": "Portable Network Graphics",
+    "ru": "portable network graphics; lossless compression"
+   },
+   {
+    "term": "lossless / lossy",
+    "ru": "lossless/lossy compression"
+   }
+  ],
+  "solution": "The key is the word **tag-based**. The definitions of the abbreviations in the options are not disclosed, because one of them gives the answer itself: TIFF = **Tagged** Image File Format.\nIn TIFF, all information about the image (size, color depth, compression method, etc.) is stored in tags, so the format is very flexible: you can use lossless (LZW, ZIP) or lossy (JPEG) compression inside. TIFF is the de facto standard in printing, scanning and professional photography.\nOther formats are not tag-based and do not combine both types of compression as flexibly → d).",
+  "why": {
+   "a": "JPEG (Joint Photographic Experts Group): a format for photos with lossy compression, a standard for the web and cameras. Not \"tag based\".",
+   "b": "GIF (Graphics Interchange Format): lossless compression (LZW), but the palette is only 256 colors; supports animation and transparency. Not suitable for photographers and printing.",
+   "c": "PNG (Portable Network Graphics): lossless compression only, full color, with alpha channel; created as a GIF replacement for the web. There is no Lossy mode.",
+   "d": "**Correct.** TIFF (Tagged Image File Format): Based on tags, supports both lossless and lossy compression, the standard for image interchange in publishing."
+  },
+  "memo": "TIFF = **T**agged → tag-based. Formats cheat sheet: JPEG - lossy photos; GIF - 256 colors + animation; PNG - lossless + transparency, for the web; TIFF - tags, flexibility, printing."
+ },
+ "2015S-A-38": {
+  "answer": "d",
+  "question": "In the context of information security, as defined by ISO/IEC 27001 (International Organization for Standardization / International Electrotechnical Commission), which of the following is a property of safeguarding the accuracy and completeness of information assets?",
+  "options": {
+   "a": "Authentication",
+   "b": "Availability",
+   "c": "Confidentiality",
+   "d": "Integrity"
+  },
+  "terms": [
+   {
+    "term": "CIA triad",
+    "ru": "triad “confidentiality - integrity - availability”"
+   },
+   {
+    "term": "Integrity",
+    "ru": "integrity: accuracy and completeness"
+   },
+   {
+    "term": "Confidentiality",
+    "ru": "Confidentiality: no disclosure to outsiders"
+   },
+   {
+    "term": "Availability",
+    "ru": "accessibility: can be used whenever needed"
+   },
+   {
+    "term": "ISMS",
+    "full": "Information Security Management System",
+    "ru": "information security management system"
+   },
+   {
+    "term": "information asset",
+    "ru": "information asset"
+   }
+  ],
+  "solution": "Question on determining the properties of information security (IS) according to the ISO/IEC 27000 series. Three main properties - the CIA triad:\n• **Confidentiality** (confidentiality) - information is not provided or disclosed to unauthorized persons, objects and processes;\n• **Integrity** (integrity) – property of accuracy and completeness;\n• **Availability** (availability) - the property of being available and usable at the request of an authorized entity.\nIn ISO/IEC 27001:2005, integrity was defined as “the property of maintaining the accuracy and completeness of assets”, in the current ISO/IEC 27000 - as “the property of accuracy and completeness”. In the condition - this is the definition → d).",
+  "why": {
+   "a": "Authentication is the process of verifying the authenticity of the declared identity or characteristics of a subject (password, certificate, biometrics). This is a mechanism, and not one of the three basic properties of information security; The associated additional property in ISO/IEC 27000 is called authenticity.",
+   "b": "Availability is the property of being available and usable upon request by an authorized entity. Protects against downtime and Denial of Service (DOS) attacks, rather than data corruption.",
+   "c": "Confidentiality—information is not made available or disclosed to unauthorized persons or processes. This is about “who can see”, not about accuracy and completeness.",
+   "d": "**Correct.** Integrity is the property of accuracy and completeness: the data is not distorted, not changed unauthorized, and nothing is lost."
+  },
+  "memo": "Integrity - from lat. integer “whole, untouched” (cf. integer - whole number): data “whole” - accurate and complete. Triad **CIA**: Confidentiality - “who sees”, Integrity - “not spoiled”, Availability - “is there when needed”. You see accuracy / completeness → Integrity; unauthorized + disclosed → Confidentiality; on demand / usable → Availability."
+ },
+ "2015S-A-48": {
+  "answer": "c",
+  "question": "What is written in the empty rectangle [ ] in the UML (Unified Modeling Language) diagram below?\n[The picture shows three empty rectangles. The top two are connected by a simple line. From the bottom rectangle to the top left there is a line with an open arrow triangle △ pointing up.]",
+  "options": {
+   "a": "Aggregation name",
+   "b": "Association name",
+   "c": "Class name",
+   "d": "Use case name"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "class diagram",
+    "ru": "class diagram"
+   },
+   {
+    "term": "association",
+    "ru": "association - connection between classes (simple line)"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization (inheritance) - empty triangle"
+   },
+   {
+    "term": "aggregation",
+    "ru": "aggregation - “whole - part” (empty diamond)"
+   },
+   {
+    "term": "use case",
+    "ru": "use case (precedent) - oval"
+   }
+  ],
+  "solution": "First, we determine the type of chart by icons:\n• a simple line between rectangles - association;\n• line with an empty triangle △—generalization (inheritance): the lower class is a subclass, the upper class is a superclass.\nRectangles connected by association and inheritance are a **class diagram** (class diagram), and each rectangle is a class. In its upper section the **class name** is written, below are the attributes and operations.\nThe empty space in the figure is the rectangle itself → c).",
+  "why": {
+   "a": "Aggregation is a relation, not a figure: a line with an empty diamond ◇ of the whole. Her name, if any, is written next to the line. There are no diamonds in the picture.",
+   "b": "The association name is written next to the connection line (often with a triangle ▸ indicating the reading direction), rather than inside a rectangle.",
+   "c": "**Correct.** On a class diagram, the rectangle is the class, and it contains the name of the class (plus attributes and operations).",
+   "d": "A use case is drawn as an oval on a use case diagram, and its name is written inside the oval. Here rectangles and inheritance is a class diagram."
+  },
+  "memo": "Shape = element: rectangle - class (name, attributes, operations), oval - use case, person - actor. The names of relationships (associations, aggregations) are written near the lines, and not inside the figures."
+ },
+ "2015S-A-49": {
+  "answer": "b",
+  "question": "In object-oriented design, it is possible to arrange so that the user of an object is not affected even if the internal structure of the object changes. This can create a situation in which the user of an object does not need to know about its internal structure. Which of the following terms refers to the concept that implements such a development?",
+  "options": {
+   "a": "Classification",
+   "b": "Encapsulation",
+   "c": "Modularization",
+   "d": "Structuring"
+  },
+  "terms": [
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - combining data and methods while hiding the internals"
+   },
+   {
+    "term": "information hiding",
+    "ru": "hiding information"
+   },
+   {
+    "term": "interface",
+    "ru": "interface - public methods through which they work with an object"
+   },
+   {
+    "term": "OOP",
+    "full": "Object-Oriented Programming",
+    "ru": "object-oriented programming"
+   }
+  ],
+  "solution": "The key is “the user is unaware of the internal structure of the object and is not affected by changing it.” This is **encapsulation** (encapsulation): data and methods are combined in an object, and the internal structure is hidden (information hiding). From the outside, an object can only be accessed through a public interface (public methods).\nAs long as the interface does not change, the internals can be rewritten as desired - the object’s user code will not break → b).",
+  "why": {
+   "a": "Classification is the grouping of objects with common properties into a class (class-instance relationship). She says nothing about hiding the internal structure.",
+   "b": "**Correct.** Hiding the internal structure of an object behind an interface so that changes to it do not affect users is encapsulation.",
+   "c": "Modularization is the division of a program into separate modules. This is a general principle of decomposition, and not an OO concept of hiding the internal structure of an object.",
+   "d": "Structuring is a general word about ordering a program (as in structured programming: following, branching, looping). Hiding details is not an OOP term."
+  },
+  "memo": "En-capsul-ation - “put in a capsule”: the filling (data) is inside, only the shell (interface) is outside. We changed the filling - the outside of the capsule is the same. Three pillars of OOP: encapsulation, inheritance, polymorphism."
+ },
+ "2015S-A-52": {
+  "answer": "a",
+  "question": "Which of the following software development activities describes refactoring?",
+  "options": {
+   "a": "To improve the maintainability of a program, its internal structure is changed without any change to the external specifications.",
+   "b": "To improve the quality of a program, two programmers work together and write code for the same program.",
+   "c": "To obtain feedback from users, a prototype of the provided program is created at an early stage.",
+   "d": "To quickly develop a program for operation, test scenarios (test cases) are specified in advance, and then the program code is written."
+  },
+  "terms": [
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - ease of changing and fixing software"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming"
+   },
+   {
+    "term": "prototyping",
+    "ru": "prototyping"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development (tests first, code later)"
+   },
+   {
+    "term": "XP",
+    "full": "Extreme Programming",
+    "ru": "extreme programming (agile methodology)"
+   }
+  ],
+  "solution": "All four options are flexible development practices (agile, especially XP - Extreme Programming), they must be distinguished by description.\n**Refactoring** (refactoring) - changing the **internal structure** of the code **without changing the external behavior** (specifications) for the sake of readability and maintainability: rename, highlight a method, remove duplication. Correctness is checked by tests - before and after they pass the same way.\nFeatures in the option: internal structure modified + without change of external specifications + maintainability → a).",
+  "why": {
+   "a": "**Correct.** The internal structure changes, the external specifications do not, the goal is maintainability. This is the definition of refactoring.",
+   "b": "Pair programming: one writes the code (driver), the other immediately checks it (navigator). XP practice for code quality, but this is not refactoring.",
+   "c": "Prototyping: An early sample of the system to show users and refine requirements based on their feedback.",
+   "d": "Test-driven development (TDD - Test-Driven Development, test-first): first they write tests, then the code that passes them. By the way, refactoring is the third step of the TDD cycle “red → green → refactor”, but the option itself is described by test-first."
+  },
+  "memo": "Re-factor - like factoring in algebra: 2 × 6 = 3 × 4, different notation, same meaning. Nothing changes on the outside (external specifications), but the inside is cleaner. Cheat sheet for XP: “two programmers - one program” = pair programming; “tests first, code later” = TDD; \"early review sample\" = prototyping."
+ },
+ "2015S-A-53": {
+  "answer": "c",
+  "question": "Each letter (i.e. P, D, C and A) of the PDCA (Deming Cycle of Continuous Improvement) cycle used to manage the progress of systems development and to manage software quality is the first letter of the corresponding word. Which of the following words is represented by the third letter \"C\"?",
+  "options": {
+   "a": "Challenge (challenge, test)",
+   "b": "Change",
+   "c": "Check",
+   "d": "Control (control, control)"
+  },
+  "terms": [
+   {
+    "term": "PDCA",
+    "full": "Plan – Do – Check – Act",
+    "ru": "“plan-do-check-act” cycle"
+   },
+   {
+    "term": "Deming cycle",
+    "ru": "Deming cycle (also known as PDCA)"
+   },
+   {
+    "term": "DMAIC",
+    "full": "Define – Measure – Analyze – Improve – Control",
+    "ru": "process improvement cycle in Six Sigma"
+   }
+  ],
+  "solution": "Question about deciphering the abbreviation PDCA - cycle of continuous improvement:\n• **P**lan - planning: set goals and make a plan;\n• **D**o - execution: to do according to plan;\n• **C**heck - check: compare the result with the plan, find deviations;\n• **A**ct - action: correct the causes of deviations, consolidate the successful ones and start a new round.\nThird letter C = **Check** → c).",
+  "why": {
+   "a": "Challenge - “challenge, difficult task.” There is no such stage in PDCA; the word just starts with C.",
+   "b": "Change - “change”. This sounds logical for an improvement cycle, but changes are made in the Act step rather than being designated as a C. Change management is a separate ITIL process.",
+   "c": "**Correct.** C = Check: Checks the results of the Do step against the plan.",
+   "d": "Control - “management, control.” Trap: Russian “control” is close to “check”. The word Control is the last letter of the DMAIC cycle from Six Sigma (Define, Measure, Analyze, Improve, Control), not PDCA."
+  },
+  "memo": "PDCA = “Plan - Do - Check - Act”: Plan → Do → Check → Act. First we check (Check), then we act on the results of the check (Act). Not to be confused with DMAIC (Six Sigma), where the last C = Control."
+ },
+ "2015S-A-54": {
+  "answer": "d",
+  "question": "Which of the following paths is the critical path for the project activities shown in the arrow diagram below?\n[The figure shows an arrow diagram; nodes are circles ①–⑨, on the arrow on top is the name of the job, on the bottom is the number of days.\n①—A (2)→ ②\n② —B (3)→ ③;  ②—C (3)→ ④\n④ —D (1)→ ③ (arrow D goes up, from end C to end B)\n③ —E (1)→ ⑤;  ④ —F (3)→ ⑤;  ④ —G (4)→ ⑥\n⑤ —H (3)→ ⑦;  ⑤ —I (2)→ ⑧;  ⑥ —J (2)→ ⑧\n⑦ —K (2)→ ⑨;  ⑧ —L (3)→ ⑨ (end)]\nLegend: ○ — Activity name / Number of days required→ ○",
+  "options": {
+   "a": "A → B → E → I → L",
+   "b": "A → C → D → E → H → K",
+   "c": "A → C → F → I → L",
+   "d": "A → C → G → J → L"
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest chain of work"
+   },
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, work on an arrow)"
+   },
+   {
+    "term": "float (slack)",
+    "ru": "work reserve time"
+   },
+   {
+    "term": "CPM",
+    "full": "Critical Path Method",
+    "ru": "critical path method"
+   }
+  ],
+  "solution": "A critical path task is the **longest** path from the beginning to the end of the network in terms of the sum of durations. Its length = the minimum possible duration of the project.\n**Step 1.** Add up the durations of each option:\n• a) A→B→E→I→L = 2 + 3 + 1 + 2 + 3 = 11\n• b) A→C→D→E→H→K = 2 + 3 + 1 + 1 + 3 + 2 = 12\n• c) A→C→F→I→L = 2 + 3 + 3 + 2 + 3 = 13\n• d) A→C→G→J→L = 2 + 3 + 4 + 2 + 3 = **14**\n**Step 2.** Checking nodes with early deadlines (at the entrance to the node we take the maximum): ② = 2; ④ = 2 + 3 = 5; ③ = max(2 + 3, 5 + 1) = 6; ⑤ = max(6 + 1, 5 + 3) = 8; ⑥ = 5 + 4 = 9; ⑦ = 8 + 3 = 11; ⑧ = max(8 + 2, 9 + 2) = 11; ⑨ = max(11 + 2, 11 + 3) = **14**.\nThe project lasts 14 days, and these 14 days are provided only by the path through G and J → d).",
+  "why": {
+   "a": "11 days. Path through B and E with a reserve (float) of 3 days: work on it can be delayed up to 3 days without shifting the end of the project.",
+   "b": "12 days. The longest in terms of **number of works** (6 arrows), but not in terms of the sum of durations. Trap: The critical path is determined by the days, not the number of arrows.",
+   "c": "13 days is 1 day shorter than the path through G and J, i.e. this path has a reserve of 1 day.",
+   "d": "**Correct.** 2 + 3 + 4 + 2 + 3 = 14 days - the maximum among all paths, coincides with the early deadline of the end node."
+  },
+  "memo": "The critical path is the LONGEST path, not the shortest: the project will not end until the longest chain of work is completed. Work on the critical path has float = 0 - any delay shifts the entire project. When counting early deadlines at the entrance to a node, we always take max."
+ },
+ "2015S-A-55": {
+  "answer": "d",
+  "question": "According to ITIL (IT Infrastructure Library), CSA (Configuration Status Accounting) is the recording and reporting of all current and historical data related to each CI (Configuration Item) throughout its entire life cycle. Which of the following activities is appropriate to perform as part of a CSA?",
+  "options": {
+   "a": "Closing a project or phase",
+   "b": "Collect Requirements",
+   "c": "Monitor and Control Project Work",
+   "d": "Perform Integrated Change Control"
+  },
+  "terms": [
+   {
+    "term": "CSA",
+    "full": "Configuration Status Accounting",
+    "ru": "configuration status accounting"
+   },
+   {
+    "term": "CI",
+    "full": "Configuration Item",
+    "ru": "configuration item"
+   },
+   {
+    "term": "ITIL",
+    "full": "IT Infrastructure Library",
+    "ru": "IT infrastructure library"
+   },
+   {
+    "term": "Perform Integrated Change Control",
+    "ru": "integrated change control (PMBOK process)"
+   },
+   {
+    "term": "configuration management",
+    "ru": "configuration management"
+   }
+  ],
+  "solution": "The options are the names of the PMBOK (Project Management Body of Knowledge) processes, so you need to understand which one is related to configuration management.\nCSA records the state of each configuration element and what changes have occurred to it. Such accounting is needed where **changes are processed**. In PMBOK, configuration management is included in the **Perform Integrated Change Control** process: it includes configuration identification, configuration status accounting, and configuration verification and audit.\nThe link “change ↔ CI status record” → d).",
+  "why": {
+   "a": "Closing a project or phase: formal acceptance, transfer of results, archiving of documents and lessons learned. This is a one-time final action and not an ongoing consideration of the CI state.",
+   "b": "Collect Requirements is the process of scope management: identifying and documenting stakeholder needs. Does not apply to configuration accounting.",
+   "c": "Monitor and Control Project Work: comparison of work progress with the plan and performance reports. It can propose changes, but they are processed and accounted for in Integrated Change Control.",
+   "d": "**Correct.** According to PMBOK, configuration status accounting is one of the configuration management activities within the Perform Integrated Change Control process."
+  },
+  "memo": "Three configuration management actions according to PMBOK - all inside Perform Integrated Change Control: identification (what is) → status accounting (in what state and what has changed) → verification and audit (does it comply)."
+ },
+ "2015S-A-56": {
+  "answer": "b",
+  "question": "According to A Guide to the Project Management Body of Knowledge (abbreviated as PMBOK Guide), which of the following knowledge areas includes the processes and activities for identifying, defining, integrating, unifying, and coordinating various project management processes and activities within Project Management Process Groups?",
+  "options": {
+   "a": "Project communications management",
+   "b": "Project integration management",
+   "c": "Project quality management",
+   "d": "Project scope management"
+  },
+  "terms": [
+   {
+    "term": "PMBOK",
+    "full": "Project Management Body of Knowledge",
+    "ru": "Project Management Body of Knowledge (PMI)"
+   },
+   {
+    "term": "knowledge area",
+    "ru": "field of knowledge"
+   },
+   {
+    "term": "Process Groups",
+    "ru": "process groups: initiation, planning, execution, monitoring and control, closing"
+   },
+   {
+    "term": "integration management",
+    "ru": "project integration management"
+   },
+   {
+    "term": "project charter",
+    "ru": "project charter"
+   }
+  ],
+  "solution": "Key words - **combine, unify, coordinate** (“combine, unify, coordinate”) all processes. This is the PMBOK definition of **integration management**: it “glues” all other knowledge areas and process groups together into a single whole. This includes developing a project charter, project management plan, integrated change control, and project closure.\nThe word integration = “unification into a whole” → b).",
+  "why": {
+   "a": "Communications management - planning, distributing and monitoring project information: who receives what, when and how. Coordinates information, not processes.",
+   "b": "**Correct.** Integration management is the area that identifies, integrates and coordinates all project management processes and activities.",
+   "c": "Quality management - quality planning, quality assurance and quality control of project results.",
+   "d": "Scope management - determining and controlling what work is included in the project and what is not; the key artifact is the WBS (Work Breakdown Structure)."
+  },
+  "memo": "integration = “integration, bringing together into one whole.” I saw in the definition combine / unify / coordinate the various processes - this is integration management. This is the only area of ​​the PMBOK that works “on top” of all the others; The project manager here is the main integrator."
+ },
+ "2015S-A-57": {
+  "answer": "d",
+  "question": "Which of the following characteristics most accurately describes the big bang migration method, one of the system migration methods?",
+  "options": {
+   "a": "Additional operating costs arise due to parallel operations.",
+   "b": "An additional application is required to connect the old and new systems.",
+   "c": "The old and new systems operate in parallel, and the transition to the new system is carried out at a certain point in time.",
+   "d": "The problems that arise when migrating to a new system have major consequences."
+  },
+  "terms": [
+   {
+    "term": "big bang migration",
+    "ru": "instantaneous transition (“big bang”)"
+   },
+   {
+    "term": "parallel migration",
+    "ru": "parallel transition (old and new work together)"
+   },
+   {
+    "term": "phased migration",
+    "ru": "phased (gradual) transition"
+   },
+   {
+    "term": "pilot migration",
+    "ru": "pilot crossing (first on one section)"
+   }
+  ],
+  "solution": "Question about methods of transition to a new system. Main four:\n• **big bang (all-at-once)** - at one moment the old system is turned off, the new one is turned on entirely;\n• **parallel** — both systems work simultaneously for some time, the results are compared;\n• **phased** — translated in parts (module by module), the old and new parts are connected;\n• **pilot** - first one department/branch, then all the others.\nBig bang has no “insurance”: the old system is no longer around, and any failure immediately affects the entire business. But the transition is quick and cheap - there is no double operation and temporary connecting programs.\nCharacteristics of big bang - large scale of consequences of problems → d).",
+  "why": {
+   "a": "The additional cost of parallel operation is a disadvantage of **parallel migration**. With a big bang, the old system turns off immediately, there is no double work.",
+   "b": "A connecting application (bridge, interface) between the old and new systems is needed during **phased migration: some of the functions are already in the new system, some are still in the old one, and they need to exchange data.",
+   "c": "This is a description of a **parallel migration**: both systems work simultaneously, and at the chosen moment they finally switch to the new one.",
+   "d": "**Correct.** With a big bang, everything switches at once and there is nothing to roll back, so any problem affects the entire organization - high risk."
+  },
+  "memo": "The “Big Bang” is everything at once and in its entirety: fast and cheap, but if it “explodes”, it will happen everywhere. Comparison: parallel is the safest and most expensive; big bang - the riskiest and cheapest; phased and pilot are compromises between them."
+ },
+ "2015S-A-58": {
+  "answer": "b",
+  "question": "Which of the following explanations for a “known error” in IT service management is correct?",
+  "options": {
+   "a": "A new incident for which the service desk receives a request.",
+   "b": "A problem for which the root cause has already been identified or for which a workaround exists.",
+   "c": "A software error detected during static inspection.",
+   "d": "Inconsistency or inadequacy in service management planning."
+  },
+  "terms": [
+   {
+    "term": "known error",
+    "ru": "known bug"
+   },
+   {
+    "term": "problem",
+    "ru": "problem - the cause of one or more incidents"
+   },
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or deterioration of service"
+   },
+   {
+    "term": "root cause",
+    "ru": "root cause"
+   },
+   {
+    "term": "workaround",
+    "ru": "workaround"
+   },
+   {
+    "term": "KEDB",
+    "full": "Known Error Database",
+    "ru": "known bug database"
+   }
+  ],
+  "solution": "Question on ITIL (IT Infrastructure Library) terminology, the chain “incident → problem → known error”:\n• **incident**—a service failure that is visible to the user;\n• **problem**—an as yet unknown cause of one or more incidents;\n• **known error** – a problem that has already been analyzed: the root cause has been identified and/or there is a workaround. It is recorded in the KEDB (Known Error Database) so that the support team can quickly restore the service.\nThe sign in the option is **problem + root cause / workaround** → b).",
+  "why": {
+   "a": "This is an incident: a service failure request to the service desk. A known error is an already analyzed issue, not a new issue.",
+   "b": "**Correct.** Known error is a problem with an identified root cause or workaround.",
+   "c": "This is a defect found during static testing - review or inspection of code without executing it. The term comes from software testing, not IT service management.",
+   "d": "This is a nonconformity or gap in the service management system that is identified, for example, during an audit or management review. Has nothing to do with incidents and problems."
+  },
+  "memo": "Known error = “a problem for which we already know the cause or workaround.” Chain: incident (symptom) → problem (unknown cause) → known error (cause is known / there is a workaround) → change (elimination)."
+ },
+ "2015S-A-59": {
+  "answer": "c",
+  "question": "Which of the following graphs correctly shows the usage charge for a computer system in an IT service, calculated using the declining metered rate method?\n[On each graph: horizontally - Usage amount, vertically - Usage charge, origin - 0.]",
+  "options": {
+   "a": "A broken line that starts high on the axis of the board and decreases as the volume of use increases: at first it’s steep, then everything becomes smoother.",
+   "b": "A straight line from zero, growing with a constant slope up to a certain volume, after which the board remains **constant** (horizontal section).",
+   "c": "A broken line from zero, which **grows** all the time, but each subsequent section is positioned lower than the previous one (the slope decreases).",
+   "d": "A broken line from zero, which **grows** all the time, with each subsequent section steeper than the previous one (the slope increases)."
+  },
+  "terms": [
+   {
+    "term": "metered rate",
+    "ru": "tariff based on actual volume (payment per unit of use)"
+   },
+   {
+    "term": "declining metered rate",
+    "ru": "decreasing tariff: the larger the volume, the cheaper the unit"
+   },
+   {
+    "term": "usage charge",
+    "ru": "usage fee"
+   },
+   {
+    "term": "flat rate",
+    "ru": "fixed (subscription) fee"
+   }
+  ],
+  "solution": "The task is to read the tariff schedule. Let's look at the name:\n• **metered rate** — payment “according to the meter”: the more you use, the more you pay, i.e. the total fee increases from zero;\n• **declining** - **unit** price decreases as volume increases (bulk discount).\nOn a total fee-volume graph, the unit price is the **slope** of the line. This means that we need a line that grows from zero, but becomes flatter with each section (broken, convex upward) → c).",
+  "why": {
+   "a": "Here the **total** fee falls as usage increases - you use more, you pay less in total. This is what a unit price graph might look like, but not a total fee graph. For a metered rate, the total fee must increase.",
+   "b": "Volume tariff with an **upper limit** (metered rate with a cap / ceiling): up to the threshold the fee grows evenly, after that it is fixed. The slope does not decrease gradually, but immediately resets to zero.",
+   "c": "**Correct.** The fee increases with volume (metered), and the slope - the unit price - decreases at each subsequent range (declining).",
+   "d": "**Increasing** (progressive) rate (increasing / progressive metered rate): the larger the volume, the more expensive each subsequent unit is - the slope increases. The opposite of falling."
+  },
+  "memo": "On a fee-volume graph, slope = unit price. Declining (decreasing) → the slope decreases → the line grows, but “falls” down (convex upward). Increasing → the line bends upward. Flat rate → horizontal line, metered with a ceiling → growth and then plateau."
+ },
+ "2015S-A-60": {
+  "answer": "d",
+  "question": "Which of the following explanations of the auditor's working paper is correct?",
+  "options": {
+   "a": "This is a collection of the auditor's own security promissory letter that he presents to the auditee or other interested party before conducting the audit.",
+   "b": "It is a collection of standards and guidelines that the auditor uses during an audit.",
+   "c": "This is the document that the auditor uses as the basis of his judgment and which is required to be disclosed along with the auditor's report.",
+   "d": "This is a record of the performance of audit procedures performed by the auditor, which serves as the basis for the audit opinion."
+  },
+  "terms": [
+   {
+    "term": "audit working paper",
+    "ru": "auditor working papers"
+   },
+   {
+    "term": "audit procedure",
+    "ru": "audit procedure"
+   },
+   {
+    "term": "audit opinion",
+    "ru": "auditor's report (opinion)"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "promissory letter",
+    "ru": "written commitment (confidentiality undertaking)"
+   }
+  ],
+  "solution": "Definition question. Audit working papers are the “workbook” of the audit: what procedures were performed, what evidence was collected, what conclusions were reached. It is on them that the audit report is based - from them it is possible to reconstruct how the auditor came to the conclusion. The documents are kept by the auditor himself, and they are not published along with the report.\nSigns in the option - **record of the auditing procedure + basis of the audit opinion** → d).",
+  "why": {
+   "a": "This is a pledge/non-disclosure agreement that the auditor may sign for the audited party. This is not a record of the progress of the audit.",
+   "b": "These are audit standards and guidelines - the criteria by which the audit is carried out. Working documents record what was done, not by what rules.",
+   "c": "The first part is similar to the truth, but the working papers are not disclosed along with the report: these are internal, confidential records of the auditor. Users are issued only an audit report.",
+   "d": "**Correct.** A record of audit procedures performed that serves as the basis for the auditor's report."
+  },
+  "memo": "Working paper = “working papers” of the auditor: what he did → what he found → why this conclusion. Report - for the customer, working documents - in the auditor’s archive as evidence of his work."
+ },
+ "2015S-A-61": {
+  "answer": "a",
+  "question": "Which of the following descriptions of the implementation structure of a system audit is correct?",
+  "options": {
+   "a": "To enable the person requesting the audit to provide direction for improvements based on the audit report, the system auditor reports the audit results to the audit requester.",
+   "b": "If an information system audit is carried out as part of an operations audit, the audit team is formed from employees of the user department.",
+   "c": "If the status of development in an information systems department is being checked, the audit team is formed from employees of this department who are well aware of the details of the development.",
+   "d": "If the system auditor engages the assistance of another expert, decisions regarding the scope of assistance, methods and results of the audit are made under the responsibility of that expert."
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit (information systems audit)"
+   },
+   {
+    "term": "person requesting the audit",
+    "ru": "audit client (usually senior management)"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited entity"
+   },
+   {
+    "term": "operations audit",
+    "ru": "operational audit (audit of business operations)"
+   },
+   {
+    "term": "user department",
+    "ru": "system user department"
+   }
+  ],
+  "solution": "Question on two principles of system audit:\n• **Independence:** the auditor cannot audit himself—neither the developers nor the users of the system being audited are included in the audit team.\n• **Distribution of roles:** the auditor evaluates and reports the results to the **audit client** (usually senior management); It is the customer who gives instructions for improvements to those being inspected. And the auditor himself is responsible for the conclusion of the audit, even if he was assisted by experts.\nOption with the correct chain “auditor → report → customer → instructions” → a).",
+  "why": {
+   "a": "**Correct.** The auditor reports to the audit client, and he, having the authority, gives instructions to the auditees about improvements.",
+   "b": "Independence is violated: system users are an interested party (they work with the system being audited and are themselves part of the audited object). The group is formed from independent auditors, for example from the internal audit service.",
+   "c": "This is a self-review: developers evaluating their own development are not independent of the auditee. Knowledge of details is no substitute for independence.",
+   "d": "Expert assistance does not relieve the responsibility of the auditor: the amount and methods of use of assistance, as well as judgment on the audit results remain the responsibility of the system auditor himself."
+  },
+  "memo": "Auditor: independent (does not check his own), reports to the customer (does not command himself), is responsible for the conclusion himself (even with experts). The option where the team is formed from “insiders” or the responsibility goes to an expert is always wrong."
+ },
+ "2015S-A-62": {
+  "answer": "d",
+  "question": "Which of the following at the system design stage is an item that should be checked during an audit of control aimed at reducing the risk of non-fulfillment of user requirements?",
+  "options": {
+   "a": "All programming must be performed in accordance with established standards and conventions.",
+   "b": "Program specifications should be created based on system design documents.",
+   "c": "The test plan must be created based on the system test requirements and must also be approved by the person in charge of the system operations department.",
+   "d": "The user department should participate in the review of the system design."
+  },
+  "terms": [
+   {
+    "term": "audit of control",
+    "ru": "control audit - checking whether a control measure works against a risk"
+   },
+   {
+    "term": "user requirements",
+    "ru": "user requirements"
+   },
+   {
+    "term": "user department",
+    "ru": "user department (system customer)"
+   },
+   {
+    "term": "design review",
+    "ru": "review (review) of the project"
+   },
+   {
+    "term": "program specifications",
+    "ru": "program specifications"
+   },
+   {
+    "term": "conventions",
+    "ru": "agreements (on coding, design)"
+   }
+  ],
+  "solution": "Question from a system audit: the auditor checks whether there is a control measure that covers a specific risk at a specific stage. We compare two conditions:\n• **risk** — “the system will not fulfill user requirements” → feedback from the users themselves is needed;\n• **stage** - system design → verification should concern design documents.\nBoth conditions are met only by the participation of the user department in the project review: the users themselves confirm that the project reflects their requirements, even before programming begins. → d)",
+  "why": {
+   "a": "This is control of the programming stage: adherence to coding standards and conventions reduces the risk of low quality and poor maintainability of code. It has nothing to do with user requirements and the system design stage.",
+   "b": "This is a control of consistency (traceability) between design levels: the program specification is derived from the system design. If the project itself does not reflect user requirements, the error will simply pass on - users are not involved in this verification.",
+   "c": "This is control of the testing phase: the test plan and its approval by the operations department ensure the system is ready for operation (operability). The operations department is not the users, and the stage is not the same.",
+   "d": "**Correct.** User participation in a system design review is a direct way to ensure at the design stage that their requirements are taken into account."
+  },
+  "memo": "The system audit question template is the “risk ↔ control” pair. Risk “user requirements are not met” → control “users participate in reviews / approve” (user department participates). Discard options about another stage (programming, test) or another department (operations)."
+ },
+ "2015S-A-63": {
+  "answer": "b",
+  "question": "Which of the following statements is an explanation of SOA (Service-Oriented Architecture)?",
+  "options": {
+   "a": "SOA combines three logical structures—sequence, selection, and iteration—for component-level design.",
+   "b": "SOA makes it easier to respond to business changes by building software out of components called services.",
+   "c": "SOA consists of four core concepts—business architecture, data architecture, application architecture, and technology architecture—and seeks to optimize business operations and systems.",
+   "d": "SOA uses data flow diagrams to simultaneously build both information models and functional models."
+  },
+  "terms": [
+   {
+    "term": "SOA",
+    "full": "Service-Oriented Architecture",
+    "ru": "service-oriented architecture"
+   },
+   {
+    "term": "service",
+    "ru": "service - a business function with an open interface"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "structured programming",
+    "ru": "structured programming"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   }
+  ],
+  "solution": "The definition question is a clue in the acronym itself: **Service**-Oriented Architecture. The system is assembled from loosely coupled **services** - independent components, each of which performs a business function and is accessible through a standard interface. As the business changes, services can be reused and recombined rather than rewriting the system.\nSign — **components called services** + **response to business changes** → b).",
+  "why": {
+   "a": "Structured programming: any algorithm is built from three basic structures - sequence, branching, cycle (Böhm-Iacopini theorem). This is a logic design method, not a service architecture.",
+   "b": "**Correct.** Building software from services to respond flexibly to business changes is the essence of SOA.",
+   "c": "EA (Enterprise Architecture): four layers - business (BA), data (DA), applications (AA), technology (TA) - to optimize the entire business and IT.",
+   "d": "Structured analysis: DFD (Data Flow Diagram) simultaneously shows data (flows and storage) and functions (processes). Has nothing to do with SOA."
+  },
+  "memo": "SOA = Service: “we assemble a system from services, like from cubes, and easily rebuild it for the business.” The four architectures (BA, DA, AA, TA) are EA; sequence/selection/iteration - structured programming; DFD - structural analysis."
+ },
+ "2015S-A-64": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of BPR (Business Process Reengineering)?",
+  "options": {
+   "a": "BPR is a management practice that provides overall governance of an organization in a business process environment to improve agility and operational efficiency.",
+   "b": "BPR is a management strategy for automating key business processes that helps save time, improve efficiency and ultimately reduce costs to add value to an organization.",
+   "c": "BPR is a management system used in marketing and business to automate sales activities: contact management, receiving and fulfilling orders, information exchange, inventory control and analysis of sales forecasts.",
+   "d": "BPR is a management technique used to redesign and reengineer an organization's value-creating processes to achieve significant gains in productivity, profitability, service and quality by maximizing the potential of people and teams."
+  },
+  "terms": [
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "BPM",
+    "full": "Business Process Management",
+    "ru": "business process management"
+   },
+   {
+    "term": "BPA",
+    "full": "Business Process Automation",
+    "ru": "business process automation"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   }
+  ],
+  "solution": "Definition question. BPR (Hammer and Champy) - **fundamental rethinking and radical redesign (redesign)** of business processes for the sake of a sharp improvement in indicators: costs, quality, service, speed. This is not automation of an existing process, but its restructuring from scratch.\nSign – **redesign and restructure** + **significant benefits** → d).",
+  "why": {
+   "a": "BPM (Business Process Management): continuous management and improvement of processes for the sake of flexibility and operational efficiency. This is an ongoing practice, not a radical redesign.",
+   "b": "BPA (Business Process Automation): Automate key processes to save time and costs. The process is automated as is, rather than redesigned.",
+   "c": "SFA (Sales Force Automation - automation of the sales department): management of contacts, orders, sales forecast. The words “sales activities” give out SFA.",
+   "d": "**Correct.** Redesigning and reengineering value-creating processes to achieve significant gains in productivity, profit, service and quality is BPR."
+  },
+  "memo": "Re-engineering - “to redesign”: look for redesign / restructure / radical / dramatic. Distinguish between the three BP-: BPR - rebuild (radically, one-time), BPM - manage and improve (continuously), BPA - automate (as is)."
+ },
+ "2015S-A-65": {
+  "answer": "b",
+  "question": "Which of the following statements in computerization investment planning explains ROI (Return on Investment) as an indicator for assessing the value of an investment?",
+  "options": {
+   "a": "ROI is an indicator that reflects competitiveness in the market if the project is not implemented.",
+   "b": "ROI is an indicator that is calculated by dividing the profit received due to factors such as sales growth and cost reduction by the amount of investment.",
+   "c": "ROI is an indicator that is calculated by subtracting the current (present) value of cash outflow from the current cash inflow.",
+   "d": "ROI is an indicator obtained by comparing such parameters as the ratio of sales to investments and the amount of investment per employee with other companies."
+  },
+  "terms": [
+   {
+    "term": "ROI",
+    "full": "Return on Investment",
+    "ru": "return on investment"
+   },
+   {
+    "term": "NPV",
+    "full": "Net Present Value",
+    "ru": "net present value"
+   },
+   {
+    "term": "present value",
+    "ru": "present value"
+   },
+   {
+    "term": "cash inflow / outflow",
+    "ru": "cash inflow/outflow"
+   }
+  ],
+  "solution": "Question on the ROI formula.\nROI = return on investment ÷ investment amount × 100%.\nIn an IT project, “profit” is the effect of the system: increased sales and reduced costs. We divide it by the invested money - we get how much profit each invested ruble brings.\nDescription “profit ... divided by the amount of investment” → b).",
+  "why": {
+   "a": "This is an assessment of the consequences of abandoning the project (do-nothing option): loss of competitiveness, lost profits. A quality strategic argument, not an ROI formula.",
+   "b": "**Correct.** Profit (sales growth + cost reduction) ÷ investment amount is ROI.",
+   "c": "NPV (Net Present Value): the present value of inflows minus the present value of outflows. This is the difference in money, not the ratio of profit to investment.",
+   "d": "Benchmarking of IT investments (benchmarking): comparison of indicators (sales/investments, investments per employee) with other companies."
+  },
+  "memo": "Return on Investment - “return on investment”: Return ÷ Investment, that is, division. If in the option subtracting the given flows is NPV; if comparison with other companies is benchmarking."
+ },
+ "2015S-A-66": {
+  "answer": "b",
+  "question": "Which of the following is the most appropriate action to take to close the digital divide?",
+  "options": {
+   "a": "Evaluating IT investments, setting impact targets based on investment objectives and prior evaluation of the feasibility of achieving each target impact.",
+   "b": "Expanding opportunities for information literacy training and preparing an environment that further facilitates the use of information and telecommunications equipment, as well as information services.",
+   "c": "Reduce energy consumption by improving the efficiency of business operations, including telecommuting, and saving energy in everyday life areas such as appliances and equipment using IT.",
+   "d": "The use of IC tags (IC tags, Integrated Circuit tags - tags with an integrated circuit, RFID tags), allowing you to track information about the movement of goods and food products at all stages - from production to final consumption or disposal."
+  },
+  "terms": [
+   {
+    "term": "digital divide",
+    "ru": "digital inequality (digital divide)"
+   },
+   {
+    "term": "information literacy",
+    "ru": "information literacy - the ability to find and use information"
+   },
+   {
+    "term": "Green IT",
+    "ru": "\"green\" IT - energy saving with the help of IT"
+   },
+   {
+    "term": "traceability",
+    "ru": "traceability of goods throughout the chain"
+   },
+   {
+    "term": "IC tag",
+    "full": "Integrated Circuit tag",
+    "ru": "RFID tag with microchip"
+   }
+  ],
+  "solution": "First, what is the digital divide: the gap between those who have access to IT and know how to use it, and those who have neither access nor skills (by age, income, region). This means that it needs to be eliminated from two sides: **teach skills** (information literacy) and **give access** (environment, equipment, services).\nWe are looking for an option about training people and access to IT - this is b).\nThe remaining options are about other topics of IT strategy: investment assessment, Green IT, traceability. → b)",
+  "why": {
+   "a": "This is an ex-ante evaluation of IT investment: target effect indicators and checking their achievability before investing money. Has nothing to do with inequality in access to IT.",
+   "b": "**Correct.** Information literacy training bridges the skills gap, while the environment for using equipment and services bridges the access gap. This is the fight against the digital divide.",
+   "c": "This is Green IT (“green” IT, more precisely Green by IT): reducing energy consumption with the help of IT - remote work, energy saving. The environmental theme, not inequality.",
+   "d": "This is traceability using IC tags/RFID: tracking a product from production to disposal. The topic is logistics and product safety, not the digital divide."
+  },
+  "memo": "divide = “divide” → digital divide - “digital gap” between those who are “digital” and those who are not. The bridge across the chasm is built from two parts: skills (literacy) + access (environment)."
+ },
+ "2015S-A-67": {
+  "answer": "d",
+  "question": "According to Philip Kotler's “competitive strategy,” which of the following companies has a small market share but has a strategic goal to increase revenue and gain a unique position by focusing management resources on specific products and services?",
+  "options": {
+   "a": "Market challenger",
+   "b": "Market follower",
+   "c": "Market leader",
+   "d": "Market nicher"
+  },
+  "terms": [
+   {
+    "term": "market leader",
+    "ru": "market leader - largest share"
+   },
+   {
+    "term": "market challenger",
+    "ru": "challenger - attacks the leader"
+   },
+   {
+    "term": "market follower",
+    "ru": "follower - copies the leader"
+   },
+   {
+    "term": "market nicher",
+    "ru": "niche - specialization in a narrow niche"
+   }
+  ],
+  "solution": "Kotler divides companies according to their competitive position into four types: leader, challenger, follower, nicher. Features in the condition: **small market share** + **focusing resources on particular products** + **unique position**. Small share, but concentrated on a narrow segment and unique - this is a company operating in a niche.\n→ d)",
+  "why": {
+   "a": "Market challenger: usually the second or third largest company with a large share that attacks the leader to increase its share. His share is not small, and the goal is to grow the share, not a niche.",
+   "b": "Follower (market follower): a fairly large company that avoids direct competition and copies the products and strategies of the leader, saving on development. He is not looking for a unique position.",
+   "c": "Market leader: company with the largest market share; strives to expand the entire market and protect its share. Contradicts the “small market share” condition.",
+   "d": "**Correct.** Market nicher: small share, concentration of resources on a narrow segment, unique position and high profitability."
+  },
+  "memo": "Niche - “niche, secluded place”: small, but its own corner of the market. Kotler's ladder by share: Leader (No. 1) → Challenger (challenges) → Follower (imitates) → Nicher (specializes)."
+ },
+ "2015S-A-68": {
+  "answer": "b",
+  "question": "When quantifying the impact of improvements, a weighted overall evaluation is used to combine and quantify the results of multiple criteria evaluations. Which improvement proposals in the table below should be given priority?\nEvaluation criterion | Criterion weighting coefficient | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4\nLabor saving | 4 | 6 | 8 | 2 | 5\nShortening of timeframe | 3 | 5 | 5 | 9 | 5\nReduction of resources | 3 | 6 | 4 | 7 | 6",
+  "options": {
+   "a": "Sentence 1",
+   "b": "Sentence 2",
+   "c": "Sentence 3",
+   "d": "Sentence 4"
+  },
+  "terms": [
+   {
+    "term": "weighted overall evaluation",
+    "ru": "weighted overall (comprehensive) assessment"
+   },
+   {
+    "term": "weighting factor",
+    "ru": "weighting coefficient - the importance of the criterion"
+   },
+   {
+    "term": "evaluation item",
+    "ru": "evaluation criterion (item)"
+   },
+   {
+    "term": "labor saving",
+    "ru": "labor saving"
+   },
+   {
+    "term": "improvement proposal",
+    "ru": "proposal for improvement"
+   }
+  ],
+  "solution": "Problem for the weighted scoring method: for each proposal, we calculate the sum “weight × score” for all criteria and select the maximum.\n**Step 1.** Sentence 1: 4x6 + 3x5 + 3x6 = 24 + 15 + 18 = 57.\n**Step 2.** Sentence 2: 4x8 + 3x5 + 3x4 = 32 + 15 + 12 = 59.\n**Step 3.** Sentence 3: 4x2 + 3x9 + 3x7 = 8 + 27 + 21 = 56.\n**Step 4.** Proposition 4: 4x5 + 3x5 + 3x6 = 20 + 15 + 18 = 53.\nThe maximum is 59 for sentence 2 → b).",
+  "why": {
+   "a": "57 points - second place. Without weights, Proposition 1 has a total of 17, the same as Proposal 2, but according to the most significant criterion (labor savings, weight 4) it receives 6, not 8.",
+   "b": "**Correct.** 59 is the highest weighted sum: 8 points on the most weighty criterion (weight 4) gives 32.",
+   "c": "56 points. Trap: Without weights, sentence 3 has the highest simple sum (2 + 9 + 7 = 18), but on the most important criterion (weight 4) it only scores 2.",
+   "d": "53 points is the smallest weighted sum."
+  },
+  "memo": "Weighted score = Σ (weight × score). Do not add up the points “head-on”: the compilers deliberately make it so that the winner by the simple sum (here sentence 3) loses by the weighted one."
+ },
+ "2015S-A-69": {
+  "answer": "a",
+  "question": "Which of the following business management techniques is used to develop specific targets and measures to implement a planned strategy, taking into account the appropriate relationships among the four perspectives (i.e., financial, customer, internal business processes, and learning and growth)?",
+  "options": {
+   "a": "Balanced score card",
+   "b": "Growth matrix",
+   "c": "Product portfolio management",
+   "d": "SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats)"
+  },
+  "terms": [
+   {
+    "term": "BSC",
+    "full": "Balanced Scorecard",
+    "ru": "balanced scorecard"
+   },
+   {
+    "term": "KPI",
+    "full": "Key Performance Indicator",
+    "ru": "key performance indicator"
+   },
+   {
+    "term": "growth matrix",
+    "ru": "Ansoff product-market growth matrix"
+   },
+   {
+    "term": "PPM",
+    "full": "Product Portfolio Management",
+    "ru": "product portfolio management (BCG matrix)"
+   },
+   {
+    "term": "learning and growth",
+    "ru": "learning and development perspective"
+   }
+  ],
+  "solution": "The key is **four perspectives: financial, customer, internal business processes, learning and growth**. These are BSC's signature four perspectives (Kaplan and Norton). The strategy is laid out along them into a cause-and-effect chain (training → processes → clients → finance), and goals, indicators (KPIs) and activities are set for each.\n“Balanced” - because there is a balance between financial and non-financial, short-term and long-term indicators. → a)",
+  "why": {
+   "a": "**Correct.** Four perspectives (finance, customers, internal processes, learning and growth) and translating strategy into goals and metrics is the Balanced Scorecard.",
+   "b": "Ansoff growth matrix (growth matrix, product-market growth matrix): choice of growth direction along the axes “existing/new product × existing/new market” - market penetration, market development, product development, diversification.",
+   "c": "PPM (Product Portfolio Management, BCG matrix): distribution of resources between products along the axes “market share × market growth rate” (stars, cash cows, problem children, dogs).",
+   "d": "SWOT analysis: assessment of internal strengths/weaknesses and external opportunities/threats. It is a tool for formulating strategy, not translating it into indicators across four perspectives."
+  },
+  "memo": "You see four perspectives - financial, customer, internal process, learning & growth - this is always **BSC**. Order from bottom to top: learn → improve processes → delight customers → get money."
+ },
+ "2015S-A-70": {
+  "answer": "d",
+  "question": "Which of the following is an explanation for the long tail?",
+  "options": {
+   "a": "Long tail is the ability to sell products on your own website by shipping them directly from a manufacturer or wholesaler and without taking on the risk of holding inventory.",
+   "b": "The long tail is the comprehensive and systematic management, delivery, and other processing of text, images, and other digital content that makes up web content.",
+   "c": "Long tail is when a company pays a referral fee when its product is purchased through a link to that company posted on a website or blog.",
+   "d": "A long tail is a situation where the share of sales of a group of poorly selling products in the total sales of an online store is so large that it cannot be neglected."
+  },
+  "terms": [
+   {
+    "term": "long tail",
+    "ru": "long tail - total sales of rare goods"
+   },
+   {
+    "term": "drop shipping",
+    "ru": "direct delivery from the manufacturer without its own warehouse"
+   },
+   {
+    "term": "CMS",
+    "full": "Content Management System",
+    "ru": "website content management system"
+   },
+   {
+    "term": "affiliate marketing",
+    "ru": "affiliate marketing with payment for sales via a link"
+   }
+  ],
+  "solution": "Long tail (Chris Anderson): If you arrange products in descending order of sales, the graph is a high “head” of hits and a very long “tail” of rarely sold items. In a regular store, the tail is unprofitable (the shelves and warehouse are expensive), but in an online store it is almost free to keep a huge assortment, and **the amount of sales of the tail becomes comparable to hits**.\nWe are looking for an option about **poor-selling products + cannot be ignored + Internet shopping** - this is d).",
+  "why": {
+   "a": "Drop shipping: the seller accepts the order, and the goods are shipped to the buyer directly from the manufacturer or wholesaler - without their own warehouse and inventory risk.",
+   "b": "CMS (Content Management System): comprehensive management of texts, images and other digital content of the site and its publication.",
+   "c": "Affiliate marketing: A website or blog posts a link to a company and receives compensation for sales made through that link.",
+   "d": "**Correct.** The total share of sales of many unpopular products in online commerce, which cannot be neglected, is long tail."
+  },
+  "memo": "Draw a sales graph: on the left is a high “head” of hits, on the right is a long, low “tail” of niche products. Long tail = the tail is thin, but long, so the total weight. Neighbor traps: drop shipping (no warehouse), affiliate (commission for a link), CMS (content management)."
+ },
+ "2015S-A-71": {
+  "answer": "d",
+  "question": "What is the purpose of SCM (Supply Chain Management)?",
+  "options": {
+   "a": "Build positive relationships with customers through unified management of information, including customer data, purchase history and complaints, as well as through careful work with each customer",
+   "b": "Improve management efficiency through integrated management of all information about key business operations such as production, sales, inventory and accounting",
+   "c": "Increase sales efficiency through unified management of customer information, business meeting schedules and their status, including the progress of negotiations",
+   "d": "Reduce costs and shorten delivery times through integrated information management of multiple companies or organizations - from procurement to sales"
+  },
+  "terms": [
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   },
+   {
+    "term": "procurement",
+    "ru": "procurement, supply"
+   }
+  ],
+  "solution": "Question on abbreviations of corporate systems. SCM (Supply Chain Management) manages the entire chain “supplier → manufacturer → distributor → store → buyer.”\nFeatures in the option: **across multiple companies or organizations** (across the boundaries of several companies) and **from procurement to sales** (from procurement to sales). The goal is to use general data on demand and inventory to reduce costs and inventory balances and shorten delivery times → d).",
+  "why": {
+   "a": "This is CRM (Customer Relationship Management): a single customer database, purchase history, complaints, individual work with each client.",
+   "b": "This is ERP (Enterprise Resource Planning): integration of production, sales, inventory and accounting, but within **one** company.",
+   "c": "This is SFA (Sales Force Automation - automation of the sales department): clients, meeting schedule, status and progress of negotiations of sellers.",
+   "d": "**Correct.** SCM integrates information from multiple companies in the purchasing to sales chain to reduce costs and shorten delivery times."
+  },
+  "memo": "Distinguish by scope: SFA - salesperson and his meetings; CRM - client; ERP - all resources of **one** company; SCM is a chain of **several** companies (supply chain, the links of which are companies)."
+ },
+ "2015S-A-74": {
+  "answer": "d",
+  "question": "Which of the following is a graph or chart that is used to analyze a possible relationship between two variables and consists of a horizontal axis with the measurement values of one variable and a vertical axis with the measurement values of another variable?",
+  "options": {
+   "a": "Cause-and-effect diagram",
+   "b": "Control chart",
+   "c": "Pareto chart",
+   "d": "Scatter diagram"
+  },
+  "terms": [
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot - points in X-Y axes"
+   },
+   {
+    "term": "correlation",
+    "ru": "correlation - relationship between two variables"
+   },
+   {
+    "term": "cause-and-effect diagram",
+    "ru": "cause-and-effect diagram (fishbone diagram, Ishikawa diagram)"
+   },
+   {
+    "term": "control chart",
+    "ru": "control card (Shewhart card)"
+   },
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart"
+   },
+   {
+    "term": "QC seven tools",
+    "ru": "seven quality control tools"
+   }
+  ],
+  "solution": "Question on seven quality control tools (QC seven tools). Key features: **relationships between two variables** and **horizontal axis is one variable, vertical axis is another**.\nEach observation is a point with coordinates (x, y). The shape of the “cloud” of points shows whether there is a correlation: points stretched up - positive, down - negative, a shapeless cloud - there is no connection. This is a scatterplot → d).",
+  "why": {
+   "a": "Cause-and-effect diagram (fishbone, Ishikawa diagram): a “fishbone”, where branches with groups of causes lead to the “head” result. It does not have axes or dimensions - it is a tool for structuring reasons.",
+   "b": "Control chart: values of **one** process characteristic over time with a central line and control limits (UCL/LCL - upper/lower control limit). It shows whether the process is stable, not the relationship between two variables.",
+   "c": "Pareto chart: columns of problem categories in descending order plus an accrued interest line. Helps to select the main causes (80/20 rule) rather than looking for relationships between variables.",
+   "d": "**Correct.** Scatter diagram: one variable in X, another in Y, the dots show the presence and direction of correlation."
+  },
+  "memo": "Scatter - “scatter”: points are scattered along the X-Y plane. Two variables → scatter diagram; one time variable with boundaries → control chart; descending columns + accumulated line → Pareto; “fishbone” of causes → cause-and-effect."
+ },
+ "2015S-A-75": {
+  "answer": "d",
+  "question": "If the relationship between the list price of an item and the demand for the item is given by a linear expression, what numeric value should be substituted for the blank A below?\n(1) At a list price of $30, demand is 0 units.\n(2) At a list price of $10, demand is 60,000 units.\n(3) At a list price of $15, demand is [A] units.",
+  "options": {
+   "a": "30,000",
+   "b": "35,000",
+   "c": "40,000",
+   "d": "45,000"
+  },
+  "terms": [
+   {
+    "term": "list price",
+    "ru": "list price"
+   },
+   {
+    "term": "demand",
+    "ru": "demand - how many units will be bought"
+   },
+   {
+    "term": "linear expression",
+    "ru": "linear expression (direct relationship y = a + bx)"
+   },
+   {
+    "term": "demand curve",
+    "ru": "demand curve"
+   }
+  ],
+  "solution": "Problem on a linear demand function: two points define a straight line, we find the third from it.\n**Step 1.** Slope: As price rises from 10 to 30 ($20), demand falls from 60,000 to 0 → 60,000 ÷ 20 = 3,000 units for every dollar.\n**Step 2.** Equation: demand = 3,000 × (30 − price). Check: at price 10 → 3,000 × 20 = 60,000 ✓.\n**Step 3.** At price 15: 3,000 × (30 − 15) = 3,000 × 15 = **45,000** → d).\nQuick way: price 15 is a quarter of the way from 10 to 30, so demand falls by a quarter from 60,000: 60,000 − 15,000 = 45,000.",
+  "why": {
+   "a": "30,000 is half of 60,000: this is demand at a price of 20 (the middle of the segment 10–30), not 15. Or the wrong proportion is 60,000 × 15/30.",
+   "b": "35,000 does not fall on this straight line: the slope between (10; 60,000) and (15; 35,000) is 5,000 per dollar, and between (15; 35,000) and (30; 0) - ≈2.333. For a linear relationship, the slope is the same everywhere.",
+   "c": "40,000 = 60,000 × 10/15 is an inverse proportionality (price × demand = const), not a linear relationship.",
+   "d": "**Correct.** Demand = 3,000 × (30 − 15) = 45,000."
+  },
+  "memo": "Linear Demand: Equal price steps produce equal demand steps. Find the “step” (here 3,000 pieces for 1 dollar) and count from the nearest known point: 60,000 − 5 × 3,000 = 45,000."
+ },
+ "2015S-A-76": {
+  "answer": "c",
+  "question": "Which of the following forecasting techniques performs the procedure described below to solve problems involving predicting the future that is difficult to do with other methods?\n[Procedure]\n(1) Select several experts as respondents.\n(2) Summarize the answers to the questions, use them as feedback, and ask the questions again.\n(3) Process the responses statistically and present them along with their distribution.",
+  "options": {
+   "a": "Cluster analysis method",
+   "b": "Cross-section method",
+   "c": "Delphi method",
+   "d": "Monte Carlo method"
+  },
+  "terms": [
+   {
+    "term": "Delphi method",
+    "ru": "Delphi method - multi-round anonymous survey of experts"
+   },
+   {
+    "term": "cluster analysis",
+    "ru": "cluster analysis - grouping similar objects"
+   },
+   {
+    "term": "cross-section method",
+    "ru": "cross section method"
+   },
+   {
+    "term": "Monte Carlo method",
+    "ru": "Monte Carlo method - random number simulation"
+   }
+  ],
+  "solution": "Signs in the procedure: **experts** + **feedback** + **ask again** (repeated rounds) + **statistical processing / distribution**. This is a classic Delphi method: experts answer anonymously, they are shown a summary of the group's answers, they revise their estimates, and so on for several rounds until the opinions converge. Used for long-term forecasts where there is no data for calculation methods.\n→ c)",
+  "why": {
+   "a": "Cluster analysis: a statistical method that groups objects into groups (clusters) based on similar characteristics, for example customer segmentation. There is no expert survey.",
+   "b": "Cross-section method: forecast based on data about multiple objects (regions, companies) at one point in time and the relationships between them. This is data analysis, not a survey of experts.",
+   "c": "**Correct.** Experts, summary feedback, iterations, and statistical processing are the Delphi method.",
+   "d": "Monte Carlo method: repeated simulation with random values of input parameters to obtain a distribution of the result. There are no experts and no feedback."
+  },
+  "memo": "Delphi is the city of the Delphic oracle, where the future was foretold. Delphi = expert “oracles” + several rounds of feedback until opinions converge. You see experts + feedback + repeat - this is Delphi."
+ },
+ "2015S-A-77": {
+  "answer": "d",
+  "question": "As shown in the table below, the plant produces three types of products: X, Y, and Z. What is the maximum possible profit in dollars? Here, for each product there is an upper limit on monthly demand. In addition, the plant can only be used to assemble products for a maximum of 200 hours per month, and multiple products cannot be assembled in parallel.\nIndicator | Product X | Product Y | Product Z\nProfit per unit (dollars) | 18 | 25 | 30\nAssembly time per unit (minutes) | 6 | 10 | 15\nMonthly Demand Limit (Units) | 1,000 | 900 | 500",
+  "options": {
+   "a": "6,250",
+   "b": "30,000",
+   "c": "31,500",
+   "d": "33,000"
+  },
+  "terms": [
+   {
+    "term": "product mix",
+    "ru": "range (structure) of product output"
+   },
+   {
+    "term": "limiting factor / bottleneck",
+    "ru": "limiting resource, bottleneck"
+   },
+   {
+    "term": "profit per unit",
+    "ru": "profit per unit"
+   },
+   {
+    "term": "upper limit of demand",
+    "ru": "upper limit of demand"
+   }
+  ],
+  "solution": "The problem of optimal assortment with one limited resource (product mix). The bottleneck is the build time: 200 hours = 12,000 minutes. Priority is determined by **profit per minute** of a limited resource, not profit per piece.\n**Step 1.** Profit per minute: X = 18 ÷ 6 = 3.0; Y = 25 ÷ 10 = 2.5; Z = 30 ÷ 15 = 2.0. Order: X → Y → Z.\n**Step 2.** X at maximum demand: 1,000 x 6 = 6,000 minutes, profit 1,000 x 18 = 18,000. Remaining: 12,000 − 6,000 = 6,000 minutes.\n**Step 3.** Y: the entire demand requires 900 × 10 = 9,000 minutes - not enough, collect 6,000 ÷ 10 = 600 units, profit 600 × 25 = 15,000. Time is exhausted, there is no time left for Z.\n**Step 4.** Total: 18,000 + 15,000 = **33,000** → d).",
+  "why": {
+   "a": "6,250 is obviously not enough: product X alone gives 18,000. In the 2024 version of this question, 26,250 is the result of the per-piece selection (Z → Y); there appears to be a typo in the 2015 version.",
+   "b": "30,000 = order X → Z: X gives 18,000 (6,000 minutes), then Z 6,000 ÷ 15 = 400 pieces. × 30 = 12,000. Error - Z was placed before Y, although Y brings more by a minute (2.5 versus 2.0).",
+   "c": "31,500 = order Y → X: Y 900 × 25 = 22,500 (9,000 minutes), then X 3,000 ÷ 6 = 500 pcs. × 18 = 9,000. Error - the most profitable product for a minute was the second.",
+   "d": "**Correct.** X 1,000 pcs. (18,000) + Y 600 pcs. (15,000) = 33,000; all 12,000 minutes have been used."
+  },
+  "memo": "With one scarce resource, rank products by “profit ÷ resource consumption” (contribution per limiting factor), and not by profit per piece. Then fill the demand in order until the resource runs out. The most “expensive” thing often eats up the most time - this is the trap."
+ },
+ "2015S-A-78": {
+  "answer": "d",
+  "question": "Which of the following forms of organization has characteristics (1)–(4) described below?\n(1) The organization is formed by collecting the necessary specialists from all departments to achieve strategic goals.\n(2) It is a strategic organization that responds to changes in the external environment and is independent of functional departments.\n(3) The organization has flexibility: it is dissolved if the expected goals are achieved.\n(4) Task force team refers to this form of organization.",
+  "options": {
+   "a": "Divisional organization",
+   "b": "Line and staff organization",
+   "c": "Matrix organization",
+   "d": "Project organization"
+  },
+  "terms": [
+   {
+    "term": "project organization",
+    "ru": "project structure - temporary team for the purpose"
+   },
+   {
+    "term": "task force",
+    "ru": "target (operational) group for a specific task"
+   },
+   {
+    "term": "matrix organization",
+    "ru": "matrix structure - two managers: functional and project"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional structure (divisions by product/region)"
+   },
+   {
+    "term": "line and staff organization",
+    "ru": "line-staff structure"
+   },
+   {
+    "term": "functional department",
+    "ru": "functional division (department by function)"
+   }
+  ],
+  "solution": "Question on types of organizational structures. Key features: specialists are gathered **from all departments** for a specific goal (1), the structure is **independent of functional departments** (2) and **dissolves after achieving the goal** (3), example - task force (4).\nA temporary team assembled for a purpose and standing separately from the functional vertical is a project organization → d).",
+  "why": {
+   "a": "Divisional organization: Permanent, self-contained divisions by product, region, or market, each with its own functions and profit responsibilities. It is not temporary and does not dissolve when the goal is achieved.",
+   "b": "Line and staff organization: linear chain of command plus staff advisory units (planning, lawyers). The permanent structure does not create teams for individual purposes.",
+   "c": "Matrix structure (matrix organization): the employee simultaneously reports to the functional and project manager, that is, the project dimension is imposed on the functional departments, and **not independently** from them. Contradicts sign (2).",
+   "d": "**Correct.** Project organization: a temporary team of specialists from different departments for a specific purpose, independent of the functional vertical; After achieving the goal, it dissolves. Task force is a typical example."
+  },
+  "memo": "Project = temporary enterprise (in PMBOK - temporary endeavor: there is a beginning and an end) → a project organization is also temporary: assembled, completed, disbanded. Matrix - two bosses and permanent connection to the department."
+ },
+ "2015S-A-79": {
+  "answer": "b",
+  "question": "The relationship between the “x” value of some factor in producing a product and the “y” value of the quality characteristic of that product is plotted as shown in the figure below. Which of the following can be understood from this picture?\n[The figure shows a scatter diagram: horizontal axis x, vertical axis y, origin 0. About 30 points form a cloud, stretched from the upper left corner to the lower right: the larger x, the smaller y on average. The scatter is noticeable, there is no bend (arc) - the cloud stretches along an inclined straight line.]",
+  "options": {
+   "a": "To estimate y from x, you need to calculate the quadratic regression coefficient.",
+   "b": "The correlation coefficient of x and y is negative.",
+   "c": "The correlation coefficient of x and y is positive.",
+   "d": "The regression expression for estimating y from x is the same as the equation for estimating x from y."
+  },
+  "terms": [
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot (one of the 7 quality tools)"
+   },
+   {
+    "term": "correlation coefficient",
+    "ru": "correlation coefficient r, from −1 to +1"
+   },
+   {
+    "term": "regression",
+    "ru": "regression: an equation for estimating one quantity from another"
+   },
+   {
+    "term": "quadratic regression",
+    "ru": "quadratic regression: y = a + bx + cx²"
+   },
+   {
+    "term": "negative correlation",
+    "ru": "negative (inverse) correlation"
+   }
+  ],
+  "solution": "Scatter diagram reading task: look at where the cloud of points is tilted.\n**Step 1.** The cloud goes from the upper left corner to the lower right: as x increases, the y value on average decreases → the correlation is **negative**, the correlation coefficient r < 0. The points are noticeably scattered, so r is somewhere between −1 and 0, but the sign is definitely negative.\n**Step 2.** We check the remaining statements: the cloud is elongated along a straight line, there is no bend - quadratic regression is not needed; the regression of y on x and x on y with such a spread are different straight lines.\n→ b)",
+  "why": {
+   "a": "Quadratic (nonlinear) regression is needed when points fall on an arc - for example, y first grows and then falls. Here the cloud is elongated along an inclined line, so the usual linear regression y = a + bx is sufficient.",
+   "b": "**Correct.** As x increases, the value of y decreases—this is a negative correlation, r < 0.",
+   "c": "There would be a positive correlation (r > 0) if the cloud moved from bottom-left to top-right: the larger x, the larger y. In the picture it’s the other way around.",
+   "d": "In general, these are different straight lines. A regression of y on x minimizes the vertical deviations of the points and has a slope of r × σy ÷ σx, while a regression of x on y minimizes the horizontal deviations and in the x-y axes its slope is σy ÷ (r × σx) (σ are the standard deviations). The slopes coincide only when r² = 1, that is, when all the points lie strictly on the same straight line - there is clearly a scatter here."
+  },
+  "memo": "Cloud tilt = correlation sign: “/” (up-right) → r > 0, “\\” (down-right) → r < 0, shapeless round cloud → r ≈ 0. The “thinner” the cloud, the closer |r| to 1; only for |r| = 1 regressions of y on x and x on y are the same."
+ },
+ "2015S-A-80": {
+  "answer": "c",
+  "question": "Which of the following is **not** protected by “copyright” based on TRIPS (Agreement on Trade-Related Aspects of Intellectual Property Rights) - the WTO (World Trade Organization) agreement?",
+  "options": {
+   "a": "Database",
+   "b": "Free software publicly available on the Internet",
+   "c": "Programming language and its conventions",
+   "d": "Software operation manual"
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization (WTO)"
+   },
+   {
+    "term": "copyright",
+    "ru": "copyright"
+   },
+   {
+    "term": "idea–expression dichotomy",
+    "ru": "distinction between ideas and forms of expression"
+   },
+   {
+    "term": "compilation of data",
+    "ru": "data compilation (database as an object of protection)"
+   },
+   {
+    "term": "free software",
+    "ru": "free software (distributed under a free license)"
+   }
+  ],
+  "solution": "The key is the principle that “copyright protects **form of expression**, not ideas.” TRIPS (Article 9(2)) is clear: protection extends to expressions, but not to ideas, procedures, methods of operation and mathematical concepts. Art. 10 clarifies: computer programs are protected as literary works, and data compilations (databases) are protected if the selection or arrangement of the material is the result of intellectual creativity.\nA programming language and its rules (syntax, conventions) are a means by which programs are written, and not a specific work. Like the algorithm, it is not protected by copyright: anyone can write in the language. But a program written in this language is protected.\nWe are looking for the option “rule”, not “product” → c).",
+  "why": {
+   "a": "A database is protected as a compilation of data (TRIPS Art. 10(2)) if the selection or arrangement of the material is the result of intellectual creativity. The structure of the database is protected, not the facts themselves.",
+   "b": "Free software is also protected by copyright: “free and open” ≠ “no author”. It is copyright that allows the author to release a program under a free license (for example, GPL) and set its terms.",
+   "c": "**Correct.** A programming language and its rules are a means of expression, akin to an idea or a method; under TRIPS (Article 9(2)), protection does not extend to ideas, procedures and methods of work. Programs written in the language are protected, but not the language itself.",
+   "d": "The instruction manual is an ordinary written (literary) work; its text and illustrations are protected by copyright."
+  },
+  "memo": "Copyright protects the **expression**, not the **idea**. Ask yourself: “is this a specific text/code or a rule by which it is written?” The classic three exceptions to ITPEC issues (from Japanese copyright law): the programming language, its rules (protocols, conventions), and the algorithm. Protected: programs, databases, manuals, free software."
+ }
+}

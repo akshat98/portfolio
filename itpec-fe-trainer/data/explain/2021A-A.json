@@ -1,0 +1,2371 @@
+{
+ "2021A-A-03": {
+  "answer": "d",
+  "question": "For three sets A, B and C, which of the following equalities holds? Here ∪ and ∩ are the signs of union and intersection, respectively.",
+  "options": {
+   "a": "(A ∪ B) ∩ (A ∩ C) = B ∩ (A ∪ C)",
+   "b": "(A ∪ B) ∩ C = (A ∪ C) ∩ (B ∪ C)",
+   "c": "(A ∩ C) ∪ (B ∩ A) = (A ∩ B) ∪ (B ∩ C)",
+   "d": "(A ∩ C) ∪ (B ∩ C) = (A ∪ B) ∩ C"
+  },
+  "terms": [
+   {
+    "term": "union (∪)",
+    "ru": "union - elements of at least one set"
+   },
+   {
+    "term": "intersection (∩)",
+    "ru": "intersection - elements common to sets"
+   },
+   {
+    "term": "distributive law",
+    "ru": "distributive law"
+   },
+   {
+    "term": "Venn diagram",
+    "ru": "Venn diagram"
+   }
+  ],
+  "solution": "Problem on the laws of set algebra. Two ways.\n**Method 1 - distributive law.** ∩ behaves like multiplication, ∪ - like addition: (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C), like (a + b) c = a c + b c. This is exactly equality d), only the sides are rearranged.\n**Method 2 is a counterexample.** To disprove an equality, all you need is one element that hits one side and doesn’t hit the other:\n• a): an element from A and C, but not from B - there is one on the left, not on the right;\n• b): element only from C - not on the left (it is not in A ∪ B), on the right there is;\n• c): an element from A and C, but not from B - there is one on the left, not on the right.\nFor d) both sides are “parts of C lying in A or in B”, there is no counterexample → d).",
+  "why": {
+   "a": "According to the absorption law, the left side is equal to A ∩ C (A ∩ C already lies inside A ∪ B), the right side is (A ∩ B) ∪ (B ∩ C). An element from A ∩ C outside B appears only on the left side—the equality is false.",
+   "b": "On the right is the second distributive law: (A ∪ C) ∩ (B ∪ C) = (A ∩ B) ∪ C. It is not equal to (A ∪ B) ∩ C: an element that is only in C falls on the right side, but not on the left.",
+   "c": "Left side = A ∩ (B ∪ C), right side = B ∩ (A ∪ C) - the roles of A and B are reversed. An element of A ∩ C outside B is on the left, but not on the right.",
+   "d": "**Correct.** Distributive law: (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C); C is “bracketed” as a common factor."
+  },
+  "memo": "∩ - like “×”, ∪ - like “+”: (A + B) C = A C + B C → (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). Trap: sets also have an “inverted” law (A ∩ B) ∪ C = (A ∪ C) ∩ (B ∪ C) - in b) this is the one on the right, and another expression on the left. If in doubt, substitute an element that lies in only one set."
+ },
+ "2021A-A-06": {
+  "answer": "a",
+  "question": "For an automaton with input and output symbols {0, 1} and a state transition diagram shown below, which of the following lines is the output line for the input line 0011001110? Here S₁ is the initial state, and the x/y label on each arc means: if x is input, then y is output at this transition.\n[The figure shows a transition diagram, the arrow points to the initial state S₁:\nS₁: 0/0 → S₁ (loop), 1/0 → S₂\nS₂: 0/0 → S₁, 1/1 → S₃\nS₃: 1/1 → S₃ (loop), 0/0 → S₁]",
+  "options": {
+   "a": "0001000110",
+   "b": "0001001110",
+   "c": "0010001000",
+   "d": "0011111110"
+  },
+  "terms": [
+   {
+    "term": "automaton",
+    "ru": "automaton (finite state machine), pl. part automata"
+   },
+   {
+    "term": "state transition diagram",
+    "ru": "state transition diagram"
+   },
+   {
+    "term": "initial state",
+    "ru": "initial state"
+   },
+   {
+    "term": "input string / output string",
+    "ru": "input/output string"
+   },
+   {
+    "term": "Mealy machine",
+    "ru": "Mili machine: the output is written on the arcs"
+   }
+  ],
+  "solution": "Task for tracing a finite state machine: we go along the input line character by character and write out the output of each arc.\nQuick filter: all arcs with input 0 have output 0, which means that at the positions of input zeros (1, 2, 5, 6, 10) the answer also has 0 - this immediately cuts off d).\n**Step 1.** “00”: S₁ → S₁ → S₁, output 00.\n**Step 2.** “11”: S₁ → S₂ (output 0), S₂ → S₃ (output 1) → 01.\n**Step 3.** “00”: S₃ → S₁ (0), S₁ → S₁ (0) → 00.\n**Step 4.** “111”: S₁ → S₂ (0), S₂ → S₃ (1), S₃ → S₃ (1) → 011.\n**Step 5.** “0”: S₃ → S₁ → 0.\nGlue: 00 | 01 | 00 | 011 | 0 = **0001000110** → a).\nThe meaning of the machine: it outputs 1 when the current and previous input symbols are both equal to 1 (detector “11”).",
+  "why": {
+   "a": "**Correct.** The ones output are only on the 4th, 8th and 9th characters - where the 1 comes immediately after the 1.",
+   "b": "It differs from the correct one in the 7th symbol: before it there was “00” at the input, the machine is in S₁, and the arc from S₁ at input 1 is labeled 1/0 - the output is 0, not 1. Trace error.",
+   "c": "Gives 1 on the first unit of each series (3rd and 7th symbols) and 0 on the next ones - this would be the case if the outputs were mixed up: S₁ → S₂ with output 1, and S₂ → S₃ and loop S₃ with output 0. According to the diagram, it’s the other way around.",
+   "d": "Contains 1 in the 5th and 6th positions, where the input is 0. But all arcs with an input of 0 in the diagram have an output of 0 (0/0), so such a line cannot exist."
+  },
+  "memo": "Label x/y = \"input/output\". Before tracing, look at which arcs generally give 1: here only 1/1 (S₂ → S₃ and loop S₃), that is, 1 at the output is possible only on the second and subsequent units in a row. This often cuts off options without a full route."
+ },
+ "2021A-A-07": {
+  "answer": "b",
+  "question": "What value will be written to the variable y after executing the procedure below in the order shown? Here, the stack and queue are initially empty, and the four types of operations are defined as shown below.\n[Operations]\npush(x): push the value x to the top of the stack.\npop(): Pop a value from the top of the stack and return it.\nenq(x): Add the value x to the end of the queue.\ndeq(): Retrieve a value from the head of the queue and return it.\n[Procedure]\nenq(1)\nenq(2)\npush(3)\npush(deq())\nenq(4)\npush(deq())\ny ← pop()",
+  "options": {
+   "a": "1",
+   "b": "2",
+   "c": "3",
+   "d": "4"
+  },
+  "terms": [
+   {
+    "term": "stack",
+    "ru": "stack - LIFO, \"last in, first out\""
+   },
+   {
+    "term": "queue",
+    "ru": "queue - FIFO, “first in, first out”"
+   },
+   {
+    "term": "push / pop",
+    "ru": "put on top of stack/take off top"
+   },
+   {
+    "term": "enqueue / dequeue (enq / deq)",
+    "ru": "put at the end of the queue / take from the beginning"
+   },
+   {
+    "term": "LIFO",
+    "full": "Last In, First Out",
+    "ru": "last to come, first to leave"
+   },
+   {
+    "term": "FIFO",
+    "full": "First In, First Out",
+    "ru": "first to come, first to leave"
+   }
+  ],
+  "solution": "Stack (LIFO) and queue (FIFO) trace task. We keep both states after each line (queue is the beginning on the left; stack is the top on the right).\n**Step 1.** enq(1), enq(2): queue [1, 2], stack [ ].\n**Step 2.** push(3): stack[3].\n**Step 3.** push(deq()): deq() takes from the beginning of queue 1 → stack[3, 1], queue[2].\n**Step 4.** enq(4): queue [2, 4].\n**Step 5.** push(deq()): deq() gives 2 → stack[3, 1, 2], queue[4].\n**Step 6.** y ← pop(): the last item popped from the top of the stack is popped - **2** → b).",
+  "why": {
+   "a": "1 is the value of the first deq(). It would be at the top if the second push(deq()); was skipped. in fact, 2 also lay on top of 1.",
+   "b": "**Correct.** The last thing pushed onto the stack is 2 (the result of the second deq()), pop() returns it.",
+   "c": "3 is the very “bottom” of the stack. It would be returned by pop(), if we count the stack FIFO (take the first one placed) - confusion between the stack and the queue.",
+   "d": "4 - it will work if deq() is taken from the end of the queue (as if from the stack): then the first deq() would give 2, the second - 4. But 4 is still in the queue and did not hit the stack."
+  },
+  "memo": "Stack - a stack of plates: you take the top one, that is, the last one placed (LIFO). Queue - queue at the cash register: first-come-first-in-one (FIFO) is served. This means pop() = “last push”, deq() = “earliest enq” that has not yet been taken."
+ },
+ "2021A-A-09": {
+  "answer": "c",
+  "question": "The function M(n) is defined as shown below. What is M(97) equal to?\nM(n) = n − 10 if n > 100\nM(n) = M(M(n + 11)), if n ≤ 100",
+  "options": {
+   "a": "81",
+   "b": "86",
+   "c": "91",
+   "d": "96"
+  },
+  "terms": [
+   {
+    "term": "recursive function",
+    "ru": "recursive function - calls itself"
+   },
+   {
+    "term": "McCarthy 91 function",
+    "ru": "McCarthy function 91: for n ≤ 100 always 91"
+   }
+  ],
+  "solution": "Recursion task: carefully expand the calls from the inside out, checking the condition n > 100 each time.\n**Step 1.** M(97): 97 ≤ 100 → M(M(108)). M(108) = 108 − 10 = 98 → M(97) = M(98).\n**Step 2.** M(98) = M(M(109)) = M(99).\n**Step 3.** M(99) = M(M(110)) = M(100).\n**Step 4.** M(100) = M(M(111)) = M(101).\n**Step 5.** 101 > 100 → M(101) = 101 − 10 = **91** → c).\nThis is the well-known McCarthy function 91: for any n ≤ 100 its value is 91 (for n > 100 it is simply n − 10).",
+  "why": {
+   "a": "81 = 91 − 10: once again we applied the “n − 10” branch to the result 91. But 91 ≤ 100, so then the second branch works again, and M(91) = 91.",
+   "b": "86 = 97 − 11 - as if 11 were not added, but taken away. Not a single honest chain of calls leads to this number: there is no obvious typical error behind it.",
+   "c": "**Correct.** Chain M(97) = M(98) = M(99) = M(100) = M(101) = 91.",
+   "d": "96: There is no common error that would give 96. The value of the function for n ≤ 100 does not depend on n and is always equal to 91."
+  },
+  "memo": "McCarthy function 91 - the name itself suggests the answer: for n ≤ 100 the result is always 91. For n > 100 it is simply n − 10 (for example, M(105) = 95)."
+ },
+ "2021A-A-13": {
+  "answer": "b",
+  "question": "Which of the following computer architectures is such that each instruction is divided into several stages on the processor (for example, fetch, decode, and execute), and several function blocks execute two or more instructions in parallel, slightly shifting the stages of execution of these instructions relative to each other?",
+  "options": {
+   "a": "Multicore (multicore)",
+   "b": "Conveyor (pipeline)",
+   "c": "RISC (Reduced Instruction Set Computer)",
+   "d": "VLIW (Very Long Instruction Word)"
+  },
+  "terms": [
+   {
+    "term": "pipeline",
+    "ru": "command pipelining"
+   },
+   {
+    "term": "multi-core processor",
+    "ru": "multiple processor cores on one chip"
+   },
+   {
+    "term": "RISC",
+    "full": "Reduced Instruction Set Computer",
+    "ru": "shorthand computer"
+   },
+   {
+    "term": "VLIW",
+    "full": "Very Long Instruction Word",
+    "ru": "extra long command word"
+   },
+   {
+    "term": "fetch / decode / execute",
+    "ru": "fetch / decode / execute command"
+   }
+  ],
+  "solution": "Question about processor acceleration methods. The key is **divided into multiple stages** + **slightly shifting execution stages**: this is a conveyor belt.\nThe team is divided into stages, and each stage is served by its own block. While one command is being executed, the next one is already being decoded, and another one is being selected from memory - the commands are “overlapping” with a shift of one stage, like parts on a factory assembly line. A single instruction is not accelerated, but more instructions are completed per clock cycle.\nThere is a stage shift only in b) → b).",
+  "why": {
+   "a": "Multi-core processor: There are several independent cores on one chip, each executing its own processes. Parallelism is between cores, and not by shifting the stages of one sequence of commands.",
+   "b": "**Correct.** Pipeline control: The command cycle is divided into stages, the stages of different commands are executed simultaneously with a shift.",
+   "c": "RISC - instruction set architecture: few simple commands of a fixed length, executed by hardware logic (wired logic). It is well suited for a conveyor, but is not a conveyor in itself.",
+   "d": "VLIW (Very Long Instruction Word): The compiler prepackages several independent operations into one long instruction, and function blocks execute them simultaneously. Simultaneously, and not with a shift in stages."
+  },
+  "memo": "Pipeline = factory conveyor: each part (team) goes through the same posts (stages), each post has its own part, all are shifted one step. “Shifting stages” in the question is always a pipeline; “one long command of several operations” - VLIW."
+ },
+ "2021A-A-18": {
+  "answer": "a",
+  "question": "There are methods for obtaining backup copies of files (backup) for restoring files and managing generations of copies (managing generations). Which of the following descriptions of these methods or procedures is correct?",
+  "options": {
+   "a": "A differential backup contains all files changed since the last full backup, while an incremental backup saves all files changed since the last full, differential, or incremental backup.",
+   "b": "With differential backups, file recovery may take longer than with incremental backups because the most recent versions of the files are spread across more backup sets.",
+   "c": "Multiplexed backup is used as a mixed combination of full, differential and incremental backups.",
+   "d": "Incremental backups typically take longer than differential backups because each backup copies more files."
+  },
+  "terms": [
+   {
+    "term": "full backup",
+    "ru": "full backup of all data"
+   },
+   {
+    "term": "differential backup",
+    "ru": "differential: changes since last full"
+   },
+   {
+    "term": "incremental backup",
+    "ru": "incremental: changes since the last copy of any kind"
+   },
+   {
+    "term": "generation management",
+    "ru": "generation management (storing multiple copies)"
+   },
+   {
+    "term": "multiplexed backup",
+    "ru": "multiplexing: multiple streams per device"
+   }
+  ],
+  "solution": "A task to compare types of backup. The difference is in the starting point:\n• differential — everything that has changed **since the last full**; the copy is growing day by day, but to restore you only need full + the last differential;\n• incremental — everything that has changed **since the last copy of any kind**; The copies are small and fast, but to restore you need full + everything incremental in order.\nOption a) gives exactly these definitions → a).",
+  "why": {
+   "a": "**Correct.** Differential is counted from the last full, incremental - from the last backup of any kind (full, differential or incremental).",
+   "b": "The disadvantage of incremental copying rather than differential copying is described: with incremental, fresh versions are scattered throughout the full and increment chain, so it takes longer to restore. Differential is restored from two sets - full and the last differential.",
+   "c": "Multiplexing in backup is the simultaneous recording of several data streams (from different clients or disks) onto one device, such as tape, with interleaving blocks. This is a way to speed up recording, not a mixture of types of copies; the combination full + differential + incremental is just a copy schedule.",
+   "d": "On the contrary: incremental copies fewer files (only changes from the previous copy), so it runs faster; differential copies more and more every day - all changes since the last full."
+  },
+  "memo": "Pair rule: incremental - faster to copy, longer to restore (full + all increments); differential - longer to copy, faster to restore (full + one last diff). Differential = “difference from full”, incremental = “increment from last time”."
+ },
+ "2021A-A-20": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of an actuator?",
+  "options": {
+   "a": "Amplifies weak electrical signals from microphones, sensors, etc.",
+   "b": "Compares the specified target value and the controlled value received from the sensor and issues an operation amount so that the controlled value matches the target value.",
+   "c": "Converts power from a power source into rotation, translational motion, or other movements based on control signals.",
+   "d": "Detects position, angle, speed, acceleration, force, temperature, etc. and converts them into electrical information."
+  },
+  "terms": [
+   {
+    "term": "actuator",
+    "ru": "actuator (drive): signal → movement"
+   },
+   {
+    "term": "sensor",
+    "ru": "sensor: physical quantity → electrical signal"
+   },
+   {
+    "term": "controller",
+    "ru": "regulator (controller): compares target and measurement"
+   },
+   {
+    "term": "amplifier",
+    "ru": "signal booster"
+   },
+   {
+    "term": "feedback control",
+    "ru": "feedback control"
+   },
+   {
+    "term": "translational motion",
+    "ru": "forward motion"
+   }
+  ],
+  "solution": "The task for control system elements in an embedded system: sensor → controller → actuator. The key is the root “act”: the actuator performs a physical action. It receives a control signal and, using the energy of the source (electric motor, hydraulic or pneumatic drive, solenoid), turns it into movement - rotation or translational movement.\nSign in option: **converts power… into rotation / motion based on control signals** → c).",
+  "why": {
+   "a": "Amplifier: Increases the amplitude of a weak signal from a microphone or sensor. It does not create movement - the output is the same electrical signal, only stronger.",
+   "b": "Regulator, controller (controller) in a feedback control circuit: compares the target value with the measured value and calculates the control action. He decides what to do, and the actuator executes it.",
+   "c": "**Correct.** The actuator, based on a control signal, converts the source energy into mechanical movement.",
+   "d": "Sensor: measures a physical quantity (position, speed, temperature...) and turns it into an electrical signal - the direction opposite to the actuator."
+  },
+  "memo": "Control chain: **sensor** feels (world → signal) → **controller** thinks (compares with target) → **actuator** acts (act: signal → movement). The sensor and actuator are a mirror pair: input and output of the control system."
+ },
+ "2021A-A-21": {
+  "answer": "c",
+  "question": "Which of the following logical expressions is equivalent to the logic circuit shown below?\n[The figure shows a diagram: inputs A and B are fed to the AND element; from lines A and B branches are made to the OR element; the outputs of the AND and OR elements are fed to the second OR element, its output is the output of the circuit.]",
+  "options": {
+   "a": "A AND B",
+   "b": "A AND (A OR B)",
+   "c": "A OR B",
+   "d": "B AND (A OR B)"
+  },
+  "terms": [
+   {
+    "term": "logic circuit",
+    "ru": "logic circuit"
+   },
+   {
+    "term": "AND / OR",
+    "ru": "logical AND (conjunction) / logical OR (disjunction)"
+   },
+   {
+    "term": "absorption law",
+    "ru": "absorption law: A ∨ (A ∧ B) = A, A ∧ (A ∨ B) = A"
+   },
+   {
+    "term": "truth table",
+    "ru": "truth table"
+   }
+  ],
+  "solution": "Logic circuit reading task: we go from inputs to outputs and write down the expression of each element.\n**Step 1.** The top AND element gets A and B → A AND B.\n**Step 2.** The bottom OR element receives branches A and B → A OR B.\n**Step 3.** Output OR: (A AND B) OR (A OR B).\n**Step 4.** Let's simplify: A AND B is equal to 1 only when A = B = 1, but then A OR B is already equal to 1 - the term does not add anything: (A ∧ B) ∨ A ∨ B = A ∨ B (absorption law).\nTruth table check (A, B → A∧B, A∨B → output):\n0, 0 → 0, 0 → 0\n0, 1 → 0, 1 → 1\n1, 0 → 0, 1 → 1\n1, 1 → 1, 1 → 1\nThe output column is the same as OR → c).",
+  "why": {
+   "a": "A AND B - output of only the top element. When A = 1, B = 0 it gives 0, and the circuit gives 1: the second OR passes the signal of the lower element.",
+   "b": "A AND (A OR B) according to the absorption law is simply equal to A. When A = 0, B = 1 it gives 0, and the circuit gives 1.",
+   "c": "**Correct.** (A AND B) OR (A OR B) = A OR B: The term A AND B is absorbed, the truth table is the same as OR.",
+   "d": "B AND (A OR B) according to the absorption law is simply equal to B. When A = 1, B = 0 gives 0, and the circuit gives 1."
+  },
+  "memo": "Law of absorption: a “single” variable absorbs the parenthesis with itself inside - A ∨ (A ∧ B) = A, A ∧ (A ∨ B) = A. From here: if you add AND to the OR of the same inputs, nothing changes. A quick test by substitution: the lines (A, B) = (1, 0) and (0, 1) distinguish between all four options - the circuit in both gives 1, only A OR B behaves this way."
+ },
+ "2021A-A-22": {
+  "answer": "c",
+  "question": "The device operates from a 100V household network, and during operation a current of 10 A flows through it. It is operated from 0 to 120 minutes as shown in the figure below. How much electricity in watt-hours is consumed during this time? Here the voltage and current values are the effective value; when the device is stopped, no current flows, and the power factor is 1.\n[The figure shows a graph of the state over time (in minutes): Operating from 0 to 60, Stopped from 60 to 90, Operating again from 90 to 120.]",
+  "options": {
+   "a": "1,000",
+   "b": "1,200",
+   "c": "1,500",
+   "d": "2,000"
+  },
+  "terms": [
+   {
+    "term": "watt-hour (Wh)",
+    "ru": "watt-hour: power 1 W for 1 hour"
+   },
+   {
+    "term": "effective value",
+    "ru": "effective (root mean square, RMS) value"
+   },
+   {
+    "term": "power factor",
+    "ru": "power factor (cos φ)"
+   }
+  ],
+  "solution": "Energy problem: W = P × t, time - in hours.\n**Step 1.** Power: P = U × I × power factor = 100 × 10 × 1 = 1,000 W.\n**Step 2.** Scheduled operating time: 0–60 minutes and 90–120 minutes → 60 + 30 = 90 minutes = 1.5 hours. From 60 to 90 minutes the device is stationary, no current flows.\n**Step 3.** W = 1,000 × 1.5 = **1,500 Wh** → c).",
+  "why": {
+   "a": "1,000 = 1,000 W × 1 hour - only the first segment of work (0–60 min) is taken into account, the second (90–120 min) is forgotten.",
+   "b": "There is no natural error giving 1,200; This number can only be obtained if we take 120 minutes as “1.2 hours” and, in addition, do not subtract the stop.",
+   "c": "**Correct.** 1,000 W × (60 + 30) / 60 hours = 1,500 Wh.",
+   "d": "2,000 = 1,000 W × 2 hours - taken the entire time of 0–120 minutes without deducting a stop (60–90 minutes), although the condition says that in a stopped state no current flows."
+  },
+  "memo": "Watt hours = watts × hours: P = U × I (× power factor), then multiply by the operating time in hours (minutes ÷ 60). “Stopped” intervals on the chart are not counted."
+ },
+ "2021A-A-23": {
+  "answer": "d",
+  "question": "According to ISO (International Organization for Standardization) 9241-11: 2018, which of the following is defined as “the extent to which a system, product or service can be used by specified users to achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use”?",
+  "options": {
+   "a": "Accessibility for people with disabilities",
+   "b": "Adaptability",
+   "c": "Readiness, system availability (availability)",
+   "d": "Usability"
+  },
+  "terms": [
+   {
+    "term": "ISO",
+    "full": "International Organization for Standardization",
+    "ru": "International Organization for Standardization"
+   },
+   {
+    "term": "usability",
+    "ru": "ease of use (suitability)"
+   },
+   {
+    "term": "accessibility",
+    "ru": "accessibility for people with different abilities"
+   },
+   {
+    "term": "availability",
+    "ru": "availability - the proportion of time the system is running"
+   },
+   {
+    "term": "adaptability",
+    "ru": "adaptability to other environments"
+   },
+   {
+    "term": "effectiveness / efficiency / satisfaction",
+    "ru": "effectiveness / efficiency / satisfaction"
+   }
+  ],
+  "solution": "Definition question from the standard. ISO 9241-11 is an ergonomics standard and is all about usability. Its definition is based on three: **effectiveness** (effectiveness - the goal is achieved accurately and completely), **efficiency** (effectiveness - with a reasonable investment of time and effort) and **satisfaction** (satisfaction - the user is comfortable), and for specific users, goals and context.\nYou see in the definition these three words - this is usability → d).",
+  "why": {
+   "a": "Accessibility: the extent to which a product can be used by people with a wide range of abilities, including visual, hearing, and motor impairments. The definition does not contain this three and no emphasis on “specified users”.",
+   "b": "Adaptability: how easy it is to adapt the product to other hardware, software or operating environment; in ISO/IEC 25010 this is a subcharacteristic of portability.",
+   "c": "Availability: The extent to which a system works and is available when needed; measured as MTBF / (MTBF + MTTR), where MTBF (Mean Time Between Failures) is the average time between failures, MTTR (Mean Time To Repair) is the average recovery time. About reliability, not about convenience.",
+   "d": "**Correct.** Defined with effectiveness, efficiency and satisfaction for given users, purposes and context is usability according to ISO 9241-11."
+  },
+  "memo": "Usability formula according to ISO 9241-11: specified users + specified goals + specified context → effectiveness + efficiency + satisfaction. Do not confuse the similar ones: **avail**ability - “does it work”, **accessibility**ibility - “can everyone”, **us**ability - “is it convenient”."
+ },
+ "2021A-A-24": {
+  "answer": "b",
+  "question": "Which of the following is an explanation for clipping in 3D graphics processing?",
+  "options": {
+   "a": "This is a process that applies shading to the surface of an object to make it appear more three-dimensional.",
+   "b": "This is a process that defines a window inside the image display area, removes the area outside the window, and cuts out the portion visible inside the window.",
+   "c": "It is a process performed as the final step in creating a CG (Computer Graphics) video that renders object data so that it can be displayed on screen.",
+   "d": "This is a process that hides the jaggies that appear at the edge of a shape due to the limited number of pixels on the screen."
+  },
+  "terms": [
+   {
+    "term": "clipping",
+    "ru": "clipping: remove everything outside the output window"
+   },
+   {
+    "term": "shading",
+    "ru": "shading (tinting) of the surface"
+   },
+   {
+    "term": "rendering",
+    "ru": "rendering - building the final image"
+   },
+   {
+    "term": "anti-aliasing",
+    "ru": "smoothing stepped edges"
+   },
+   {
+    "term": "jaggies",
+    "ru": "“ladder” at the edges of inclined lines"
+   },
+   {
+    "term": "CG",
+    "full": "Computer Graphics",
+    "ru": "computer graphics"
+   }
+  ],
+  "solution": "Determination task. Clipping (from clip - “cut”) - clipping: a window (visible area) is defined in the scene space, everything outside it is discarded, and then only the visible part is processed. This saves computation in the steps that come after.\nThe sign in the option is **window + removes the area outside** → b).",
+  "why": {
+   "a": "This is shading: the brightness and color of surface areas are calculated based on lighting to make the object look three-dimensional. Not related to invisible area drop.",
+   "b": "**Correct.** Defining a window, removing everything outside it and leaving the visible part is the definition of clipping.",
+   "c": "This is rendering: the final stage in which an image for the screen is built from model data (shape, material, light). Cutting off is just one step before it.",
+   "d": "This is anti-aliasing: intermediate shades of pixels at the edges mask the “jaggies” caused by the final screen resolution."
+  },
+  "memo": "Each 3D graphics term has its own marker word: clipping - window / outside removed; shading - 3D appearance, shadows; rendering — last phase, display; anti-aliasing - jaggies. Clip - “cut off” (like clip hair): everything outside the window is cut off."
+ },
+ "2021A-A-25": {
+  "answer": "b",
+  "question": "The relationships between a continent and a country, and between a country and a city, are shown in the class diagram below. Which of the following multiplicity combinations is suitable for insertion into gaps A–D? There are no countries located on several continents at once. Every continent has at least one country, and every country has at least one city.\n[The picture shows a class diagram: Continent ——— Country ——— City. On the Continent–Country line, pass A is at the end next to Continent, pass B is at the end next to Country. On the Country-City line, pass C is next to Country, pass D is next to City.]",
+  "options": {
+   "a": "A: 1..1, B: 1..*, C: 1..*, D: 1..1",
+   "b": "A: 1..1, B: 1..*, C: 1..1, D: 1..*",
+   "c": "A: 1..1, B: 0..*, C: 0..*, D: 1..1",
+   "d": "A: 1..1, B: 0..*, C: 1..1, D: 0..*"
+  },
+  "terms": [
+   {
+    "term": "class diagram",
+    "ru": "UML class diagram - classes and relationships between them"
+   },
+   {
+    "term": "multiplicity",
+    "ru": "multiplicity: how many objects are involved in the connection"
+   },
+   {
+    "term": "1..*",
+    "ru": "one or more (at least one)"
+   },
+   {
+    "term": "0..*",
+    "ru": "zero or more (there may be none)"
+   },
+   {
+    "term": "1..1",
+    "ru": "exactly one"
+   },
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   }
+  ],
+  "solution": "Problem reading multiples in UML. Rule: the number at the end of the connection answers the question “how many objects of **this** class are there per one object of the class at the other end.”\n**Step 1.** A (for Continent): How many continents does one country lie on? There are no intercontinental countries → exactly one: 1..1.\n**Step 2.** B (for Country): how many countries are there on one continent? At least one → 1..*.\n**Step 3.** C (Country): How many countries is there in one city? In one → 1..1.\n**Step 4.** D (for City): how many cities are there in one country? At least one → 1..*.\nResult: 1..1, 1..*, 1..1, 1..* → b).",
+  "why": {
+   "a": "The Continent–Country connection is read correctly, but for Country–City the multiplicities are placed at the wrong ends: D = 1..1 would mean that there is exactly one city in the country, and C = 1..* - that the city lies in several countries.",
+   "b": "**Correct.** Each country has exactly one continent (A = 1..1), a continent has one or more countries (B = 1..*); city ​​- in exactly one country (C = 1..1), in a country there are one or more cities (D = 1..*).",
+   "c": "B = 0..* allows a continent without a single country - contradicts the “at least one country” condition. Moreover, C and D are reversed, as in a): a country with exactly one city.",
+   "d": "C = 1..1 is true, but 0..* in B and D allows a continent with no countries and a country with no cities - both \"at least one\" conditions are violated. Correct in both places 1..*."
+  },
+  "memo": "The multiplicity is written for the class you are counting: “Continent 1..1 ——— 1..* Country” reads “a country has one continent, a continent has one or more countries.” In the condition at least one → 1..*, there may not be → 0..*, exactly one → 1..1."
+ },
+ "2021A-A-28": {
+  "answer": "a",
+  "question": "Which of the following is the primary purpose of transaction support in a database management system?",
+  "options": {
+   "a": "Ensure that either all changes related to a given transaction are executed, or none of them are executed.",
+   "b": "Ensure that only authorized users have access to the database.",
+   "c": "Help users update data by providing a graphical user interface.",
+   "d": "Provide an accessible directory in which descriptions of data items are stored."
+  },
+  "terms": [
+   {
+    "term": "transaction",
+    "ru": "transaction - a group of operations performed as one whole"
+   },
+   {
+    "term": "ACID",
+    "full": "Atomicity, Consistency, Isolation, Durability",
+    "ru": "atomicity, consistency, isolation, durability"
+   },
+   {
+    "term": "atomicity",
+    "ru": "atomicity - “all or nothing”"
+   },
+   {
+    "term": "commit / rollback",
+    "ru": "commit/rollback transaction"
+   },
+   {
+    "term": "data dictionary",
+    "ru": "data dictionary (system catalog) - metadata"
+   }
+  ],
+  "solution": "Question about the purpose of transactions. A transaction is a set of operations that is indivisible for a DBMS. Example: transfer of money - write off from account A and credit to account B. If after the write-off there is a failure, the DBMS rolls back (ROLLBACK) and the write-off; if everything goes well, it commits (COMMIT) both changes together.\nThis property of atomicity is the first of ACID: **all or nothing**. This is exactly what a) → a) describes.",
+  "why": {
+   "a": "**Correct.** “Either all changes in a transaction, or none” - atomicity, the main guarantee of the transaction mechanism.",
+   "b": "This access control is a security function of the DBMS (user rights, GRANT / REVOKE), not transactions.",
+   "c": "These are the user interface/data tools. It has nothing to do with integrity guarantees when updating.",
+   "d": "This is a data dictionary, also known as a system catalog: it stores metadata - descriptions of tables, columns, types. Not about transactions."
+  },
+  "memo": "ACID: **A**tomicity - all or nothing; **C**onsistency - from correct state to correct state; **I**solation - parallel transactions do not interfere with each other; **D**urability - what is recorded is not lost. I saw “either all... or none” - this is atomicity, the essence of the transaction."
+ },
+ "2021A-A-29": {
+  "answer": "d",
+  "question": "Which of the following correctly describes distributed databases?",
+  "options": {
+   "a": "Access to the database server is shared among users distributed around the world so that everyone can access the database.",
+   "b": "This is a database that is distributed to all interested researchers and other users around the world so that everyone can benefit from it.",
+   "c": "This is a NoSQL database (Not only SQL - non-relational database) instead of RDBMS (Relational Database Management System - relational database management system).",
+   "d": "It stores different parts of the database in different places, and its processing is distributed among these parts."
+  },
+  "terms": [
+   {
+    "term": "distributed database",
+    "ru": "distributed database: parts on different nodes, logically - one database"
+   },
+   {
+    "term": "RDBMS",
+    "full": "Relational Database Management System",
+    "ru": "relational database management system"
+   },
+   {
+    "term": "NoSQL",
+    "full": "Not only SQL",
+    "ru": "non-relational databases (key-value, document, etc.)"
+   },
+   {
+    "term": "location transparency",
+    "ru": "location transparency: the user does not know where the data is located"
+   },
+   {
+    "term": "two-phase commit",
+    "ru": "two-phase transaction commit on multiple nodes"
+   }
+  ],
+  "solution": "Definition question. A distributed database is one logical database, parts of which are **physically stored on different network nodes** (in different places), and queries and transactions are processed by these nodes jointly. For the user, it looks like one database: he does not need to know where exactly the data is located (location transparency). To ensure that a transaction that affects multiple nodes is committed either everywhere or nowhere, a two-phase commit is used.\nA sign of the correct option is “different parts of the base in different places” → d).",
+  "why": {
+   "a": "This is a centralized database with remote access: there is one database server, only users are distributed (client-server model). The data itself is in one place.",
+   "b": "This is open, publicly available data: “distributed” here in the sense of “distributed to people.” This has nothing to do with the storage architecture - a trap for the double meaning of the word.",
+   "c": "NoSQL is a different data model (not tables, but key-value pairs, documents, graphs), not a layout method. A relational database can also be distributed, and a NoSQL database can run on one server.",
+   "d": "**Correct.** Parts of the database are stored on different nodes, processing is distributed between them - this is the definition of a distributed database."
+  },
+  "memo": "Distributed = “distributed across places”: **data** lies in different places, but it seems to the user that there is one database. If in the variant only users are distributed (a) or the database is “distributed” to people (b), this is a trap for the word distributed."
+ },
+ "2021A-A-32": {
+  "answer": "c",
+  "question": "Which of the following is a function of the data link layer that allows the receiver to control the amount of data sent by the sender?",
+  "options": {
+   "a": "Congestion control",
+   "b": "Error control",
+   "c": "Flow control",
+   "d": "Media access control"
+  },
+  "terms": [
+   {
+    "term": "data link layer",
+    "ru": "data link layer - layer 2 of the OSI model"
+   },
+   {
+    "term": "flow control",
+    "ru": "flow control - the receiver regulates the sender's speed"
+   },
+   {
+    "term": "congestion control",
+    "ru": "network congestion control"
+   },
+   {
+    "term": "error control",
+    "ru": "Error control (CRC, retransmission)"
+   },
+   {
+    "term": "MAC",
+    "full": "Media Access Control",
+    "ru": "media access control"
+   },
+   {
+    "term": "sliding window",
+    "ru": "sliding window - flow control mechanism"
+   }
+  ],
+  "solution": "Keywords - **receiver** controls the amount of data from the **sender**: the receiver controls how much data the sender sends. This is flow control. Its goal is not to overflow the slow receiver's buffer: the sender waits for confirmation of each frame (stop-and-wait) or sends no more than the window size (sliding window); in Ethernet, the recipient can send a PAUSE frame. At the data link layer (data link layer - level 2 of the OSI model, Open Systems Interconnection - interaction of open systems) this is done between neighboring nodes of the same channel. → c).",
+  "why": {
+   "a": "Congestion control does not protect a specific recipient, but the **network** - routers and links - from overload; a classic example is slow start in TCP (Transmission Control Protocol) at the transport layer. Flow control - based on the capabilities of the recipient, congestion control - based on the network state.",
+   "b": "Error control: detection of distorted frames (CRC - Cyclic Redundancy Check, cyclic redundancy code) and their retransmission (ARQ - Automatic Repeat reQuest, automatic retransmission request). Does not control transmission volume.",
+   "c": "**Correct.** Flow control allows the receiver to slow down the sender to avoid overflowing its buffer.",
+   "d": "Media access control (MAC sublayer of the data link layer) decides who and when can transmit to the common medium: CSMA / CD (Carrier Sense Multiple Access with Collision Detection - multiple access with carrier sensing and collision detection), token transmission. It's about sharing the medium between stations, not about the speed of the sender."
+  },
+  "memo": "Flow - “flow” between two ends: the recipient screws on the faucet to the sender. Congestion is a traffic jam in the network as a whole. Error - errors (CRC, ARQ). Media access is a “who speaks” queue in a common environment (CSMA/CD)."
+ },
+ "2021A-A-33": {
+  "answer": "b",
+  "question": "In TCP/IP (Transmission Control Protocol/Internet Protocol stack), which of the following application layer protocols allows a server to automatically configure its clients with network parameters such as IP addresses, subnet mask, and default gateway address?",
+  "options": {
+   "a": "ARP (Address Resolution Protocol)",
+   "b": "DHCP (Dynamic Host Configuration Protocol)",
+   "c": "DNS (Domain Name System)",
+   "d": "NSLOOKUP (name server lookup - query command to the DNS server)"
+  },
+  "terms": [
+   {
+    "term": "DHCP",
+    "full": "Dynamic Host Configuration Protocol",
+    "ru": "automatic issuance of IP address and network settings"
+   },
+   {
+    "term": "ARP",
+    "full": "Address Resolution Protocol",
+    "ru": "recognizes the MAC address by IP address"
+   },
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "converts a domain name to an IP address"
+   },
+   {
+    "term": "subnet mask",
+    "ru": "subnet mask - which part of the address represents the network"
+   },
+   {
+    "term": "default gateway",
+    "ru": "default gateway - router to exit your network"
+   }
+  ],
+  "solution": "The key is **automatically configure clients**. When a computer connects to a network, it does not know its settings and asks the DHCP server for them with a broadcast request. The server issues (“lease”) a free IP address from the pool along with a subnet mask, default gateway address and DNS server address. This is DHCP, running on top of UDP at the application level → b).",
+  "why": {
+   "a": "ARP (Address Resolution Protocol) - uses a known IP address to find the MAC address of a host on the local network. It doesn't give out settings; Moreover, in TCP/IP it refers not to the application layer, but to the Internet layer.",
+   "b": "**Correct.** The DHCP server automatically assigns clients an IP address, subnet mask, default gateway, and other settings.",
+   "c": "DNS (Domain Name System) - translates domain names (www.example.com) into IP addresses. Application level protocol, but does not assign addresses to clients.",
+   "d": "nslookup is not a protocol, but a utility (command) for manual queries to the DNS server: check what IP address a name has."
+  },
+  "memo": "DHCP - “Dynamic Host Configuration”: dynamically configures the host. ARP: IP → MAC. DNS: name → IP. DHCP: “I don’t know anything” → IP + mask + gateway + DNS."
+ },
+ "2021A-A-34": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate explanation for SDN (Software-Defined Networking) using OpenFlow?",
+  "options": {
+   "a": "This is a network technology that logically separates data forwarding and network control; it is implemented by a combination of network devices specialized in data forwarding functions and network management software.",
+   "b": "It is a software technology for analyzing and visualizing business operations that uses data flow diagrams and activity diagrams to find problems in business processes and improve them.",
+   "c": "This is IoT (Internet of Things) technology using RFID (Radio Frequency Identification); is a software architecture that optimizes distribution networks.",
+   "d": "This is a method of optimally placing servers on a network, designed to efficiently stream a variety of content over the Internet."
+  },
+  "terms": [
+   {
+    "term": "SDN",
+    "full": "Software-Defined Networking",
+    "ru": "software defined network"
+   },
+   {
+    "term": "OpenFlow",
+    "ru": "communication protocol between SDN controller and switches"
+   },
+   {
+    "term": "control plane / data plane",
+    "ru": "control plane/data forwarding plane"
+   },
+   {
+    "term": "CDN",
+    "full": "Content Delivery Network",
+    "ru": "content delivery network"
+   },
+   {
+    "term": "RFID",
+    "full": "Radio Frequency Identification",
+    "ru": "radio frequency identification (tags)"
+   }
+  ],
+  "solution": "The key is **Software-Defined**: the network is managed by a program. In a typical network, each router or switch decides where to send packets (control) and forwards them (transmission). SDN separates these functions: decisions are made by a central software controller (control plane), and switches only forward packets according to its rules (data plane). OpenFlow is the protocol through which the controller transmits these rules to the switches.\nSign in option: **separates data forwarding and network control** → a).",
+  "why": {
+   "a": "**Correct.** Separation of forwarding (OpenFlow switches) and control (software controller) is the definition of SDN.",
+   "b": "These are business process modeling and analysis tools (BPM - Business Process Management): DFD and UML activity diagrams to find bottlenecks. Has nothing to do with network management.",
+   "c": "This is the application of RFID and IoT in logistics / supply chain management (SCM - Supply Chain Management): the “network” here is a goods distribution network, not a computer network.",
+   "d": "This is a CDN (Content Delivery Network): copies of content are placed on servers closer to users for quick distribution of videos and other data."
+  },
+  "memo": "SDN is the “brain” separate from the “hands”: the controller (software) thinks, the switches only transmit. Software-Defined = network behavior is determined by the program, not the configuration of each device. You see OpenFlow, controller, separates forwarding and control - this is SDN."
+ },
+ "2021A-A-35": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of the Trojan horse?",
+  "options": {
+   "a": "Software tool for brute force attack",
+   "b": "A malicious computer program that pretends to be a legitimate program",
+   "c": "Malicious user who steals private information from the system",
+   "d": "Software tool to decrypt encrypted password"
+  },
+  "terms": [
+   {
+    "term": "Trojan horse",
+    "ru": "Trojan horse, Trojan: malware disguised as a useful program"
+   },
+   {
+    "term": "malware",
+    "ru": "malware"
+   },
+   {
+    "term": "brute force attack",
+    "ru": "brute force attack on passwords or keys"
+   },
+   {
+    "term": "backdoor",
+    "ru": "backdoor, hidden login"
+   },
+   {
+    "term": "password cracker",
+    "ru": "password cracking program"
+   }
+  ],
+  "solution": "Definition question. The name comes from the myth of the Trojan Horse: the Greeks hid soldiers inside a “gift” that the Trojans themselves brought into the city.\nLikewise, a Trojan program disguises itself as useful or harmless (a game, a crack, an update, an attachment in an email): the user launches it, and it secretly performs malicious actions - it opens a backdoor, steals passwords, and downloads other malicious software.\nUnlike a virus and a worm, a Trojan **does not reproduce itself** - its essence is in camouflage. Key words: **presents itself as legitimate** → b).",
+  "why": {
+   "a": "A brute force attack tool is a program that tries all possible passwords or keys until it finds the correct one. This is an open attack tool, not malware disguised as useful software.",
+   "b": "**Correct.** A Trojan horse is a malicious program that pretends to be legitimate (useful) and performs hidden malicious functions.",
+   "c": "A person is described - an attacker, a cracker (attacker, cracker), and a Trojan horse is a program. Stealing data may be the goal of a Trojan, but the defining characteristic of a Trojan is masquerading as legitimate software.",
+   "d": "This is a password cracker: it recovers a password from its hash or encrypted form, using a dictionary or brute force. Has nothing to do with the Trojan."
+  },
+  "memo": "Trojan horse = “gift with a surprise”: useful on the outside, enemy on the inside. Distinction: **virus** infects other files, **worm** itself spreads across the network, **Trojan** does not multiply, but disguises itself as a legitimate program."
+ },
+ "2021A-A-37": {
+  "answer": "b",
+  "question": "Which of the following is an example of ransomware?",
+  "options": {
+   "a": "A range of different types of software, including adware, spyware and freeware",
+   "b": "A malicious program that blocks access to the victim’s computer and demands money to unlock it",
+   "c": "A program that assigns random MAC addresses (MAC, Media Access Control) to a PC (PC, Personal Computer) to ensure the user's privacy on the Internet",
+   "d": "A program that generates random numbers needed by computer security applications"
+  },
+  "terms": [
+   {
+    "term": "ransomware",
+    "ru": "ransomware (ransom - ransom)"
+   },
+   {
+    "term": "adware",
+    "ru": "adware that displays intrusive advertisements"
+   },
+   {
+    "term": "spyware",
+    "ru": "spyware that secretly collects data"
+   },
+   {
+    "term": "freeware",
+    "ru": "free software (not necessarily malware)"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface"
+   },
+   {
+    "term": "RNG",
+    "full": "Random Number Generator",
+    "ru": "random number generator"
+   }
+  ],
+  "solution": "Definition question. Ransomware = **ransom** (“ransom”) + software. Ransomware encrypts files or locks the victim's computer and demands a ransom (usually in cryptocurrency) for decryption or unlocking. Well-known examples are WannaCry (2017), Petya, LockBit.\nWe are looking for an option where there is a blocking + demand for money (demanding money) → b).\nBe careful: ransom ≠ random. Options c) and d) are based on the consonance with the word random (“random”).",
+  "why": {
+   "a": "A list of different types of unwanted software: adware and spyware are usually grouped together as grayware / PUP (Potentially Unwanted Program), and freeware is generally just free software. There is no blocking or extortion here.",
+   "b": "**Correct.** Blocking access to the victim’s computer and demanding money to unlock it is a classic description of ransomware.",
+   "c": "This is MAC address randomization, a privacy protection feature in modern operating systems (for example, “private Wi-Fi address” in iOS and Android) that prevents device tracking. A useful function, not a harmful one; random/ransom consonance trap.",
+   "d": "This is a random number generator RNG (Random Number Generator), in cryptography - cryptographically strong CSPRNG (Cryptographically Secure Pseudo-Random Number Generator); needed to create keys and one-time values. A useful protection component, not a malware; again a random/ransom trap."
+  },
+  "memo": "**Ransom** = “ransom” (ransom note - ransom note), not to be confused with **random** - “random”. You see demanding money / payment to unlock / decrypt → ransomware. *-ware family: adware displays advertisements, spyware spies, ransomware extorts."
+ },
+ "2021A-A-38": {
+  "answer": "c",
+  "question": "A typical example of security threats is information leakage, when the sender sends data containing important information to the recipient. Which of the following measures is most appropriate to prevent information leakage?",
+  "options": {
+   "a": "The data is encrypted with a private key before being sent to the recipient by email. This private key is sent to the recipient in a separate email so that he can decrypt the data.",
+   "b": "The data is protected with a password (password-locked) and is attached to the letter, in the text of which the password is indicated. Before an email is sent, the recipient's address is checked to ensure that the email is going to the correct address.",
+   "c": "The recipient creates a pair of public and private keys (public/private keys) and sends the public key to the sender. The data is encrypted with a public key and sent to the recipient via email. The recipient then decrypts the data with the private key.",
+   "d": "The sender compresses the data on a USB storage device (USB memory) as much as possible before transmitting it to the recipient, so that the recipient can efficiently use the remaining space on the drive."
+  },
+  "terms": [
+   {
+    "term": "public key cryptography",
+    "ru": "public key cryptography (asymmetric)"
+   },
+   {
+    "term": "public key",
+    "ru": "public key - can be distributed to everyone"
+   },
+   {
+    "term": "private key",
+    "ru": "private key - kept only by the owner"
+   },
+   {
+    "term": "common key cryptography",
+    "ru": "shared (symmetric) key encryption"
+   },
+   {
+    "term": "information leakage",
+    "ru": "information leak"
+   }
+  ],
+  "solution": "Question on public key cryptography. The main danger during shipment is interception on the road. The protection only works if the decryption key is **never transmitted** over the same channel.\nIn c) the recipient creates a key pair himself and gives only the public key to the sender. An eavesdropper can see both the public key and the encrypted data - but can only decrypt it with the private key, which never left the recipient → c).",
+  "why": {
+   "a": "The decryption key was sent through the same unsecured channel (email): an eavesdropper who received both letters will read the data. In addition, the private key, by definition, is not transferred to anyone - in fact, this is symmetric encryption (common key) with the problem of key distribution (key distribution).",
+   "b": "The password is in the same letter as the file: whoever intercepted the letter received the password. Address verification only protects against misdelivery, but not against interception.",
+   "c": "**Correct.** Encryption with the recipient's public key: only the owner of the private key can decrypt, and it was not transmitted anywhere.",
+   "d": "Compression is not protection: compressed data can be unpacked by anyone. This is about saving space, and if the drive is lost or stolen, the data will leak."
+  },
+  "memo": "Confidentiality: encrypt with **the recipient's public key** - only the recipient's private key will decrypt. A digital signature is the opposite: they sign with the sender’s private key** and verify it with the public key. There is only one rule: the private key never leaves the owner - if the option \"sends\" it, the option is incorrect."
+ },
+ "2021A-A-42": {
+  "answer": "c",
+  "question": "Which of the following technologies is most suitable for dividing a company's entire network into departmental networks?",
+  "options": {
+   "a": "DMZ (DeMilitarized Zone - demilitarized zone)",
+   "b": "NAT (Network Address Translation)",
+   "c": "VLAN (Virtual Local Area Network)",
+   "d": "VPN (Virtual Private Network)"
+  },
+  "terms": [
+   {
+    "term": "VLAN",
+    "full": "Virtual Local Area Network",
+    "ru": "virtual LAN - a logical subnet inside a physical one"
+   },
+   {
+    "term": "DMZ",
+    "full": "DeMilitarized Zone",
+    "ru": "demilitarized zone for public servers"
+   },
+   {
+    "term": "NAT",
+    "full": "Network Address Translation",
+    "ru": "translation of private IP addresses to global ones"
+   },
+   {
+    "term": "VPN",
+    "full": "Virtual Private Network",
+    "ru": "secure tunnel through a public network"
+   },
+   {
+    "term": "broadcast domain",
+    "ru": "broadcast domain"
+   }
+  ],
+  "solution": "The key is “divide the whole company network into networks by department”: one physical local network needs to be **logically** divided into several.\nThis is what VLAN does: on a switch, ports or frames (by tag) are assigned to different VLAN numbers, and each VLAN operates as a separate network - its own broadcast domain. Computers in different departments do not directly see each other; communication between VLANs occurs only through a router (or L3 switch). There is no need to rearrange cables: if an employee moves to another department, only the port settings are changed.\n→ c).",
+  "why": {
+   "a": "DMZ is a separate segment between the Internet and the internal network (behind the firewall), where public servers are located - web, mail, DNS. This is one zone for externally accessible servers, rather than dividing the network into departments.",
+   "b": "NAT is the substitution of private IP addresses of an internal network with a global address (and vice versa) at the border with the Internet. Saves global addresses and hides internal addressing, but does not divide the network into parts.",
+   "c": "**Correct.** A VLAN logically divides one physical LAN into several independent networks - for example, by department - using a switch.",
+   "d": "VPN is an encrypted “tunnel” through a public network (the Internet) that connects remote offices or employees as if they were on the same private network. The problem is the opposite: to unite dispersed networks, and not to divide one."
+  },
+  "memo": "VLAN = “virtual LAN”: we cut one physical LAN into several logical ones (by department). VPN = “virtual private network”: we merge remote points into one via the Internet. VLAN divides, VPN connects; DMZ - “neutral zone” for public servers; NAT - address substitution."
+ },
+ "2021A-A-43": {
+  "answer": "c",
+  "question": "As a result of the SQL injection attack, the following SQL (Structured Query Language) instruction was executed. What does this SQL statement do? Here the accounts table contains account information in each row.\nSELECT * FROM accounts WHERE username='1' or '1'='1'; DROP TABLE accounts;",
+  "options": {
+   "a": "Creates a new user \"1\".",
+   "b": "Displays a pop-up box showing the first username from the \"accounts\" table.",
+   "c": "Selects all records from the \"accounts\" table and removes the \"accounts\" table from the database.",
+   "d": "Selects one record from the “accounts” table and drops the remaining records in this table."
+  },
+  "terms": [
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection - injection of SQL code through an input field"
+   },
+   {
+    "term": "SQL",
+    "full": "Structured Query Language",
+    "ru": "structured query language"
+   },
+   {
+    "term": "DROP TABLE",
+    "ru": "deleting the entire table (structure and data)"
+   },
+   {
+    "term": "prepared statement",
+    "ru": "parameterized request (placeholder) - injection protection"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting"
+   }
+  ],
+  "solution": "SQL injection reading task: parsing the statement piece by piece.\n**Step 1.** The apostrophe in the entered “username” closed the string literal, and the rest of the input became part of the SQL code. The result was two instructions separated by a semicolon.\n**Step 2.** SELECT * FROM accounts WHERE username='1' or '1'='1': condition '1'='1' is always true, and \"X OR true\" = true. This means that WHERE skips **every** row - SELECT returns all the records in the table.\n**Step 3.** DROP TABLE accounts deletes the entire table - both the data and the structure itself - and not individual rows.\nTesting in SQLite on a test table of 3 rows: SELECT returned all 3, after DROP the table disappeared from the schema → c).\nProtection against such an attack is parameterized queries (prepared statement, placeholder) and input escaping.",
+  "why": {
+   "a": "Creating a user is INSERT INTO accounts... (or CREATE USER). There is neither one nor the other in the instruction: '1' is just a value for comparison in the WHERE condition.",
+   "b": "A pop-up window in the browser is a sign of cross-site scripting (XSS, Cross-Site Scripting), where JavaScript like alert() is embedded. The SQL statement is executed on the database server and does not create windows; besides, SELECT * here returns all rows, not the first one.",
+   "c": "**Correct.** The condition with or '1'='1' is true for every row, so SELECT selects all records; then DROP TABLE accounts removes the table from the database.",
+   "d": "The error is in both parts: the condition with or '1'='1' selects not one, but all rows, and DROP TABLE deletes the entire table, and not “the remaining records”. Removing rows is done using DELETE FROM ... WHERE ...."
+  },
+  "memo": "' or '1'='1' - \"eternal truth\": WHERE skips all rows. Three ways to “erase”: DELETE - deletes rows (possible with WHERE), TRUNCATE - all rows, but the table remains, DROP - destroys the table along with the structure."
+ },
+ "2021A-A-45": {
+  "answer": "d",
+  "question": "Which of the following UML (Unified Modeling Language) diagrams is used to represent user interaction with a system and system functionality?",
+  "options": {
+   "a": "Activity diagram",
+   "b": "class diagram",
+   "c": "Sequence diagram",
+   "d": "Use case diagram"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "use case diagram",
+    "ru": "use case diagram"
+   },
+   {
+    "term": "actor",
+    "ru": "actor (actor) - user or external system"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram - flow of activities"
+   },
+   {
+    "term": "class diagram",
+    "ru": "class diagram - static structure"
+   },
+   {
+    "term": "sequence diagram",
+    "ru": "sequence diagram - messages over time"
+   }
+  ],
+  "solution": "Keywords - **user interactions with the system** (user interaction with the system) and **functions of the system** (system functions). This is a description of the system from the outside, from the user’s point of view: actors (little men - users or external systems) and use cases (ovals - functions that the system provides to them), connected by lines.\nThis is a use case diagram → d).",
+  "why": {
+   "a": "Activity diagram: a flow of activities with conditions and branches - a UML “flow diagram”. Shows HOW the process is going, and not what functions are available to users.",
+   "b": "Class diagram (class diagram): classes, their attributes, operations and connections - the static internal structure of the system. There are no user-actors on it.",
+   "c": "Sequence diagram: the exchange of messages between objects over time along lifelines. Shows details of interaction within the script, rather than a list of system functions.",
+   "d": "**Correct.** A use case diagram shows the actors and the use cases that the system provides them."
+  },
+  "memo": "use case = “use case”: WHO (actor) and WHY (use case) uses the system. I saw users / actors / functions of the system / what the system does - this is a use case diagram."
+ },
+ "2021A-A-46": {
+  "answer": "d",
+  "question": "Which of the following is a correct description of acceptance testing?",
+  "options": {
+   "a": "It is carried out by developers to check response time and other performance indicators.",
+   "b": "It is carried out by testers to ensure that the interfaces and connections between different parts of the software work correctly.",
+   "c": "It is carried out by the project manager to check whether the functional requirements of the users are met.",
+   "d": "It is conducted by users to confirm that the software is complete and meets the business needs for which it was developed."
+  },
+  "terms": [
+   {
+    "term": "acceptance test",
+    "ru": "acceptance testing: user/customer testing before acceptance"
+   },
+   {
+    "term": "UAT",
+    "full": "User Acceptance Testing",
+    "ru": "user acceptance testing"
+   },
+   {
+    "term": "integration test",
+    "ru": "integration testing: joints and interfaces of modules"
+   },
+   {
+    "term": "system test",
+    "ru": "system testing (in SLCP - qualification test, qualification)"
+   },
+   {
+    "term": "performance test",
+    "ru": "performance testing (response time, throughput)"
+   },
+   {
+    "term": "business needs",
+    "ru": "business needs of the customer"
+   }
+  ],
+  "solution": "Definition - we distinguish levels of testing based on two criteria: **who conducts it** and **what it checks**.\nAcceptance testing is the last level before commissioning. It is carried out by the **user/customer** (acquirer), and not the developer, under conditions close to real work, and based on the results he decides whether to accept the system. What is checked is not “whether the program matches the project”, but “whether it solves the business problem for which it was ordered.”\nLevels (V-model): modular (unit) - the developer checks a separate module; integration - joints of modules; system (system / qualification) - the entire system against the requirements, by the developer; acceptance - users.\nIn option d) both characteristics: **by users** + **business needs**. → d)",
+  "why": {
+   "a": "This performance test is part of the system (qualification) testing, which is carried out by the developer: response time, throughput. The performer is developers, not users, so this is not acceptance.",
+   "b": "This is integration testing: modules and components are put together and the interfaces and interactions between them are checked. The level below acceptance is carried out by the development team.",
+   "c": "Verification of functional requirements by the project team is a system test, or in SLCP terms, a qualification test, its functional part. Acceptance is carried out not by the project manager on the developer’s side, but by the customer’s users.",
+   "d": "**Correct.** Acceptance testing is performed by users (the customer) to ensure that the software is ready and meets business needs; Based on its results, the system is accepted."
+  },
+  "memo": "accept = “accept”: the work is accepted by the one who ordered it, which means that the test is carried out by users/customer. Cheat sheet “who → what”: developer → unit (module); testers → integration (interfaces); developer side → system (requirements, performance); users → acceptance (business needs)."
+ },
+ "2021A-A-47": {
+  "answer": "d",
+  "question": "Which of the following development activities should be performed during the software architectural design phase?",
+  "options": {
+   "a": "Step-by-step analysis of requirements with their presentation in the form of a diagram (chart).",
+   "b": "The description of the specifications is so detailed that the program is clear line by line (at the level of each line).",
+   "c": "Finding out the customer's opinion and deciding on specifications.",
+   "d": "Converting software requirements into a design that describes its top-level structure and identifies software components."
+  },
+  "terms": [
+   {
+    "term": "software architectural design",
+    "ru": "software architecture design: top-level structure and components"
+   },
+   {
+    "term": "software item",
+    "ru": "software element (software configuration unit)"
+   },
+   {
+    "term": "software component",
+    "ru": "software component - a large functional piece of software"
+   },
+   {
+    "term": "top-level structure",
+    "ru": "top level structure"
+   },
+   {
+    "term": "software requirements definition",
+    "ru": "determination of software requirements"
+   },
+   {
+    "term": "software detailed design",
+    "ru": "detailed software design (down to modules ready for coding)"
+   }
+  ],
+  "solution": "Task for the stages of the software implementation process according to ISO/IEC 12207 / Common Frame (SLCP - Software Life Cycle Process). The correct keywords are **top-level structure** and **software components**.\nDetailing ladder: **requirements definition** (what the customer needs) → **architecture design** (what large parts the software consists of and how they are connected) → **detailed design** (each component is broken down into modules suitable for coding) → **construction** (coding and unit testing).\nAt the architecture stage, the requirements for a software item are transformed into a top-level structure with selected components - this is an almost verbatim formulation of the task from the standard.\nOptions a) and c) - work with requirements (earlier), b) - level of individual program lines (later). → d)",
+  "why": {
+   "a": "This is requirements analysis - part of software requirements definition: requirements are visually presented with diagrams (DFD, E-R diagrams, UML) and clarified step by step. The stage before architecture: here they figure out what the system should do, and not what parts it consists of.",
+   "b": "Line-by-line development of the program - the level of detailed design (software detailed design, design of programs/modules: flowcharts, pseudo-code) and the coding itself. The architecture does not go down to the lines - it works with large components.",
+   "c": "Collecting customer opinions and agreeing on specifications - identifying and defining requirements (requirements elicitation / definition), for example through interviews (hearing). This is the earliest stage: there is no architecture yet, there is only the question of “what is needed.”",
+   "d": "**Correct.** Converting requirements into a top-level structure highlighting software components is the main task of software architectural design according to ISO/IEC 12207 / Common Frame."
+  },
+  "memo": "Architecture is the “plan of the entire building”: how many floors and rooms (components), not where the outlets are (lines of code). The order of detailing is: requirements (what?) → architecture (what parts?) → detailed design (how is each module arranged?) → construction (code). I saw top-level structure + components - this is architectural design."
+ },
+ "2021A-A-48": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of test data for black box testing?",
+  "options": {
+   "a": "Test data is created based on branch coverage.",
+   "b": "Test data is created based on condition coverage.",
+   "c": "Test data is created based on external specifications.",
+   "d": "Test data is created based on program structures."
+  },
+  "terms": [
+   {
+    "term": "black box testing",
+    "ru": "black box testing - according to specification"
+   },
+   {
+    "term": "white box testing",
+    "ru": "white box testing - based on code structure"
+   },
+   {
+    "term": "external specification",
+    "ru": "external specification - inputs, outputs, functions"
+   },
+   {
+    "term": "branch coverage",
+    "ru": "coverage of branches (decisions)"
+   },
+   {
+    "term": "condition coverage",
+    "ru": "coverage conditions"
+   },
+   {
+    "term": "equivalence partitioning",
+    "ru": "partitioning into equivalence classes"
+   }
+  ],
+  "solution": "A question about contrasting the “black” and “white” boxes.\n• **Black box** (black box): the internals of the program are not visible, tests are built according to **external specification** - what should be the output for a given input. Techniques: equivalence partitioning, boundary value analysis, decision tables, cause-and-effect graphs.\n• **White box** (white box): tests are built according to the **internal structure** of the code. Criteria: coverage of operators, branches, conditions.\nOptions a), b), d) - all about the internal structure, i.e. a white box. That leaves c).",
+  "why": {
+   "a": "Branch/decision coverage is a white-box testing criterion: each branch (True/False) of each decision in the code must be executed at least once. Requires you to know the code.",
+   "b": "Condition coverage is also a “white box”: each elementary condition in a composite solution must accept both True and False. Requires you to know the code.",
+   "c": "**Correct.** In black box testing, test data is constructed from external specifications—inputs, outputs, and functions—without knowledge of the code.",
+   "d": "Program structures are the basis of white box testing, not black box testing."
+  },
+  "memo": "Black box - you can’t look inside, we only see the input and output → we test according to the specification (which MUST be). White (transparent) box - we see the code → test by structure (coverage). If in the coverage or structure option, this is a white box."
+ },
+ "2021A-A-49": {
+  "answer": "c",
+  "question": "In an agile software development project, when can the customer first review the first piece of working software?",
+  "options": {
+   "a": "After completing the first epic",
+   "b": "After completing the first few releases",
+   "c": "After completing the first iteration",
+   "d": "After completing the entire project"
+  },
+  "terms": [
+   {
+    "term": "agile",
+    "ru": "Agile development - short iterations, working product"
+   },
+   {
+    "term": "iteration / sprint",
+    "ru": "iteration/sprint – short cycle 1–4 weeks"
+   },
+   {
+    "term": "increment",
+    "ru": "increment - the working part of the product based on the results of the iteration"
+   },
+   {
+    "term": "epic",
+    "ru": "epic - a large user story for several iterations"
+   },
+   {
+    "term": "release",
+    "ru": "release - release of a product to users"
+   },
+   {
+    "term": "sprint review",
+    "ru": "sprint review - demonstrating the result to the customer"
+   }
+  ],
+  "solution": "A question about the basic principle of agile: work is carried out in short **iterations** (iteration, in Scrum - sprint, 1-4 weeks), and **each** iteration ends with a working, potentially ready-to-release product increment (increment). At the end of the iteration, it is shown to the customer (in Scrum - sprint review) and feedback is received.\nThis means that the earliest moment when the customer sees working software is the end of the first iteration → c).\nThe principle of the Agile Manifesto: “Working software over comprehensive documentation” - a working product is more important than comprehensive documentation.",
+  "why": {
+   "a": "An epic is a large user story that is broken down into several smaller ones and usually takes several iterations. Wait for it to complete - later than the end of the first iteration.",
+   "b": "Release is the release of a product to users, usually combining several iterations. Waiting for the “first few releases” is even more late.",
+   "c": "**Correct.** Each iteration in agile ends with a working increment of product that is shown to the customer - after the first iteration.",
+   "d": "Showing the product only after the entire project is completed is typical of the waterfall model, not the agile model."
+  },
+  "memo": "Agile hierarchy by size: iteration (sprint, weeks) < release (multiple iterations) < project. Epic - in terms of volume of work, also more than one iteration. Agile = “working product at the end of EVERY iteration” → first iteration at the earliest."
+ },
+ "2021A-A-50": {
+  "answer": "c",
+  "question": "According to the CMMI (Capability Maturity Model Integration) model, which of the following is the final and highest maturity level?",
+  "options": {
+   "a": "Auditable",
+   "b": "Custom",
+   "c": "Optimizing",
+   "d": "Quantitatively Managed"
+  },
+  "terms": [
+   {
+    "term": "CMMI",
+    "full": "Capability Maturity Model Integration",
+    "ru": "integrated capability maturity model"
+   },
+   {
+    "term": "maturity level",
+    "ru": "level of maturity of the organization's processes"
+   },
+   {
+    "term": "Optimizing",
+    "ru": "optimized - 5th, highest level"
+   },
+   {
+    "term": "Quantitatively Managed",
+    "ru": "quantitatively controlled - level 4"
+   }
+  ],
+  "solution": "Question on knowledge of the CMMI maturity level ladder. There are five of them:\n• 1 — Initial: processes are chaotic, success rests on the heroes;\n• 2 - Managed: projects are planned and controlled;\n• 3 — Defined: uniform standard processes for the entire organization;\n• 4 - Quantitatively Managed: processes are measured and managed statistically;\n• 5 - Optimizing: continuous improvement of processes.\nThe last, highest level is Optimizing → c).",
+  "why": {
+   "a": "Auditable is not a CMMI level. This is a made-up distraction.",
+   "b": "“Custom” (custom-made, individual) is also not the CMMI level; there is no such step in the model.",
+   "c": "**Correct.** Optimizing - Level 5, Highest: The organization continuously improves processes based on quantitative data.",
+   "d": "Quantitatively Managed (quantitatively managed) - real, but the 4th, penultimate level: processes are already measured and managed statistically, but are not yet continuously improved."
+  },
+  "memo": "Five steps in order: “I M D Q O” - Initial → Managed → Defined → Quantitatively Managed → Optimizing. Ladder logic: first there is chaos, then we manage projects, then we standardize, then we measure, and only after measuring do we optimize. You can only optimize what has already been measured, which is why Optimizing comes after Quantitatively Managed."
+ },
+ "2021A-A-51": {
+  "answer": "c",
+  "question": "Which of the following is one of the main responsibilities of a project manager?",
+  "options": {
+   "a": "Writing programs and debugging errors",
+   "b": "Assessing the quality of project deliverables",
+   "c": "Organizing project participants to achieve the planned result within budget and schedule",
+   "d": "Providing user requirements at the beginning of the project"
+  },
+  "terms": [
+   {
+    "term": "project manager",
+    "ru": "project manager"
+   },
+   {
+    "term": "deliverable",
+    "ru": "delivered project result"
+   },
+   {
+    "term": "user requirements",
+    "ru": "user requirements"
+   }
+  ],
+  "solution": "Question about roles in the project. The project manager is the one who, through people, achieves the goal of the project within the constraints of the “triple constraint” (content, timing, cost): plans, organizes the team, distributes work, controls progress.\nKey words: organizing members + planned result + budget and schedule → c).",
+  "why": {
+   "a": "Coding and debugging are the responsibility of the programmer (programmer, developer), not the project manager.",
+   "b": "Assessing the quality of the results is the task of quality control and quality assurance (QC/QA) specialists, testers and reviewers. The manager organizes this work, but does not perform it himself as the main responsibility.",
+   "c": "**Correct.** Organizing people to achieve the intended results within budget and schedule is the essence of the project manager's job.",
+   "d": "User requirements are provided by the users/customer themselves; The project manager does not invent them, but organizes their collection."
+  },
+  "memo": "Manager manages not code or requirements, but **people, deadlines and money**: “organize people → result within budget and schedule.”"
+ },
+ "2021A-A-52": {
+  "answer": "c",
+  "question": "The project is planned to be completed in 12 months, the budget for the project is $100,000. Six months later it turned out that $60,000 had been spent but only 40% of the work had been completed. If the CPI (Cost Performance Index) does not change, what is the estimated dollar amount needed to complete the **remaining tasks** of the project?",
+  "options": {
+   "a": "40,000",
+   "b": "60,000",
+   "c": "90,000",
+   "d": "150,000"
+  },
+  "terms": [
+   {
+    "term": "CPI",
+    "full": "Cost Performance Index",
+    "ru": "cost performance index, EV/AC"
+   },
+   {
+    "term": "EV",
+    "full": "Earned Value",
+    "ru": "mastered volume - budget cost of work performed"
+   },
+   {
+    "term": "AC",
+    "full": "Actual Cost",
+    "ru": "actual costs"
+   },
+   {
+    "term": "BAC",
+    "full": "Budget at Completion",
+    "ru": "budget upon completion (entire project budget)"
+   },
+   {
+    "term": "ETC",
+    "full": "Estimate to Complete",
+    "ru": "cost forecast for remaining work"
+   },
+   {
+    "term": "EAC",
+    "full": "Estimate at Completion",
+    "ru": "forecast of the total cost of the project"
+   }
+  ],
+  "solution": "Task on EVM (Earned Value Management - earned value management). They ask ETC how much more we will spend, and not how much the entire project will cost (EAC).\n**Step 1.** EV = 40% × 100,000 = 40,000; AC = 60,000.\n**Step 2.** CPI = EV / AC = 40,000 / 60,000 = 2/3 ≈ 0.67 - each dollar only produces 67 cents worth of work.\n**Step 3.** Remaining Budget Work: BAC − EV = 100,000 − 40,000 = 60,000.\n**Step 4.** With CPI unchanged: ETC = (BAC − EV) / CPI = 60,000 ÷ 2/3 = **90,000** → c).\nCheck: EAC = AC + ETC = 60,000 + 90,000 = 150,000 = BAC / CPI.",
+  "why": {
+   "a": "40,000 = BAC − AC = 100,000 − 60,000 is simply the remaining money in the budget. He does not take into account that the work goes beyond the plan.",
+   "b": "60,000 = BAC − EV - the cost of the remaining work at planned prices (as if CPI = 1). But according to the condition, the CPI remains at the level of 0.67, which means that the work will cost more.",
+   "c": "**Correct.** ETC = (BAC − EV) / CPI = 60,000 / (2/3) = 90,000.",
+   "d": "150,000 = BAC / CPI is the EAC (Estimate at Completion) including the 60,000 already spent. They only ask about the remaining tasks."
+  },
+  "memo": "A pair of EAC and ETC: EAC = BAC / CPI - “how much will everything cost”, ETC = EAC − AC - “how much more will I have to pay”. I saw remaining in the question - subtract the already spent AC."
+ },
+ "2021A-A-53": {
+  "answer": "b",
+  "question": "Which of the following in project time management is the amount of time by which the start of a subsequent activity must be delayed after the completion of a preceding activity?",
+  "options": {
+   "a": "Free float",
+   "b": "Lag",
+   "c": "Lead",
+   "d": "Total float"
+  },
+  "terms": [
+   {
+    "term": "lag",
+    "ru": "delay - a mandatory pause before the follower"
+   },
+   {
+    "term": "lead",
+    "ru": "advance - the follower starts earlier"
+   },
+   {
+    "term": "free float",
+    "ru": "free reserve (does not hold up followers)"
+   },
+   {
+    "term": "total float",
+    "ru": "general reserve (does not delay the entire project)"
+   },
+   {
+    "term": "predecessor / successor",
+    "ru": "previous / subsequent operation"
+   }
+  ],
+  "solution": "Definition question from PMBOK. The key is the word **requires to be delayed**: this is not a “reserve”, but a forced pause between operations.\nExample: after pouring concrete, you need to wait 3 days until it hardens - the “finish-start” connection with a delay of 3 days. This is lag → b).",
+  "why": {
+   "a": "Free float (free reserve) - how long can you delay an operation without shifting the early start of any subsequent one. This is an acceptable delay, not a mandatory one.",
+   "b": "**Correct.** Lag (lag) is the time by which a subsequent operation must lag behind the previous one.",
+   "c": "Lead (lead) - on the contrary, how much the subsequent operation can begin **earlier** than the end of the previous one (negative lag).",
+   "d": "Total float (total reserve, slack) - how long the operation can be delayed without shifting the completion date of the entire project. Also an acceptable margin, not a required delay."
+  },
+  "memo": "Lag - “to lag behind”: the successor is waiting. Lead - “lead, get ahead”: the successor starts earlier. Float/slack is a “reserve” that can be spent, rather than a mandatory pause."
+ },
+ "2021A-A-54": {
+  "answer": "c",
+  "question": "The project activities and nodes are shown in the arrow diagram below. What is the effect of increasing the duration of operation C by 3 days?\n[The figure shows an arrow diagram. According to legend: the circle is a node, the arrow is an operation (the name is above it, the number of days is below it), the dotted line is a dummy activity. The nodes are numbered for convenience, with days in parentheses: from initial node 1 - A (3) to node 2 and B (4) to node 3. From node 2 - D (6) to node 4; from node 3 - C (5) to node 4 and F (7) to node 5. The fictitious operation goes from node 4 down to node 5. From node 4 - E (6), from node 5 - G (5), both to node 6; from node 6 - H (1) to final node 7.]",
+  "options": {
+   "a": "The duration of the project will not change.",
+   "b": "The duration of the project will increase by 1 day.",
+   "c": "The duration of the project will increase by 2 days.",
+   "d": "The duration of the project will increase by 3 days."
+  },
+  "terms": [
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, ADM)"
+   },
+   {
+    "term": "dummy activity",
+    "ru": "dummy operation of zero duration (dependency only)"
+   },
+   {
+    "term": "node",
+    "ru": "node (event)"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path"
+   }
+  ],
+  "solution": "Critical path problem. It is important not to forget the dummy operation: it transfers the dependency from node 4 to node 5 (G can only start when both F and C/D are completed).\n**Step 1.** Paths now:\n• A → D → E → H = 3 + 6 + 6 + 1 = 16;\n• B → C → E → H = 4 + 5 + 6 + 1 = 16;\n• A → D → dummy → G → H = 3 + 6 + 0 + 5 + 1 = 15;\n• B → C → dummy → G → H = 4 + 5 + 0 + 5 + 1 = 15;\n• B → F → G → H = 4 + 7 + 5 + 1 = **17** (critical).\n**Step 2.** C = 5 + 3 = 8: B → C → E → H = 4 + 8 + 6 + 1 = **19**; B → C → dummy → G → H = 18.\n**Step 3.** New period - 19 days instead of 17, that is, **2 days** more → c).",
+  "why": {
+   "a": "Incorrect: C had a reserve of only 1 day (path B → C → E → H = 16 with a critical 17). A delay of 3 days covers this reserve.",
+   "b": "Day 1 is a mistake if you forget about the path through E and count only the path through the dummy operation to G: B → C → dummy → G → H = 18, that’s +1. But the path through E gives 19.",
+   "c": "**Correct.** B → C → E → H = 19 days becomes critical: 19 − 17 = +2.",
+   "d": "3 days - the trap “the operation is lengthened by 3 → the project is longer by 3.” C was not on the critical path and had a slack of 1 day, so the project is extended by 3 − 1 = 2."
+  },
+  "memo": "An activity's delay shifts the project by (delay − its total float) if this number is positive. Here the reserve is C = 17 − 16 = 1 → 3 − 1 = 2 days."
+ },
+ "2021A-A-55": {
+  "answer": "d",
+  "question": "Which of the following corresponds to benchmarking for process improvement in service management?",
+  "options": {
+   "a": "Availability, reliability and performance are measured at the service level and the report is sent to clients.",
+   "b": "The current state of IT service management is analyzed in terms of strengths, weaknesses, opportunities and threats.",
+   "c": "IT service performance is measured in terms of finance, customers, internal processes, and learning and development, and supports strategic performance.",
+   "d": "The quality of services and their level of effectiveness are assessed in comparison with best practices within the industry and beyond."
+  },
+  "terms": [
+   {
+    "term": "benchmarking",
+    "ru": "benchmarking - comparison with best practices"
+   },
+   {
+    "term": "best practice",
+    "ru": "best practice is a model to compare against"
+   },
+   {
+    "term": "SWOT analysis",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "analysis of strengths/weaknesses, opportunities and threats"
+   },
+   {
+    "term": "BSC",
+    "full": "Balanced Scorecard",
+    "ru": "balanced scorecard (4 perspectives)"
+   },
+   {
+    "term": "service level",
+    "ru": "service level agreed in the SLA"
+   }
+  ],
+  "solution": "Definition question. Benchmarking is a comparison of your processes and results with a **standard** (benchmark): with the best practices of other companies, including those from other industries, or the best divisions within your own. The difference with the leader shows what and how much to improve.\nThe feature in the variant is the words **comparison with the best practices**. The remaining options are other well-known analysis tools, each with its own recognizable set of words. → d)",
+  "why": {
+   "a": "This is service level reporting as part of service level management: actual indicators are compared with targets from the SLA (Service Level Agreement) and reported to the client. There is no comparison with other organizations here.",
+   "b": "This is a SWOT analysis: Strengths and Weaknesses, Opportunities and Threats. This is an analysis of your own situation, not a comparison with best practices.",
+   "c": "This is a balanced scorecard (BSC - Balanced Scorecard): four perspectives - finance, customers, internal business processes, training and development; Links strategy to measurable indicators.",
+   "d": "**Correct.** Evaluating the quality and level of services in comparison with best practices within and outside the industry is benchmarking."
+  },
+  "memo": "Find out by the “signature”: best practices / comparison → benchmarking; strengths, weaknesses, opportunities, threats → SWOT; finance, customer, internal process, learning and growth → BSC; availability, reliability, report to customers → service level reporting."
+ },
+ "2021A-A-56": {
+  "answer": "a",
+  "question": "Which of the following is a correct description of a system migration plan?",
+  "options": {
+   "a": "The system migration plan should describe the criteria for deciding whether to revert to the old system in the event that the migration fails.",
+   "b": "Parallel operation of the new and old systems reduces the cost of migration.",
+   "c": "Sharing parts of the environment between the new and old systems makes it easier to check the status of the migration.",
+   "d": "The larger the volume of data being transferred, the more appropriate it is to transfer the data in one batch immediately before switching the system."
+  },
+  "terms": [
+   {
+    "term": "system migration",
+    "ru": "system migration - transition from an old system to a new one"
+   },
+   {
+    "term": "fallback / rollback",
+    "ru": "return to the old system in case of failure"
+   },
+   {
+    "term": "parallel operation",
+    "ru": "parallel operation of old and new systems"
+   },
+   {
+    "term": "phased migration",
+    "ru": "staged migration"
+   }
+  ],
+  "solution": "A common sense question about migration. A good migration plan always provides for failure: control points and criteria are predetermined at which the transition is canceled and returned to the old system (fallback). Without this, at the moment of an accident, the decision is made in panic.\nThe remaining options reverse the known facts (parallel work is expensive, a shared environment interferes with verification, big data is transferred in advance and in parts) → a).",
+  "why": {
+   "a": "**Correct.** Fallback criteria are a mandatory part of the migration plan.",
+   "b": "Parallel operation reduces **risk**, not cost: two systems work simultaneously, data is entered twice, people and resources are needed for both - this is the most expensive method of transition.",
+   "c": "The shared environment, on the contrary, makes verification difficult: it is unclear which system changed what, and a failure of the new one can affect the old one. The media are usually separated.",
+   "d": "On the contrary: the more data, the higher the risk of not meeting the switching window. Large volumes are transferred in advance and in stages (phased migration), and only changes are sent before switching."
+  },
+  "memo": "Migration = “parachute jump”: the plan requires a reserve parachute - fallback criteria. Parallel = reliable, but expensive; big bang with big data = risky."
+ },
+ "2021A-A-57": {
+  "answer": "c",
+  "question": "For servers, the total cost of ownership (TCO - Total Cost of Ownership) is calculated over a period of 5 years. The server purchase price is $120,500, other annual costs are listed below. What is the TCO of servers (in dollars)?\nCost Item | Annual costs ($)\nInsurance | 2,030\nMaintenance | 1,000\nRepair, average | 700\nRegistration | 270",
+  "options": {
+   "a": "28,100",
+   "b": "120,500",
+   "c": "140,500",
+   "d": "622,500"
+  },
+  "terms": [
+   {
+    "term": "TCO",
+    "full": "Total Cost of Ownership",
+    "ru": "total cost of ownership"
+   },
+   {
+    "term": "initial cost",
+    "ru": "initial costs (purchase, implementation)"
+   },
+   {
+    "term": "running cost",
+    "ru": "current (operating) costs"
+   }
+  ],
+  "solution": "TCO task (Total Cost of Ownership): all costs for the entire life cycle = initial costs (purchase) + ongoing costs × number of years.\n**Step 1.** Annual operating costs: 2,030 + 1,000 + 700 + 270 = 4,000.\n**Step 2.** Over 5 years: 4,000 × 5 = 20,000.\n**Step 3.** TCO = 120,500 + 20,000 = **140,500** → c).\nThe purchase is paid once, only annual costs are multiplied by the number of years.",
+  "why": {
+   "a": "28,100 = 120,500 / 5 + 4,000 = 24,100 + 4,000 is the cost per **one year** (purchase spread over 5 years, plus annual expenses), and they are asking TCO for the entire period.",
+   "b": "120,500 is the purchase price only. TCO was invented to keep the ongoing costs of ownership in mind.",
+   "c": "**Correct.** 120,500 + (2,030 + 1,000 + 700 + 270) × 5 = 120,500 + 20,000 = 140,500.",
+   "d": "622,500 = (120,500 + 4,000) × 5 - error: the purchase price was multiplied by 5 years, as if servers were purchased every year."
+  },
+  "memo": "TCO = initial cost (one time) + running cost × years. First, add up all the annual items, then multiply - and do not multiply the purchase."
+ },
+ "2021A-A-58": {
+  "answer": "c",
+  "question": "Which of the following methods recovers a database from disk failure by moving a full backup from tape to disk, and then applying post-update copies of the data from the logs that were made after the full backup was taken?",
+  "options": {
+   "a": "Restart from a checkpoint (checkpoint restart)",
+   "b": "Reboot",
+   "c": "Roll forward",
+   "d": "Rollback"
+  },
+  "terms": [
+   {
+    "term": "roll forward",
+    "ru": "roll forward: backup + after-images from log"
+   },
+   {
+    "term": "rollback",
+    "ru": "rollback: undo pending changes to before-images"
+   },
+   {
+    "term": "post-update copy (after-image)",
+    "ru": "the data image after the update is written to the log"
+   },
+   {
+    "term": "pre-update copy (before-image)",
+    "ru": "the data image before the update is written to the log"
+   },
+   {
+    "term": "checkpoint",
+    "ru": "checkpoint—the moment the database buffers are flushed to disk"
+   },
+   {
+    "term": "full backup",
+    "ru": "full backup"
+   }
+  ],
+  "solution": "The key is the direction of recovery. After a disk failure, the data is lost, leaving the backup and log. We take a copy (it’s “old”) and move **forward in time**, reusing data images from the log **after** the update (after-images, post-update copies) - this is how the database reaches the state at the time of the failure. This is **roll forward**.\nSymptoms in the condition: disk failure + backup + post-update copies → c).",
+  "why": {
+   "a": "Restart from a checkpoint (checkpoint restart) - restarting processing from the last saved checkpoint after a system or program failure, so as not to start from the very beginning. Nothing is recovered from the tape.",
+   "b": "Reboot - restarting the computer or OS. It has nothing to do with restoring database contents from a copy and log.",
+   "c": "**Correct.** Roll forward: restore a full backup and apply post-update copies made later to it from the log. Used when the media fails.",
+   "d": "Rollback - movement **backward**: changes to an incomplete or abnormally interrupted transaction are canceled in the images **before** the update (before-images, pre-update copies). Used when a transaction fails, not when a disk is lost."
+  },
+  "memo": "Roll **forward** - forward: old copy + **after**-images → catching up with the moment of failure (disk failure). Roll**back** - back: current base − **before**-images → cancel what is not completed (transaction failure). Post-update ↔ forward, pre-update ↔ back."
+ },
+ "2021A-A-59": {
+  "answer": "a",
+  "question": "Which of the following is the most appropriate item to check in a system test audit?",
+  "options": {
+   "a": "Test cases were compiled comprehensively (with full coverage).",
+   "b": "The test plan was approved only by the responsible person on the user's side.",
+   "c": "Testing was conducted in an environment where real business operations are performed.",
+   "d": "Testing was carried out only by a responsible person on the user's side."
+  },
+  "terms": [
+   {
+    "term": "system test",
+    "ru": "system testing - checking the entire system for compliance with requirements"
+   },
+   {
+    "term": "system audit",
+    "ru": "audit of an information system - independent verification of its development and operation"
+   },
+   {
+    "term": "test case",
+    "ru": "test script (test case)"
+   },
+   {
+    "term": "acceptance test",
+    "ru": "acceptance testing, carried out by the customer (user)"
+   },
+   {
+    "term": "production environment",
+    "ru": "industrial (working) environment"
+   }
+  ],
+  "solution": "Question about the system audit of the testing stage: the auditor verifies that the testing was **sufficient and properly organized**. The main thing is whether checks are missed: whether the test cases cover all requirements (functions, edge cases, error situations).\nThe remaining options describe **violations** of the correct organization: \"user only\" approves or conducts a test, a test in a production environment. The auditor identifies this as a problem, and does not accept it as a norm.\nYou need to check the completeness of test cases → a).",
+  "why": {
+   "a": "**Correct.** The comprehensiveness of test scripts is a key criterion for testing quality: if the scripts are incomplete, errors will go into production.",
+   "b": "The system testing plan must be approved by those responsible on both sides, primarily on the development side. The statement “user only” is an indication of a violation of procedure and is not something that the auditor confirms is correct.",
+   "c": "You need to test in a separate test environment, isolated from the production environment: a test in an environment with real business operations can break them or corrupt data.",
+   "d": "System testing is carried out by the development side; testing by the user is acceptance testing. Conducting a \"user only\" system test is not good practice."
+  },
+  "memo": "Who tests what: unit / integration / system test - developer; acceptance test - user (customer). When checking testing, the auditor primarily looks at the completeness of test cases and the separation of test and production environments."
+ },
+ "2021A-A-60": {
+  "answer": "b",
+  "question": "The director has assigned the system auditor to review the operational status of the accounting system that was developed by the information systems department and maintained by the accounting department. Which of the following statements about the systems auditor is most appropriate for this audit?",
+  "options": {
+   "a": "The systems auditor must be a certified public accountant because the accounting system must comply with various accounting standards.",
+   "b": "The systems auditor should be a person outside of either the information systems department or the accounting department to ensure independence.",
+   "c": "The system auditor must report directly to the head of the accounting department, since the accounting system processes strictly confidential information.",
+   "d": "The systems auditor should report directly to the head of the information systems department to effectively conduct systems audits."
+  },
+  "terms": [
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited object"
+   },
+   {
+    "term": "CPA",
+    "full": "Certified Public Accountant",
+    "ru": "certified public accountant (chartered accountant)"
+   },
+   {
+    "term": "system audit",
+    "ru": "system audit - independent verification of IT systems and their management"
+   },
+   {
+    "term": "audited department",
+    "ru": "audited unit"
+   }
+  ],
+  "solution": "Question on the principle of **auditor independence**. The objects being inspected here are both the information systems department (developed the system) and the accounting department (operates it). The auditor should not belong to or be subordinate to any of them, otherwise he will be auditing his own work or the work of his superior.\nThe auditor reports to the audit client - here this is the director, and not the heads of the audited departments.\n→ b)",
+  "why": {
+   "a": "A systems auditor needs IT and auditing competence, but the CPA (Certified Public Accountant) status is not required: the operation of the IT system is checked, not the reliability of the financial statements.",
+   "b": "**Correct.** An auditor outside of both units being audited is organizational (external) independence.",
+   "c": "Subordination to the head of the accounting department - the unit being audited - destroys independence. Confidentiality is ensured by the auditor's duty of secrecy, not by subordination.",
+   "d": "Reporting to the head of the IP department - also the person being audited - destroys independence. “Effectiveness” does not justify a conflict of interest."
+  },
+  "memo": "Independence = “do not belong to or obey those being tested.” If in the option the auditor reports to the head of the department being audited, the option is incorrect."
+ },
+ "2021A-A-61": {
+  "answer": "a",
+  "question": "What feasibility evaluation is appropriate when testing whether the benefits of a proposed information system over its lifetime exceed its costs over that same period?",
+  "options": {
+   "a": "Economic feasibility",
+   "b": "Operational feasibility",
+   "c": "Scheduling feasibility",
+   "d": "Technical feasibility"
+  },
+  "terms": [
+   {
+    "term": "feasibility study",
+    "ru": "feasibility analysis (feasibility study) of the project"
+   },
+   {
+    "term": "economic feasibility",
+    "ru": "economic feasibility: will the system pay for itself?"
+   },
+   {
+    "term": "cost-benefit analysis",
+    "ru": "cost-benefit analysis"
+   },
+   {
+    "term": "operational feasibility",
+    "ru": "operational feasibility: will the system take root in operation?"
+   },
+   {
+    "term": "technical feasibility",
+    "ru": "technical feasibility: will there be enough technology and skills"
+   },
+   {
+    "term": "scheduling feasibility",
+    "ru": "feasibility in terms of timing: will they be able to meet the required date?"
+   }
+  ],
+  "solution": "Definition. Before launching a project, a feasibility study is carried out from several sides - the classic TELOS set: Technical, Economic, Legal, Operational, Scheduling.\nComparing **benefits and costs** is money, i.e. cost-benefit analysis, and it refers to **economic feasibility**. The word lifetime suggests that the entire life cycle of the system is considered: development, implementation, operation and maintenance - against all expected benefits over the same period. → a)",
+  "why": {
+   "a": "**Correct.** Economic feasibility answers the question “will the system pay for itself”: the total benefits and costs over its entire lifespan are compared (cost-benefit analysis).",
+   "b": "Operational feasibility - operational feasibility: will the system solve the problem, will it fit into the organization's processes, will users begin to use it (acceptance, resistance to change). There is no talk about the ratio of money here.",
+   "c": "Scheduling feasibility - feasibility in terms of timing: is it possible to create and implement the system by the required date. It's about time, not about benefits and costs.",
+   "d": "Technical feasibility - technical feasibility: are there technologies, equipment and qualifications to build the system. A technically feasible system may turn out to be economically unprofitable - these are different checks."
+  },
+  "memo": "Types of feasibility - the abbreviation **TELOS**: Technical (can we build?), Economic (will it pay off?), Legal (legal?), Operational (will they use it?), Scheduling (will we have time?). Benefits vs costs = money = Economic."
+ },
+ "2021A-A-62": {
+  "answer": "b",
+  "question": "When evaluating an IT investment, a preliminary evaluation, interim evaluation and a posteriori evaluation are carried out - respectively, at the stages of planning, implementation and completion of individual projects. Which of the following is a description of a preliminary assessment?",
+  "options": {
+   "a": "The deviation between the plan and actual results, as well as its cause, is analyzed in detail, and it is determined whether the amount of investment or the target effect needs to be changed.",
+   "b": "Based on the purpose of the investment, an effect goal is established, and senior management is provided with the information necessary to decide whether the project can be implemented.",
+   "c": "Milestones by which the investment's effect must be achieved and the data collection method required for the evaluation are planned in advance, and the evaluation is carried out at these milestones.",
+   "d": "The extent to which a predetermined target effect has been achieved is assessed and, if necessary, improvement measures to achieve the target are considered."
+  },
+  "terms": [
+   {
+    "term": "preliminary evaluation",
+    "ru": "preliminary assessment (ex ante, before the investment decision)"
+   },
+   {
+    "term": "interim evaluation",
+    "ru": "intermediate evaluation (during runtime)"
+   },
+   {
+    "term": "a posteriori evaluation",
+    "ru": "follow-up assessment (ex post, after completion)"
+   },
+   {
+    "term": "effect goal",
+    "ru": "target effect, target result indicator"
+   },
+   {
+    "term": "milestone",
+    "ru": "control point, milestone"
+   }
+  ],
+  "solution": "Three estimates are tied to three stages of the project: planning → preliminary, execution → interim, completion → post.\nA preliminary assessment is carried out **before** the money is invested: they set a goal (what effect we expect) and prepare data so that management can decide whether to launch the project or not (go / no-go).\nSign in the option: **set an effect goal** + **decision on whether it is possible to execute** + **higher-level management** → b).",
+  "why": {
+   "a": "Interim evaluation: implementation is in progress, plan and actual are compared, reasons for deviations are analyzed, and decisions are made whether to change the budget or goals.",
+   "b": "**Correct.** Setting the target effect and preparing information for management's decision to launch is pre-launch work, that is, a preliminary assessment.",
+   "c": "This refers to subsequent evaluation (a posteriori evaluation): the effect of an IT investment appears after implementation, so it is determined in advance when and by what data to measure it, and evaluated at these moments.",
+   "d": "Post-evaluation (a posteriori evaluation): the project is completed, it is checked whether the previously set target effect has been achieved, and, if necessary, measures for improvement are sought."
+  },
+  "memo": "preliminary = pre- “before”: we set a goal and decide “to do it or not.” interim = \"in between\": plan versus fact. a posteriori (Latin for “from what follows”): we check whether the effect has been achieved."
+ },
+ "2021A-A-63": {
+  "answer": "c",
+  "question": "Which of the following is a description of BPO (Business Process Outsourcing)?",
+  "options": {
+   "a": "The company does not have its own server and operates the system by renting part of the computing power or storage capacity of a server owned by a communications service provider.",
+   "b": "The company does not have its own software and uses software functions provided by an external specialized supplier through the network.",
+   "c": "Transferring to an external specialized supplier the entire business process of a certain division of the company - for example, an administrative department or a call center - along with the operation of a business system.",
+   "d": "Using staffing agency employees, whose costs are lower than the company's own personnel, to reduce the cost of software development."
+  },
+  "terms": [
+   {
+    "term": "BPO",
+    "full": "Business Process Outsourcing",
+    "ru": "business process outsourcing"
+   },
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "software as a service"
+   },
+   {
+    "term": "hosting service",
+    "ru": "hosting: rental of provider server resources"
+   },
+   {
+    "term": "staffing company",
+    "ru": "recruitment agency (outstaffing, temporary staff)"
+   }
+  ],
+  "solution": "Decipher the abbreviation: Business **Process** Outsourcing - it is not the server or the program that is outsourced, but the **entire business process** (accounting, HR, call center), along with the people and systems that carry it out.\nWe are looking for an option where the **whole business process** of a specific division is transferred to an external supplier → c).",
+  "why": {
+   "a": "Hosting service, close to IaaS (Infrastructure as a Service): they rent the resources of someone else’s server. They only give away the infrastructure, not the business process.",
+   "b": "SaaS (Software as a Service) / ASP (Application Service Provider): use the functions of other people's software via the network. This is a rental program, and the company performs the process itself.",
+   "c": "**Correct.** The entire business process of the department (administration, call center), along with the operation of the system, is transferred to an external contractor - this is a BPO.",
+   "d": "Attracting temporary staff from a recruitment agency (temporary staffing, outstaffing): people work under the management of the company itself, the process is not transferred to anyone."
+  },
+  "memo": "According to the last word in “as a Service / Outsourcing”: IaaS - hardware, SaaS - software, BPO - **Process**, that is, the entire work itself (department, call center)."
+ },
+ "2021A-A-64": {
+  "answer": "d",
+  "question": "Which of the following in computerization investment is a method used to create categories based on similarity of risks and investment value and optimal resource allocation?",
+  "options": {
+   "a": "3C analysis (3C analysis: Customer, Competitor, Company - client, competitor, company)",
+   "b": "Benchmarking",
+   "c": "enterprise architecture",
+   "d": "IT portfolio"
+  },
+  "terms": [
+   {
+    "term": "IT portfolio",
+    "ru": "IT portfolio: managing IT investments as a set of assets"
+   },
+   {
+    "term": "3C analysis",
+    "full": "Customer, Competitor, Company",
+    "ru": "analysis of the client, competitors and your company"
+   },
+   {
+    "term": "benchmarking",
+    "ru": "comparison with best practices of other companies"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "resource allocation",
+    "ru": "resource allocation"
+   }
+  ],
+  "solution": "The key is the idea of a **portfolio**, like an investor: dividing investments into groups based on similar risk levels and expected returns, and then deciding how much money to allocate to each group so that the overall outcome is optimal.\nIT portfolio (IT portfolio management) transfers this to IT projects and systems: for example, “strategic” (high risk, high value), “infrastructure”, “information”, “transactional” - and each category has its own share of the budget.\nThe features in the question are **categories + risks + investment value + resource allocation** → d).",
+  "why": {
+   "a": "3C analysis (3C analysis) - analysis of the market environment according to three “Cs”: Customer (clients), Competitor (competitors), Company (own company). Used for marketing and strategy purposes, not for allocating IT investments to risk categories.",
+   "b": "Benchmarking - comparing your processes and indicators with the best companies (best practice) in order to find what to improve. There is no classification of investments by risk here.",
+   "c": "Enterprise Architecture (EA - Enterprise Architecture) - a description of the company's business, data, applications and technologies to optimize the entire organization. This is a “how it works” model, not a method of allocating budgets to risk groups.",
+   "d": "**Correct.** IT portfolio - classification of IT investments according to similarity of risks and value and optimal allocation of resources between categories."
+  },
+  "memo": "Investor's portfolio: don't put all your eggs in one basket - distribute your money between assets with different risks and returns. IT portfolio is the same for IT projects. You see in the question risk + investment value + allocation - this is a portfolio."
+ },
+ "2021A-A-65": {
+  "answer": "b",
+  "question": "Which of the following actions is performed when defining non-functional requirements?",
+  "options": {
+   "a": "Clarifying the flow of information (i.e. data) between functions that make up business transactions",
+   "b": "Creating technical requirements for a development standard in accordance with the programming language used to develop the system",
+   "c": "Defining the scope of what will be implemented as system functions",
+   "d": "Description of the interface for exchanging information with other systems"
+  },
+  "terms": [
+   {
+    "term": "non-functional requirements",
+    "ru": "non-functional requirements: quality, limitations, technologies"
+   },
+   {
+    "term": "functional requirements",
+    "ru": "functional requirements: what the system does"
+   },
+   {
+    "term": "technical requirements",
+    "ru": "technical requirements (platform, language, standards)"
+   },
+   {
+    "term": "development standards",
+    "ru": "development standards (coding rules, naming rules, etc.)"
+   },
+   {
+    "term": "interface",
+    "ru": "interface: composition and format of data exchange between systems"
+   },
+   {
+    "term": "scope",
+    "ru": "boundaries (scope) of implemented functions"
+   }
+  ],
+  "solution": "A question about the difference between functional and non-functional requirements.\n• **Functional** - **what** the system does: what business functions are automated, what data is transferred between them, what data and in what form goes to other systems, where is the system boundary.\n• **Non-functional** - **how** (how well and within what framework) it does it: performance, reliability, security, maintainability, as well as technical requirements (platform, programming language, development standards, operation and migration requirements).\nThe Common Frame (SLCP-JCF is the Japanese life cycle process model on which the ITPEC syllabus is based) lists data flows between functions, interfaces with other systems, and boundaries of system functions as **functional** requirements work, and the creation of technical requirements for development criteria and standards as **non-functional** work. Standards for the chosen programming language do not add a single function to the system - they set the technical framework. → b)",
+  "why": {
+   "a": "Analysis of data flows between business functions (for example, using a DFD - Data Flow Diagram, data flow diagram) is part of the definition of **functional** requirements: describes what is transferred and where within the business.",
+   "b": "**Correct.** Development criteria and standards for the programming language used are a technical requirement: it does not change the functions of the system, but sets the framework for its creation, and therefore refers to non-functional requirements.",
+   "c": "Defining the scope of system functions is a decision about what functions the system will perform, that is, the basis of **functional** requirements.",
+   "d": "Interface with other systems (what data is transferred, in what format and when) is classified in Common Frame and ITPEC as a **functional** requirement: it describes what the system does when interacting with the environment."
+  },
+  "memo": "Functional = **what** the system does (functions, data flows, interfaces, scope). Non-functional = **how and on what** (performance, reliability, security, programming language, development standards, operation, migration). You see in the variant functions, data flow, scope, interface - these are functional requirements; programming language, standards, performance, security - non-functional."
+ },
+ "2021A-A-66": {
+  "answer": "c",
+  "question": "Which of the following techniques is used to identify and evaluate internal and external factors that help or hinder the achievement of the goals of business organizations or projects?",
+  "options": {
+   "a": "Five forces analysis",
+   "b": "PPM analysis (PPM - Product Portfolio Management - product portfolio management)",
+   "c": "SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats)",
+   "d": "Value chain analysis"
+  },
+  "terms": [
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths/weaknesses, opportunities, threats"
+   },
+   {
+    "term": "PPM",
+    "full": "Product Portfolio Management",
+    "ru": "product portfolio management (BCG matrix)"
+   },
+   {
+    "term": "five forces analysis",
+    "ru": "Porter's five forces of competition model"
+   },
+   {
+    "term": "value chain analysis",
+    "ru": "Porter's value chain analysis"
+   }
+  ],
+  "solution": "We are looking for a technique that has exactly two axes: **internal / external** and **helpful / harmful**. This is the 2x2 SWOT matrix:\n• internal + help - Strengths;\n• internal + interfere - Weaknesses (weaknesses);\n• external + help - Opportunities;\n• external + interfere - Threats (threats).\n→ c)",
+  "why": {
+   "a": "Porter's five forces analysis: evaluates the attractiveness of an industry through five external forces—rivalry, new entrants, substitute products, and the power of suppliers and buyers. Does not consider internal factors of the company.",
+   "b": "PPM (Product Portfolio Management, BCG matrix): distributes products along the axes “market share × market growth rate” into “stars”, “cash cows”, “problem children” and “dogs” to allocate resources. This is an analysis of the product portfolio, not internal/external factors.",
+   "c": "**Correct.** Internal (S, W) and external (O, T) factors, beneficial (S, O) and harmful (W, T) are SWOT analysis.",
+   "d": "Value chain analysis (Porter): divides a company's activities into primary and support activities and looks for where value and profit are created. Looks only inside the company."
+  },
+  "memo": "SWOT = 2×2: the first line (S, W) is inside the company, the second (O, T) is outside; the left column (S, O) is useful, the right column (W, T) is harmful. The words internal + external + helpful + harmful in one question are always SWOT."
+ },
+ "2021A-A-67": {
+  "answer": "d",
+  "question": "The selling prices of products are determined by different pricing methods. Which of the following approaches sets a high selling price using the consumer psychology of \"high quality = high price\"?",
+  "options": {
+   "a": "Cost plus pricing",
+   "b": "Differential pricing",
+   "c": "Marketing price following pricing",
+   "d": "Prestige pricing"
+  },
+  "terms": [
+   {
+    "term": "prestige pricing",
+    "ru": "prestigious pricing - high price as a sign of quality"
+   },
+   {
+    "term": "cost plus pricing",
+    "ru": "“cost plus” - cost + markup"
+   },
+   {
+    "term": "differential pricing",
+    "ru": "differentiated prices for different segments"
+   },
+   {
+    "term": "going-rate pricing",
+    "ru": "pricing based on market prices"
+   }
+  ],
+  "solution": "Definition question. The key phrase is **high quality equals high price**: the consumer perceives a high price as a sign of high quality and status. Prestige pricing is built on this: the price is deliberately set high - expensive watches, cosmetics, luxury brands. A price reduction here may even reduce demand.\n→ d).",
+  "why": {
+   "a": "Cost plus pricing - a fixed markup is added to the cost. The cost-based method does not take into account the psychology of the buyer.",
+   "b": "Differential pricing - the same product is sold at different prices to different segments, at different times or in different places (day/night rates, student discounts). The goal is not “expensive = high quality.”",
+   "c": "Following the market price (going-rate pricing) - the price is set at the price level of competitors. The “market based” method is not about a deliberately high price.",
+   "d": "**Correct.** Prestige pricing uses the “expensive = quality / status” connection and deliberately sets a high price."
+  },
+  "memo": "prestige - “prestige”: expensive because it is prestigious. Three basic approaches to price: from costs (cost plus), from competitors (going-rate / market following), from buyer perception (prestige, psychological pricing)."
+ },
+ "2021A-A-68": {
+  "answer": "c",
+  "question": "Company T sells three (3) products: A, B, and C. Products A, B, and C currently have 10,000, 20,000, and 80,000 customers per month, respectively. The plan is to change the product line and sell four (4) new products starting next year: P, Q, R and S. In this regard, a trial calculation was made: what proportion of existing customers will buy new products and how many new customers will there be. Which of the following conclusions from the trial calculation is correct? Here, the numbers with one (1) decimal place in each row of the table below are the proportion of people who will switch from that row's old product to the corresponding new product.\nOld product | Number of people | P | Q | R | S\nA | 10,000 | 0.5 | 0.3 | 0.1 | 0.1\nB | 20,000 | 0.1 | 0.6 | 0.1 | 0.1\nC | 80,000 | 0.1 | 0.1 | 0.3 | 0.3\nNumber of existing clients | | 15,000 | 23,000 | 27,000 | 27,000\nNumber of new clients | | 5,000 | 7,000 | 13,000 | 23,000",
+  "options": {
+   "a": "Of the buyers of product A, 1,000 people are expected to buy new product Q.",
+   "b": "It is expected that 50% of future buyers of new product P will be buyers of product A.",
+   "c": "It is expected that there will be fewer new customers for the new product S than customers for product C who will purchase the new product S.",
+   "d": "Each buyer of product B is expected to purchase any one (1) of the new products P, Q, R, and S."
+  },
+  "terms": [
+   {
+    "term": "trial calculation",
+    "ru": "trial (preliminary) calculation"
+   },
+   {
+    "term": "product line",
+    "ru": "product line"
+   },
+   {
+    "term": "existing customers",
+    "ru": "existing clients"
+   },
+   {
+    "term": "prospective purchasers",
+    "ru": "future (potential) buyers"
+   }
+  ],
+  "solution": "The task for reading the transition table is: share in the row × number of buyers of the old product = how many people will switch to the new product.\n**Step 1.** Transitions in people:\nA (10,000): P 5,000, Q 3,000, R 1,000, S 1,000\nB (20,000): P 2,000, Q 12,000, R 2,000, S 2,000\nC (80,000): P 8,000, Q 8,000, R 24,000, S 24,000\nReconciliation with the total line: P 15,000, Q 23,000, R 27,000, S 27,000 - the same.\n**Step 2.** Check the options:\n• a) A → Q = 10,000 × 0.3 = 3,000, not 1,000 - incorrect.\n• b) Customers P: 15,000 existing + 5,000 new = 20,000; of A - 5,000, that is, 25% - incorrect.\n• c) S has 23,000 new clients; 80,000 × 0.3 = 24,000 move from C to S. 23,000 < 24,000 - **correct**.\n• d) Sum of shares of line B: 0.1 + 0.6 + 0.1 + 0.1 = 0.9 - 10% (2,000 people) will not buy anything - incorrect.\n→ c).",
+  "why": {
+   "a": "A → Q = 10,000 × 0.3 = 3,000 people. 1,000 is the transition A → R or A → S (fraction 0.1).",
+   "b": "Directional trap: 0.5 is the share of A buyers switching to P (50% of A), not the share of A among P buyers. Among all 20,000 P buyers, 5,000 = 25% come from A (even among the existing 15,000, only ⅓).",
+   "c": "**Correct.** S has 23,000 new customers, and 80,000 × 0.3 = 24,000 will switch from customers C to S—there are actually fewer new ones.",
+   "d": "The sum of the shares in line B is 0.9, not 1.0: 10% of B's customers (2,000 people) will not switch to any new product."
+  },
+  "memo": "In the transition table, the share in the row is “where people leave the old product”, and not “where the buyers of the new product come from”. To find out the composition of buyers for a new product, convert shares into people and look at the column. A line total < 1 means that some customers leave completely."
+ },
+ "2021A-A-69": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate explanation for product innovation in management of technology (MOT)?",
+  "options": {
+   "a": "Making business profits through advances in technology development",
+   "b": "Development of new products or products that allow you to differentiate (differentiate) from other companies",
+   "c": "Carrying out innovative transformations in business processes",
+   "d": "Strategic business management based on technology"
+  },
+  "terms": [
+   {
+    "term": "MOT",
+    "full": "Management of Technology",
+    "ru": "technology management, technology management"
+   },
+   {
+    "term": "product innovation",
+    "ru": "product innovation - new product"
+   },
+   {
+    "term": "process innovation",
+    "ru": "process innovation - a new way of producing/working"
+   },
+   {
+    "term": "differentiation",
+    "ru": "differentiation, difference from competitors"
+   }
+  ],
+  "solution": "Innovations in MOT are divided into two types - according to **what** is updated:\n• **product innovation** - the product itself changes: a new product or product is created that compares favorably with competitors;\n• **process innovation** - the way a product is made or a business operates (production, logistics, business processes) changes.\nThe answer in the title is: product → “new products” → b).",
+  "why": {
+   "a": "This is the commercialization of technology - the transformation of R&D results into profit, the general goal of technology management. There is no mention of a new product as such here.",
+   "b": "**Correct.** A new product or a product that differentiates a company from its competitors is product innovation.",
+   "c": "This is process innovation: revolutionary changes in business processes, not in the product.",
+   "d": "This is the definition of MOT (management of technology) itself: strategic management of a business with technology at its core. The concept is broader than product innovation."
+  },
+  "memo": "Product innovation - **what** we sell (new product). Process innovation - **how** we do it (new process). The word in the title matches the word in the correct form."
+ },
+ "2021A-A-70": {
+  "answer": "c",
+  "question": "Which of the following technology-enabled business systems analyzes routes of distribution, cargo tracking, and load tendencies?",
+  "options": {
+   "a": "LMS (Labor Management System - labor management system; outside logistics, this is the abbreviation for Learning Management System - training management system)",
+   "b": "OMS (Order Management System - order management system)",
+   "c": "TMS (Transportation Management System - transport management system)",
+   "d": "WMS (Warehouse Management System - warehouse management system)"
+  },
+  "terms": [
+   {
+    "term": "TMS",
+    "full": "Transportation Management System",
+    "ru": "transport and transportation management system"
+   },
+   {
+    "term": "WMS",
+    "full": "Warehouse Management System",
+    "ru": "warehouse management system"
+   },
+   {
+    "term": "OMS",
+    "full": "Order Management System",
+    "ru": "order management system"
+   },
+   {
+    "term": "LMS",
+    "full": "Labor Management System / Learning Management System",
+    "ru": "warehouse personnel management/learning management system"
+   },
+   {
+    "term": "tracking",
+    "ru": "cargo tracking in transit"
+   }
+  ],
+  "solution": "Question on logistics information systems. Key words - **routes of distribution** (delivery routes), **tracking** (cargo tracking) and **load** (vehicle loading): all this is about transportation.\nTMS (Transportation Management System) plans and optimizes routes, selects a carrier, distributes cargo among vehicles (load planning), tracks delivery en route and analyzes transport load → c).",
+  "why": {
+   "a": "LMS in logistics - Labor Management System: planning and accounting of the work of warehouse personnel (standards, productivity of assemblers). Outside of logistics, LMS usually means Learning Management System - a learning management system. Does not apply to routes and transportation.",
+   "b": "OMS (Order Management System): receiving orders from different channels, monitoring their status, reserving goods, issuing invoices. This is “what was sold and to whom,” and not “how to deliver it.”",
+   "c": "**Correct.** TMS - Transportation Management System: delivery routes, tracking cargo in transit, transport load analysis.",
+   "d": "WMS (Warehouse Management System - warehouse management system): acceptance, placement into cells, picking and shipping inside the warehouse. Her area of ​​responsibility ends at the warehouse gate - further transportation is managed by TMS."
+  },
+  "memo": "Look at the first letter: T - Transportation (road, route, truck), W - Warehouse (warehouse), O - Order (order), L - Labor (personnel) or Learning (training). Routes, tracking, load, carrier → TMS."
+ },
+ "2021A-A-71": {
+  "answer": "c",
+  "question": "Which of the following are products that can take advantage of the cell production system?",
+  "options": {
+   "a": "Products that need to be produced in large quantities to increase productivity",
+   "b": "Products requiring division of labor based on standardization, simplification and specialization",
+   "c": "Products requiring multiple varieties and requiring flexible production",
+   "d": "Products whose specifications do not change over a long period of time"
+  },
+  "terms": [
+   {
+    "term": "cell production",
+    "ru": "cell production: a small team assembles the entire product"
+   },
+   {
+    "term": "line production",
+    "ru": "continuous (conveyor) production"
+   },
+   {
+    "term": "high-mix low-volume",
+    "ru": "multi-item small-scale production"
+   },
+   {
+    "term": "division of labor",
+    "ru": "division of labor"
+   }
+  ],
+  "solution": "Contrasting two methods of organizing production.\n• **Conveyor** (line production): each worker performs one narrow operation, the line is configured for one product - beneficial for mass production of unchanged products.\n• **Cell** (cell production): one worker or a small team in a compact (often U-shaped) area assembles the product from start to finish. The cell is easy to reconfigure, so it is beneficial when there are many models and small batches.\nThree options describe the conditions for the pipeline, and only one describes diversity and flexibility. → c)",
+  "why": {
+   "a": "Producing in large quantities for the sake of productivity (mass production) is the strength of the line production, not the cell.",
+   "b": "Division of labor based on standardization, simplification and specialization (the “3S” principle - standardization, simplification, specialization) is the basis of conveyor production, where everyone performs one operation. In a cell, on the contrary, a worker performs many operations.",
+   "c": "**Correct.** Multiple varieties and flexible production (multi-item, small-scale production) are exactly what production cells are designed for.",
+   "d": "Unchangeable specifications allow you to set up a specialized line once and work on it for a long time - this is a condition for a conveyor; Cell flexibility is not needed here."
+  },
+  "memo": "The conveyor is “a lot of the same thing,” the cell is “a little bit of different things.” If in the large quantities, standardization, specialization, unchanged option, this is a conveyor; variety, flexible is cell."
+ },
+ "2021A-A-72": {
+  "answer": "d",
+  "question": "Which of the following performs its processing according to steps (1)–(3)?\n(1) Based on the types, quantities and specifications (parts list) of products that are planned to be produced during a certain period in the future, the required number of components is calculated.\n(2) From the amount of inventory that can be allocated, the net order quantity for each component is calculated.\n(3) Taking into account the lead time of production and procurement, the moment of ordering components is determined.",
+  "options": {
+   "a": "CAD (Computer Aided Design)",
+   "b": "CRP (Capacity Requirements Planning)",
+   "c": "JIT (Just In Time - “just in time”)",
+   "d": "MRP (Material Requirements Planning)"
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM / parts list",
+    "full": "Bill of Materials",
+    "ru": "specification, product composition"
+   },
+   {
+    "term": "net requirement",
+    "ru": "net requirement = gross − available supply"
+   },
+   {
+    "term": "lead time",
+    "ru": "lead time (from order to receipt)"
+   },
+   {
+    "term": "CRP",
+    "full": "Capacity Requirements Planning",
+    "ru": "planning capacity requirements"
+   },
+   {
+    "term": "JIT",
+    "full": "Just In Time",
+    "ru": "\"just in time\", production without inventories"
+   }
+  ],
+  "solution": "We find out MRP using three classic steps:\n**Step 1.** Production plan × specification (parts list, BOM) → **gross requirement** for components.\n**Step 2.** Gross demand - available stock → **net demand** (net order quantity).\n**Step 3.** Count back from the date of need at lead time → **when to order**.\nThis is exactly the MRP algorithm: what, how much and when to order from materials → d).",
+  "why": {
+   "a": "CAD - designing products on a computer (drawings, 3D models). Does not calculate the need for materials.",
+   "b": "CRP is the next step after MRP: according to the order plan, it calculates the utilization of production capacities (machines, sites, people). Counts power, not the number of parts.",
+   "c": "JIT - production philosophy (Toyota): the right thing - in the right quantity and exactly at the right time, often through kanban. This is an approach to organization, not calculation based on specifications and inventories.",
+   "d": "**Correct.** Specification → gross demand → minus stock → net demand → taking into account the lead time, the order period is determined: this is MRP."
+  },
+  "memo": "MRP answers three questions - WHAT (according to specification), HOW MUCH (minus inventory) and WHEN (minus lead time) to order. Material → materials; Capacity (CRP) → power. You see parts list + inventory + lead time - this is MRP."
+ },
+ "2021A-A-73": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of an ICO (Initial Coin Offering - initial placement of coins, tokens)?",
+  "options": {
+   "a": "A method of crowdfunding in which backers invest money in an idea or startup and receive rewards such as physical goods",
+   "b": "Fundraising method, which is mainly used by financially stable companies wishing to expand and develop by entering the public market",
+   "c": "A popular method of raising funds, used primarily by startups - usually through cryptocurrency (cryptocurrency)",
+   "d": "The process of offering shares of a private corporation to the general public by issuing new shares (new stock issuance)"
+  },
+  "terms": [
+   {
+    "term": "ICO",
+    "full": "Initial Coin Offering",
+    "ru": "initial placement of tokens (coins) for cryptocurrency"
+   },
+   {
+    "term": "IPO",
+    "full": "Initial Public Offering",
+    "ru": "initial public offering"
+   },
+   {
+    "term": "crowdfunding",
+    "ru": "crowdfunding - collecting money from many people"
+   },
+   {
+    "term": "fundraising",
+    "ru": "raising funds, financing"
+   },
+   {
+    "term": "token",
+    "ru": "token - digital asset on the blockchain"
+   }
+  ],
+  "solution": "The key is the word **Coin** in the name. An ICO is a way for a (usually young) project to raise money by issuing its own digital tokens (“coins”) and selling them to investors for cryptocurrency (Bitcoin, Ether). The name is a copy of the IPO: shares are sold there, coins are sold here.\nSigns in the option: **startup** + **cryptocurrency** → c).",
+  "why": {
+   "a": "Reward-based crowdfunding, like Kickstarter: backers receive a product or bonus for their contribution. There are no tokens or cryptocurrency here.",
+   "b": "This is a characteristic of an IPO (Initial Public Offering): it is used by established, financially stable companies entering the public market. ICO, on the contrary, is a tool for startups.",
+   "c": "**Correct.** A startup raising funds by issuing tokens for cryptocurrency is an ICO.",
+   "d": "This is the definition of an IPO: a private company issues shares for the first time and sells them to the public. In an ICO, not shares are sold, but tokens."
+  },
+  "memo": "Look at the last word before the Offering: Initial **Public** Offering - shares to the public (IPO), Initial **Coin** Offering - “coins”-tokens for cryptocurrency (ICO). Coin → crypto → startup."
+ },
+ "2021A-A-74": {
+  "answer": "a",
+  "question": "Which of the following is a suitable example of using machine learning in a production site?",
+  "options": {
+   "a": "Instead of programming a production robot in a factory to do the job, the robot learns itself and thus improves its efficiency.",
+   "b": "The reasons for the occurrence of defects at the plant are laid out (decomposed) and lined up in the form of a tree so that analysts can statistically search for the cause and the way to eliminate it.",
+   "c": "The production equipment in the factory is connected by high-speed communication so that the host computer can be controlled in real time.",
+   "d": "The productivity of the plant's workers increases each time accumulated production doubles, and the unit cost of production decreases by a fixed percentage."
+  },
+  "terms": [
+   {
+    "term": "machine learning",
+    "ru": "machine learning - the system itself improves based on data"
+   },
+   {
+    "term": "reinforcement learning",
+    "ru": "Reinforcement learning - trial and error"
+   },
+   {
+    "term": "experience curve",
+    "ru": "learning curve"
+   },
+   {
+    "term": "real time",
+    "ru": "real time - reaction without delay"
+   }
+  ],
+  "solution": "A question to understand the essence of machine learning: the system **itself improves its work based on data and experience**, instead of a person explicitly programming all the rules in advance.\nWe are looking for an option where the program is not written manually, but the machine learns itself: “instead of programming… the robot itself learns.” The remaining options are manual analysis by people, network automation, and the economic impact of employee experience.\n→ a)",
+  "why": {
+   "a": "**Correct.** The robot does not receive a ready-made program, but improves the way it works based on experience and data - this is machine learning (for example, reinforcement learning).",
+   "b": "Decomposition of the causes of defects in the form of a tree is a classic quality analysis tool: logical tree or FTA (Fault Tree Analysis). The analysis is carried out by human analysts, the machine does not learn anything.",
+   "c": "This is real-time network control (real-time control) - production automation FA (Factory Automation - production automation): the equipment is connected to the host computer by a fast network. The rules of work are set in advance, there is no training.",
+   "d": "This is the experience curve, also known as the learning curve: with each doubling of accumulated output, unit costs fall by a constant percentage. People learn here, not machines - a trap for the word learning."
+  },
+  "memo": "Machine learning = “instead of programming, learning”: the machine itself derives the rule from the data. If the option involves people learning (employees, cumulative production doubles), this is a learning curve, not machine learning."
+ },
+ "2021A-A-75": {
+  "answer": "c",
+  "question": "Which of the following organizational management structures creates a cross-functional team at the intersection of project and functional organizations to respond flexibly to changes in the business environment?",
+  "options": {
+   "a": "Divisional organization",
+   "b": "Line and staff organization",
+   "c": "Matrix organization",
+   "d": "Project organization"
+  },
+  "terms": [
+   {
+    "term": "matrix organization",
+    "ru": "matrix organizational structure"
+   },
+   {
+    "term": "cross-functional team",
+    "ru": "cross-functional team (from different departments)"
+   },
+   {
+    "term": "project organization",
+    "ru": "project structure (teams for projects)"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional structure (divisions by product/region)"
+   },
+   {
+    "term": "line and staff organization",
+    "ru": "line-staff structure"
+   }
+  ],
+  "solution": "Question on types of organizational structures. Key words - **between project and functional organizations**: a team that lives in two dimensions at once.\nIn a matrix structure, an employee remains in his functional department (development, sales, accounting) and at the same time is included in a project team of people from different departments, that is, he reports to two managers - functional and project. Teams are assembled for new tasks without restructuring the entire company, hence the flexibility.\n→ c)",
+  "why": {
+   "a": "Divisional structure (divisional organization): the company is divided into independent divisions (divisions) by product, region or customer, each with its own functions. It does not create teams “between” the project and the function.",
+   "b": "Line and staff organization: linear chain of command plus staff advisory units - lawyers, planning department. The staff advises, but does not command; This does not create project teams.",
+   "c": "**Correct.** The matrix structure superimposes the project axis on the functional axis: a cross-functional team, each member has two managers.",
+   "d": "Project structure (project organization): people completely move into the project under the authority of the project manager, functional subordination virtually disappears for the duration of the project. This is only one side, not a \"bridge\" between the project and the feature."
+  },
+  "memo": "Matrix = table with two axes: rows - functions, columns - projects. An employee stands at the intersection → two bosses (two-boss system). I saw in the question between project and functional or cross-functional team - this is a matrix organization. Pure project organization - one boss, project manager."
+ },
+ "2021A-A-76": {
+  "answer": "d",
+  "question": "Which of the following is an example of Green IT?",
+  "options": {
+   "a": "Creating a powerful in-house data center",
+   "b": "Developing effective custom software",
+   "c": "Using a desktop PC instead of a thin client laptop",
+   "d": "Using web conferencing instead of traveling to meetings"
+  },
+  "terms": [
+   {
+    "term": "Green IT",
+    "ru": "\"green\" IT - reducing the environmental load in IT and with the help of IT"
+   },
+   {
+    "term": "Green of IT",
+    "ru": "environmental friendliness of the IT itself (energy efficient equipment)"
+   },
+   {
+    "term": "Green by IT",
+    "ru": "reducing environmental burden with IT"
+   },
+   {
+    "term": "thin client",
+    "ru": "thin client - a terminal with a minimum of resources, computing on the server"
+   },
+   {
+    "term": "web conferencing",
+    "ru": "web conferences, online meetings"
+   }
+  ],
+  "solution": "Green IT - reducing environmental impact (energy consumption, CO₂ emissions, waste). Two directions:\n• **Green of IT** - make IT itself more economical: energy-efficient servers, virtualization, thin clients;\n• **Green by IT** - with the help of IT, reduce the load on other activities: remote work, electronic document management, video conferencing instead of travel.\nWeb conferencing eliminates transportation and travel emissions - a classic example of Green by IT.\n→ d)",
+  "why": {
+   "a": "A powerful in-house data center increases energy consumption. The Green IT direction is, on the contrary, consolidation, virtualization, clouds.",
+   "b": "Software development efficiency is a matter of productivity and cost, not environmental issues. There is no connection with reducing energy consumption or emissions in the option.",
+   "c": "The opposite of Green IT: a desktop PC consumes more energy than a thin client, which offloads calculations to a server.",
+   "d": "**Correct.** Web conferencing replaces travel and reduces CO₂ emissions from transport - Green by IT."
+  },
+  "memo": "Green IT = “less energy and CO₂”. Look for an option where something is replaced with something less costly for nature: travel → video communication, paper → electronic document, many servers → virtualization. If an option adds power, it is not Green IT."
+ },
+ "2021A-A-77": {
+  "answer": "b",
+  "question": "Which of the following is a description of a CIO (Chief Information Officer)?",
+  "options": {
+   "a": "A senior executive who directs the planning and implementation of financial strategies, such as fundraising or financial reporting.",
+   "b": "A senior executive who leads the planning and implementation of information management and information systems strategies.",
+   "c": "A senior executive who leads the planning and implementation of a company's technology strategies and R&D plans.",
+   "d": "A senior executive who directs the planning of business strategies and the overall conduct of the business."
+  },
+  "terms": [
+   {
+    "term": "CIO",
+    "full": "Chief Information Officer",
+    "ru": "IT Director, Chief Information and IP Officer"
+   },
+   {
+    "term": "CFO",
+    "full": "Chief Financial Officer",
+    "ru": "financial director"
+   },
+   {
+    "term": "CTO",
+    "full": "Chief Technology Officer",
+    "ru": "technical director (technology and R&D)"
+   },
+   {
+    "term": "CEO",
+    "full": "Chief Executive Officer",
+    "ru": "general director"
+   },
+   {
+    "term": "R&D",
+    "full": "Research and Development",
+    "ru": "R&D - research and development"
+   }
+  ],
+  "solution": "Question to decipher “C-level” positions. The middle letter of the abbreviation names the area of ​​responsibility: CIO - Chief **Information** Officer.\nThe CIO is responsible for the company's information strategy: information management, IT investments, development of information systems in accordance with the business strategy.\nWe are looking for an option with the words **information management and information systems** → b).",
+  "why": {
+   "a": "CFO (Chief Financial Officer): finance - fundraising, financial reporting.",
+   "b": "**Correct.** The CIO leads the information management and information systems strategy.",
+   "c": "CTO (Chief Technology Officer - technical director): technology strategy and R&D. Often confused with CIO: CTO looks at product technology and research, CIO looks at the company's information systems.",
+   "d": "CEO (Chief Executive Officer): the senior executive responsible for the company's business strategy and the conduct of the business in general."
+  },
+  "memo": "Middle letter - area: C**I**O - Information, C**F**O - Finance, C**T**O - Technology, C**E**O - Executive (all management), C**O**O - Operations (current operating activities)."
+ },
+ "2021A-A-78": {
+  "answer": "a",
+  "question": "Which of the following statements about creating and implementing a Business Continuity Plan (BCP) is true?",
+  "options": {
+   "a": "In addition to natural disasters, the scope of examination also includes failures of information system equipment and infections with malware.",
+   "b": "The contents of the plan relate to important issues of business strategy, so only senior management is familiar with it.",
+   "c": "The content of the plan is limited only to the activities that the company itself performs.",
+   "d": "Recovery of IT-dependent business processes is prioritized based on the technical ease of recovery."
+  },
+  "terms": [
+   {
+    "term": "BCP",
+    "full": "Business Continuity Plan",
+    "ru": "business continuity plan"
+   },
+   {
+    "term": "BCM",
+    "full": "Business Continuity Management",
+    "ru": "business continuity management"
+   },
+   {
+    "term": "BIA",
+    "full": "Business Impact Analysis",
+    "ru": "business impact analysis"
+   },
+   {
+    "term": "malware",
+    "ru": "malware"
+   },
+   {
+    "term": "supply chain",
+    "ru": "supply chain (partners, contractors)"
+   }
+  ],
+  "solution": "We check each statement against the basic principles of BCP:\n• **threats** - any events that can stop key operations: not only natural disasters, but also system failures, cyber attacks, viruses, pandemics;\n• **awareness** — the plan should be known to everyone who will implement it (training and exercises), and not just management;\n• **coverage** — partners, suppliers and outsourcing (supply chain) on which the business depends are taken into account;\n• **priorities** - based on business importance (BIA results), not technical ease.\nComplies with principles only a).\n→ a)",
+  "why": {
+   "a": "**Correct.** BCP is built on an all-hazards approach: these include IC failures and malware infections, not just natural disasters.",
+   "b": "The plan is useless if the implementers do not know about it: the contents of the BCP are communicated to all involved employees, training and exercises are carried out.",
+   "c": "Continuity also depends on external parties - suppliers, contractors, outsourcing. BCP takes into account the entire supply chain, not just its own activities.",
+   "d": "The priority of restoration is determined by the impact on the business - business impact analysis (BIA - Business Impact Analysis): what is more critical for the business is restored first, and not what is technically simpler."
+  },
+  "memo": "BCP is “broader than it seems”: all threats (not just nature), all people (not just top managers), all participants (not just your own company). The priority is on business damage, not on IT convenience."
+ },
+ "2021A-A-79": {
+  "answer": "d",
+  "question": "Company A has two media plans. One plan is a series of 30-second commercials (ads) on radio, the other is 60-second spots on television. Coverage (exposure) is assessed in points (points). The company considers coverage of at least 60 points in the city and no more than 40 points outside the city. The table below shows the cost and reach for TV and radio advertising. Which of the following sets of expressions allows you to determine the number of commercials so that the total cost is minimal?\nType of advertising | Cost | City coverage (points) | Out-of-town coverage (points)\nTV ads (TV advertising) | 2000 | 8 | 6\nRadio ads (radio advertising) | 800 | 10 | 3",
+  "options": {
+   "a": "Conditions: 8x + 6y ≤ 60, 10x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize",
+   "b": "Conditions: 8x + 6y ≥ 60, 10x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize",
+   "c": "Conditions: 8x + 10y ≤ 60, 6x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize",
+   "d": "Conditions: 8x + 10y ≥ 60, 6x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize"
+  },
+  "terms": [
+   {
+    "term": "linear programming",
+    "ru": "linear programming"
+   },
+   {
+    "term": "objective function",
+    "ru": "objective function"
+   },
+   {
+    "term": "constraint (condition)",
+    "ru": "problem constraint"
+   },
+   {
+    "term": "exposure",
+    "ru": "reach, audience contact with advertising"
+   },
+   {
+    "term": "at least / at most",
+    "ru": "no less (≥) / no more (≤)"
+   }
+  ],
+  "solution": "The task of creating a linear programming model. The objective function in all options is the same - 2000x + 800y, which means **x is the number of TV spots** (2000 each), **y is the number of radio spots** (800 each). Only the restrictions differ.\n**Step 1.** Coverage in the city: TV gives 8 points, radio - 10 → 8x + 10y. “At least 60” = at least → **8x + 10y ≥ 60**.\n**Step 2.** Coverage outside the city: TV - 6, radio - 3 → 6x + 3y. “At most 40” = no more than → **6x + 3y ≤ 40**.\n**Step 3.** The number of rollers cannot be negative: x ≥ 0, y ≥ 0.\nThis set is available in option → d).",
+  "why": {
+   "a": "Double error: the coefficients are taken from the rows of the table (8x + 6y, 10x + 3y), and for urban coverage it is ≤ instead of ≥. With “≤ 60” the minimum cost gives x = y = 0 - not a single video.",
+   "b": "Coefficients by rows, not by columns: 8x + 6y - this is the coverage of one TV spot in the city and outside the city, such an amount does not make sense. The signs are correct, but the expressions are incorrect.",
+   "c": "The odds are correct, but for the city it costs ≤ 60, although \"at least 60\" means ≥. With this condition, the minimum cost is not to advertise at all (x = y = 0).",
+   "d": "**Correct.** City: 8x + 10y ≥ 60 (not less than 60), outside the city: 6x + 3y ≤ 40 (not more than 40), x, y ≥ 0, cost 2000x + 800y → min."
+  },
+  "memo": "When drawing up restrictions, follow the **column** of the table: one resource/indicator = one inequality, all variables are involved in it. At least → ≥, at most → ≤. Common sense test: if you minimize cost and all the “≤” constraints, the answer is always “do nothing” - so there must be a “≥” somewhere."
+ },
+ "2021A-A-80": {
+  "answer": "c",
+  "question": "Which of the following correctly describes the scope of software protection under the WTO (World Trade Organization) Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)?",
+  "options": {
+   "a": "Algorithms and programming languages are protected.",
+   "b": "Application programs are protected, but system programs, such as the OS (Operating System), are not protected, since the cost of the right is included in the cost of the equipment.",
+   "c": "Both source programs and object programs are protected.",
+   "d": "Documents describing algorithms are protected, but programs created using these algorithms are not protected."
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "TRIPS Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization"
+   },
+   {
+    "term": "source program (source code)",
+    "ru": "source program - text in a programming language"
+   },
+   {
+    "term": "object program (object code)",
+    "ru": "object program - machine code after compilation"
+   },
+   {
+    "term": "literary work",
+    "ru": "literary work - status of programs in copyright law"
+   },
+   {
+    "term": "Berne Convention",
+    "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+   }
+  ],
+  "solution": "Question about copyright protection of software according to TRIPS. The main principle of copyright is that **the form of expression is protected, not the idea** (idea/expression dichotomy).\n• Article 9(2) TRIPS: Protection does not extend to ideas, procedures, methods of work and mathematical concepts as such.\n• Article 10(1) TRIPS: Computer programs - whether in source or object code - are protected as literary works under the Berne Convention.\nThis means that the program itself is protected in any form of recording - both text in a programming language and compiled machine code → c).",
+  "why": {
+   "a": "An algorithm is a method for solving a problem, a programming language is a set of recording rules; they are ideas and methods, and copyright under TRIPS (Article 9(2)) only protects specific expression. The algorithm is sometimes protected in a different way (by a patent as part of an invention), but not as a TRIPS program.",
+   "b": "There is no division into application and system programs in TRIPS: all computer programs, including OS, are protected as literary works. The argument about “the cost of the right in the price of the equipment” has nothing to do with the scope of protection.",
+   "c": "**Correct.** Article 10(1) TRIPS: Programs in both source code and object code are protected as literary works.",
+   "d": "Inverted logic: an algorithm as an idea is not protected, but a program written according to this algorithm is a specific expression, and it is protected. The text of a document about an algorithm may be protected as a work, but this does not deprive the program itself of protection."
+  },
+  "memo": "Copyright protects “as it is written”, not “what is invented”: code (source and object) - yes; algorithm, programming language, formula, idea - no. Key phrase of Art. 10 TRIPS: “whether in source or object code” is the answer."
+ }
+}

@@ -1,0 +1,2096 @@
+{
+ "2019A-A-09": {
+  "answer": "a",
+  "question": "In object-oriented programming, which of the following is a description of overriding that provides polymorphism?",
+  "options": {
+   "a": "A feature that allows a class to provide its own (specific) implementation of a method that is already provided by one of its super classes.",
+   "b": "Creating a class by abstraction - collecting common properties of several classes",
+   "c": "Defining multiple methods in a class with the same name, but differing in the number of arguments, argument types, or argument order",
+   "d": "Hiding an object's internal contracts and structures from its external specification"
+  },
+  "terms": [
+   {
+    "term": "overriding",
+    "ru": "overriding a superclass method in a subclass"
+   },
+   {
+    "term": "overloading",
+    "ru": "overload - same name, different parameters"
+   },
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism - one call, different behavior for different objects"
+   },
+   {
+    "term": "superclass",
+    "ru": "superclass (parent, base class)"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization - isolating common properties into a superclass"
+   },
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - hiding the internal structure of an object"
+   }
+  ],
+  "solution": "A question about the difference between two similar words: **overriding** (overriding) and **overloading** (overload).\nOverriding: The subclass declares a method with the **same signature** as the superclass and substitutes its own implementation. Then calling the same method through a reference to a superclass executes the code of a specific subclass - this is polymorphism. For example, the Shape superclass has a draw() method, and Circle and Square each override it differently.\nSign in the option: **specific implementation of a method already provided by its superclass** → a).",
+  "why": {
+   "a": "**Correct.** A subclass provides its own implementation of a method already defined in the superclass - this is overriding, the basis of runtime polymorphism.",
+   "b": "This is a generalization / abstraction: the common properties of several classes are placed in a common superclass. This creates a hierarchy, but it is not a method override.",
+   "c": "This is overloading: several methods with the same name but different parameters in one class. The main trap is a similar word, but the choice of method is based on the list of arguments, and not on the class of the object.",
+   "d": "This is encapsulation/information hiding: the internal structure of an object is hidden, only the interface is visible from the outside."
+  },
+  "memo": "over-RIDE - “take over, cancel”: a subclass method takes precedence over a parent method (same signature, different class). over-LOAD - “load” one name with several options (same name, different parameters, one class)."
+ },
+ "2019A-A-12": {
+  "answer": "c",
+  "question": "The figure shows the sequence in which instructions fetched by a processor are stored. Which of the following corresponds to a?\n[In the figure: Main memory → block a → Instruction decoder. Block a and the command decoder are inside the Processor.]",
+  "options": {
+   "a": "Battery",
+   "b": "Data cache",
+   "c": "instruction register",
+   "d": "Program register, i.e. program counter"
+  },
+  "terms": [
+   {
+    "term": "IR",
+    "full": "Instruction Register",
+    "ru": "command register - stores the current command"
+   },
+   {
+    "term": "PC",
+    "full": "Program Counter",
+    "ru": "program counter - address of the next command"
+   },
+   {
+    "term": "instruction decoder",
+    "ru": "command decoder - decrypts the operation code"
+   },
+   {
+    "term": "accumulator",
+    "ru": "accumulator - register for ALU operands and results"
+   },
+   {
+    "term": "fetch",
+    "ru": "fetching a command from memory"
+   },
+   {
+    "term": "ALU",
+    "full": "Arithmetic Logic Unit",
+    "ru": "arithmetic logic unit (ALU)"
+   }
+  ],
+  "solution": "Task for the instruction cycle: fetch → decode → execute.\n**Step 1.** The program counter (PC - Program Counter) stores the address of the next command; At this address the command is read from main memory.\n**Step 2.** The read command is placed in the instruction register (IR - Instruction Register).\n**Step 3.** From the instruction register, the operation code goes to the instruction decoder, which determines what operation to perform.\nThe figure shows the path of the command itself: memory → a → decoder. This means a is the command register → c).",
+  "why": {
+   "a": "Accumulator - a register in which the ALU (ALU - Arithmetic Logic Unit, arithmetic-logical unit) stores operands and calculation results. This is data, not a command for the decoder.",
+   "b": "Data cache - fast memory for data between the processor and main memory; commands are cached separately, in the instruction cache. The command gets to the decoder from the command register, and not from the cache.",
+   "c": "**Correct.** The command selected from memory is stored in the command register, from where the decoder reads it.",
+   "d": "The program counter does not store the command itself, but the address of the next command in memory. It tells you where to read from, but the command itself doesn’t fit into it."
+  },
+  "memo": "PC is “where” (the address of the next command), IR is “what” (the current command itself). Sampling chain: PC → memory address → command → IR → decoder → execution."
+ },
+ "2019A-A-13": {
+  "answer": "d",
+  "question": "Which of the following is a correct description of cache memory?",
+  "options": {
+   "a": "Cache memory is used to fill the memory gap between physical memory and virtual memory.",
+   "b": "Due to the significant increase in access speed of semiconductor memory, the need for cache memory is reduced.",
+   "c": "When a cache miss occurs, an interrupt is generated and data is transferred from main memory to cache memory by the program.",
+   "d": "When a write command is executed, the cache is overwritten in one of two ways. The first one overwrites both the cache and the main memory, the second one overwrites only the cache memory, and the main memory is overwritten when the corresponding data is removed from the cache memory."
+  },
+  "terms": [
+   {
+    "term": "cache memory",
+    "ru": "cache memory - a fast buffer between the CPU and main memory"
+   },
+   {
+    "term": "write-through",
+    "ru": "write-through: directly to cache and to main memory"
+   },
+   {
+    "term": "write-back",
+    "ru": "writeback: to main memory - when evicted from cache"
+   },
+   {
+    "term": "cache miss",
+    "ru": "cache miss - the required data is not in the cache"
+   },
+   {
+    "term": "virtual memory",
+    "ru": "virtual memory - main memory + disk as one address space"
+   }
+  ],
+  "solution": "Question about the purpose and operation of cache memory. Cache is a small, fast memory between the processor and main memory: it smooths out the **speed gap** (not the size gap). It works in hardware and is transparent to the program.\nOption d) describes two recording methods:\n• **write-through** (write-through) - we write to both the cache and the main memory at once: the memory is always up-to-date, but writing is slower;\n• **write-back** (write back) - we write only to the cache, and the line gets into the main memory when it is evicted from the cache: faster, but the memory is temporarily at odds with the cache.\nThis is a correct description → d).",
+  "why": {
+   "a": "The gap in **volume** between main memory and disk is closed by virtual memory. The cache closes the **speed** gap between the processor and main memory.",
+   "b": "On the contrary: the speed of processors grew faster than the speed of main memory (DRAM), so the cache became even more necessary - now they are made in several levels (L1, L2, L3).",
+   "c": "A cache miss is processed **automatically** and is invisible to the program: the required block is loaded from main memory into the cache without interruption and without program code. An OS-powered data transfer interrupt is a page fault in virtual memory.",
+   "d": "**Correct.** These are two ways to write to the cache: write-through - directly to the cache and to main memory; write-back - only to the cache, and to the main memory when data is displaced."
+  },
+  "memo": "The “cache ↔ virtual memory” pair: cache is about **speed** (CPU ↔ main memory, done by the hardware), virtual memory is about **volume** (main memory ↔ disk, done by the OS via page fault). Write-**through** - “through”, immediately to main memory; write-**back** - “later we will return”, when repressing."
+ },
+ "2019A-A-15": {
+  "answer": "d",
+  "question": "Which of the following is necessary to implement a fault-tolerant system?",
+  "options": {
+   "a": "Automatically record system history—such as changes to a database—while the system is running, to help investigate why the system crashed and to recover the system in the event of a failure.",
+   "b": "Design the system to be easy to use so that operational errors are rare, or design operations so that even if an operator error occurs, it does not lead to a fatal error.",
+   "c": "Periodically make a data backup so that in the event of a failure, you can restore the pre-failure state without delay in a reserve environment.",
+   "d": "Provide redundancy in the system configuration to minimize the consequences of failure of any part of the system, so that processing continues without affecting the system as a whole."
+  },
+  "terms": [
+   {
+    "term": "fault tolerant",
+    "ru": "fault tolerance: operation continues if a part fails"
+   },
+   {
+    "term": "redundancy",
+    "ru": "redundancy, duplication of components"
+   },
+   {
+    "term": "fool-proof",
+    "ru": "protection against operator errors (“fool proof”)"
+   },
+   {
+    "term": "fail-safe",
+    "ru": "upon failure - transition to a safe state"
+   },
+   {
+    "term": "fail-soft",
+    "ru": "in case of failure - work with reduced functions"
+   },
+   {
+    "term": "journal / log",
+    "ru": "change log for database recovery"
+   }
+  ],
+  "solution": "Question on the concept of system reliability. **Fault tolerant** - the system continues to work even when some part of it fails. This can be achieved only in one way: to have “spare” components in advance - redundancy: duplicated servers, RAID drives, two power supplies. The failure of one part is picked up by another, and the user does not notice the failure.\nThe remaining options describe other measures: how to recover from a failure (log, backup) or how to prevent operator error. A sign of the correct option is **redundancy + processing can be continued** → d).",
+  "why": {
+   "a": "Journaling (journal, log file) of database changes: using the log, they find the cause of the failure and restore data (roll forward / roll back). This is a recovery measure rather than continuing to operate during a failure.",
+   "b": "Protection against operator errors - fool-proof (fool proof design): the interface does not allow mistakes, and the error does not become fatal. This is about the human factor, and not about the failure of system components.",
+   "c": "Backup and switching to a backup environment is also recovery after a failure: work is interrupted and then resumed from the copy. Fault tolerance means that work is not interrupted at all.",
+   "d": "**Correct.** Redundant configuration allows processing to continue if a part fails without affecting the system as a whole - this is fault tolerance."
+  },
+  "memo": "The “fail-/fault-” family can be distinguished by what happens in case of failure: fault tolerant - we continue to work as if nothing had happened (due to duplicates); fail-soft - we work, but in a limited way; fail-safe - stop in a safe state; fool-proof - we don’t let a person make a mistake."
+ },
+ "2019A-A-16": {
+  "answer": "a",
+  "question": "There is a device with MTBF (Mean Time Between Failures) of forty-five (45) hours and MTTR (Mean Time To Repair) of five (5) hours. What is the availability of a system in which two (2) of these devices are connected in series?",
+  "options": {
+   "a": "0.81",
+   "b": "0.90",
+   "c": "0.95",
+   "d": "0.99"
+  },
+  "terms": [
+   {
+    "term": "MTBF",
+    "full": "Mean Time Between Failures",
+    "ru": "mean time between failures (operating time)"
+   },
+   {
+    "term": "MTTR",
+    "full": "Mean Time To Repair",
+    "ru": "average recovery (repair) time"
+   },
+   {
+    "term": "availability",
+    "ru": "availability factor, percentage of time in working condition"
+   },
+   {
+    "term": "in series",
+    "ru": "sequentially: all devices needed"
+   },
+   {
+    "term": "in parallel",
+    "ru": "parallel: one device is enough"
+   }
+  ],
+  "solution": "The task of availability and connection of devices.\n**Step 1.** Readiness of one device: A = MTBF / (MTBF + MTTR) = 45 / (45 + 5) = 45 / 50 = 0.9.\n**Step 2.** With a serial connection, the system only works when **both** devices are working, so the readiness is multiplied: A = 0.9 × 0.9 = **0.81** → a).\nA sequential system is always less ready than each of its individual devices.",
+  "why": {
+   "a": "**Correct.** A of one device = 45 / 50 = 0.9; sequentially: 0.9 × 0.9 = 0.81.",
+   "b": "0.90 — readiness of one device (45 / 50). Step 2—accounting for the second device in the daisy chain—is skipped.",
+   "c": "0.95 = 1 − 0.1 / 2: this happens if the unavailability of one device (0.1) is mistakenly divided by two, for example, counting 5 hours of downtime per 100 hours of two devices. There is no correct formula that gives 0.95.",
+   "d": "0.99 = 1 − (1 − 0.9)² = 1 − 0.01 - the formula for parallel connection (in parallel), when the system only needs one working device. Here the connection is serial."
+  },
+  "memo": "Consistently - “AND” (both are needed): multiply the readiness A₁ × A₂. In parallel - “OR” (one is enough): multiply the unpreparedness and subtract from unity: 1 − (1 − A₁)(1 − A₂). Common sense check: a series chain is worse than a single device (0.81 < 0.9), a parallel chain is better (0.99 > 0.9)."
+ },
+ "2019A-A-17": {
+  "answer": "c",
+  "question": "Which of the following is a suitable explanation for a memory leak?",
+  "options": {
+   "a": "An increase in the number of simultaneously running applications leads to the fact that due to the lack of main memory (main memory), most of the processor time is spent on paging, and as a result, throughput drops sharply.",
+   "b": "This is a method of loading the necessary modules into main memory when the size of the program area at execution is limited.",
+   "c": "Some of the main memory allocated during operation is not freed due to an OS or application error, and as a result, the usable area of main memory is reduced.",
+   "d": "The total amount of free main memory is sufficient, but due to fragmentation it is impossible to allocate space to load a large program."
+  },
+  "terms": [
+   {
+    "term": "memory leak",
+    "ru": "memory leak: used memory is not freed"
+   },
+   {
+    "term": "thrashing",
+    "ru": "slippage: time is spent on paging"
+   },
+   {
+    "term": "overlay",
+    "ru": "overlay: loading modules one by one into one area"
+   },
+   {
+    "term": "fragmentation",
+    "ru": "free memory fragmentation"
+   },
+   {
+    "term": "garbage collection",
+    "ru": "garbage collection: automatic memory release"
+   }
+  ],
+  "solution": "All four options are typical “memory problems”; you need to recognize each one by description. **Memory leak** - the program allocates memory while running, but due to an error it does not return it. Each time there is less free memory until the system slows down or crashes. Signs in the option: **not released + bug + usable area decreases** → c).\nRemedies - code correction, garbage collection (garbage collection), restarting the program.",
+  "why": {
+   "a": "This is thrashing: due to a lack of main memory, the system is busy swapping pages almost all the time, and throughput drops sharply. The memory is not “lost” in this case.",
+   "b": "This is an overlay: the program is divided into modules, and only those needed at the moment are loaded into a limited memory area in turn. This is a way to run a large program, not a bug.",
+   "c": "**Correct.** The allocated memory is not freed due to an OS or application error, and the available amount of main memory gradually decreases - this is a memory leak.",
+   "d": "This is fragmentation: there is enough free memory in total, but it is broken into small, non-contiguous pieces. It is treated by compaction - shifting occupied areas to collect free space into one block."
+  },
+  "memo": "leak - “leak”: memory leaks like water from a leaky bucket - they took it and did not return it. Distinguish by reason: leak - “not returned” (bug), fragmentation - “returned, but in pieces”, thrashing - “there is simply not enough memory for all programs.”"
+ },
+ "2019A-A-18": {
+  "answer": "b",
+  "question": "The operating system (OS) selects a process to execute on the CPU (Central Processing Unit) based on a scheduling algorithm. Consider four processes - P1, P2, P3 and P4 - and their corresponding arrival time and burst time, shown in the table below. Which of the following combinations of process waiting times is true when executed using the FCFS (First-Come-First-Serve) scheduling algorithm? Here, the arrival time is the moment when the process enters the ready queue; execution time - the time required for a process to execute on the CPU; wait time - the period that a process spends in the queue of ready processes until the CPU starts executing it.\nUnit: millisecond\nProcess | Arrival time | Lead Time\nP1 | 0 | 6\nP2 | 2 | 4\nP3 | 4 | 9\nP4 | 5 | 7",
+  "options": {
+   "a": "P1 = 0, P2 = 2, P3 = 4, P4 = 5",
+   "b": "P1 = 0, P2 = 4, P3 = 6, P4 = 14",
+   "c": "P1 = 6, P2 = 4, P3 = 9, P4 = 7",
+   "d": "P1 = 6, P2 = 6, P3 = 13, P4 = 12"
+  },
+  "terms": [
+   {
+    "term": "FCFS",
+    "full": "First-Come-First-Serve",
+    "ru": "“first come, first served”, without crowding out"
+   },
+   {
+    "term": "arrival time",
+    "ru": "time of arrival of ready processes to the queue"
+   },
+   {
+    "term": "burst time",
+    "ru": "execution time (CPU burst) - how much CPU a process needs"
+   },
+   {
+    "term": "waiting time",
+    "ru": "waiting time in the ready queue before execution starts"
+   },
+   {
+    "term": "turnaround time",
+    "ru": "turnaround time - from receipt to completion"
+   },
+   {
+    "term": "ready queue",
+    "ru": "queue of ready processes"
+   }
+  ],
+  "solution": "FCFS scheduling task: processes receive CPU strictly in the order they were received and are executed to completion, without being preempted. Waiting time = execution start time − arrival time.\n**Step 1.** Construct a Gantt chart: P1 0–6 → P2 6–10 → P3 10–19 → P4 19–26.\n**Step 2.** Waiting time:\n• P1: 0 − 0 = 0\n• P2: 6 − 2 = 4\n• P3: 10 − 4 = 6\n• P4: 19 − 5 = 14\n**Step 3.** We get 0, 4, 6, 14 → b). (Average latency = 24 / 4 = 6 ms.)",
+  "why": {
+   "a": "0, 2, 4, 5 are just the arrival time from the table, not the waiting time.",
+   "b": "**Correct.** Start times 0, 6, 10, 19 minus arrival times 0, 2, 4, 5 = 0, 4, 6, 14.",
+   "c": "6, 4, 9, 7 is the burst time from the table.",
+   "d": "6, 6, 13, 12 = arrival time + execution time (0 + 6, 2 + 4, 4 + 9, 5 + 7) - when the processes would finish if they did not wait at all. It's not an expectation; the real turnaround time would be 6, 8, 15, 21."
+  },
+  "memo": "Waiting time = start − arrival; turnaround time = finish − arrival = waiting + burst. First, draw a Gantt chart - according to it, any time is considered a subtraction. Options that match the columns of the source table (arrival, burst) are almost always traps."
+ },
+ "2019A-A-19": {
+  "answer": "c",
+  "question": "Which of the following is an explanation for an absolute path name in a file system?",
+  "options": {
+   "a": "Path from the current directory to the desired file",
+   "b": "Path from home directory to the desired file",
+   "c": "Path from the root directory to the desired file",
+   "d": "The shortest path among paths from a certain directory to the desired file"
+  },
+  "terms": [
+   {
+    "term": "absolute path name",
+    "ru": "absolute path - from root"
+   },
+   {
+    "term": "relative path name",
+    "ru": "relative path - from the current directory"
+   },
+   {
+    "term": "root directory",
+    "ru": "root directory, top of tree (/)"
+   },
+   {
+    "term": "current directory",
+    "ru": "current (working) directory"
+   },
+   {
+    "term": "home directory",
+    "ru": "user home directory"
+   }
+  ],
+  "solution": "Question about two types of paths in a hierarchical file system.\n• **Absolute path** (absolute path) always starts at the top of the tree - the root directory - and does not depend on where the user is currently located: /usr/local/bin/tool.\n• **Relative path** (relative path) is measured from the current directory: ../data/file.txt, where .. is the parent directory, . - current.\nDefining an absolute path is “from the root directory” → c).",
+  "why": {
+   "a": "The path from the current directory is a relative path name. It changes if you change the current directory.",
+   "b": "The home directory is the user's personal folder (in UNIX it is designated ~). The path from it is a special case of the path from a “convenient point”, and not an absolute path: an absolute path starts only from the root.",
+   "c": "**Correct.** Absolute path is the path from the root directory to the file; it is unambiguous from anywhere.",
+   "d": "There is no concept of “shortest path” in file system path definitions. The length of the path is not important: it is important where the count starts from the root (absolute) or from the current directory (relative)."
+  },
+  "memo": "absolute - “from the absolute beginning”, from the root (/). relative - “relative to me”, from the current directory. Sign in the entry: an absolute path starts with / (in Windows - with a drive letter, C:\\), a relative path does not."
+ },
+ "2019A-A-20": {
+  "answer": "c",
+  "question": "What is the main purpose of optimization performed by the compiler?",
+  "options": {
+   "a": "Improve program maintainability",
+   "b": "Make it easier to debugging a program",
+   "c": "Reduce program execution time",
+   "d": "Reduce the time required to generate object code"
+  },
+  "terms": [
+   {
+    "term": "optimization",
+    "ru": "compiler code optimization"
+   },
+   {
+    "term": "object code",
+    "ru": "object code - the result of compilation"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability, ease of change"
+   },
+   {
+    "term": "debugging",
+    "ru": "debugging - finding and fixing errors"
+   }
+  ],
+  "solution": "Question on the compilation phase: lexical analysis → syntactic → semantic → **optimization** → code generation. At the optimization stage, the compiler reworks the program so that the result is the same, but the machine code runs **faster** (and/or takes up less memory): it removes unnecessary calculations, removes immutable expressions from loops, calculates constants in advance, and distributes registers better.\nThe goal is the efficiency of execution of the finished program → c).",
+  "why": {
+   "a": "Maintainability is determined by the source code that the programmer writes (structured programming, refactoring, comments). Optimization only changes the generated machine code and does not affect the readability of the source code.",
+   "b": "Quite the opposite: the optimized code is less consistent with the source code (rearranged and deleted operations), so it is more difficult to debug. For debugging, optimization is usually disabled.",
+   "c": "**Correct.** Optimization transforms code so that the program runs faster with the same results.",
+   "d": "Optimization is additional work for the compiler, so it, on the contrary, increases compilation time (object code generation). The gain comes from executing the program, not from assembling it."
+  },
+  "memo": "Optimization - “I pay with compilation time for speed”: it takes longer to compile, is more difficult to debug, but works faster. The goal is runtime, not compile time."
+ },
+ "2019A-A-21": {
+  "answer": "b",
+  "question": "Which of the following is OSS (Open Source Software) provided as an integrated development environment for software?",
+  "options": {
+   "a": "Apache Tomcat",
+   "b": "Eclipse",
+   "c": "GCC (GNU Compiler Collection - a set of GNU compilers)",
+   "d": "Linux"
+  },
+  "terms": [
+   {
+    "term": "OSS",
+    "full": "Open Source Software",
+    "ru": "Open source software"
+   },
+   {
+    "term": "IDE",
+    "full": "Integrated Development Environment",
+    "ru": "integrated development environment"
+   },
+   {
+    "term": "GCC",
+    "full": "GNU Compiler Collection",
+    "ru": "GNU compiler suite"
+   },
+   {
+    "term": "servlet container",
+    "ru": "servlet container (Java web application runtime)"
+   }
+  ],
+  "solution": "The question is “recognize the product by its role.” All four options are open source, but their roles are different. **IDE** (integrated development environment) combines a code editor, assembly (compiler), debugger and project management in one program. From the list of IDEs - only **Eclipse** (initially for Java, through plugins for other languages) → b).",
+  "why": {
+   "a": "Apache Tomcat is a web application server/servlet container: runs Java servlets and JSP on the server. This is a runtime environment, not a development environment.",
+   "b": "**Correct.** Eclipse is an open integrated development environment: editor, compilation, debugger and plugins in one window.",
+   "c": "GCC (GNU Compiler Collection - a set of GNU compilers) is a compiler for C, C++ and other languages. This is just one tool that the IDE includes, not the framework itself.",
+   "d": "Linux is an open source operating system (more precisely, its kernel). You can develop on it, but it is not a development environment."
+  },
+  "memo": "Typical OSS four by role: OS - Linux; web server - Apache HTTP Server (servlet container - Tomcat); compiler - GCC; IDE - Eclipse. You see “integrated development environment” - look for Eclipse."
+ },
+ "2019A-A-25": {
+  "answer": "c",
+  "question": "Which of the following data validations is performed when entering the order data shown below to determine whether the order date is on the business day on which the data is entered or an earlier one?\nOrder data:\nSlip no. — form number (symbols) | Order date — order date (symbols) | Product code - product code (symbols) | Quantity - quantity (number) | Customer code - customer code (symbols)",
+  "options": {
+   "a": "Duplicate check",
+   "b": "Format check",
+   "c": "Logical check",
+   "d": "Sequence check"
+  },
+  "terms": [
+   {
+    "term": "logical check",
+    "ru": "logical check (validity check): whether the value is meaningful"
+   },
+   {
+    "term": "format check",
+    "ru": "checking data recording format"
+   },
+   {
+    "term": "duplication check",
+    "ru": "check for repeated input (duplicates)"
+   },
+   {
+    "term": "sequence check",
+    "ru": "sequence check: in order, without gaps"
+   },
+   {
+    "term": "business day",
+    "ru": "working day"
+   }
+  ],
+  "solution": "A task on methods for checking input data (input check). Let's look at **what exactly** is checked: not how the date is written, but its **meaning** - whether the order date is a working day and whether it is not later than the date of entry. To do this, the value is checked against reality (working day calendar, current date of entry) - this is a check for logical correctness, **logical check, validity check**.\nA format check will only confirm that the field contains the date of the desired type (for example, YYYYMMDD), and will skip a future date or Sunday. → c).",
+  "why": {
+   "a": "Duplication check: the same data (for example, the same form number) is not entered twice. The date itself does not evaluate.",
+   "b": "Format check: data is written in the specified form - number of digits, delimiters, valid characters. Correctly recorded, but a future date or weekend will pass.",
+   "c": "**Correct.** A logical check evaluates whether the value could actually be like this: whether it is a working day and whether it is not later than the input date.",
+   "d": "Sequence check: data (for example, form numbers) is in order and without gaps. It says nothing about the admissibility of a specific date."
+  },
+  "memo": "Format - “is it written correctly”, logical - “could this actually happen.” Sequence - “in order, without gaps”, duplication - “without repetitions”."
+ },
+ "2019A-A-26": {
+  "answer": "c",
+  "question": "Which of the following most accurately explains augmented reality, AR (Augmented Reality)?",
+  "options": {
+   "a": "By influencing the five senses with equipment such as a head-mounted display, a person can experience places or worlds that do not actually exist as if they were real.",
+   "b": "A three-dimensional virtual space that is natural to a person is constructed, and it changes in accordance with the person's movements, so that he can feel himself being in this place.",
+   "c": "By seamlessly interweaving computer-generated information into the physical world, the viewer can perceive it as an integral, immersive part of the real environment.",
+   "d": "By watching a video recorded in the past, the viewer can feel as if he is in that era and place."
+  },
+  "terms": [
+   {
+    "term": "AR",
+    "full": "Augmented Reality",
+    "ru": "augmented reality - digital over real"
+   },
+   {
+    "term": "VR",
+    "full": "Virtual Reality",
+    "ru": "virtual reality - a completely artificial world"
+   },
+   {
+    "term": "MR",
+    "full": "Mixed Reality",
+    "ru": "mixed reality - virtual objects interact with real ones"
+   },
+   {
+    "term": "head-mounted display",
+    "ru": "head-mounted display, VR helmet or glasses"
+   },
+   {
+    "term": "immersive",
+    "ru": "immersive, creating an immersive effect"
+   }
+  ],
+  "solution": "The key is the word augmented. AR does not replace the real world, but **supplements** it: on top of what a person sees through a smartphone camera or transparent glasses, computer objects and hints are superimposed in real time (Pokémon GO, HUD projection on the windshield, trying on furniture in the room).\nWe are looking for an option where there is both a real and digital world at the same time: **computer-generated information + physical world** → c).",
+  "why": {
+   "a": "Virtual reality, VR (Virtual Reality - virtual reality): the head-mounted display completely replaces the picture of the real world with an artificial one, “non-existent worlds”. The real environment is not used.",
+   "b": "The same description of VR (immersive virtual space with motion tracking): the 3D world is completely virtual, it only reacts to human movements. The real world is not complementary.",
+   "c": "**Correct.** The seamless overlay of computer-generated information onto the physical world, perceived as part of the real environment, is the definition of AR.",
+   "d": "Watching recorded video (including 360° panoramic) gives the effect of being present in the past, but does not impose anything on the current real world - this is not AR."
+  },
+  "memo": "Augment = “increase, supplement”: AR = real world + digital layer. Virtual = “unreal”: VR = the real world has been completely replaced. If the option contains physical/real world along with computer-generated - this is AR; if “worlds that do not exist” and the helmet is VR."
+ },
+ "2019A-A-27": {
+  "answer": "c",
+  "question": "Which of the following features that a DBMS (Database Management System) provides is a means of ensuring data confidentiality?",
+  "options": {
+   "a": "Checking referential constraints when updating data",
+   "b": "Managing a transaction that combines a sequence of operations into one logical unit",
+   "c": "Managing user access rights to data",
+   "d": "Applying an exclusive lock to data before updating it"
+  },
+  "terms": [
+   {
+    "term": "DBMS",
+    "full": "Database Management System",
+    "ru": "database management system (DBMS)"
+   },
+   {
+    "term": "confidentiality",
+    "ru": "confidentiality - access only to those authorized"
+   },
+   {
+    "term": "integrity",
+    "ru": "integrity - data is complete, accurate and consistent"
+   },
+   {
+    "term": "access rights",
+    "ru": "user access rights (privileges) to data"
+   },
+   {
+    "term": "referential constraint",
+    "ru": "reference constraint (foreign key -> existing record)"
+   },
+   {
+    "term": "exclusive lock",
+    "ru": "exclusive locking - for the duration of the update"
+   }
+  ],
+  "solution": "The key is the word **confidentiality**. This is one of the three properties of information security - CIA: Confidentiality, Integrity, Availability.\nConfidentiality = data is visible only to those who are authorized to see it. In a DBMS, it is ensured by access rights management: the administrator issues and revokes privileges to users to read, add, change and delete data from tables (in SQL - GRANT and REVOKE statements). Those who do not have the right will simply not receive the data.\nThe remaining three options are **integrity** mechanisms: they protect data from distortion and inconsistency, and not from prying eyes. → c)",
+  "why": {
+   "a": "Checking referential constraints - referential integrity: the foreign key must refer to an existing record (for example, you cannot record an order for a non-existent customer). This is to protect the integrity of the data, not its secrecy.",
+   "b": "Transaction management: the chain of operations is performed according to the “all or nothing” principle (atomicity, Atomicity from ACID), and in case of failure - rollback. Protects the consistency of data rather than limiting who can see it.",
+   "c": "**Correct.** Permissions determine which user can read and change what; outsiders will not receive the data - this is confidentiality protection.",
+   "d": "Exclusive lock is a means of concurrency control (exclusive control): while one transaction updates data, others cannot work with it, so that there are no lost updates. This is also integrity: the lock is temporary and does not check whether the user has the right to see the data."
+  },
+  "memo": "CIA triad: Confidentiality - “who can see” → access rights, authentication, encryption; Integrity - “data is correct and consistent” → integrity constraints, transactions, locks; Availability - “data is available when needed” → backups, duplication. If you see confidentiality, look for access rights / authorization."
+ },
+ "2019A-A-29": {
+  "answer": "d",
+  "question": "Which of the following SQL statements produces the same result as the following SQL statement for the Product and Inventory tables? Here the underlined part denotes the primary key.\nSELECT ProductNumber FROM Product\nWHERE ProductNumber NOT IN (SELECT ProductNumber FROM Inventory)\nProduct: ProductNumber (underlined) | ProductName | UnitPrice\nInventory: WarehouseNumber (underlined) | ProductNumber (underlined) | InventoryQuantity",
+  "options": {
+   "a": "SELECT ProductNumber FROM Product\nWHERE EXISTS (SELECT ProductNumber FROM Product)",
+   "b": "SELECT ProductNumber FROM Inventory\nWHERE NOT EXISTS (SELECT ProductNumber FROM Product)",
+   "c": "SELECT ProductNumber FROM Product\nWHERE EXISTS (SELECT ProductNumber FROM Inventory\nWHERE Product.ProductNumber = Inventory.ProductNumber)",
+   "d": "SELECT ProductNumber FROM Product\nWHERE NOT EXISTS (SELECT ProductNumber FROM Inventory\nWHERE Product.ProductNumber = Inventory.ProductNumber)"
+  },
+  "terms": [
+   {
+    "term": "NOT IN",
+    "ru": "the value is not in the list returned by the subquery"
+   },
+   {
+    "term": "EXISTS / NOT EXISTS",
+    "ru": "true if the subquery returned at least one row / none"
+   },
+   {
+    "term": "correlated subquery",
+    "ru": "correlated subquery - refers to an outer query string"
+   },
+   {
+    "term": "primary key",
+    "ru": "primary key"
+   }
+  ],
+  "solution": "Equivalence between NOT IN and NOT EXISTS.\n**Step 1.** What the original query does: takes the numbers of products from Product that **are not in any row** of Inventory - products that are not in warehouses.\n**Step 2.** The same via EXISTS: for each row Product, the subquery searches in Inventory for rows **with the same number** (the condition Product.ProductNumber = Inventory.ProductNumber connects the subquery with the current row - this is a correlated subquery). NOT EXISTS leaves the product if there are no such lines. This is option d).\n**Step 3.** Data check: Product = {P1, P2, P3, P4}, Inventory has P1 (in two warehouses) and P3. Original request → P2, P4; a) → P1, P2, P3, P4; b) → empty; c) → P1, P3; d) → P2, P4.\nDisclaimer: NOT IN and NOT EXISTS diverge if NULL is encountered in the subquery, but here ProductNumber is included in the primary key of Inventory and NULL cannot be present. → d)",
+  "why": {
+   "a": "The subquery is not associated with the outer row and returns all products; If there is at least one line in Product, EXISTS is always true - **all** product numbers are displayed.",
+   "b": "Selects from Inventory, not Product, and the subquery is also not associated with the outer row: as long as Product has rows, NOT EXISTS is false - the result is **empty**.",
+   "c": "A correlated subquery with EXISTS is an analogue of **IN**, and not NOT IN: products that **are** in stock are displayed (the opposite result).",
+   "d": "**Correct.** NOT EXISTS with the condition Product.ProductNumber = Inventory.ProductNumber leaves only products for which there are no rows in Inventory - exactly the same as NOT IN."
+  },
+  "memo": "IN ↔ EXISTS, NOT IN ↔ NOT EXISTS, but only when the subquery is **linked** to an external table by the condition “external.key = internal.key”. EXISTS without such a condition only checks “whether the entire table is empty” and gives “all or nothing”."
+ },
+ "2019A-A-35": {
+  "answer": "b",
+  "question": "Which of the following in telecommunications is a wireless broadband communication standard for mobile devices and data terminals?",
+  "options": {
+   "a": "IEEE 802.11 (IEEE - Institute of Electrical and Electronics Engineers)",
+   "b": "LTE (Long Term Evolution - “long-term development”)",
+   "c": "NFC (Near Field Communication)",
+   "d": "UWB (Ultra-Wideband)"
+  },
+  "terms": [
+   {
+    "term": "LTE",
+    "full": "Long Term Evolution",
+    "ru": "4G cellular standard"
+   },
+   {
+    "term": "3GPP",
+    "full": "3rd Generation Partnership Project",
+    "ru": "consortium developing cellular communication standards"
+   },
+   {
+    "term": "IEEE 802.11",
+    "ru": "wireless local area network (Wi-Fi) standards"
+   },
+   {
+    "term": "WLAN",
+    "full": "Wireless Local Area Network",
+    "ru": "wireless LAN"
+   },
+   {
+    "term": "NFC",
+    "full": "Near Field Communication",
+    "ru": "contactless communication over a few centimeters"
+   },
+   {
+    "term": "UWB",
+    "full": "Ultra-Wideband",
+    "ru": "short-range ultra-wideband"
+   }
+  ],
+  "solution": "Definition question: the wording of the condition almost verbatim repeats the definition of LTE.\nLTE (Long Term Evolution) is a fourth generation (4G) cellular (mobile) communications standard developed by the 3GPP consortium as a development of GSM/UMTS (2G/3G) networks. It gives smartphones and modems (data terminals) high-speed (broadband) access to data over a large area through operator base stations.\nThe remaining options are also wireless, but these are local or short-range communication technologies, and not mobile operator networks.\nKeywords **telecommunication + mobile devices + broadband** → cellular communications → b).",
+  "why": {
+   "a": "IEEE 802.11 is a family of WLAN (Wireless LAN) standards, that is, Wi-Fi. Also wireless and fast communication, but within the access point zone (tens of meters): this is a local network, and not the standard of mobile (cellular) communication of telecom operators.",
+   "b": "**Correct.** LTE is a 3GPP wireless broadband standard for mobile devices and data terminals (4G networks of cellular operators).",
+   "c": "NFC (Near Field Communication) - contactless data exchange at a distance of several centimeters: payment by phone, transport cards, passes. The speed is slow, it's not broadband.",
+   "d": "UWB (Ultra-Wideband) - short-range radio communication with a very wide frequency band; used for precise location determination (tracker tags, digital car keys). The word wideband is similar to broadband, but UWB is not a mobile communications standard."
+  },
+  "memo": "LTE on the phone screen = 4G Internet from the operator. Arrange by range: NFC (centimeters) < UWB (meters) < IEEE 802.11 / Wi-Fi (tens of meters) < LTE (kilometers, cellular network). “Telecommunication” + “mobile devices” → cellular communications → LTE."
+ },
+ "2019A-A-37": {
+  "answer": "b",
+  "question": "Which of the following is an attack that threatens the “integrity” of information?",
+  "options": {
+   "a": "DoS attack (Denial of Service), in which the system is brought into an overloaded state",
+   "b": "Falsification of a web page",
+   "c": "Listening to (tapping) the contents of transmitted data",
+   "d": "Unauthorized copying of data stored in the system"
+  },
+  "terms": [
+   {
+    "term": "integrity",
+    "ru": "integrity: data is complete and has not been changed"
+   },
+   {
+    "term": "confidentiality",
+    "ru": "confidentiality: access only for authorized persons"
+   },
+   {
+    "term": "availability",
+    "ru": "accessibility: can be used whenever needed"
+   },
+   {
+    "term": "DoS",
+    "full": "Denial of Service",
+    "ru": "denial of service"
+   },
+   {
+    "term": "falsification",
+    "ru": "falsification, forgery (tampering)"
+   },
+   {
+    "term": "tapping",
+    "ru": "listening, interception (wiretapping)"
+   }
+  ],
+  "solution": "The task is on three properties of information security - CIA: confidentiality (confidentiality), integrity (integrity), availability (availability). Each attack must be assigned to the property it violates.\nIntegrity is violated when data is **changed** without permission. Substitution of the content of a web page (defacement) is precisely a change in information → b).",
+  "why": {
+   "a": "A DoS attack overloads the system and prevents legitimate users from using it—this is a threat to availability. The data does not change.",
+   "b": "**Correct.** Web page falsification is an unauthorized change of information, that is, a violation of integrity.",
+   "c": "Eavesdropping (tapping, eavesdropping) reveals the content to outsiders, but does not change it - this is a threat to confidentiality.",
+   "d": "Unauthorized copying is a leak: the data remains the same, but gets to those who are not supposed to. This is also a threat to privacy."
+  },
+  "memo": "CIA by verbs: change, fake (falsify, alter, tamper) → integrity; spy, intercept, copy (tap, copy, leak) → confidentiality; stop, overload (DoS, overload) → availability."
+ },
+ "2019A-A-40": {
+  "answer": "a",
+  "question": "Which of the following is a description of a directory traversal attack?",
+  "options": {
+   "a": "By specifying a file along with a path name, the attacker illegally reads a file to which he does not have access.",
+   "b": "The attacker enters database commands as input to the web application and executes unintended SQL queries.",
+   "c": "The attacker lures the user to a site that can exploit a vulnerability in the escape processing of the web application's HTML output, and then executes a malicious script in the user's browser.",
+   "d": "An attacker illegally obtains the session ID of a user logged into a session managed by session ID and then accesses the server pretending to be that user."
+  },
+  "terms": [
+   {
+    "term": "directory traversal",
+    "ru": "directory traversal (path traversal) via ../ in the path"
+   },
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection: injection of SQL commands via input"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting"
+   },
+   {
+    "term": "session hijacking",
+    "ru": "session interception"
+   },
+   {
+    "term": "escape processing",
+    "ru": "escaping special characters during output"
+   }
+  ],
+  "solution": "Attack detection task. Directory traversal (directory traversal, also known as path traversal): the application substitutes the file name from the request into the path on the server, and the attacker passes the path with upward transitions, for example ../../etc/passwd, and goes beyond the permitted directory - reads files that it should not see. Protection - check and normalize the path, do not accept “../” and absolute paths.\nThe sign in the option is **specifying a file including the path name** → a).",
+  "why": {
+   "a": "**Correct.** Specifying a file with a path to read an inaccessible file is the essence of directory traversal.",
+   "b": "This is an SQL injection: SQL fragments are embedded in the input data, and the application executes an unintended query to the database.",
+   "c": "This is cross-site scripting (XSS, cross-site scripting): due to the lack of HTML output escaping, the attacker’s script gets into the page and is executed in the victim’s browser.",
+   "d": "This is session hijacking: by stealing a session ID, an attacker impersonates the logged in user."
+  },
+  "memo": "traversal - “pass, intersection”: the attacker “traverses” up the directory tree through ../. Markers in options: path name / file → directory traversal; SQL statements → SQL injection; escape processing + script in browser → XSS; session ID → session hijacking."
+ },
+ "2019A-A-42": {
+  "answer": "b",
+  "question": "What is the purpose of port scanning when an attacker breaks into a system?",
+  "options": {
+   "a": "Find out whether traces of the attack remain in the system log - at the post-processing stage.",
+   "b": "Find out whether there is a service that can be attacked - at the preliminary investigation stage.",
+   "c": "Find out whether there is an account whose privileges can be taken away (assigned) - at the privilege acquisition stage.",
+   "d": "Find out whether there is information about users that is useful to the attacker - at the performance stage of a fraudulent act."
+  },
+  "terms": [
+   {
+    "term": "port scanning",
+    "ru": "port scanning - searching for open ports and services"
+   },
+   {
+    "term": "port",
+    "ru": "port - the number on which the network service accepts connections"
+   },
+   {
+    "term": "reconnaissance",
+    "ru": "reconnaissance - collecting information about a target before an attack"
+   },
+   {
+    "term": "privilege escalation",
+    "ru": "privilege escalation"
+   }
+  ],
+  "solution": "Port scanning - sending requests to different TCP and UDP ports of the target to find out which of them are open and which services are running on them (22 - SSH, 25 - SMTP, 80 - HTTP, etc.), sometimes their versions. The attacker is not yet **inside** the system - he is looking for a place to “knock”, that is, a vulnerable service.\nTypical stages of an attack: reconnaissance → penetration → privilege escalation → malicious actions → covering tracks. Port scanning is reconnaissance, the first stage → b).",
+  "why": {
+   "a": "This is covering tracks: at the last stage, the attacker checks and cleans the logs. He is already inside the system, and there is no need for him to scan ports.",
+   "b": "**Correct.** Port scanning - reconnaissance before an attack: looking for open ports and vulnerable services.",
+   "c": "This is privilege escalation: it is performed within the system - searching for accounts with administrator rights, OS vulnerabilities. Port scanning does not show accounts.",
+   "d": "This is the stage of the attack itself - data theft (data exfiltration) inside an already hacked system. The port scanner only sees open services, not user information."
+  },
+  "memo": "Port = “door” to the system. A port scanner goes through all the doors and checks which ones are open - this is pre-invasion reconnaissance. You see port scan - look for preliminary investigation / reconnaissance."
+ },
+ "2019A-A-47": {
+  "answer": "b",
+  "question": "In object orientation, what is the name for the ability to use the attributes and functions of a class in a subclass of that class?",
+  "options": {
+   "a": "Encapsulation",
+   "b": "Inheritance",
+   "c": "Override",
+   "d": "Polymorphism"
+  },
+  "terms": [
+   {
+    "term": "inheritance",
+    "ru": "inheritance - the subclass receives the attributes and methods of the superclass"
+   },
+   {
+    "term": "subclass",
+    "ru": "subclass (child, derived class)"
+   },
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - combining data and methods while hiding internal"
+   },
+   {
+    "term": "override",
+    "ru": "overriding a superclass method in a subclass"
+   },
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism - one call, different behavior for different objects"
+   }
+  ],
+  "solution": "Question on basic OOP concepts. A subclass automatically receives (inherits) the attributes and methods of its superclass, and they do not need to be described again - this is **inheritance**. For example, the Dog class, which inherits Animal, immediately has name and eat().\nSign: **use the attributes and functions of a class in a subclass** → b).",
+  "why": {
+   "a": "Encapsulation: data and methods are combined in an object, and the internal structure is hidden from the outside world - access only through the interface. There is nothing about passing properties to a subclass.",
+   "b": "**Correct.** Inheritance - a subclass can use the attributes and methods of its superclass.",
+   "c": "Override: A subclass replaces an inherited method with its own implementation. This is not \"using\" the properties of the parent, but replacing them; Moreover, it is possible only through inheritance.",
+   "d": "Polymorphism: the same message (method call) is executed differently by objects of different classes. This is a consequence of inheritance + overriding, not the use of the parent's properties itself."
+  },
+  "memo": "inherit = “receive as inheritance”: the child (subclass) receives the parent’s property (attributes and methods) without effort. Three pillars of OOP: encapsulation (hide), inheritance (inherit), polymorphism (many forms of one call)."
+ },
+ "2019A-A-48": {
+  "answer": "a",
+  "question": "Which of the following development activities should be performed during the software architecture design phase?",
+  "options": {
+   "a": "Converting the requirements for a software item into an architecture that represents the top-level structure and identifies the software components.",
+   "b": "Detailing the program so that the processing in each coded line is clear.",
+   "c": "Collecting customer comments and defining specifications.",
+   "d": "Compilation of requirements into diagrams and tables, their step-by-step clarification and analysis."
+  },
+  "terms": [
+   {
+    "term": "software architecture design",
+    "ru": "software architecture design: top-level structure and components"
+   },
+   {
+    "term": "software item",
+    "ru": "software element (software configuration unit)"
+   },
+   {
+    "term": "software component",
+    "ru": "software component - a large functional piece of software"
+   },
+   {
+    "term": "top-level structure",
+    "ru": "top level structure"
+   },
+   {
+    "term": "software requirements definition",
+    "ru": "determination of software requirements"
+   },
+   {
+    "term": "software detailed design",
+    "ru": "detailed software design (down to modules ready for coding)"
+   }
+  ],
+  "solution": "Task for the stages of the software implementation process according to ISO/IEC 12207 / Common Frame (SLCP - Software Life Cycle Process). The correct keywords are **top-level structure** and **software components**.\nDetailing ladder: **requirements definition** (what the customer needs) → **architecture design** (what large parts the software consists of and how they are connected) → **detailed design** (each component is broken down into modules suitable for coding) → **construction** (coding and unit testing).\nAt the architecture stage, the requirements for a software element are transformed into a top-level structure with selected components - this is an almost verbatim formulation of the task from the standard.\nOptions c) and d) - work with requirements (earlier), b) - level of individual program lines (later). → a)",
+  "why": {
+   "a": "**Correct.** Converting requirements into a top-level structure highlighting software components is the main task of software architectural design according to ISO/IEC 12207 / Common Frame.",
+   "b": "Elaboration of the program down to each line of code - the level of detailed design (software detailed design, design of programs/modules: flowcharts, pseudocode) and the coding itself. The architecture does not go down to the lines - it works with large components.",
+   "c": "Collecting customer comments and agreeing on specifications - identifying and defining requirements (requirements elicitation / definition), for example, through interviews (hearing). This is the earliest stage: there is no architecture yet, there is only the question of “what is needed.”",
+   "d": "This is a requirements analysis - part of the software requirements definition: the requirements are summarized in diagrams and tables (DFD, E-R diagrams, decision tables) and refined step by step. The stage before architecture: here they figure out what the system should do, and not what parts it consists of."
+  },
+  "memo": "Architecture is the “plan of the entire building”: how many floors and rooms (components), not where the outlets are (lines of code). The order of detailing is: requirements (what?) → architecture (what parts?) → detailed design (how is each module arranged?) → construction (code). I saw top-level structure + components - this is architectural design."
+ },
+ "2019A-A-50": {
+  "answer": "b",
+  "question": "Which of the following tests is appropriate for verifying that the interfaces and linkages between different pieces of software work correctly?",
+  "options": {
+   "a": "Functional testing",
+   "b": "Integration testing",
+   "c": "Performance testing",
+   "d": "Unit testing"
+  },
+  "terms": [
+   {
+    "term": "integration test",
+    "ru": "integration testing - checking the interaction of modules"
+   },
+   {
+    "term": "unit test",
+    "ru": "unit (block) testing of a separate module"
+   },
+   {
+    "term": "functional test",
+    "ru": "functional testing - checking that functions do what is required"
+   },
+   {
+    "term": "performance test",
+    "ru": "performance testing (speed, load)"
+   },
+   {
+    "term": "interface",
+    "ru": "interface - the point of interaction between parts of the system"
+   }
+  ],
+  "solution": "Question about types of testing. Key words - **interfaces and linkages between different parts**: it is not each part that is checked individually, but how the parts fit together.\nUnit test tests the module alone; integration test brings modules together and tests the transfer of data and calls through the interfaces between them. Functional and performance are not assembly levels, but types of verification (what the system does and how quickly).\nThe joints between parts are checked by integration testing → b).",
+  "why": {
+   "a": "Functional testing verifies that the system performs the required functions (input → expected output), according to the specification, like a “black box”. It does not specifically target the joints between parts.",
+   "b": "**Correct.** Integration testing combines modules and verifies that data and calls are passed correctly across the interfaces between them.",
+   "c": "Performance testing is a non-functional test of response time, throughput, and behavior under load. It has nothing to do with the correctness of interfaces.",
+   "d": "Unit testing tests each module in isolation, without interaction with others. The interfaces between the parts are not checked here."
+  },
+  "memo": "integrate = “combine”: integration test checks what appears only during integration - the interfaces between parts. Levels from bottom to top: unit → integration → system → acceptance."
+ },
+ "2019A-A-51": {
+  "answer": "b",
+  "question": "Which of the following XP (eXtreme Programming) practices is used to improve the quality of programs during development through smooth communication between programmers who switch roles and check each other's work?",
+  "options": {
+   "a": "Coding standard",
+   "b": "Pair programming",
+   "c": "Planning game",
+   "d": "Test-driven development"
+  },
+  "terms": [
+   {
+    "term": "XP",
+    "full": "eXtreme Programming",
+    "ru": "Extreme Programming - Agile Methodology"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming - two people at one computer"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development - first test, then code"
+   },
+   {
+    "term": "planning game",
+    "ru": "planning game - collaborative planning of releases and iterations"
+   },
+   {
+    "term": "coding standard",
+    "ru": "coding standard - uniform rules for writing code"
+   }
+  ],
+  "solution": "XP practice question. The key words are **exchanging their roles** and **checking each other’s work**. In pair programming, two people work at one computer: the “driver” writes the code, the “navigator” immediately looks at it and thinks about the direction; roles change regularly. This results in continuous code review and constant communication → higher quality.\nOnly in b) two programmers work together and switch roles → b).",
+  "why": {
+   "a": "Coding standard: The entire team writes code according to the same rules so that anyone can read and change any code. There are no roles or mutual verification in real time.",
+   "b": "**Correct.** Pair programming: two people at one workstation, the roles of the driver and navigator change, the code is checked immediately as it is written.",
+   "c": "Planning game: the customer and developers together determine the composition and priorities of the release/iteration based on user stories. This is about planning, not about writing code as a couple.",
+   "d": "Test-driven development TDD (Test-Driven Development - test-driven development): first, a failing autotest is written, then the minimum code to make it pass, then refactoring. Increases quality, but without exchanging roles between programmers."
+  },
+  "memo": "pair = “pair”: two people, one keyboard, driver ↔ navigator roles change. I saw “exchange roles / check each other” - this is pair programming."
+ },
+ "2019A-A-52": {
+  "answer": "d",
+  "question": "Screens are created for a system consisting of only 100 screens. Below is a breakdown of these 100 screens by size and complexity.\nNumber of screens of “Small” size and “Low” complexity: 30\nNumber of screens of Medium size and Medium difficulty: 40\nNumber of screens of Large size and Medium difficulty: 20\nNumber of Large and High difficulty screens: 10\nIf the total effort required to create all screens is estimated using the man-days per creation rate given in the table below, how many man-days are required? Here, review and revision of all screens requires five (5) man-days, and project management requires 20% of the total man-days, including man-days for review and revision.\n[Number of man-days to create one screen] Unit: man-day\nSize ↓ / Difficulty → | Low | Medium | High\nSmall | 0.4 | 0.6 | 0.8\nMedium | 0.6 | 0.9 | 1.0\nLarge | 0.8 | 1.0 | 1.2",
+  "options": {
+   "a": "80",
+   "b": "85",
+   "c": "101",
+   "d": "102"
+  },
+  "terms": [
+   {
+    "term": "person-day",
+    "ru": "man-day"
+   },
+   {
+    "term": "review and revision",
+    "ru": "checking and revision"
+   },
+   {
+    "term": "project management",
+    "ru": "project management (here - labor costs for it)"
+   }
+  ],
+  "solution": "Task to estimate labor intensity: number of screens × norm from the table, then additives.\n**Step 1.** Creating screens (row - size, column - complexity):\n• Small/Low: 30 × 0.4 = 12\n• Medium/Medium: 40 × 0.9 = 36\n• Large/Medium: 20 × 1.0 = 20\n• Large/High: 10 × 1.2 = 12\nTotal 12 + 36 + 20 + 12 = 80 man-days.\n**Step 2.** Add verification and revision: 80 + 5 = 85.\n**Step 3.** Project management - 20% of the amount including verification: 85 × 0.2 = 17.\n**Step 4.** Total: 85 + 17 = **102** → d).",
+  "why": {
+   "a": "80 - only creating screens, without checking and managing the project.",
+   "b": "85 - creation + verification and revision, but forgot 20% for project management.",
+   "c": "101 = 80 × 1.2 + 5: 20% added before adding check. The condition requires taking 20% ​​of the amount **including** verification and revision.",
+   "d": "**Correct.** (80 + 5) × 1.2 = 85 + 17 = 102."
+  },
+  "memo": "The order is important: first add everything “including” (creation + check), and only then multiply by 1.2. Each incorrect option is a missed or rearranged step: 80 → 85 → 101 → 102."
+ },
+ "2019A-A-53": {
+  "answer": "c",
+  "question": "Which of the following is a method of estimating activity durations in which past data is analyzed statistically and various ratios are determined?",
+  "options": {
+   "a": "Analogous estimate",
+   "b": "Bottom-up estimate",
+   "c": "Parametric estimate",
+   "d": "Three-point estimate"
+  },
+  "terms": [
+   {
+    "term": "parametric estimating",
+    "ru": "parametric assessment - based on a statistical model"
+   },
+   {
+    "term": "analogous estimating",
+    "ru": "assessment based on analogues - based on a similar previous project"
+   },
+   {
+    "term": "bottom-up estimating",
+    "ru": "upward assessment - from bottom to top according to WBS"
+   },
+   {
+    "term": "three-point estimating",
+    "ru": "three-point assessment (O, M, P)"
+   },
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "program evaluation and analysis method"
+   }
+  ],
+  "solution": "Question on distinguishing between PMBOK assessment methods. Keywords - **statistically analyzed** and **coefficients**: a statistical model “parameter → duration” is built (for example, duration = coefficient × number of units: 0.5 hours per 1 m² × 1,000 m² = 500 hours). This is parametric estimating → c).",
+  "why": {
+   "a": "Analogous estimating: the actual duration of a similar past project is taken as a whole, adjusted for experience. Fast, but rough - without a statistical model and coefficients.",
+   "b": "Bottom-up estimating: The smallest elements of work (WBS work packages) are estimated, then the estimates are added up. Relies on detail rather than historical statistics.",
+   "c": "**Correct.** Parametric Estimation: The statistical relationship between historical data and variables produces the coefficients from which duration is calculated.",
+   "d": "Three-point estimating: takes into account uncertainty through optimistic (O), most probable (M) and pessimistic (P) estimates, for example (O + 4M + P) / 6 according to PERT."
+  },
+  "memo": "Parametric - from “parameter”: there is a parameter (meters, lines of code, units) and a coefficient from statistics → multiply. Analogous - “analogue”: a similar old project in its entirety. Bottom-up - “bottom-up”: the sum of small estimates. Three-point - “three points”: O, M, P."
+ },
+ "2019A-A-54": {
+  "answer": "d",
+  "question": "Which of the following is the critical path for the project activities shown in the figure below?\n[The figure shows an arrow diagram (the name of the operation is above the arrow, the duration in days is below it):\nnode 1 → A (2) → node 2;\nnode 2 → B (3) → node 3 (upper); node 2 → C (3) → node 4;\nnode 4 → D (1) → node 3 (up arrow);\nnode 3 → E (1) → node 5; node 4 → F (3) → node 5; node 4 → G (4) → node 6 (lower);\nnode 5 → H (3) → node 7; node 5 → I (2) → node 8; node 6 → J (2) → node 8;\nnode 7 → K (2) → finish; node 8 → L (3) → finish.]",
+  "options": {
+   "a": "A → B → E → I → L",
+   "b": "A → C → D → E → H → K",
+   "c": "A → C → F → I → L",
+   "d": "A → C → G → J → L"
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path in the network"
+   },
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram)"
+   },
+   {
+    "term": "float / slack",
+    "ru": "operation time reserve"
+   }
+  ],
+  "solution": "Critical Path Task: This is the **longest** path from the start to the end of the project.\n**Step 1.** We count the duration of the paths from the options:\n• a) A → B → E → I → L = 2 + 3 + 1 + 2 + 3 = 11;\n• b) A → C → D → E → H → K = 2 + 3 + 1 + 1 + 3 + 2 = 12;\n• c) A → C → F → I → L = 2 + 3 + 3 + 2 + 3 = 13;\n• d) A → C → G → J → L = 2 + 3 + 4 + 2 + 3 = **14**.\n**Step 2.** Let's check the paths not from the options: A → C → F → H → K = 13, A → B → E → H → K = 11, A → C → D → E → I → L = 12. None is longer than 14.\nThe longest journey is 14 days → d).",
+  "why": {
+   "a": "Length 11 days - one of the shortest routes; his operations have a buffer of time.",
+   "b": "Length 12 days: the path through D and E (1 + 1) is shorter than straight F (3) or G + J (4 + 2).",
+   "c": "Length 13 days - the second longest path, but 1 day shorter A → C → G → J → L.",
+   "d": "**Correct.** 2 + 3 + 4 + 2 + 3 = 14 days is the longest path, and it determines the minimum project duration."
+  },
+  "memo": "The critical path is the **longest** path through the network, although it specifies the **shortest** possible project duration. If the options are given ready-made, just add up the durations of each and choose the maximum, but briefly check if there is a longer path outside the options."
+ },
+ "2019A-A-55": {
+  "answer": "c",
+  "question": "To analyze trends in issues arising in a project, the number of issues by management object - stakeholders, cost, time, quality, etc. - is arranged in a bar chart in descending order of the number of issues and a chart is constructed, on which the number of issues accumulated in this order is superimposed in the form of a line graph. Which of the following is this diagram?",
+  "options": {
+   "a": "Cause and effect diagram",
+   "b": "Control chart",
+   "c": "Pareto diagram",
+   "d": "Scatter diagram"
+  },
+  "terms": [
+   {
+    "term": "Pareto diagram",
+    "ru": "Pareto chart: descending columns + accumulated line"
+   },
+   {
+    "term": "cause and effect diagram",
+    "ru": "Ishikawa cause-and-effect diagram (fishbone diagram)"
+   },
+   {
+    "term": "control chart",
+    "ru": "control card (Shewhart card)"
+   },
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot (correlation field)"
+   }
+  ],
+  "solution": "Definition by description of construction. Two signs from the condition:\n• categories are arranged **descending** in the form of columns (arranged in order starting with the highest);\n• on top - **accumulated total line** (accumulated... line graph).\n“Descending columns + cumulative line” is a Pareto chart, one of the seven quality control tools. It shows which few categories account for most of the problems. → c)",
+  "why": {
+   "a": "Ishikawa cause and effect diagram (fishbone diagram): breaks down the possible causes of one problem into branches. There are no numbers, columns or accumulated lines in it.",
+   "b": "Control chart: indicator values over time relative to the central line and control limits - shows whether the process is stable. No sorting, no accumulation.",
+   "c": "**Correct.** Descending columns plus cumulative line - Pareto chart.",
+   "d": "Scatter diagram: points on a plane of two variables - shows whether there is a correlation between them. There are no columns or accumulated line."
+  },
+  "memo": "Distinguish the seven quality tools by form: Pareto - descending columns + increasing line; histogram - the “bell” of the distribution; control map - a line in time between boundaries; scatterplot - point cloud; Ishikawa - \"fish skeleton\". The words descending + cumulative in the description → Pareto."
+ },
+ "2019A-A-56": {
+  "answer": "c",
+  "question": "IT services are provided under the following SLA (Service Level Agreement) terms. What is the maximum number of downtime hours per month during which the SLA is still met?\n[SLA terms]\nThe number of working days in a month is 30.\nService hours are from 7 AM to 11 PM (from 7:00 to 23:00) on a working day.\nRequired availability is 99% or higher.\nOther necessary time, such as maintenance time, can be neglected.",
+  "options": {
+   "a": "1.2",
+   "b": "3.0",
+   "c": "4.8",
+   "d": "7.2"
+  },
+  "terms": [
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "availability",
+    "ru": "Availability - the proportion of time the service is operational"
+   },
+   {
+    "term": "downtime",
+    "ru": "service downtime (unavailability)"
+   },
+   {
+    "term": "service hours",
+    "ru": "service hours (agreed service operating hours)"
+   }
+  ],
+  "solution": "Availability task according to SLA: acceptable downtime = service hours × (1 − availability). The trap is to count full days instead of service hours.\n**Step 1.** Service hours per day: from 7:00 to 23:00 → 23 − 7 = 16 hours.\n**Step 2.** Service hours per month: 16 × 30 = 480 hours.\n**Step 3.** Availability ≥ 99% → downtime ≤ 1% of 480 = 480 × 0.01 = **4.8** hours → c).",
+  "why": {
+   "a": "1.2 = 1% of 120 hours: this works out if you take “from 7 to 11” as 4 hours a day (4 × 30 = 120) and forget that 11 PM is 23:00.",
+   "b": "3.0 = 1% of 300 hours, that is 10 hours of service per day. The SLA conditions (16 hours a day) do not yield such a number - it is simply a distracting option.",
+   "c": "**Correct.** 16 hours × 30 days = 480 hours; 1% of 480 = 4.8 hours of permissible downtime.",
+   "d": "7.2 = 1% of 720 hours (24 hours × 30 days) - round-the-clock work is calculated. But the SLA is valid only during service hours 7 AM–11 PM; A simple night does not reduce availability."
+  },
+  "memo": "Availability according to SLA is calculated only by **service hours** (agreed service time), and not by calendar days: allowed downtime = service hours × (1 − availability). PM translation: add 12 - 11 PM = 23:00."
+ },
+ "2019A-A-57": {
+  "answer": "a",
+  "question": "In IT service management, which of the following is a problem management activity performed proactively?",
+  "options": {
+   "a": "Analyzing incident trends and proposing measures to prevent future incidents from occurring",
+   "b": "Classification of detected and reported problems and assignment of priority for their processing",
+   "c": "Assessing the effectiveness of solving a critical problem",
+   "d": "Observe over a period of time after the problem is resolved whether the incident occurs again"
+  },
+  "terms": [
+   {
+    "term": "ITSM",
+    "full": "IT Service Management",
+    "ru": "IT service management"
+   },
+   {
+    "term": "problem management",
+    "ru": "problem management - finding and eliminating the causes of incidents"
+   },
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or reduction in service quality"
+   },
+   {
+    "term": "proactive",
+    "ru": "proactive - acting in advance, before the event"
+   },
+   {
+    "term": "reactive",
+    "ru": "reactive - acting in response to something that has already happened"
+   },
+   {
+    "term": "trend analysis",
+    "ru": "trend analysis"
+   }
+  ],
+  "solution": "The key is the word **proactively** (in advance). There are two types of problem management in ITIL:\n• **reactive** - deals with problems that have already appeared in incidents: registration, classification, search for the root cause, solution, verification of the result;\n• **proactive** - looks for problems that have not yet caused incidents: trend analysis based on the history of incidents and measures to prevent incidents from occurring in the future.\nOption to analyze trends and prevent future incidents → a).",
+  "why": {
+   "a": "**Correct.** Analyzing incident trends and taking steps to prevent future ones is a classic example of proactive problem management.",
+   "b": "Classifying and prioritizing problems that have already been reported is a standard step in reactive problem control: reacting to what has already been discovered.",
+   "c": "Evaluating the effectiveness of an already implemented solution is the final step of the reactive process (post-implementation review), and not a warning.",
+   "d": "Monitoring the recurrence of the incident after the solution - checking the result before closing the problem. This is an action after the event, that is, reactive."
+  },
+  "memo": "pro-active = “to act before.” If the option contains trend, future, prevent, this is proactive problem management. Anything that works on a problem that has already been discovered is reactive."
+ },
+ "2019A-A-58": {
+  "answer": "a",
+  "question": "Among the structures and characteristics of a service desk organization, which of the following describes a local service desk?",
+  "options": {
+   "a": "By placing the service desk close to users, you can support users who speak different languages or come from different cultures, as well as serve VIP (Very Important Person) clients with dedicated staff.",
+   "b": "Through the use of communication technologies, services can be provided as if they were provided by a single service desk, even if service personnel are dispersed across several regions or divisions.",
+   "c": "You can effectively distribute service personnel or handle a large number of requests by concentrating service desks on one site or in a limited number of locations.",
+   "d": "Well-controlled services can be provided by centralizing and managing all personnel, including employees at remote (dispersed) sites."
+  },
+  "terms": [
+   {
+    "term": "service desk",
+    "ru": "service desk, support service - single point of contact"
+   },
+   {
+    "term": "local service desk",
+    "ru": "local service desk close to users"
+   },
+   {
+    "term": "centralized service desk",
+    "ru": "centralized service desk in one place"
+   },
+   {
+    "term": "virtual service desk",
+    "ru": "virtual service desk: distributed employees, single view"
+   },
+   {
+    "term": "follow the sun",
+    "ru": "“following the sun” - around the clock across time zones"
+   }
+  ],
+  "solution": "Question on ITIL service desk structures: local, centralized, virtual, follow the sun. The key is the word **local** (“local”): the service desk is physically located near the users. It's expensive, but it allows you to take into account local language, culture, time zone and highlight specific people for VIP.\nWe are looking for “near the users” → a).",
+  "why": {
+   "a": "**Correct.** Location close to users, support for different languages and cultures, dedicated staff for VIP - the classic description of a local service desk.",
+   "b": "Virtual service desk: employees are dispersed, but thanks to technology, the user sees a single service desk.",
+   "c": "Centralized service desk: everything is collected in one or more places for the sake of efficiency and handling a large flow of requests. This is the opposite of local.",
+   "d": "Centralized management of all personnel, including remote sites, is about unified management and control, and not about proximity to users. This is not a separate ITIL structure and is not suitable for a local service desk."
+  },
+  "memo": "Four structures by keyword: local - near the users (language, culture, VIP); centralized - single site, many calls, savings; virtual - communication technology, “as if one”; follow the sun - time zones, 24/7."
+ },
+ "2019A-A-59": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate action for a system auditor?",
+  "options": {
+   "a": "The auditor proceeds with the preparation of the audit report because the originally planned period ended in the middle of the examination.",
+   "b": "The auditor orders that problems identified during each inspection be corrected.",
+   "c": "The auditor points out areas for improvement in relation to problems identified during the survey.",
+   "d": "The auditor forms an audit opinion on matters that have not been fully examined based on his past experience."
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit - independent verification of IT systems and their management"
+   },
+   {
+    "term": "audit opinion",
+    "ru": "auditor's opinion (conclusion)"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "recommendation",
+    "ru": "recommendation for improvement"
+   },
+   {
+    "term": "follow-up",
+    "ru": "follow-up monitoring of recommendations implementation"
+   }
+  ],
+  "solution": "Question about the role and powers of the auditor. Auditor is an independent checker:\n• he **points** out deficiencies and **recommends** improvements, but **does not order** - the decision to correct is made by management (the audit client), and the audited department carries it out;\n• the auditor's opinion should be based on **audit evidence** (audit evidence), and not on experience or guesswork;\n• If the survey is not completed, you cannot simply issue a report - you need to extend the work or explicitly stipulate a limitation.\nThe description “indicates points for improvement” → c).",
+  "why": {
+   "a": "It is not possible to issue a report on an incomplete survey simply because a deadline has expired: the conclusions will not be supported by sufficient evidence. It is necessary to adjust the plan or reflect the limitation of the scope of the inspection.",
+   "b": "The auditor does not have the authority to order: he makes recommendations, and the order for improvement is given by the management of the organization.",
+   "c": "**Correct.** Pointing out problems and things that need to be improved is precisely the function of the auditor; Next come recommendations and subsequent monitoring (follow-up).",
+   "d": "The auditor's opinion should be based on the audit evidence collected. Making conclusions on unexamined issues “based on experience” is a violation of the basic principle of auditing."
+  },
+  "memo": "Auditor **points out / recommends**, but not **orders**. If in the option the auditor orders, corrects it himself or draws a conclusion without evidence, the option is incorrect."
+ },
+ "2019A-A-60": {
+  "answer": "a",
+  "question": "Which of the following implementation structures of a system audit is **most important to avoid** from the point of view of independence of a system auditor?",
+  "options": {
+   "a": "Mr. A from the general affairs department, assigned as a member of the audit team, works with other team members to review the status of entry and exit controls in the general affairs department.",
+   "b": "Mr. B from the audit department checks the status of personal information management with an external contractor to whom his company has outsourced business operations related to personal data.",
+   "c": "Mr. C, transferred to the Audit Department five (5) years ago from a position as a Development Manager in the Information Systems Department, reviews the status of Internet usage in the Marketing Department.",
+   "d": "Mr. D from the legal department, at the request of the audit department, assists the auditor in verifying the validity of the outsourcing agreement."
+  },
+  "terms": [
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited object"
+   },
+   {
+    "term": "self-review",
+    "ru": "self-audit - audit of one’s own work or one’s department"
+   },
+   {
+    "term": "general affairs department",
+    "ru": "administrative and economic (general) department"
+   },
+   {
+    "term": "entrance and exit control",
+    "ru": "physical access control (entrance/exit)"
+   },
+   {
+    "term": "outsourcing",
+    "ru": "outsourcing - transfer of functions to an external contractor"
+   }
+  ],
+  "solution": "The key principle is **auditor independence**: the auditor should not check the department to which he belongs, or the work for which he is responsible (otherwise this is a self-review, and there is no objectivity).\nChecking the options: Mr. And from general affairs checks **its own** general affairs department - a direct conflict of interest. The remaining options do not contain such a conflict: the contractor is checked by the audit department, Mr. C checks someone else's department, and the lawyer only helps as an expert.\n→ a)",
+  "why": {
+   "a": "**Correct.** An employee checks his own department - a violation of external independence (self-check). Even the participation of other group members does not correct this.",
+   "b": "Checking an external contractor to whom operations with personal data have been transferred is a regular audit of outsourcing. The auditor from the audit department is not connected with the contractor - independence is maintained.",
+   "c": "Mr. C has been in the audit department for five years and is auditing the marketing department, which he has never been associated with. There is no conflict of interest.",
+   "d": "Involving a specialist (using the work of experts) at the request of the audit department is acceptable: the lawyer helps evaluate the contract, and the responsibility for the conclusion remains with the auditor."
+  },
+  "memo": "Independence = “don’t check yourself.” Look for the option where the auditor’s department coincides with the department being audited (general affairs checks general affairs) - this is what you should avoid."
+ },
+ "2019A-A-61": {
+  "answer": "c",
+  "question": "Which of the following is a check item to confirm availability during an information security audit?",
+  "options": {
+   "a": "Properly performing error checking during data entry",
+   "b": "Database encryption",
+   "c": "Managing the SLA level (Service Level Agreement), which defines downtime, and maintaining this level",
+   "d": "Prohibition on removing external storage media from the company without permission"
+  },
+  "terms": [
+   {
+    "term": "availability",
+    "ru": "Availability - the system works when you need it"
+   },
+   {
+    "term": "integrity",
+    "ru": "integrity - data is accurate and not distorted"
+   },
+   {
+    "term": "confidentiality",
+    "ru": "Confidentiality - only authorized persons have access"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "downtime",
+    "ru": "downtime"
+   },
+   {
+    "term": "information security audit",
+    "ru": "information security audit"
+   }
+  ],
+  "solution": "The task for the CIA triad is three properties of information security:\n• confidentiality (confidentiality) - information is available only to those who are authorized;\n• integrity - data is accurate, complete and not distorted;\n• availability—authorized users can work with information and the system when needed.\nFor each option we ask: what property does it protect? Availability is measured by uptime and downtime, and acceptable downtime is precisely fixed in the SLA (for example, “99.9% availability, no more than N hours of downtime per month”). This means that checking compliance with SLA is checking availability → c).",
+  "why": {
+   "a": "Input error checking (format check, range check, check digit check) prevents incorrect data from entering the system - it is a measure of integrity, not availability.",
+   "b": "Database encryption prevents outsiders from reading the data even if it is stolen - this is a confidentiality measure.",
+   "c": "**Correct.** SLA specifies the acceptable downtime and the level of service availability; checking that this level is supported is a direct check of availability.",
+   "d": "The ban on removing external media without permission prevents information leakage - this is a confidentiality measure."
+  },
+  "memo": "CIA: C - “who sees” (encryption, access control, prohibition of removing media), I - “is it correct” (input checks, hashes, digital signature), A - “does it work when needed” (redundancy, UPS, SLA). You see downtime, uptime, SLA, redundancy → availability."
+ },
+ "2019A-A-62": {
+  "answer": "d",
+  "question": "Which of the following is a description of SCM (Supply Chain Management)?",
+  "options": {
+   "a": "Customer information collected from various channels is combined and used to build stronger relationships with customers.",
+   "b": "The skills and behavioral characteristics of employees are taken into account in management so that the placement and assessment of personnel is appropriate from the point of view of personnel strategy.",
+   "c": "Individuals' intellectual assets, such as know-how and experience, become shared and serve as a source of ideas for creative work.",
+   "d": "The entire sequence of business operations - from purchasing and production to sales and distribution - is being reviewed across multiple companies from an overall optimization perspective to minimize inventory and speed up delivery."
+  },
+  "terms": [
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "total optimization",
+    "ru": "general (end-to-end) optimization of the entire chain"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "talent management",
+    "ru": "talent management (personnel potential)"
+   },
+   {
+    "term": "knowledge management",
+    "ru": "knowledge management"
+   }
+  ],
+  "solution": "Definition question. Supply chain - supply chain: suppliers of raw materials → manufacturer → distributors → retail → buyer. SCM looks at this chain **entirely, across company boundaries**, and optimizes it as a whole, rather than each link separately. The goals are less inventory, shorter delivery times, lower overall costs.\nFeatures in the option: **from purchasing and production to sales and distribution**, **across companies**, **total optimization** → d).",
+  "why": {
+   "a": "This is CRM (Customer Relationship Management): a single customer base to strengthen relationships with them.",
+   "b": "This is talent management within the framework of HRM (Human Resource Management): taking into account employee skills for placement and assessment.",
+   "c": "This is knowledge management: personal knowledge and experience become common to the organization.",
+   "d": "**Correct.** End-to-end optimization of the purchasing → production → sales → delivery chain between companies for the sake of lower inventories and faster deliveries is SCM."
+  },
+  "memo": "Supply chain - “supply chain”: from raw materials to the buyer. SCM = optimize the entire chain at once, across company boundaries. Don’t confuse the exam: clients - CRM, employees - HRM / talent management, knowledge - KM, supply chain - SCM."
+ },
+ "2019A-A-63": {
+  "answer": "d",
+  "question": "When it comes to computerization costs, which of the following costs are considered operating costs?",
+  "options": {
+   "a": "Consulting costs when developing an information systems strategy",
+   "b": "Costs of system engineering work in determining performance requirements",
+   "c": "Installation costs for software packages",
+   "d": "Maintenance costs for information processing equipment, such as a server"
+  },
+  "terms": [
+   {
+    "term": "running cost",
+    "ru": "operating (current) costs - regularly during operation"
+   },
+   {
+    "term": "initial cost",
+    "ru": "initial costs - one-time during implementation"
+   },
+   {
+    "term": "TCO",
+    "full": "Total Cost of Ownership",
+    "ru": "total cost of ownership"
+   },
+   {
+    "term": "maintenance cost",
+    "ru": "maintenance/support costs"
+   }
+  ],
+  "solution": "IT system costs are divided into two groups:\n• **initial cost** (initial) - one-time, before the system starts operating: planning, consulting, design, development, purchase and installation of equipment and software;\n• **running cost** (operational) - regular while the system is running: equipment maintenance, licenses and subscriptions, electricity, communications, operating personnel.\nTogether they give TCO (Total Cost of Ownership).\nWe check: a), b), c) occur once during the creation/implementation of the system; only server maintenance is paid regularly during operation → d).",
+  "why": {
+   "a": "Consulting on IP strategy - costs of the planning stage, before the system is created. This is the initial cost.",
+   "b": "Systems engineering in defining performance requirements is the work of the development phase. Also initial costs.",
+   "c": "Installation of software packages is performed once during implementation - initial costs (initial cost).",
+   "d": "**Correct.** Maintenance of servers and other equipment is paid regularly while the system is in operation - this is running cost."
+  },
+  "memo": "running = “on the go”: you pay while the system is running (maintenance, licenses, electricity). Everything that is done before launch (planning, design, installation) is initial cost. TCO = initial + running."
+ },
+ "2019A-A-64": {
+  "answer": "c",
+  "question": "Which of the following is a description of BPM (Business Process Management)?",
+  "options": {
+   "a": "Achieve a reduction in inventory and lead time through the exchange of real-time information about the chain of business processes - from the supply of components to the sale of products.",
+   "b": "Achieve overall optimization of management resources through unified (consolidated) information management for the main activities of the enterprise, such as production, movement of materials, sales, finance and personnel.",
+   "c": "Build an “Analyse, Design, Do and Improve” management cycle into business processes to continually improve and revise business processes.",
+   "d": "Consistently manage business processes related to the client - not only product sales, but also service, processing questions and complaints - based on the client database."
+  },
+  "terms": [
+   {
+    "term": "BPM",
+    "full": "Business Process Management",
+    "ru": "business process management"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "lead time",
+    "ru": "lead time (from request to delivery)"
+   }
+  ],
+  "solution": "Definition. BPM is an approach in which business processes constantly go through the cycle: model/analyze → design → execute → measure and improve → again. Essentially, this is the PDCA (Plan-Do-Check-Act) cycle applied to the company’s processes themselves.\nFeature in the option: **management cycle** + **continuous improvement** of business processes. The remaining options are definitions of neighboring SCM, ERP and CRM systems. → c)",
+  "why": {
+   "a": "SCM (Supply Chain Management): end-to-end exchange of information from component suppliers to sales in order to reduce inventory and lead time.",
+   "b": "ERP (Enterprise Resource Planning): a unified system for production, supply, sales, finance and human resources for the optimal use of resources throughout the company.",
+   "c": "**Correct.** The built-in analysis-design-do-improvement cycle for continuous process improvement is BPM.",
+   "d": "CRM (Customer Relationship Management): all contacts with the client - sales, service, questions, complaints - based on the client database."
+  },
+  "memo": "Find out by keywords: supply → sale, inventory, lead time - SCM; production + finance + human affairs in one system - ERP; customer database, claims - CRM; management cycle, continuous process improvement - BPM (“PDCA for business processes”)."
+ },
+ "2019A-A-65": {
+  "answer": "a",
+  "question": "Which of the following is an explanation for SaaS?",
+  "options": {
+   "a": "This is a service in which the user uses the functions of the application software via the Internet only when needed.",
+   "b": "This is a software package for the integrated management of mission-critical business operations in order to effectively use the company's management resources.",
+   "c": "This is a document of agreement regarding the content of service quality between the customer company and the service provider.",
+   "d": "This is a fundamental overhaul of the existing organization and business processes and a redesign of responsibilities, business flows, management mechanisms and information systems."
+  },
+  "terms": [
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "software as a service"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "PaaS / IaaS",
+    "full": "Platform as a Service / Infrastructure as a Service",
+    "ru": "platform/infrastructure as a service"
+   }
+  ],
+  "solution": "SaaS - Software as a Service, “software as a service”. The user does not buy or install the program: the application runs on the provider’s servers, and the user accesses it via the Internet (usually through a browser) and pays for use - a subscription or as per the fact. Example - webmail, online office.\nSign in the option: **application software + via the Internet + only when necessary** → a).",
+  "why": {
+   "a": "**Correct.** Using application software functionality over the Internet as needed is SaaS.",
+   "b": "This is ERP (Enterprise Resource Planning): a package that combines core business functions (finance, purchasing, production, human resources) for the efficient use of company resources.",
+   "c": "This is an SLA (Service Level Agreement): an agreement between the customer and the provider on the quality of the service (availability, response time, etc.).",
+   "d": "This is BPR (Business Process Reengineering): a radical redesign of processes, organizations and IS, rather than incremental improvements."
+  },
+  "memo": "“...as a Service” - what exactly you rent via the Internet: **S**aaS - a ready-made application; **P**aaS - a platform for developing and launching your applications; **I**aaS - hardware (servers, storage, network). The lower you go on the list, the more you configure yourself."
+ },
+ "2019A-A-66": {
+  "answer": "b",
+  "question": "Which of the following should be done to eliminate the digital divide?",
+  "options": {
+   "a": "Evaluating IT investments, setting outcome targets based on investment objectives and prior evaluation of the feasibility of achieving each outcome target.",
+   "b": "Expanding opportunities for information literacy training and preparing an environment that further facilitates the use of information and telecommunications equipment and information services.",
+   "c": "Reducing energy consumption by increasing the efficiency of business operations using IT, including remote work (telecommuting), energy saving of electrical appliances and equipment, etc.",
+   "d": "The use of IC tags (IC tags, Integrated Circuit tags - tags with an integrated circuit, RFID tags), allowing you to track information about the movement of goods and food products at all stages - from production to final consumption or disposal."
+  },
+  "terms": [
+   {
+    "term": "digital divide",
+    "ru": "digital inequality (digital divide)"
+   },
+   {
+    "term": "information literacy",
+    "ru": "information literacy - the ability to find and use information"
+   },
+   {
+    "term": "Green IT",
+    "ru": "\"green\" IT - energy saving with the help of IT"
+   },
+   {
+    "term": "traceability",
+    "ru": "traceability of goods throughout the chain"
+   },
+   {
+    "term": "IC tag",
+    "full": "Integrated Circuit tag",
+    "ru": "RFID tag with microchip"
+   }
+  ],
+  "solution": "First, what is the digital divide: the gap between those who have access to IT and know how to use it, and those who have neither access nor skills (by age, income, region). This means that it needs to be eliminated from two sides: **teach skills** (information literacy) and **give access** (environment, equipment, services).\nWe are looking for an option about training people and access to IT - this is b).\nThe remaining options are about other topics of IT strategy: investment assessment, Green IT, traceability. → b)",
+  "why": {
+   "a": "This is an ex-ante evaluation of IT investment: target outcome indicators and checking their achievability before investing money. Has nothing to do with inequality in access to IT.",
+   "b": "**Correct.** Information literacy training bridges the skills gap, while the environment for using equipment and services bridges the access gap. This is the fight against the digital divide.",
+   "c": "This is Green IT (“green” IT, more precisely Green by IT): reducing energy consumption with the help of IT - remote work, energy saving. The environmental theme, not inequality.",
+   "d": "This is traceability using IC tags/RFID: tracking a product from production to disposal. The topic is logistics and product safety, not the digital divide."
+  },
+  "memo": "divide = “divide” → digital divide - “digital gap” between those who are “digital” and those who are not. The bridge across the chasm is built from two parts: skills (literacy) + access (environment)."
+ },
+ "2019A-A-67": {
+  "answer": "d",
+  "question": "Which of the following is a description of the non-functional requirements definition?",
+  "options": {
+   "a": "Among the business requirements, business functions that are difficult to implement in the system and that are performed manually are clearly distinguished.",
+   "b": "The degree of compliance of the new package to be implemented to implement business requirements is explicitly determined.",
+   "c": "Features that are missing in the current system are explicitly identified to determine business requirements.",
+   "d": "The quality, technical, and operational requirements necessary to realize the business requirements are explicitly defined."
+  },
+  "terms": [
+   {
+    "term": "non-functional requirements",
+    "ru": "non-functional requirements - “how well” the system works"
+   },
+   {
+    "term": "functional requirements",
+    "ru": "functional requirements - “what” the system does"
+   },
+   {
+    "term": "business requirements",
+    "ru": "business requirements - what the business needs from the system"
+   },
+   {
+    "term": "fit-gap analysis",
+    "ru": "Compliance and gap analysis (package and requirements)"
+   },
+   {
+    "term": "operational requirements",
+    "ru": "operational requirements (operating mode, redundancy, monitoring)"
+   }
+  ],
+  "solution": "System requirements are divided into two types:\n• **functional** - what the system does (what functions, inputs and outputs, business logic);\n• **non-functional** - how well and under what conditions it does it: quality (performance, reliability, convenience, security, maintainability), technical requirements (platform, technologies, standards), operational (operating mode, backup, monitoring).\nThe feature in the option: **quality, technical and operational requirements** is a set of non-functional requirements → d).",
+  "why": {
+   "a": "This is the definition of the boundaries of informatization: among business requirements, they separate what will remain manual work from what will be automated. Does not apply to non-functional requirements.",
+   "b": "This is a fit-gap analysis of a package: how well a ready-made software package covers business requirements. This is a problem of selecting a solution, not defining non-functional requirements.",
+   "c": "This is an as-is analysis: identifying missing functions of an existing system as input to business requirements. We are talking about functions, that is, rather about the functional side.",
+   "d": "**Correct.** Quality, technical and operational requirements are the content of the definition of non-functional requirements."
+  },
+  "memo": "Functional = “WHAT does it do” (verbs: calculate, output, save). Non-functional = “How well and where it works” (adjectives: fast, reliable, safe, 24/7). I saw quality / performance / reliability / operational - this is non-functional."
+ },
+ "2019A-A-68": {
+  "answer": "d",
+  "question": "Which of the following is an external factor concerning the company's own product, identified using a SWOT analysis (Strengths, Weaknesses, Opportunities, Threats - analysis of strengths, weaknesses, opportunities and threats)?",
+  "options": {
+   "a": "Cost competitiveness",
+   "b": "Functional strengths",
+   "c": "Quality-related weaknesses",
+   "d": "Threats owing to a new entry"
+  },
+  "terms": [
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   },
+   {
+    "term": "external factor",
+    "ru": "external factor (environment outside the company)"
+   },
+   {
+    "term": "internal factor",
+    "ru": "internal factor (the company itself)"
+   },
+   {
+    "term": "new entry",
+    "ru": "entry of a new competitor into the market"
+   }
+  ],
+  "solution": "SWOT divides factors into two groups:\n• **internal** (internal) - what the company controls: **S**trengths (strengths), **W**eaknesses (weaknesses);\n• **external** (external) - the environment that the company does not influence: **O**pportunities (opportunities), **T**hreats (threats).\nWe are looking for an option with the word opportunity or threat. The emergence of a new competitor is an event in the external environment, a threat (Threat) → d).",
+  "why": {
+   "a": "Price competitiveness is a property of the company itself (its costs and prices), that is, an **internal** factor: a strength or weakness.",
+   "b": "Functional strengths - straight S (Strengths), **internal** factor.",
+   "c": "Weaknesses in quality - straight W (Weaknesses), **internal** factor.",
+   "d": "**Correct.** The entry of a new competitor is an external environmental event that the company does not control: T (Threats), external factor."
+  },
+  "memo": "SW - “Own” (inside), OT - “Surroundings” (outside). Strengths/Weaknesses - about us, Opportunities/Threats - about the market around us."
+ },
+ "2019A-A-69": {
+  "answer": "d",
+  "question": "According to Philip Kotler's “competitive strategy,” which of the following describes a company that does not have a high market share but has a strategic goal of increasing revenue and establishing a unique position by focusing management resources on specific products and services?",
+  "options": {
+   "a": "Market challenger",
+   "b": "Market follower",
+   "c": "Market leader",
+   "d": "Market nicher"
+  },
+  "terms": [
+   {
+    "term": "market leader",
+    "ru": "market leader - largest share"
+   },
+   {
+    "term": "market challenger",
+    "ru": "challenger - attacks the leader"
+   },
+   {
+    "term": "market follower",
+    "ru": "follower - copies the leader"
+   },
+   {
+    "term": "market nicher",
+    "ru": "niche - specialization in a narrow niche"
+   }
+  ],
+  "solution": "Kotler divides companies according to their competitive position into four types: leader, challenger, follower, nicher. Signs in the condition: **no high market share** + **focusing resources on particular products** + **unique position**. Low share, but concentration on a narrow segment and uniqueness - this is a company operating in a niche.\n→ d)",
+  "why": {
+   "a": "Market challenger: usually the second or third largest company with a large share that attacks the leader to increase its share. The goal is share growth, not a niche.",
+   "b": "Follower (market follower): a fairly large company that avoids direct competition and copies the products and strategies of the leader, saving on development. He is not looking for a unique position.",
+   "c": "Market leader: company with the largest market share; strives to expand the entire market and protect its share. Contradicts the “no high market share” condition.",
+   "d": "**Correct.** Market nicher: low share, concentration of resources on a narrow segment, unique position and high profitability."
+  },
+  "memo": "Niche - “niche, secluded place”: small, but its own corner of the market. Kotler's ladder by share: Leader (No. 1) → Challenger (challenges) → Follower (imitates) → Nicher (specializes)."
+ },
+ "2019A-A-70": {
+  "answer": "d",
+  "question": "Which of the following is a method that separates a company's activities into core activities and support activities for each business function and analyzes which activities generate revenue from the products and services provided to customers?",
+  "options": {
+   "a": "3C analysis",
+   "b": "Five forces analysis",
+   "c": "SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths and weaknesses, opportunities, threats)",
+   "d": "Value chain analysis"
+  },
+  "terms": [
+   {
+    "term": "value chain",
+    "ru": "value chain (M. Porter)"
+   },
+   {
+    "term": "primary activities",
+    "ru": "main activities"
+   },
+   {
+    "term": "support activities",
+    "ru": "auxiliary activities"
+   },
+   {
+    "term": "3C",
+    "full": "Customer, Competitor, Company",
+    "ru": "client, competitor, company"
+   },
+   {
+    "term": "five forces",
+    "ru": "Porter's five competitive forces"
+   },
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   }
+  ],
+  "solution": "The key is the pair “main + auxiliary activities” and “which of them creates profit.” This is **value chain** by M. Porter:\n• primary – inbound logistics, production, outbound logistics, marketing and sales, service;\n• auxiliary (support) - company infrastructure, personnel management, technology development, procurement.\nThe analysis shows at which link in the chain value is created (margin) → d).",
+  "why": {
+   "a": "3C analysis (Customer, Competitor, Company - client, competitor, company) examines the market from three sides to develop a strategy. He does not divide the company's activities into units.",
+   "b": "Porter's five forces analysis evaluates the attractiveness of an **industry**: rivalry, new entrants, substitute products, and the power of suppliers and buyers. This is an external analysis, not an analysis of internal processes.",
+   "c": "SWOT analysis combines internal strengths/weaknesses and external opportunities/threats. There is no division into main and auxiliary activities.",
+   "d": "**Correct.** The value chain divides activities into core and support activities and shows where value and profit are created."
+  },
+  "memo": "Chain = “chain”: the company’s activities are built into a chain of links, and each link adds value. If the question contains primary/core + support activities, this is always a value chain. The five forces are about the industry, the value chain is about the company itself from the inside."
+ },
+ "2019A-A-71": {
+  "answer": "c",
+  "question": "Which of the following is a description of knowledge management?",
+  "options": {
+   "a": "A flat organizational structure with a minimum number of hierarchy levels is maintained to speed up decision making.",
+   "b": "Benchmarking with other successful companies is carried out to stimulate management innovation.",
+   "c": "Knowledge scattered across the enterprise becomes shared to enhance the overall ability to solve problems.",
+   "d": "Management is focused on its own know-how and technologies, which are not easily copied by other companies."
+  },
+  "terms": [
+   {
+    "term": "knowledge management",
+    "ru": "knowledge management"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency - something that is difficult to copy"
+   },
+   {
+    "term": "benchmarking",
+    "ru": "benchmarking - comparison with the best companies"
+   },
+   {
+    "term": "flat organization",
+    "ru": "flat organizational structure"
+   }
+  ],
+  "solution": "Definition question. Knowledge management is the collection, systematization and **sharing** of knowledge and experience of employees, which otherwise remain “in the heads” of individuals and departments. The goal is for the entire organization to solve problems better.\nWe are looking for an option with the words **knowledge scattered** + **is shared** → c).",
+  "why": {
+   "a": "This is a flat organization: there are few levels of hierarchy, decisions are made faster. It concerns organizational structure, not knowledge.",
+   "b": "This is benchmarking: comparing your processes with the best companies and borrowing their practices.",
+   "c": "**Correct.** Sharing disparate knowledge to increase the overall ability to solve problems is knowledge management.",
+   "d": "This is core competence management: a focus on unique know-how and technologies that are difficult to replicate. There is no talk of disseminating knowledge within the company."
+  },
+  "memo": "knowledge management = “knowledge of one → knowledge of all.” I saw in the share / scattered knowledge option - this is KM. A couple of traps: “difficult to copy” - core competence, “comparison with successful ones” - benchmarking."
+ },
+ "2019A-A-72": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of CAD (Computer-Aided Design)?",
+  "options": {
+   "a": "Evaluating the characteristics and functions of a product using computers without testing or experimenting with the actual product.",
+   "b": "Use of a computer to convert product design drawings into process design information and support machining automation, etc.",
+   "c": "Using a computer to create product design drawings based on attribute data about the shape, composition of the product, etc.",
+   "d": "Using a computer to determine the required volumes and delivery times of materials based on the production schedule, BOM (Bill of Materials), inventory levels, etc."
+  },
+  "terms": [
+   {
+    "term": "CAD",
+    "full": "Computer-Aided Design",
+    "ru": "computer-aided design, creation of drawings"
+   },
+   {
+    "term": "CAM",
+    "full": "Computer-Aided Manufacturing",
+    "ru": "automated production (machine control)"
+   },
+   {
+    "term": "CAE",
+    "full": "Computer-Aided Engineering",
+    "ru": "engineering analysis and computer simulation"
+   },
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "specification of materials (product composition)"
+   }
+  ],
+  "solution": "Task for the “CA*” family and MRP. Decryption - key: CAD = Computer-Aided **Design** - design, i.e. creating drawings of a product (shape, dimensions, composition) on a computer.\nWe are looking for an option about **create product design drawings** - this is c).",
+  "why": {
+   "a": "CAE (Computer-Aided Engineering): modeling and calculation of strength, heat transfer and other characteristics without manufacturing and testing a physical sample.",
+   "b": "CAM (Computer-Aided Manufacturing): CAD drawing data is converted into process information and control programs for CNC machines - machining automation.",
+   "c": "**Correct.** Creating product drawings from shape and composition data on a computer is CAD.",
+   "d": "MRP (Material Requirements Planning): based on the production plan, BOM and warehouse balances, calculates how much and when materials are needed."
+  },
+  "memo": "Read the last word of the transcript: CA**D** - Design (we draw), CA**E** - Engineering (we count/check without a sample), CA**M** - Manufacturing (making machines). Order in life: D → E → M. BOM + inventory + schedule → MRP."
+ },
+ "2019A-A-73": {
+  "answer": "d",
+  "question": "Which of the following performs the processing according to steps (1)–(3)?\n(1) Based on the types and quantities of products to be produced during a certain future period, as well as their specifications (parts list), the required number of components is calculated.\n(2) The net order quantity of each component is calculated taking into account the inventory that can be allocated.\n(3) The time for ordering components is determined taking into account the lead time.",
+  "options": {
+   "a": "CAD (Computer-Aided Design)",
+   "b": "CRP (Capacity Requirements Planning - planning the need for production capacity)",
+   "c": "JIT (Just In Time - “just in time”)",
+   "d": "MRP (Material Requirements Planning)"
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "CRP",
+    "full": "Capacity Requirements Planning",
+    "ru": "planning capacity requirements"
+   },
+   {
+    "term": "JIT",
+    "full": "Just In Time",
+    "ru": "\"just in time\", production without inventories"
+   },
+   {
+    "term": "CAD",
+    "full": "Computer-Aided Design",
+    "ru": "computer-aided design"
+   },
+   {
+    "term": "lead time",
+    "ru": "lead time, delivery time"
+   }
+  ],
+  "solution": "The steps describe the classic MRP algorithm:\n(1) production plan × specification → **total need** for components;\n(2) total demand - available inventory → **net demand** (how much to order);\n(3) requirement period − lead time → **when to order**.\nAnswers the questions “what, how much and when to order” based on materials → d).",
+  "why": {
+   "a": "CAD - product design (drawings, 3D models) on a computer. Doesn't count order quantities or dates.",
+   "b": "CRP is the next step after MRP: it checks whether there is enough **capacity** (machines, people) to fulfill the plan. Counts the load, not the number of components.",
+   "c": "JIT is the “just in time” production philosophy (Toyota): parts arrive exactly when needed, management through kanban, “pull” from consumption, and not calculation from the plan.",
+   "d": "**Correct.** BOM → total demand → inventory deduction → net demand → shift to lead time is MRP."
+  },
+  "memo": "MRP - Material (materials: how much and when), CRP - Capacity (power: will there be enough machines). The letter at the beginning suggests what is planned. You see parts list + inventory + lead time - this is MRP."
+ },
+ "2019A-A-74": {
+  "answer": "d",
+  "question": "Which of the following is an explanation for EDI?",
+  "options": {
+   "a": "A communications service that provides added value, such as storing data transmitted over networks and converting data formats.",
+   "b": "An international standard for email services based on the OSI (Open Systems Interconnection) reference model and providing comprehensive services for creating, transmitting and processing messages.",
+   "c": "An ordering system that allows you to place orders by transmitting order information from a data entry terminal to the head office or supplier.",
+   "d": "Exchange of business transaction data between computers (including terminals) over the Internet based on standard protocols."
+  },
+  "terms": [
+   {
+    "term": "EDI",
+    "full": "Electronic Data Interchange",
+    "ru": "electronic exchange of business data between companies"
+   },
+   {
+    "term": "VAN",
+    "full": "Value Added Network",
+    "ru": "value-added network (storage, conversion)"
+   },
+   {
+    "term": "MHS",
+    "full": "Message Handling System",
+    "ru": "message processing system, X.400 mail standard"
+   },
+   {
+    "term": "EOS",
+    "full": "Electronic Ordering System",
+    "ru": "electronic ordering system"
+   },
+   {
+    "term": "Web-EDI",
+    "ru": "EDI over the Internet instead of leased lines"
+   },
+   {
+    "term": "OSI basic reference model",
+    "ru": "OSI Basic Reference Model (7 layers)"
+   }
+  ],
+  "solution": "Definition question. EDI - Electronic Data Interchange, \"electronic data interchange\". Companies agree in advance on standard rules (protocols): message format, transmission method, operating procedure. Under these rules, their computers directly exchange business documents—quotes, orders, invoices, payment information—without paper or re-typing. EDI over the Internet is called Web-EDI.\nSigns in the option: **exchange of business transaction data + between computers + standard protocols** → d).\nThe remaining options are definitions of neighboring terms: VAN, MHS, EOS.",
+  "why": {
+   "a": "This is a VAN (Value Added Network): the provider leases lines from a telecom operator and adds “value” to a simple transmission - storing and forwarding data, converting formats and protocols. A VAN often serves as a conduit for EDI, but is itself a network service, not a data exchange.",
+   "b": "This is MHS (Message Handling System) - an ITU-T X.400 email standard based on the OSI model. We are talking about email, not about the exchange of business data between company systems.",
+   "c": "This is EOS (Electronic Ordering System): the order is entered at a terminal (for example, in a store) and goes to the head office or supplier. This is one specific application - orders, and not a general mechanism for exchanging any business data according to standards.",
+   "d": "**Correct.** The exchange of business transaction data between computers using standard protocols is the definition of EDI."
+  },
+  "memo": "The decoding suggests an option: EDI - Data **Interchange**, “exchange” of business data according to general rules; VAN - Value **Added**, “addition” to the network (storage, conversion); EOS - **Ordering**, orders only; MHS - **Message** Handling, email (X.400)."
+ },
+ "2019A-A-75": {
+  "answer": "c",
+  "question": "Which of the following is a procurement process in which suppliers bid against one another over the Internet to sell their goods or services on terms set by the general customer?",
+  "options": {
+   "a": "B to B (Business to Business - “business for business”, trade between companies)",
+   "b": "G to C (Government to Consumer - “state for citizens”, electronic government services)",
+   "c": "Reverse auction",
+   "d": "Virtual shopping center"
+  },
+  "terms": [
+   {
+    "term": "reverse auction",
+    "ru": "reverse auction: sellers reduce the price in the competition for a buyer"
+   },
+   {
+    "term": "bid",
+    "ru": "bid, price request"
+   },
+   {
+    "term": "B to B",
+    "full": "Business to Business",
+    "ru": "e-commerce between companies"
+   },
+   {
+    "term": "G to C",
+    "full": "Government to Consumer",
+    "ru": "interaction between the state and citizens"
+   },
+   {
+    "term": "virtual mall",
+    "ru": "online platform with many stores"
+   }
+  ],
+  "solution": "Key features: **the buyer sets the conditions**, and **sellers compete with bids** (bid against one another). In a regular auction, the opposite is true: one seller puts up a lot, and buyers raise the price. When the roles are reversed - one buyer, many sellers, and the price goes down - this is a reverse auction → c).\nThe remaining options describe the types of e-commerce participants or the platform format, and not the bidding mechanism.",
+  "why": {
+   "a": "B to B (Business to Business) - electronic commerce between companies. This is a classification based on the type of participants in the transaction, rather than a mechanism whereby sellers negotiate bids; Moreover, in the question the buyer is a general customer.",
+   "b": "G to C (Government to Consumer) - electronic government services for citizens (filing applications, online taxes). Does not apply to supplier bidding.",
+   "c": "**Correct.** Reverse auction: the buyer posts demands and online sellers compete by lowering the price; The best offer wins.",
+   "d": "A virtual mall is a site that unites many online stores under one “roof” (like Rakuten). The buyer chooses from display cases; there is no supplier bidding."
+  },
+  "memo": "Regular auction: one seller, many buyers, price ↑. **Reverse** (reverse) - the roles are reversed: one buyer, many sellers, price ↓. You see “suppliers bid against one another” - this is a reverse auction."
+ },
+ "2019A-A-76": {
+  "answer": "d",
+  "question": "Which of the following methods is appropriate for forecasting revenue for an upcoming store promotion based on historical data?",
+  "options": {
+   "a": "Cluster analysis",
+   "b": "Delphi method",
+   "c": "Pareto analysis",
+   "d": "Regression analysis"
+  },
+  "terms": [
+   {
+    "term": "regression analysis",
+    "ru": "regression analysis - dependence and forecast"
+   },
+   {
+    "term": "cluster analysis",
+    "ru": "cluster analysis - grouping similar objects"
+   },
+   {
+    "term": "Delphi method",
+    "ru": "Delphi method - multi-stage survey of experts"
+   },
+   {
+    "term": "Pareto analysis",
+    "ru": "Pareto analysis (ABC analysis), 80/20 rule"
+   }
+  ],
+  "solution": "Two keys: **forecast** (number forecast) and **historical data** (past data).\nRegression analysis builds, based on past observations, the dependence of the result (revenue) on factors (for example, the size of the discount, advertising budget, day of the week) and substitutes the values ​​of the future promotion into it → we obtain a revenue forecast → d).",
+  "why": {
+   "a": "Cluster analysis divides objects into groups based on similarity (for example, customer segmentation). He doesn't predict numbers.",
+   "b": "The Delphi method is a forecast based on expert opinions in several anonymous rounds. It is used when there is no historical data, but here it is.",
+   "c": "Pareto analysis ranks factors by contribution (ABC analysis, 80/20) to highlight the main ones. This is a prioritization, not a forecast.",
+   "d": "**Correct.** Regression analysis builds a model of how revenue depends on factors based on historical data and predicts the result of a future promotion."
+  },
+  "memo": "Forecast + historical numbers → regression. Forecast + expert opinions → Delphi (oracle at Delphi - “prediction of the wise men”). Grouping → clusters. Priorities 80/20 → Pareto."
+ },
+ "2019A-A-77": {
+  "answer": "a",
+  "question": "Which of the following is a correct explanation of a scatter diagram?",
+  "options": {
+   "a": "This is a chart used to determine whether there is a relationship, pattern, or trend between two numerical attributes.",
+   "b": "This is a diagram used to summarize the frequency distribution of a given attribute.",
+   "c": "This is a type of chart that contains both a bar and a line graph: individual values are represented by bars in descending order, and the cumulative total is represented by a line.",
+   "d": "This is a type of diagram used to determine whether a process is in a steady state, and plots characteristic values over time."
+  },
+  "terms": [
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot (correlation field)"
+   },
+   {
+    "term": "correlation",
+    "ru": "correlation - connection between two quantities"
+   },
+   {
+    "term": "histogram",
+    "ru": "histogram - frequency distribution"
+   },
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart"
+   },
+   {
+    "term": "control chart",
+    "ru": "control card"
+   }
+  ],
+  "solution": "Definition. A scatterplot is a cloud of points: each point is a pair of values ​​(x, y) of two numeric variables, such as advertising budget and sales. The shape of the cloud shows whether there is a connection (correlation): points stretched up - positive, down - negative, a shapeless cloud - there is no connection.\nAttribute in the variant: **two numeric attributes** + relationship/trend. The remaining three options are definitions of other quality tools. → a)",
+  "why": {
+   "a": "**Correct.** A relationship, pattern, or trend between two numerical features is the purpose of a scatterplot.",
+   "b": "Histogram: Columns show how many values of one characteristic fall into each interval - a form of distribution, not a relationship between two variables.",
+   "c": "Pareto chart: descending columns plus a cumulative total line - to highlight the main reasons.",
+   "d": "Control chart: characteristic values over time between control limits - shows whether the process is stable."
+  },
+  "memo": "scatter = “scatter”: points are scattered along the plane of two axes. Two variables → scatter; one variable, frequencies → histogram; descending + accumulated line → Pareto; in time + boundaries → control chart."
+ },
+ "2019A-A-78": {
+  "answer": "d",
+  "question": "The company sells the product for $17 per unit, and its fixed and variable costs are shown in the tables below (in dollars). How many units must the company sell to make a profit of $42,000?\nFixed costs:\nAdministrative expenses: 130,000\nR&D expenses (Research and Development - scientific research and development, R&D): 10,000\nVariable costs per unit:\nRaw materials: 4\nAdministrative expenses: 3",
+  "options": {
+   "a": "10,200",
+   "b": "14,200",
+   "c": "16,200",
+   "d": "18,200"
+  },
+  "terms": [
+   {
+    "term": "fixed costs",
+    "ru": "fixed costs (do not depend on volume)"
+   },
+   {
+    "term": "variable costs",
+    "ru": "variable costs (per unit of production)"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "contribution margin: price minus variable costs"
+   },
+   {
+    "term": "break-even point",
+    "ru": "break-even point"
+   },
+   {
+    "term": "R&D",
+    "full": "Research and Development",
+    "ru": "scientific research and development (R&D)"
+   }
+  ],
+  "solution": "Target profit task (break-even analysis + desired profit). They ask for the number of **units**.\n**Step 1.** Fixed costs: 130,000 + 10,000 = 140,000.\n**Step 2.** Variable costs per unit: 4 + 3 = 7 (administrative costs are in both tables - both parts are taken into account).\n**Step 3.** Marginal profit per unit: 17 − 7 = 10.\n**Step 4.** Quantity = (fixed costs + target profit) / contribution margin = (140,000 + 42,000) / 10 = **18,200** → d).\nCheck: 18,200 × 10 − 140,000 = 42,000 ✓.",
+  "why": {
+   "a": "At 10,200 pcs. marginal profit 10,200 × 10 = 102,000 does not even cover fixed costs 140,000 - loss 38,000.",
+   "b": "14,200 × 10 − 140,000 = 2,000 - barely above the break-even point (140,000 / 10 = 14,000 units), far from 42,000.",
+   "c": "16,200 × 10 − 140,000 = 22,000 - profit is 20,000 less than required.",
+   "d": "**Correct.** (140,000 + 42,000) / (17 − 7) = 182,000 / 10 = 18,200 pcs."
+  },
+  "memo": "Pattern: Q = (FC + target profit) / (P − VC). First, add up all the fixed and all variable costs in the tables - an article with the same name (here administration costs) can be in both."
+ },
+ "2019A-A-79": {
+  "answer": "d",
+  "question": "Which of the following inventory valuation methods calculates the unit price of inventory by dividing the total amount purchased by the total number of units purchased at the end of the accounting period?",
+  "options": {
+   "a": "First-in first-out method",
+   "b": "Last-in first-out method",
+   "c": "Moving average method",
+   "d": "Periodic average method - periodic average method"
+  },
+  "terms": [
+   {
+    "term": "inventory valuation",
+    "ru": "inventory valuation (value of warehouse balances)"
+   },
+   {
+    "term": "periodic average method",
+    "ru": "weighted average for the period, calculated once at the end of the period"
+   },
+   {
+    "term": "moving average method",
+    "ru": "moving average, recalculation after each purchase"
+   },
+   {
+    "term": "FIFO",
+    "full": "First-In, First-Out",
+    "ru": "first to come, first to leave"
+   },
+   {
+    "term": "LIFO",
+    "full": "Last-In, First-Out",
+    "ru": "last to come, first to leave"
+   }
+  ],
+  "solution": "Problem on inventory valuation methods. Two hints in the condition:\n• **total** purchase amount ÷ **total** quantity — all purchases are taken as one total;\n• **at the end of the accounting period**—the calculation is done once, at the end of the period.\nThis is the periodic average: one average price for the entire period. The moving average also averages, but is recalculated after each purchase. → d)",
+  "why": {
+   "a": "FIFO (first-in first-out): the earliest batches are written off first, the balance is estimated at the prices of the latest purchases. There is no averaging.",
+   "b": "LIFO (last-in first-out): the last batches are written off first, the balance is valued at old prices. There is no averaging; In addition, LIFO is prohibited by IFRS (International Financial Reporting Standards).",
+   "c": "Moving average: the average price is recalculated at each receipt, and not once at the end of the period based on the total amounts.",
+   "d": "**Correct.** Periodic average: total purchases ÷ total quantity, calculated at the end of the reporting period."
+  },
+  "memo": "periodic = “by period”: everything was added up and divided once at the end. moving = “moves”: the average is recalculated after each delivery. You see total ÷ total or end of period - this is periodic (total) average."
+ },
+ "2019A-A-80": {
+  "answer": "c",
+  "question": "Which of the following correctly describes the scope of software protection under the Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)?",
+  "options": {
+   "a": "Algorithms and programming languages are protected.",
+   "b": "Application programs are protected, but basic programs such as the OS (Operating System) are not covered because the cost of the right is included in the cost of the hardware.",
+   "c": "Both source programs and object programs are protected.",
+   "d": "Documents describing algorithms are protected, but programs created using these algorithms are not protected."
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "TRIPS Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization - TRIPS operates within its framework"
+   },
+   {
+    "term": "source program (source code)",
+    "ru": "source program - text in a programming language"
+   },
+   {
+    "term": "object program (object code)",
+    "ru": "object program - machine code after compilation"
+   },
+   {
+    "term": "literary work",
+    "ru": "literary work - status of programs in copyright law"
+   },
+   {
+    "term": "Berne Convention",
+    "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+   }
+  ],
+  "solution": "Question about copyright protection of software under TRIPS (an agreement within the WTO - World Trade Organization). The main principle of copyright is that **the form of expression is protected, not the idea** (idea/expression dichotomy).\n• Article 9(2) TRIPS: Protection does not extend to ideas, procedures, methods of work and mathematical concepts as such.\n• Article 10(1) TRIPS: Computer programs - whether in source or object code - are protected as literary works under the Berne Convention.\nThis means that the program itself is protected in any form of recording - both text in a programming language and compiled machine code → c).",
+  "why": {
+   "a": "An algorithm is a method for solving a problem, a programming language is a set of recording rules; they are ideas and methods, and copyright under TRIPS (Article 9(2)) only protects specific expression. The algorithm is sometimes protected in a different way (by a patent as part of an invention), but not as a TRIPS program.",
+   "b": "There is no division into application and system programs in TRIPS: all computer programs, including OS, are protected as literary works. The argument about “the cost of the right in the price of the equipment” has nothing to do with the scope of protection.",
+   "c": "**Correct.** Article 10(1) TRIPS: Programs in both source code and object code are protected as literary works.",
+   "d": "Inverted logic: an algorithm as an idea is not protected, but a program written according to this algorithm is a specific expression, and it is protected. The text of a document about an algorithm may be protected as a work, but this does not deprive the program itself of protection."
+  },
+  "memo": "Copyright protects “as it is written”, not “what is invented”: code (source and object) - yes; algorithm, programming language, formula, idea - no. Key phrase of Art. 10 TRIPS: “whether in source or object code” is the answer."
+ }
+}

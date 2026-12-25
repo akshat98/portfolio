@@ -1,0 +1,1317 @@
+{
+ "2015A-A-18": {
+  "answer": "a",
+  "question": "A real-time OS (OS) performing priority-based preemptive scheduling schedules tasks A and B. If A's priority is higher than B, which of the following actions is appropriately performed by the real-time OS?",
+  "options": {
+   "a": "When A runs while B is running, B is put in the ready state and A is executed.",
+   "b": "When A runs while B is running, B is put into the waiting state and A is executed.",
+   "c": "When B starts while A is running, A is put in the ready state and B is executed.",
+   "d": "When B starts while A is executing, A is put into the waiting state and B is executed."
+  },
+  "terms": [
+   {
+    "term": "RTOS",
+    "full": "Real-Time Operating System",
+    "ru": "real time operating system"
+   },
+   {
+    "term": "preemptive scheduling",
+    "ru": "preemptive scheduling - the OS can take away the CPU from a task"
+   },
+   {
+    "term": "running",
+    "ru": "execution - the task takes CPU"
+   },
+   {
+    "term": "ready",
+    "ru": "ready - the task is waiting only for the CPU to become free"
+   },
+   {
+    "term": "waiting (blocked)",
+    "ru": "waiting (blocking) - the task waits for an event or I/O"
+   }
+  ],
+  "solution": "Task state task and preemption. Three main states: **running** (running), **ready** (ready, waiting only for the CPU), **waiting / blocked** (waiting for an event - completion of I/O, signal, timer).\n**Step 1.** With preemptive scheduling by priority, the appearance of a ready task with a higher priority forces the OS to immediately take away the CPU from the lower priority one. Preemption is only possible when A runs during B; c) and d) are eliminated - B cannot displace higher priority A.\n**Step 2.** The preempted B is not waiting for anything except the processor - it is still ready for work, so it goes to **ready** rather than waiting.\n→ a).",
+  "why": {
+   "a": "**Correct.** Higher priority A preempts B; B returns to the queue of ready tasks (running → ready) and will continue working when A releases the CPU.",
+   "b": "Waiting (waiting, blocked) - the state of a task that itself is waiting for an event, for example, the completion of I/O. The preempted B is waiting only for the CPU, so its state is ready.",
+   "c": "The lower-priority B cannot preempt A: when it starts, B simply joins the ready queue, and A continues to execute.",
+   "d": "Double error: B does not preempt the higher-priority A, and also the preempted task moves to ready rather than waiting."
+  },
+  "memo": "State transitions: running → ready - preemption or time slice has expired; running → waiting - the task itself is waiting for I/O or an event; waiting → ready — the event has arrived; ready → running - the dispatcher has issued the CPU. Rule: **“repressed means ready”**."
+ },
+ "2015A-A-25": {
+  "answer": "c",
+  "question": "Which of the following is used in the animation process to incorporate natural movements of objects, people, and animals using sensors and cameras?",
+  "options": {
+   "a": "Key frame method",
+   "b": "Morphing",
+   "c": "Motion capture",
+   "d": "Pixel shader"
+  },
+  "terms": [
+   {
+    "term": "motion capture",
+    "ru": "motion capture: recording real movements with sensors and cameras"
+   },
+   {
+    "term": "key frame",
+    "ru": "keyframe; intermediate frames are completed automatically"
+   },
+   {
+    "term": "morphing",
+    "ru": "morphing: smooth transformation of one image into another"
+   },
+   {
+    "term": "pixel shader",
+    "ru": "pixel shader: GPU program that calculates the color of a pixel"
+   },
+   {
+    "term": "CG",
+    "full": "Computer Graphics",
+    "ru": "computer graphics"
+   }
+  ],
+  "solution": "The key is “sensors and video cameras” + “natural movement”: the movement is not drawn by hand, but **filmed from a live performer**. Sensors/markers are attached to the actor (or animal), cameras record their position frame by frame, and the resulting trajectories are transferred to the CG character (CG - Computer Graphics). This is motion capture (mocap). → c)",
+  "why": {
+   "a": "Key frame method: the animator sets only key poses, and the computer completes the intermediate frames by interpolation. The movement is set manually; sensors and cameras are not needed.",
+   "b": "Morphing: the smooth transformation of one image or shape into another (for example, one face into another) with the generation of intermediate frames. This is a transformation effect, not a motion recording.",
+   "c": "**Correct.** Motion capture is recording of real movements of people, animals and objects using sensors (markers) and cameras for transferring to a CG model.",
+   "d": "Pixel shader: A GPU (Graphics Processing Unit) program that calculates the color of each pixel (lighting, textures, shadows) when rendering. Responsible for how the image looks, not for movement."
+  },
+  "memo": "Motion capture - literally “to catch movement” (capture): there are sensors/cameras and a live performer → motion capture. Key frame - “key poses + completion between them”; morphing - from Greek. morphē “form”: transformation of form; shader - from shade “shadow, tint”: coloring of pixels."
+ },
+ "2015A-A-40": {
+  "answer": "d",
+  "question": "Which of the following is the correct operation when authenticating users using an IC card (Integrated Circuit card) and a PIN (Personal Identification Number)?",
+  "options": {
+   "a": "If the IC card is lost, a new IC card is issued and after resetting the PIN, the lost IC card is deactivated (blocked).",
+   "b": "Since each user can be identified by IC card, a common PIN is set for all users to reduce administration burden.",
+   "c": "The PIN is made up of a combination of numbers printed on the surface of the IC card.",
+   "d": "When an IC card is issued, the PIN is not included with it, but is communicated to the user via another channel."
+  },
+  "terms": [
+   {
+    "term": "IC card",
+    "full": "Integrated Circuit card",
+    "ru": "chip card, smart card"
+   },
+   {
+    "term": "PIN",
+    "full": "Personal Identification Number",
+    "ru": "personal identification number"
+   },
+   {
+    "term": "two-factor authentication",
+    "ru": "two-factor authentication"
+   },
+   {
+    "term": "possession / knowledge factor",
+    "ru": "factor of possession (what you have) / knowledge (what you know)"
+   },
+   {
+    "term": "deactivate",
+    "ru": "deactivate, block (card)"
+   }
+  ],
+  "solution": "The key is the meaning of **two-factor authentication**: IC card is what the user **has** (possession factor), PIN is what he **knows** (knowledge factor). The protection lasts until both factors **fall into the wrong hands together**: someone who finds a card without a PIN will not enter, and someone who knows the PIN without a card will not either.\nWe check the options with this criterion: good practice keeps the factors separate. If the card and PIN are sent in the same envelope, intercepting one shipment gives the attacker both factors. Therefore, the PIN is reported separately - by a different letter, in a different way, at a different time → d).",
+  "why": {
+   "a": "Error in procedure: a lost card must be **blocked immediately** as soon as the loss is reported - before a new one is issued. While the PIN is being reissued and reset, the found card remains working and can be used if the PIN is spotted or guessed.",
+   "b": "A common PIN for everyone turns the second factor into a fiction: any employee knows it, and a colleague who finds someone else’s card will immediately use it. In fact, one-factor authentication remains - only by card.",
+   "c": "The numbers on the surface of the card are visible to anyone who holds it, and whoever finds the card will immediately receive a PIN. The knowledge factor ceases to be a secret.",
+   "d": "**Correct.** The PIN is transmitted separately from the card, via a different channel, so intercepting one shipment does not give both factors at once."
+  },
+  "memo": "Two factors - two locks: keep the “keys” to them in different places. Anything that conflates the card and PIN together (PIN in the envelope with the card, PIN on the card itself, a common PIN for all, a lost card that still works) is incorrect."
+ },
+ "2015A-A-42": {
+  "answer": "a",
+  "question": "Which of the following points is most appropriate to consider when installing a biometric authentication system?",
+  "options": {
+   "a": "Configure the system taking into account both the probability of incorrectly rejecting an authorized user and the probability of incorrectly accepting an unauthorized user.",
+   "b": "Combine various measures, such as heuristics, in addition to frequently updating the pattern file.",
+   "c": "Have a reliable third party issue a digital certificate for that person.",
+   "d": "Use a library with a function to sanitize data that can cause a system crash."
+  },
+  "terms": [
+   {
+    "term": "biometric authentication",
+    "ru": "authentication based on physical or behavioral characteristics of a person"
+   },
+   {
+    "term": "FRR",
+    "full": "False Rejection Rate",
+    "ru": "proportion of false refusals: they didn’t let us in"
+   },
+   {
+    "term": "FAR",
+    "full": "False Acceptance Rate",
+    "ru": "proportion of false admissions: a stranger was allowed in"
+   },
+   {
+    "term": "pattern file",
+    "ru": "virus signature file for antivirus"
+   },
+   {
+    "term": "heuristics",
+    "ru": "heuristics: searching for new viruses based on code features"
+   },
+   {
+    "term": "sanitizing",
+    "ru": "neutralization of dangerous characters in input data"
+   }
+  ],
+  "solution": "The key is that biometrics has two errors, and they pull in different directions. The read feature (fingerprint, face, veins) never matches the standard exactly, so the system decides based on the **similarity threshold**:\n• **FRR** (False Rejection Rate)—false refusal: an authorized user was not allowed in (incorrectly rejecting an authorized user);\n• **FAR** (False Acceptance Rate) - false admission: a stranger was allowed in (incorrectly accepting an unauthorized user).\nThe threshold is stricter - FAR falls, but FRR grows (our own people get stuck at the entrance); the threshold is softer - vice versa. It is impossible to reset both errors, so during installation the system is configured taking into account **both** probabilities for the task.\nThe remaining options - measures against viruses, key forgery and web attacks, do not apply to biometrics → a).",
+  "why": {
+   "a": "**Correct.** FRR and FAR are related through a matching threshold: decreasing one, increasing the other. Therefore, the setting is chosen by weighing both - security versus convenience.",
+   "b": "This is protection against malware: the antivirus checks the code against a pattern file (pattern file - signature database, pattern matching method), and the heuristic method catches unknown viruses based on suspicious signs of the code. Has nothing to do with biometrics.",
+   "c": "A digital certificate from a trusted third party - a certification authority, CA (Certificate Authority) - is needed in PKI (Public Key Infrastructure): it confirms that the public key belongs to this person. This is key authentication, not biometrics.",
+   "d": "Sanitizing is the neutralization of dangerous characters in input data: a measure for the safe development of web applications against XSS (Cross-Site Scripting) and other injections. There is nothing about authentication here."
+  },
+  "memo": "Like a security guard at the entrance: **FRR** - “he didn’t let someone in” (Rejection), **FAR** - “he let someone else in” (Acceptance). They are like a swing: the stricter the threshold - less FAR, more FRR. The point where they are equal is EER (Equal Error Rate), which is used to compare the accuracy of devices.\nYou see a question about the introduction of biometrics - look for an option about **both** probability of errors. Certificate, antivirus, sanitization in options are other protection measures."
+ },
+ "2015A-A-45": {
+  "answer": "b",
+  "question": "There is an OS in which the rights to read, write and execute a file can be set independently - as attribute information of the file. For each of these three rights, one bit is used, which specifies whether it is allowed or not. If these three bits are specified by an octal value from 0 to 7, which of the following descriptions is true given the test results below?\n[trial results]\n(i) If set to 0, read, write and execute are not allowed.\n(ii) If set to 3, read and write are allowed, but execute is not allowed.\n(iii) If set to 7, read, write, and execute are enabled.",
+  "options": {
+   "a": "If set to 2, read and execute are enabled.",
+   "b": "If set to 4, only execution is allowed.",
+   "c": "If set to 5, write only is allowed.",
+   "d": "If set to 6, read and write are allowed."
+  },
+  "terms": [
+   {
+    "term": "octal",
+    "ru": "octal system: one digit = 3 bits"
+   },
+   {
+    "term": "read / write / execute",
+    "ru": "read/write/execute (file permissions)"
+   },
+   {
+    "term": "attribute",
+    "ru": "attribute - service property of a file"
+   },
+   {
+    "term": "bit",
+    "ru": "binary digit (0 or 1)"
+   }
+  ],
+  "solution": "The task is to convert an octal digit into 3 bits. The number from 0 to 7 is exactly three bits with weights 4, 2, 1. Based on the test results, you need to understand which bit sets which right.\n**Step 1.** 3 = 011₂: bits with weights 2 and 1 are turned on, and this is read and write (which one is which is not important for the answer). No execution → bit with weight 4 (most significant) - **execution**.\n**Step 2.** Check: 7 = 111₂ - all three rights, 0 = 000₂ - none. It fits.\n**Step 3.** Let's look at the options:\n• 2 = 010₂ — one right from the “read/write” pair, without execution;\n• 4 = 100₂ – **execution only**;\n• 5 = 101₂ — execution + one of the “read/write”;\n• 6 = 110₂ - execution + one of the “read/write”.\nOnly 4 → b) matches the description.",
+  "why": {
+   "a": "2 = 010₂ - one of the two least significant bits is turned on, that is, read only **or** write only. The execute bit (weight 4) is off, so \"read and execute\" is not possible.",
+   "b": "**Correct.** 4 = 100₂ - only the most significant bit is turned on, and, as the results for 3 and 7 show, it is responsible for execution.",
+   "c": "5 = 101₂ = 4 + 1 - execution and one of the least significant bits are included. This means execution is allowed and \"write only\" is incorrect.",
+   "d": "6 = 110₂ = 4 + 2 - execution plus one of the “read/write”. Reading and writing together is 3 (011₂), not 6. A trap for those who remember Unix, where rw- = 6: in this OS the bits are arranged differently."
+  },
+  "memo": "Octal digit = 3 bits with weights 4-2-1. Do not transfer the Unix scheme (r = 4, w = 2, x = 1) out of habit: derive the weights from the condition. Here “3 = read + write” → reading and writing are the low-order bits (1 and 2), execution is the high-order bit (4)."
+ },
+ "2015A-A-46": {
+  "answer": "d",
+  "question": "Which of the following systems is most suitable for design using a state transition diagram?",
+  "options": {
+   "a": "Greenhouse management system that maintains an optimal environment in the greenhouse based on information from installed sensors",
+   "b": "Water payment calculation system, which calculates charges based on water meters data",
+   "c": "An inventory-taking system that counts inventory assets at the end of each month and at book closing.",
+   "d": "System resource performance measurement system, which measures the operational status of system resources and generates a report"
+  },
+  "terms": [
+   {
+    "term": "state transition diagram",
+    "ru": "state and transition diagram"
+   },
+   {
+    "term": "event",
+    "ru": "event that causes a transition to a new state"
+   },
+   {
+    "term": "real-time control system",
+    "ru": "real time control system"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "inventory-taking",
+    "ru": "inventory count"
+   }
+  ],
+  "solution": "Question on modeling methods: what is a state transition diagram used for? It describes what **states** the system can be in (for example, “heating”, “ventilation”, “watering”) and what **events** (sensor signal, timer) transfer it from one state to another. The classic area of ​​application is control systems that respond to events (event-driven, real-time control).\nAccording to this theory, a) is best suited - controlling the greenhouse using sensor signals. Options b) and c) are batch calculations, they are modeled via DFD (Data Flow Diagram) or block diagrams.\nThe official ITPEC key is d). The logic is in its favor: system resources (processor, disks, channels) are constantly moving between busy / free / waiting states, and the measurement system tracks precisely these states and the transitions between them. By official key → d) (see note).",
+  "why": {
+   "a": "A textbook example of using a state diagram: a greenhouse switches between modes (heating, cooling, ventilation, watering) based on events from temperature and humidity sensors. In theory this is the best option, but the official ITPEC key specifies d) - see note.",
+   "b": "Batch processing: meter readings → tariff → amount to be paid. What is important is the data flow and the calculation formula, not the change of states - such a system is described by a DFD or block diagram.",
+   "c": "Periodic inventory (inventory-taking, stocktaking): aggregation of inventory data at the end of the month and at the close of the period. Also batch processing without event logic.",
+   "d": "**Correct.** (according to the official ITPEC key) A performance monitoring system records what state each resource is in - busy, idle, waiting - and how resources transition between these states; this can be described by a state diagram. However, the main task of such a system is to collect measurements and report, so the key is questionable."
+  },
+  "memo": "State transition diagram = “current state + event → new state.” Typical examples: elevator, ATM, traffic light, sensor control. If in the calculates, counts, generates a report option this is data processing, it is drawn by DFD.",
+  "note": "Key d) is questionable: the state diagram is a classic tool for control systems that respond to events from sensors, that is, for option a). As far as we know, in a similar Japanese FE exam question (IPA), it is the greenhouse option that is considered correct. There may be an error in the ITPEC key."
+ },
+ "2015A-A-47": {
+  "answer": "d",
+  "question": "Which of the following UML (Unified Modeling Language) version 2.x (including 2.0 and later versions) diagrams is most appropriate to provide a graphical overview of the actors interacting with the system, the various functions that those actors need, and how those functions interact with each other?",
+  "options": {
+   "a": "Activity diagram",
+   "b": "Communication diagram",
+   "c": "Interaction Overview diagram",
+   "d": "Use Case diagram"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "actor",
+    "ru": "actor - external participant (user or system)"
+   },
+   {
+    "term": "use case diagram",
+    "ru": "use case diagram"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram - flow of activities"
+   },
+   {
+    "term": "communication diagram",
+    "ru": "communication diagram - objects and messages between them"
+   },
+   {
+    "term": "interaction overview diagram",
+    "ru": "interaction overview diagram"
+   }
+  ],
+  "solution": "The key words are **actors** and **functions needed by those actors**. This is the description of a use case diagram:\n• little men - actors (users and external systems);\n• ovals—use cases (system functions from the user’s point of view);\n• lines - which actor uses which function, and the include / extend / generalization relationships show how the functions are related to each other;\n• frame—the boundary of the system.\nThis is a requirements level diagram: \"who does what with the system\", without details of \"how\" → d).",
+  "why": {
+   "a": "Activity diagram - a flow of process actions with branches and parallel branches, essentially a flowchart. Shows how the process is performed, and not which actors need which functions.",
+   "b": "Communication diagram (in UML 1.x - collaboration diagram) - objects and numbered messages between them. Emphasis on connections between objects within the system, rather than on actors and their functions.",
+   "c": "An interaction overview diagram is a type of activity diagram whose nodes are entire interactions (fragments of sequence diagrams). Shows the order of the scripts rather than the actors and their functions.",
+   "d": "**Correct.** The actors, the functions they need (use cases), and the relationships between them is a use case diagram."
+  },
+  "memo": "Man (actor) + oval (use case) = use case diagram. You see in the question actors and functions from the user's point of view - this is a diagram of use cases."
+ },
+ "2015A-A-48": {
+  "answer": "b",
+  "question": "Which of the following statements correctly explains the UML (Unified Modeling Language) class diagram below?\n[In the figure, rectangle Class1 is connected by a line to rectangle Class2; at the end of the line at Class1 there is an unfilled (empty) diamond ◇.]",
+  "options": {
+   "a": "The Class1 instance is associated with (has) the Class2 instance.",
+   "b": "The Class2 instance is a logical part of the Class1 instance.",
+   "c": "The Class2 instance is a physical part of the Class1 instance.",
+   "d": "The Class2 instance is similar to the Class1 instance. Class2 inherits from Class1."
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "aggregation",
+    "ru": "aggregation - “whole - part”, weak connection (empty diamond)"
+   },
+   {
+    "term": "composition",
+    "ru": "composition - “whole - part”, strong connection (filled diamond)"
+   },
+   {
+    "term": "association",
+    "ru": "association - a simple connection between classes"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization (inheritance) - empty triangle"
+   },
+   {
+    "term": "instance",
+    "ru": "instance (object) of a class"
+   }
+  ],
+  "solution": "We look at the icon at the end of the line. Empty rhombus ◇ - **aggregation** (aggregation), the relationship “whole - part”; A rhombus is always drawn near the **whole**.\nThe rhombus is Class1 → Class1 is the whole, Class2 is its part.\nDuring aggregation, a part can exist separately from the whole (logical, weak connection: “team - player”). A filled diamond ◆ would mean composition: a part physically enters the whole and is destroyed along with it (“house - room”).\nThe empty diamond at Class1 → Class2 is the logical part of Class1 → b).",
+  "why": {
+   "a": "A simple association is drawn as a solid line without a diamond. There is a rhombus here - it clarifies that the connection is “whole - part”, so option a is inaccurate.",
+   "b": "**Correct.** The empty diamond of Class1 is an aggregation: the Class2 instance is a logical (independent) part of the Class1 instance.",
+   "c": "The physical part that lives and dies with the whole is composition; it is designated by a filled diamond ◆. In the picture, the diamond is empty.",
+   "d": "Inheritance - generalization: denoted by a line with an empty triangle arrow pointing towards the superclass. There is no rhombus."
+  },
+  "memo": "The whole has a rhombus. Empty ◇ - aggregation: the “logical” part lives on its own (team ◇ - player). Shaded ◆—composition: the “physical” part dies along with the whole (house ◆—room). Empty triangle ▷—inheritance."
+ },
+ "2015A-A-50": {
+  "answer": "b",
+  "question": "Which of the following is the purpose of stress testing?",
+  "options": {
+   "a": "Compare performance with other computers by measuring the execution time of a standard program.",
+   "b": "Check that the system operates within the limits of processing capability that it requires.",
+   "c": "Ensure that a correction or change to the program does not cause unintended consequences in those functions of the program that are in no way related to the correction or change.",
+   "d": "Evaluate the usability of the system by inviting real users to work with it."
+  },
+  "terms": [
+   {
+    "term": "stress test",
+    "ru": "stress testing - work at the limit and beyond the load limit"
+   },
+   {
+    "term": "benchmark test",
+    "ru": "performance benchmark test"
+   },
+   {
+    "term": "regression test",
+    "ru": "regression testing - checking that the changes did not break anything"
+   },
+   {
+    "term": "usability test",
+    "ru": "usability testing"
+   }
+  ],
+  "solution": "Question on types of testing: each option is a definition of one type of test.\nStress - “load, tension.” A stress test loads the system to the limit of required performance (maximum users, transactions, data volume) and verifies that it continues to operate correctly and behaves predictably when overloaded.\nWe are looking for an option about **limits of processing capability** → b).",
+  "why": {
+   "a": "Benchmark test: a standard program is run on different computers and the execution time is compared. This is a performance comparison, not a test to the limit.",
+   "b": "**Correct.** Testing performance at the limit of required computing power is the essence of a stress test.",
+   "c": "Regression testing: after editing, they check that the functions that were not changed have not changed.",
+   "d": "Usability testing: real users use the system, and observers evaluate usability."
+  },
+  "memo": "Each test has its own keyword: stress → limits, benchmark → standard program, regression → no unintended effects after change (nothing was broken), usability → actual users."
+ },
+ "2015A-A-51": {
+  "answer": "b",
+  "question": "What is the name of the process of changing a software system in such a way that the external behavior of the code does not change, but its internal structure is improved?",
+  "options": {
+   "a": "Reengineering",
+   "b": "Refactoring",
+   "c": "Restructuring",
+   "d": "Reverse engineering"
+  },
+  "terms": [
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "reengineering",
+    "ru": "reengineering - remaking the system in a new form"
+   },
+   {
+    "term": "restructuring",
+    "ru": "restructuring - transforming code at the same level of abstraction"
+   },
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering - restoring a device using a finished system"
+   }
+  ],
+  "solution": "The wording of the question is the literal definition of **refactoring** from Martin Fowler's book: external behavior does not change, internal structure improves.\nThe goal is to make the code clearer and easier to maintain: rename, highlight a method, remove duplication. Correctness is checked by tests: before and after refactoring they must pass the same way → b).",
+  "why": {
+   "a": "Reengineering is the analysis of an existing system and its recreation in a new form (reverse engineering → change → forward engineering), often with transfer to a new platform or new functions. The behavior of the system may change.",
+   "b": "**Correct.** Changing the internal structure without changing the external behavior is the definition of refactoring.",
+   "c": "Restructuring is a related but more general term: transforming code into another form at the same level of abstraction (for example, “spaghetti code” with goto → structured code). The classic formulation of the question belongs specifically to refactoring.",
+   "d": "Reverse engineering is the analysis of a completed system (source or binary code) to reconstruct its design, design, or specifications. The system is not changed."
+  },
+  "memo": "Re-factor - like factoring in algebra: 2 × 6 = 3 × 4, different notation, same meaning. Everything is the same on the outside, cleaner on the inside. Reverse engineering - “disassembled and looked at”, reengineering - “disassembled and reassembled in a new way.”"
+ },
+ "2015A-A-53": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate tool that performs a deliverable-oriented decomposition of a project into smaller components?",
+  "options": {
+   "a": "CPM (Critical Path Management)",
+   "b": "Gantt Chart",
+   "c": "PERT (Project Evaluation and Review Technique - method of evaluating and analyzing projects)",
+   "d": "WBS (Work Breakdown Structure - hierarchical work structure)"
+  },
+  "terms": [
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work breakdown structure (WBS)"
+   },
+   {
+    "term": "deliverable",
+    "ru": "result, delivered result of the project"
+   },
+   {
+    "term": "decomposition",
+    "ru": "decomposition: breaking into parts"
+   },
+   {
+    "term": "CPM",
+    "full": "Critical Path Method",
+    "ru": "critical path method"
+   },
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "method of program evaluation and analysis (network diagram with time estimates)"
+   },
+   {
+    "term": "Gantt chart",
+    "ru": "Gantt chart: task bars on timeline"
+   }
+  ],
+  "solution": "The keywords are **deliverable-oriented decomposition** and **smaller components**: the project is broken down hierarchically into deliverables, and these into smaller and smaller parts, down to work packages.\nAccording to PMBOK, this is how WBS (Work Breakdown Structure) is defined: breakdown = “breakdown”.\nThe remaining tools already work with a schedule, and not with a work structure → d).",
+  "why": {
+   "a": "CPM (correctly called Critical Path Method): finds the longest chain of dependent activities that determines the project duration. This is a time planning tool, not a decomposition tool.",
+   "b": "Gantt chart: work in the form of bars on a timeline - shows when what is being done and how progress is being made. Doesn't do decomposition.",
+   "c": "PERT (usually Program Evaluation and Review Technique - a method for evaluating and analyzing programs): a network diagram with a statistical estimate of durations (optimistic, most likely, pessimistic). Also about deadlines.",
+   "d": "**Correct.** WBS is a hierarchical results-oriented decomposition of a project into smaller and smaller components (down to work packages)."
+  },
+  "memo": "Work **Breakdown** Structure - break down = “break into parts.” You see decomposition / smaller components / deliverable-oriented → WBS. CPM, PERT, Gantt - all about time."
+ },
+ "2015A-A-54": {
+  "answer": "d",
+  "question": "In a project to create screens for a system of only 100 screens, there are 30 small screens of low complexity, 40 medium screens of medium complexity, 20 large screens of medium complexity, and 10 large screens of high complexity. If man-days are estimated using the standard task method using the standard man-day rates shown in the table below, how many man-days are required to complete the project? Here, reviewing all screens requires five man-days, and project management requires 20% of the total number of man-days, including man-days for review.\n[Standard number of man-days per screen] Unit: man-day\nSize ↓ / Difficulty → | Low | Medium | High\nSmall | 0.4 | 0.6 | 0.8\nMedium | 0.6 | 0.9 | 1.0\nLarge | 0.8 | 1.0 | 1.2",
+  "options": {
+   "a": "80",
+   "b": "85",
+   "c": "101",
+   "d": "102"
+  },
+  "terms": [
+   {
+    "term": "person-day",
+    "ru": "man-day"
+   },
+   {
+    "term": "standard task method",
+    "ru": "standard task method: assessment according to standards per unit of work"
+   },
+   {
+    "term": "review",
+    "ru": "check, review"
+   },
+   {
+    "term": "project management",
+    "ru": "project management (here - labor costs for it)"
+   }
+  ],
+  "solution": "Task to estimate labor intensity: number of screens × norm from the table, then additives.\n**Step 1.** Creating screens (row - size, column - complexity):\n• Small/Low: 30 × 0.4 = 12\n• Medium/Medium: 40 × 0.9 = 36\n• Large/Medium: 20 × 1.0 = 20\n• Large/High: 10 × 1.2 = 12\nTotal 12 + 36 + 20 + 12 = 80 man-days.\n**Step 2.** Add a check: 80 + 5 = 85.\n**Step 3.** Project management - 20% of the amount including verification: 85 × 0.2 = 17.\n**Step 4.** Total: 85 + 17 = **102** → d).",
+  "why": {
+   "a": "80 - only creating screens, without checking and managing the project.",
+   "b": "85 - creation + verification, but forgot 20% for project management.",
+   "c": "101 = 80 × 1.2 + 5: 20% added before adding check. The condition requires taking 20% ​​of the amount **including** verification.",
+   "d": "**Correct.** (80 + 5) × 1.2 = 85 + 17 = 102."
+  },
+  "memo": "The order is important: first add everything “including” (creation + check), and only then multiply by 1.2. Each incorrect option is a missed or rearranged step: 80 → 85 → 101 → 102."
+ },
+ "2015A-A-55": {
+  "answer": "d",
+  "question": "In the arrow diagram shown in the figure below, in order to shorten the duration of the entire project, some of the activities A-E are reduced by one day each. Which of the following work combinations can reduce the entire project by two days?\n[The figure shows an arrow diagram (the name of the work above the arrow, the duration in days below it):\nA (6) - from the initial node to the upper middle node;\nB (3) - from the initial node to the lower left node;\nC (4) - from the lower left node up to the upper middle node;\nD (2) - from the upper middle node to the final node;\nE (4) - from the lower left node to the lower right node;\nF (1) - from the bottom right node to the end node.]",
+  "options": {
+   "a": "A, C, E",
+   "b": "A, D",
+   "c": "B, C, E",
+   "d": "B, D"
+  },
+  "terms": [
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram)"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path: the longest path in the network"
+   },
+   {
+    "term": "activity",
+    "ru": "work (operation) of the project"
+   }
+  ],
+  "solution": "Critical path task: project duration = length of the longest path. To shorten the project by 2 days, **all** paths must become ≤ 9 − 2 = 7.\n**Step 1.** List the paths:\n• A → D: 6 + 2 = 8\n• B → C → D: 3 + 4 + 2 = **9** (critical)\n• B → E → F: 3 + 4 + 1 = 8\n**Step 2.** Check the options (each selected job −1 day):\n• a) A, C, E: A–D = 7, B–C–D = 8, B–E–F = 7 → 8 (−1 only)\n• b) A, D: A–D = 6, B–C–D = 8, B–E–F = 8 → 8 (−1)\n• c) B, C, E: A–D = 8, B–C–D = 7, B–E–F = 6 → 8 (−1)\n• d) B, D: A–D = 7, B–C–D = 7, B–E–F = 7 → **7** (−2)\nOnly B and D shorten all three paths: B goes into B–C–D and B–E–F, D goes into A–D and B–C–D → d).",
+  "why": {
+   "a": "A, C, E: critical path B–C–D is shortened by only 1 day (through C) and becomes 8 - the project is only 1 day shorter.",
+   "b": "A, D: path B–E–F (8 days) is not affected by either A or D—the project has 8 days left, a reduction of 1 day.",
+   "c": "B, C, E: path A-D (8 days) is not affected - the project has 8 days left. The critical path was compressed by 2, but the second longest path became critical.",
+   "d": "**Correct.** B shortens B–C–D and B–E–F, D shortens A–D and B–C–D: all paths become 7 days, the project is 2 days shorter."
+  },
+  "memo": "When compressing deadlines, keep an eye not only on the critical path, but also on the “almost critical” ones: shortening makes sense only if **all** paths longer than the target deadline have been shortened. It is more profitable to reduce work that lies on several paths at once (here B and D)."
+ },
+ "2015A-A-57": {
+  "answer": "b",
+  "question": "The IT service is provided under the terms and conditions described below. What is the maximum allowable downtime (downtime, in hours) per month within service hours to meet the SLA (Service Level Agreement)? Here, the number of working days in a month is 30, and during the hours of service provision there are no scheduled service interruptions due to maintenance or the like.\n[SLA terms]\n• Service hours: from 8 a.m. until 10 p.m. (from 8:00 to 22:00) on weekdays\n• Availability: 99.5% or higher",
+  "options": {
+   "a": "0.3",
+   "b": "2.1",
+   "c": "3.0",
+   "d": "3.6"
+  },
+  "terms": [
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "availability",
+    "ru": "availability"
+   },
+   {
+    "term": "service hours",
+    "ru": "hours (time) of service provision"
+   },
+   {
+    "term": "downtime",
+    "ru": "downtime"
+   },
+   {
+    "term": "planned outage",
+    "ru": "planned service shutdown"
+   }
+  ],
+  "solution": "Availability problem: acceptable downtime = service provision time × (1 − required availability). Only time within service hours is counted, not around the clock.\n**Step 1.** Service hours per day: from 8:00 to 22:00 = 14 hours.\n**Step 2.** Per month: 14 × 30 = 420 hours.\n**Step 3.** Tolerable unavailability: 100% − 99.5% = 0.5%.\n**Step 4.** 420 × 0.005 = **2.1** hours → b).",
+  "why": {
+   "a": "0.3 hours is too little: such a tolerance would correspond to only 60 hours of service operation per month (0.3 ÷ 0.005). This does not work out from the conditions.",
+   "b": "**Correct.** 14 hours × 30 days = 420 hours; 420 × 0.5% = 2.1 hours.",
+   "c": "3.0 = 600 × 0.5% - corresponds to 20 hours of service per day; this is an error in calculating the interval from 8:00 to 22:00 (actually 14 hours).",
+   "d": "3.6 = 24 × 30 × 0.5% = 720 × 0.005 - calculated around the clock, and downtime is taken into account only during service hours."
+  },
+  "memo": "Availability = (service time − downtime) / service time. The denominator is only service hours from the SLA, not 24 hours. \"10 p.m.\" = 22:00 → 22 − 8 = 14 hours."
+ },
+ "2015A-A-58": {
+  "answer": "c",
+  "question": "According to ISO/IEC 20000-1 (ISO - International Organization for Standardization; IEC - International Electrotechnical Commission; IT service management system standard), which of the following activities belongs to the PDCA (Plan-Do-Check-Act) cycle of Service Delivery Processes?",
+  "options": {
+   "a": "Documenting supplier management, assigning a point of contact and regularly reviewing contracts to ensure that SLA (Service Level Agreement) requirements are met.",
+   "b": "Establishing processes and procedures for handling customer complaints with escalation channels and feedback.",
+   "c": "Assess predicted capacity and performance for service requests, new technologies, and upgrade procedures.",
+   "d": "Record changes and updates to existing service assets and configuration items, with auditing to detect unauthorized changes."
+  },
+  "terms": [
+   {
+    "term": "ISO/IEC 20000-1",
+    "ru": "standard requirements for an IT service management system"
+   },
+   {
+    "term": "PDCA",
+    "full": "Plan-Do-Check-Act",
+    "ru": "“plan-do-check-act” cycle"
+   },
+   {
+    "term": "service delivery processes",
+    "ru": "service delivery processes"
+   },
+   {
+    "term": "capacity management",
+    "ru": "capacity management"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "configuration item",
+    "ru": "configuration item (CI)"
+   }
+  ],
+  "solution": "Question on ISO/IEC 20000-1 process groups (2011 edition). You need to know which processes belong to which group:\n• **Service delivery** (service provision): service level management, reporting, continuity and availability, budgeting and accounting, **capacity management**, information security;\n• **Relationship** (relationships): with business (business relationship management), with suppliers (supplier management);\n• **Resolution** (resolution): incidents and requests, problems;\n• **Control**: configurations, changes, releases and deployment.\nOption c - forecast of power and productivity, new technologies, modernization - this is a capacity plan, i.e. capacity management → c).",
+  "why": {
+   "a": "Supplier management is a group of relationship processes rather than service delivery.",
+   "b": "Handling customer complaints is part of business relationship management, also a group of relationship processes.",
+   "c": "**Correct.** Estimating future capacity and performance needs—capacity management, a service delivery team process.",
+   "d": "Accounting for changes to configuration elements and configuration audit - configuration management, group of control processes."
+  },
+  "memo": "ISO/IEC 20000-1 groups: Delivery - “what was promised” (level, reports, availability, money, power, security); Relationship - “with whom” (business, suppliers); Resolution - “when it broke” (incidents, problems); Control - “what we change” (configurations, changes, releases)."
+ },
+ "2015A-A-59": {
+  "answer": "a",
+  "question": "According to ISO/IEC 20000-1 (ISO - International Organization for Standardization; IEC - International Electrotechnical Commission; IT service management system standard), which group of processes includes change management, configuration management and release and deployment management?",
+  "options": {
+   "a": "Control processes",
+   "b": "Relationship processes",
+   "c": "Resolution processes",
+   "d": "Service delivery processes"
+  },
+  "terms": [
+   {
+    "term": "ISO/IEC 20000-1",
+    "ru": "standard requirements for an IT service management system"
+   },
+   {
+    "term": "control processes",
+    "ru": "control processes"
+   },
+   {
+    "term": "change management",
+    "ru": "change management"
+   },
+   {
+    "term": "configuration management",
+    "ru": "configuration management"
+   },
+   {
+    "term": "release and deployment management",
+    "ru": "release and deployment management"
+   }
+  ],
+  "solution": "Question on ISO/IEC 20000-1 process groups (2011 edition). Changes, configurations and releases are three processes that control the composition and state of the IT infrastructure: what is in it (configurations), what is allowed to change (changes) and how changes are rolled out (releases). Together they form the group **control processes** → a).",
+  "why": {
+   "a": "**Correct.** Control processes = configuration management + change management + release and deployment management.",
+   "b": "Relationship processes - business relationship management and supplier management.",
+   "c": "Resolution processes - incident and service request management and problem management.",
+   "d": "Service delivery processes - service level management, service reporting, continuity and availability, budgeting and accounting, capacity management, information security management."
+  },
+  "memo": "Control = “what we change and how”: Configuration, Change, Release - all about infrastructure changes. Resolution = “we fix” (incidents, problems), Relationship = “with whom” (business, suppliers), Delivery = “what was promised.”"
+ },
+ "2015A-A-61": {
+  "answer": "a",
+  "question": "Which of the following descriptions of an interview conducted during a system audit is correct?",
+  "options": {
+   "a": "Efforts are made to obtain documents and records to corroborate the information obtained from the units being reviewed during interviews.",
+   "b": "The audited units are immediately instructed to take action to eliminate the deficiencies identified during the interviews.",
+   "c": "The interview is conducted by one system auditor, since if multiple auditors are involved, there may be discrepancies in the records.",
+   "d": "The interviewee is selected from the heads of the audited departments who have good knowledge of the business operations being audited."
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit (information systems audit)"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "audited department",
+    "ru": "department being audited (audit object)"
+   },
+   {
+    "term": "interviewee",
+    "ru": "interviewee, respondent"
+   },
+   {
+    "term": "improvement recommendation",
+    "ru": "recommendation for improvement"
+   }
+  ],
+  "solution": "Question on system audit technique. Interviews are only oral statements from those being tested; in itself it is weak evidence. The auditor's conclusion must be based on sufficient and reliable audit evidence, so what is said during the interview must be **corroborated with documents and records**.\nThe remaining options violate the role of the auditor: he does not give instructions, is not obliged to work alone, and selects interlocutors based on audit goals.\nWe are looking for an option about **documents and records that support the information** → a).",
+  "why": {
+   "a": "**Correct.** The auditor supports the information from the interview with documents and records - this is how it becomes audit evidence.",
+   "b": "The auditor does not command those being audited: he makes recommendations for improvement (improvement recommendations) in the report, and instructions for improvement are given by the audit client (management). Otherwise, the auditor loses independence.",
+   "c": "There is no “only one auditor” requirement. On the contrary, they often work together (one asks, the other writes down), and discrepancies are resolved by checking with evidence.",
+   "d": "The respondents are selected based on the goals and scope of the audit - these can be ordinary performers, and not just managers. The main thing in an interview is not the choice of the interlocutor, but the confirmation of his words with evidence, therefore a) is more accurate."
+  },
+  "memo": "The auditor believes only evidence: “they said at the interview” → “show the document.” If in the option the auditor instructs / orders the auditees, this is incorrect: the auditor only recommends, the instructions are given by the audit customer."
+ },
+ "2015A-A-62": {
+  "answer": "a",
+  "question": "Which of the following descriptions of the system auditor role is correct?",
+  "options": {
+   "a": "Provide assurance regarding the preparation and operation of information system controls, or provide advice regarding them, from a professional position independent of the auditee.",
+   "b": "Evaluate the performance of the information system and issue audit working papers to system users.",
+   "c": "Instruct testing specialists to eliminate defects found during comprehensive testing of the information system.",
+   "d": "Verify that processes are running as planned and then approve a release."
+  },
+  "terms": [
+   {
+    "term": "system auditor",
+    "ru": "system auditor"
+   },
+   {
+    "term": "assurance",
+    "ru": "assurance, confirmation (audit guarantee)"
+   },
+   {
+    "term": "advice",
+    "ru": "consulting, recommendations"
+   },
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited entity"
+   },
+   {
+    "term": "control",
+    "ru": "controls (internal control)"
+   },
+   {
+    "term": "audit working paper",
+    "ru": "auditor working papers"
+   }
+  ],
+  "solution": "Question for the role of a system auditor. An auditor is an **independent** specialist who reviews and evaluates the information system and its controls, and then either provides **assurance** that everything is done properly, or makes **advice** for improvement. He does not manage the system, does not manage the developers, and does not approve anything.\nSigns of the correct option: **assurance / advice + independent** → a).",
+  "why": {
+   "a": "**Correct.** The dual role of audit - assurance or advice - from a professional position independent of the audited entity.",
+   "b": "Performance assessment is a capacity management task for the IT service itself. Audit working papers are internal records of the auditor, they are not issued to users; the result is documented in an audit report for the audit client.",
+   "c": "The testers are given instructions by the project manager or test manager. The auditor does not manage the work of those being audited, otherwise he loses independence.",
+   "d": "Process review and release approval is a release and deployment management/change management task. The auditor does not approve anything, he evaluates and recommends."
+  },
+  "memo": "An auditor is an “independent observer”: evaluates → assures (assurance) or advises (advice). If in the version the auditor instructs, approves, fixes, this is the role of the manager, not the auditor."
+ },
+ "2015A-A-63": {
+  "answer": "a",
+  "question": "Which of the following statements is an appropriate explanation of BPO (Business Process Outsourcing)?",
+  "options": {
+   "a": "Transfer to an external service provider under a contract of all business processes of a certain division of the company, for example, an administrative department or a call center, along with the operation of a business system.",
+   "b": "Operating a system by renting part of the computing power and memory capacity of a server owned by a telecom operator, etc., rather than having the company's own server.",
+   "c": "Reducing the cost of software development by hiring a temporary staffing agency employee, whose labor is cheaper than a full-time company employee.",
+   "d": "Using software features provided by an external service provider over a network, rather than having the company's own software."
+  },
+  "terms": [
+   {
+    "term": "BPO",
+    "full": "Business Process Outsourcing",
+    "ru": "business process outsourcing"
+   },
+   {
+    "term": "hosting service",
+    "ru": "hosting - renting resources of someone else's server"
+   },
+   {
+    "term": "ASP",
+    "full": "Application Service Provider",
+    "ru": "application as a service provider"
+   },
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "software as a service"
+   },
+   {
+    "term": "temporary staffing",
+    "ru": "temporary staff from a recruitment agency"
+   }
+  ],
+  "solution": "Definition question. BPO (Business Process Outsourcing) is the transfer of **an entire business process** to an external company (accounting, HR, call center, payroll, etc.) - not only the IT system, but also the work of the people who perform this process.\nSign - **all business processes of a department** + external service provider → a).",
+  "why": {
+   "a": "**Correct.** The entire business process of the department (administration, call center), along with the operation of the system, is outsourced to an external supplier - this is a BPO.",
+   "b": "Hosting service: renting part of the provider's server resources. In cloud terms - close to IaaS (Infrastructure as a Service). Only the equipment is given away, not the business process.",
+   "c": "Attracting temporary staff (temporary staffing, worker dispatch): an agency employee works under the direction of the company. The process remains within the company, this is not outsourcing.",
+   "d": "ASP (Application Service Provider) / SaaS (Software as a Service): using software functions over the network. Only the application is given, not the business process."
+  },
+  "memo": "Read the acronym: Business Process + Outsourcing - it is the entire business process (work + people + system) that is outsourced. If only the server is outsourced - hosting/IaaS, only software - ASP/SaaS."
+ },
+ "2015A-A-66": {
+  "answer": "c",
+  "question": "Which of the following statements is an explanation of green procurement (green procurement, sustainable procurement)?",
+  "options": {
+   "a": "A certificate that allows commercial trading of “green” electricity generated from natural energy sources - sunlight, biomass, wind and geothermal heat.",
+   "b": "Mass promotion (wide advertising) of environmental protection activities and raising funds from investors for environmental protection.",
+   "c": "Priority purchase of products and services that have less environmental burden.",
+   "d": "International standard on environmental labels, such as the eco mark, by which a third party certifies a product as contributing to the protection of the environment."
+  },
+  "terms": [
+   {
+    "term": "green procurement",
+    "ru": "“green” (ecological) procurement"
+   },
+   {
+    "term": "sustainable procurement",
+    "ru": "sustainable procurement"
+   },
+   {
+    "term": "environmental burden",
+    "ru": "environmental burden"
+   },
+   {
+    "term": "green power certificate",
+    "ru": "green electricity certificate"
+   },
+   {
+    "term": "environmental label",
+    "ru": "environmental labeling (ISO 14020)"
+   }
+  ],
+  "solution": "Definition question. Procurement - “purchases”. Green procurement is a policy in which an organization, when purchasing (procurement), **priority buys** goods and services with less environmental impact (and from suppliers who reduce this burden).\nWe are looking for an option about **purchase** (purchase) - this is c). The remaining options are about certificates, advertising and standards, and not about procurement.",
+  "why": {
+   "a": "Green power certificate: allows you to sell the environmental value of energy from renewable sources. This is about energy trading, not procurement.",
+   "b": "Environmental PR and attracting “green” investments (green finance): advertising environmental activities and collecting money from investors. There is no purchasing of goods here.",
+   "c": "**Correct.** Priority procurement of goods and services with less environmental impact is green procurement.",
+   "d": "ISO 14020 series environmental labeling standards (environmental labels and declarations); Eco-label assigned by a third party is a Type I label (ISO 14024). This is a labeling system, not a purchasing system."
+  },
+  "memo": "Procurement = procurement. Green procurement = “buy green”: look for the word purchase in the option. Electricity certificates, investor advertising and labeling standards are distracting options and don't buy anything."
+ },
+ "2015A-A-67": {
+  "answer": "c",
+  "question": "Which of the following techniques is used to identify and evaluate internal and external factors that help or hinder the achievement of the goals of business organizations or projects?",
+  "options": {
+   "a": "Five forces analysis",
+   "b": "PPM analysis (PPM - Product Portfolio Management - product portfolio management)",
+   "c": "SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats)",
+   "d": "Value chain analysis"
+  },
+  "terms": [
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths/weaknesses, opportunities, threats"
+   },
+   {
+    "term": "PPM",
+    "full": "Product Portfolio Management",
+    "ru": "product portfolio management (BCG matrix)"
+   },
+   {
+    "term": "five forces analysis",
+    "ru": "Porter's five forces of competition model"
+   },
+   {
+    "term": "value chain analysis",
+    "ru": "Porter's value chain analysis"
+   }
+  ],
+  "solution": "We are looking for a technique that has exactly two axes: **internal / external** and **helpful / harmful**. This is the 2x2 SWOT matrix:\n• internal + help - Strengths;\n• internal + interfere - Weaknesses (weaknesses);\n• external + help - Opportunities;\n• external + interfere - Threats (threats).\n→ c)",
+  "why": {
+   "a": "Porter's five forces analysis: evaluates the attractiveness of an industry through five external forces—rivalry, new entrants, substitute products, and the power of suppliers and buyers. Does not consider internal factors of the company.",
+   "b": "PPM (Product Portfolio Management, BCG matrix): distributes products along the axes “market share × market growth rate” into “stars”, “cash cows”, “problem children” and “dogs” to allocate resources. This is an analysis of the product portfolio, not internal/external factors.",
+   "c": "**Correct.** Internal (S, W) and external (O, T) factors, beneficial (S, O) and harmful (W, T) are SWOT analysis.",
+   "d": "Value chain analysis (Porter): divides a company's activities into primary and support activities and looks for where value and profit are created. Looks only inside the company."
+  },
+  "memo": "SWOT = 2×2: the first line (S, W) is inside the company, the second (O, T) is outside; the left column (S, O) is useful, the right column (W, T) is harmful. The words internal + external + helpful + harmful in one question are always SWOT."
+ },
+ "2015A-A-68": {
+  "answer": "d",
+  "question": "Which of the following techniques classifies a company's activities into primary activities and support activities and analyzes which of them generate profits from products or services provided to customers?",
+  "options": {
+   "a": "3C analysis (3C - Customer, Competitor, Company - client, competitor, company)",
+   "b": "Five forces analysis",
+   "c": "SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats)",
+   "d": "Value chain analysis"
+  },
+  "terms": [
+   {
+    "term": "value chain",
+    "ru": "value chain (M. Porter)"
+   },
+   {
+    "term": "primary activities",
+    "ru": "main activities"
+   },
+   {
+    "term": "support activities",
+    "ru": "auxiliary (supporting) activities"
+   },
+   {
+    "term": "margin",
+    "ru": "margin - value above the costs of all activities"
+   },
+   {
+    "term": "3C",
+    "full": "Customer, Competitor, Company",
+    "ru": "client, competitor, own company"
+   }
+  ],
+  "solution": "The keywords are **primary activities** and **support activities**. These are the two blocks of Michael Porter's value chain model:\n• main: inbound logistics → operations (production) → outbound logistics → marketing and sales → service;\n• auxiliary: company infrastructure, personnel management, technology development, procurement.\nThe output of the chain is margin: the analysis shows which links create value and profit. → d)",
+  "why": {
+   "a": "3C analysis (3C analysis): analysis of the business environment through three “Cs” - Customer (market/clients), Competitor (competitors), Company (own company). Activities are not divided into main and auxiliary.",
+   "b": "Porter's five forces analysis: assesses the competitive environment of an industry—rivalry, the threat of new players and substitutes, and the bargaining power of suppliers and buyers. This is an analysis of the industry, not internal activities.",
+   "c": "SWOT Analysis: Evaluates internal strengths/weaknesses and external opportunities/threats. There is no division into primary/support activities.",
+   "d": "**Correct.** Dividing into primary and support activities and finding where the profit is created (margin) is Porter’s value chain analysis."
+  },
+  "memo": "Primary + support activities = always value chain. Porter has two “star” models: five forces - looks **outward** (at the industry), value chain - **inward** (at its own activities)."
+ },
+ "2015A-A-69": {
+  "answer": "d",
+  "question": "Which of the following is an explanation of core competence?",
+  "options": {
+   "a": "It is a business domain, defined in terms of market, technology and products (or services).",
+   "b": "It is a corporate activity that complies with laws, various regulations and social norms in doing business.",
+   "c": "These are methods for optimizing the system as a whole to achieve the goals of the organization.",
+   "d": "These are the superior capabilities of a company in its field of activity that cannot be copied by competitors."
+  },
+  "terms": [
+   {
+    "term": "core competence",
+    "ru": "core competency is the company’s unique advantage"
+   },
+   {
+    "term": "business domain",
+    "ru": "area (domain) of the company's activity"
+   },
+   {
+    "term": "compliance",
+    "ru": "compliance with laws and regulations"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture - overall business and IP optimization"
+   }
+  ],
+  "solution": "Core competence (Prahalad and Hamel) is the core of a company's capabilities (technology, know-how), which gives it superiority over its competitors and which is **difficult to copy** (cannot be imitated). Strategy and new products are built on it.\nWe are looking for an option with the words **predominant abilities + cannot be imitated by competitors** - this is d).",
+  "why": {
+   "a": "This is the definition of a business domain: the field in which the company operates is defined through the market/customers, technologies and products. It’s “where we work,” not “what we’re uniquely strong at.”",
+   "b": "This is the definition of compliance: compliance with laws, regulations and social norms. Has nothing to do with competitive advantage.",
+   "c": "This is a description of enterprise architecture (EA, Enterprise Architecture): a method of overall optimization of business processes and information systems of an entire organization for the sake of its goals.",
+   "d": "**Correct.** Superior capabilities that competitors cannot copy are core competence."
+  },
+  "memo": "core = “core”: core competence is the core of the company’s strength, which competitors **cannot repeat**. In the options, look for the words cannot be imitated / unique / superior abilities."
+ },
+ "2015A-A-70": {
+  "answer": "d",
+  "question": "Which of the following is a description of the growth stage of the product life cycle?",
+  "options": {
+   "a": "This is the stage in which companies sell products to early adopters. Companies employ strategies to increase product awareness.",
+   "b": "This is the stage in which demand growth slows down. Companies try to maintain market share and ensure profits through various means, such as improving quality.",
+   "c": "This is the stage in which sales and profits gradually decline. Companies are holding off on additional investments and are considering exiting the market.",
+   "d": "This is the stage in which sales grow rapidly. The market is revitalizing and competition is intensifying due to the emergence of new market participants."
+  },
+  "terms": [
+   {
+    "term": "PLC",
+    "full": "Product Life Cycle",
+    "ru": "product life cycle"
+   },
+   {
+    "term": "introduction stage",
+    "ru": "implementation stage"
+   },
+   {
+    "term": "growth stage",
+    "ru": "growth stage"
+   },
+   {
+    "term": "maturity stage",
+    "ru": "maturity stage"
+   },
+   {
+    "term": "decline stage",
+    "ru": "decline stage"
+   },
+   {
+    "term": "early adopters",
+    "ru": "early adopters"
+   }
+  ],
+  "solution": "Question on the four stages of the product life cycle (PLC - Product Life Cycle):\n• **introduction**—sales are low, innovators and early adopters buy, the goal is recognition;\n• **growth** - sales **growing rapidly**, new competitors are coming, the market is lively;\n• **maturity** – growth is slowing down, struggle for market share, quality improvement, differentiation;\n• **decline**—sales and profits are falling, investment reduction, exit from the market.\nSign of growth - **sales increase** + **new market participants** → d).",
+  "why": {
+   "a": "Introduction stage: early adopters buy, the product is still little known, so the main task is recognition.",
+   "b": "Maturity stage: Demand growth slows and companies protect market share and profits through improvements and differentiation.",
+   "c": "Decline stage: sales and profits are falling, new investments are not being made, and exit from the market is being considered.",
+   "d": "**Correct.** Rapid sales growth, market revival and the arrival of new competitors is the growth stage."
+  },
+  "memo": "Four stages according to the shape of the sales curve: introduction - “recognition”, growth - “growing quickly + new competitors”, maturity - “growth has slowed down, we are maintaining share”, decline - “they are falling, we are leaving.” Key words: recognition → introduction, rapidly → growth, slows → maturity, withdrawal → decline."
+ },
+ "2015A-A-71": {
+  "answer": "c",
+  "question": "Which of the following technology-enabled business systems analyzes routes of distribution, cargo tracking, and load tendencies?",
+  "options": {
+   "a": "LMS (Labor Management System - labor management system; outside logistics, this is the abbreviation for Learning Management System - training management system)",
+   "b": "OMS (Order Management System - order management system)",
+   "c": "TMS (Transportation Management System - transport management system)",
+   "d": "WMS (Warehouse Management System - warehouse management system)"
+  },
+  "terms": [
+   {
+    "term": "TMS",
+    "full": "Transportation Management System",
+    "ru": "transport and transportation management system"
+   },
+   {
+    "term": "WMS",
+    "full": "Warehouse Management System",
+    "ru": "warehouse management system"
+   },
+   {
+    "term": "OMS",
+    "full": "Order Management System",
+    "ru": "order management system"
+   },
+   {
+    "term": "LMS",
+    "full": "Labor Management System / Learning Management System",
+    "ru": "warehouse personnel management/learning management system"
+   },
+   {
+    "term": "tracking",
+    "ru": "cargo tracking in transit"
+   }
+  ],
+  "solution": "Question on logistics information systems. Key words - **routes of distribution** (delivery routes), **tracking** (cargo tracking) and **load** (vehicle loading): all this is about transportation.\nTMS (Transportation Management System) plans and optimizes routes, selects a carrier, distributes cargo among vehicles (load planning), tracks delivery en route and analyzes transport load → c).",
+  "why": {
+   "a": "LMS in logistics - Labor Management System: planning and accounting of the work of warehouse personnel (standards, productivity of assemblers). Outside of logistics, LMS usually means Learning Management System - a learning management system. Does not apply to routes and transportation.",
+   "b": "OMS (Order Management System): receiving orders from different channels, monitoring their status, reserving goods, issuing invoices. This is “what was sold and to whom,” and not “how to deliver it.”",
+   "c": "**Correct.** TMS - Transportation Management System: delivery routes, tracking cargo in transit, transport load analysis.",
+   "d": "WMS (Warehouse Management System - warehouse management system): acceptance, placement into cells, picking and shipping inside the warehouse. Her area of ​​responsibility ends at the warehouse gate - further transportation is managed by TMS."
+  },
+  "memo": "Look at the first letter: T - Transportation (road, route, truck), W - Warehouse (warehouse), O - Order (order), L - Labor (personnel) or Learning (training). Routes, tracking, load, carrier → TMS."
+ },
+ "2015A-A-73": {
+  "answer": "c",
+  "question": "Which of the following descriptions of concurrent engineering is correct?",
+  "options": {
+   "a": "A new product development method in which processes such as product design, manufacturing, and sales are carried out sequentially",
+   "b": "A method in which the target system is analyzed and its specifications clarified",
+   "c": "A method in which processes such as product design and production planning are carried out in parallel during the new product development procedure",
+   "d": "A method that attempts to find the optimal combination of features and costs and add value through systematic procedures."
+  },
+  "terms": [
+   {
+    "term": "concurrent engineering",
+    "ru": "parallel design: development stages occur simultaneously"
+   },
+   {
+    "term": "sequential engineering",
+    "ru": "consistent development: stage by stage"
+   },
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering: restoring specifications from a finished system"
+   },
+   {
+    "term": "VE",
+    "full": "Value Engineering",
+    "ru": "value engineering (functional cost analysis)"
+   }
+  ],
+  "solution": "The key is the word **concurrent** (“simultaneous”, as in concurrency - parallel execution). Concurrent engineering is an approach to the development of a new product in which design, preparation and production planning, procurement and other work are carried out not strictly one after another, but simultaneously, with overlap, by a common team of different departments. The goal is to reduce the time to market for a product and identify production problems at the design stage.\nWe are looking for an option with the words **in parallel** - this is c).",
+  "why": {
+   "a": "Sequential engineering is a classic “relay race” approach: the next stage begins only after the completion of the previous one (as in the cascade model, waterfall). This is the exact opposite of concurrent engineering.",
+   "b": "Reverse engineering: Analyzing an existing system or product to reconstruct its design and specifications. It has nothing to do with the parallel execution of stages.",
+   "c": "**Correct.** Design and production planning are carried out in parallel during product development - this is concurrent engineering.",
+   "d": "Value engineering, or functional-cost analysis (VE - Value Engineering): systematically searches for the best combination of functions and costs, increasing value V = F ÷ C (Value = Function ÷ Cost)."
+  },
+  "memo": "concurrent = “simultaneously” → stages run in parallel. The four “-engineering” from this question differ in the keyword: concurrent - in parallel, sequential - in turn, reverse - “backwards”, from the finished product to the specification, value - functions ÷ cost."
+ },
+ "2015A-A-74": {
+  "answer": "b",
+  "question": "Which of the following is an explanation of CAD (Computer-Aided Design)?",
+  "options": {
+   "a": "With the help of computers, product design drawings are converted into process design information, and automation of machining, etc. is supported.",
+   "b": "Using computers, product design drawings are created based on attribute data about the shape, composition of the product, etc.",
+   "c": "Computers are used to evaluate the characteristics and functions of a product without using the actual product.",
+   "d": "Using computers, the required volumes and delivery times of materials are determined based on the production schedule, BOM (Bill of Materials), inventory volumes, etc."
+  },
+  "terms": [
+   {
+    "term": "CAD",
+    "full": "Computer-Aided Design",
+    "ru": "computer-aided design, creation of drawings"
+   },
+   {
+    "term": "CAM",
+    "full": "Computer-Aided Manufacturing",
+    "ru": "automated production (machine control)"
+   },
+   {
+    "term": "CAE",
+    "full": "Computer-Aided Engineering",
+    "ru": "engineering analysis and computer simulation"
+   },
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "specification of materials (product composition)"
+   }
+  ],
+  "solution": "Task for the “CA*” family and MRP. Decryption - key: CAD = Computer-Aided **Design** - design, i.e. creating drawings of a product (shape, dimensions, composition) on a computer.\nWe are looking for an option about **creating drawings of the product design** - this is b).",
+  "why": {
+   "a": "CAM (Computer-Aided Manufacturing): CAD drawing data is converted into process information and control programs for CNC machines - machining automation.",
+   "b": "**Correct.** Creating product drawings from shape and composition data on a computer is CAD.",
+   "c": "CAE (Computer-Aided Engineering - computer-aided engineering analysis): modeling and calculation of strength, heat transfer and other characteristics without making a physical sample.",
+   "d": "MRP (Material Requirements Planning): based on the production plan, BOM and warehouse balances, calculates how much and when materials are needed."
+  },
+  "memo": "Read the last word of the transcript: CA**D** - Design (we draw), CA**E** - Engineering (we count/check without a sample), CA**M** - Manufacturing (making machines). Order in life: D → E → M. BOM + inventory + schedule → MRP."
+ },
+ "2015A-A-75": {
+  "answer": "d",
+  "question": "A company sells two products A and B, earning a profit of $40 and $30 per unit, respectively. They are produced in a common production process and sold in two different markets. The total capacity of the production process is 3000 person-hours. The production time for Product A is 3 man-hours, which is three times that of Product B. The market has been surveyed and the company management believes that the maximum number of units that can be sold for Product A is 8000 and for Product B is 1200. Within these limits, the products can be sold in any combination. Which of the following is the result of formulating a linear programming model for the problem of finding the production volume that maximizes the company's total profit? Here, the number of units produced of product A and product B is denoted by x and y, respectively.",
+  "options": {
+   "a": "Objective function: 40x+30y → maximize\nConstraints: 3x+9y ≤ 3000\nx ≥ 8000\ny ≥ 1200\nx ≥ 0, y ≥ 0",
+   "b": "Objective function: 40x+30y → maximize\nConstraints: 3x+9y ≤ 3000\nx ≤ 8000\ny ≤ 1200\nx ≥ 0, y ≥ 0",
+   "c": "Objective function: 40x+30y → maximize\nConstraints: 3x+y ≤ 3000\nx ≥ 8000\ny ≥ 1200\nx ≥ 0, y ≥ 0",
+   "d": "Objective function: 40x+30y → maximize\nConstraints: 3x+y ≤ 3000\nx ≤ 8000\ny ≤ 1200\nx ≥ 0, y ≥ 0"
+  },
+  "terms": [
+   {
+    "term": "LP",
+    "full": "Linear Programming",
+    "ru": "linear programming"
+   },
+   {
+    "term": "objective function",
+    "ru": "objective function - what we maximize or minimize"
+   },
+   {
+    "term": "constraints",
+    "ru": "model limitations"
+   },
+   {
+    "term": "person-hour",
+    "ru": "man-hour"
+   },
+   {
+    "term": "non-negativity constraint",
+    "ru": "non-negativity condition (x ≥ 0, y ≥ 0)"
+   }
+  ],
+  "solution": "The task of creating a linear programming model. The objective function 40x+30y is the same in all variants - we only check the restrictions.\n**Step 1: Time per unit of B.** A requires 3 man-hours, and that is “three times more than B” → B requires 3 ÷ 3 = 1 man-hour. Power limit: 3x + 1·y ≤ 3000, that is, 3x+y ≤ 3000. Options a) and b) with 3x+9y are eliminated.\n**Step 2. Market restrictions sign.** 8000 and 1200 are the **maximum** that can be sold → x ≤ 8000, y ≤ 1200. Options a) and c) with the ≥ sign are eliminated.\n**Step 3.** Remains 3x+y ≤ 3000, x ≤ 8000, y ≤ 1200, x ≥ 0, y ≥ 0 → d).",
+  "why": {
+   "a": "Two errors: 9y (time B taken as 3 × 3 = 9 hours instead of 3 ÷ 3 = 1) and x ≥ 8000, y ≥ 1200 (maximum demand turned into minimum). When x ≥ 8000 already 3x ≥ 24,000 > 3000 - such a system has no solutions at all.",
+   "b": "The market constraints are written correctly (≤), but the coefficient 9y is incorrect: product B is produced three times **faster** than A, that is, in 1 man-hour, not 9.",
+   "c": "The power constraint 3x+y ≤ 3000 is correct, but the signs x ≥ 8000, y ≥ 1200 turn the maximum sales into a mandatory minimum. This system is inconsistent: 3 × 8000 = 24,000 > 3000.",
+   "d": "**Correct.** 3x+y ≤ 3000 (power), x ≤ 8000 and y ≤ 1200 (maximum demand), x ≥ 0, y ≥ 0 (non-negative)."
+  },
+  "memo": "LP model = objective function + constraints. Maximum, capacity, up to, at most → ≤; at least, minimum → ≥. “A is three times longer than B” → time B = time A ÷ 3. The conditions for non-negativity x ≥ 0, y ≥ 0 always exist."
+ },
+ "2015A-A-76": {
+  "answer": "c",
+  "question": "Peter plans to open his own coffee shop. To assess feasibility, he uses break-even analysis. He needs to rent a coffee machine for $20 a day. The average cost of coffee ingredients is $0.40 per cup, the cost of a plastic cup is $0.10. He sets the price at $1.50 per cup. What is the daily sales revenue at the break-even point?",
+  "options": {
+   "a": "10",
+   "b": "25",
+   "c": "30",
+   "d": "75"
+  },
+  "terms": [
+   {
+    "term": "BEP",
+    "full": "Break-Even Point",
+    "ru": "break-even point - revenue equals costs"
+   },
+   {
+    "term": "fixed cost",
+    "ru": "fixed costs (do not depend on volume)"
+   },
+   {
+    "term": "variable cost",
+    "ru": "variable costs (increase with volume)"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "contribution margin: price minus variable costs"
+   },
+   {
+    "term": "sales revenue",
+    "ru": "sales revenue"
+   }
+  ],
+  "solution": "Break-even point task.\n**Step 1.** Fixed cost per day - coffee machine rental: $20.\n**Step 2.** Variable cost per cup: 0.40 + 0.10 = $0.50.\n**Step 3.** Contribution margin per cup: 1.50 − 0.50 = $1.00.\n**Step 4.** Break-even volume: 20 ÷ 1.00 = 20 cups per day.\n**Step 5.** Revenue at break-even point: 20 × 1.50 = **$30** → c).\nThe same with one formula: revenue BEP = FC ÷ (1 − VC/P) = 20 ÷ (1 − 0.50/1.50) = 20 ÷ 2/3 = 30.",
+  "why": {
+   "a": "10 = 20 cups × 0.50 is the variable cost of breakeven volume, not revenue. Check: revenue 10 is only ≈6.7 cups, their margin (≈6.7) is not even enough for rent.",
+   "b": "25 does not come from a correct calculation. Check: revenue 25 is ≈16.7 cups, margin 16.7 × 1.00 ≈ 16.7 < 20 - Peter is still at a loss.",
+   "c": "**Correct.** 20 cups × 1.50 = 30; the margin of 20 × 1.00 = 20 exactly covers the rent.",
+   "d": "75 = 50 cups × 1.50, where 50 = 20 ÷ 0.40 - fixed costs divided by the cost of ingredients instead of marginal income (price - all variable costs)."
+  },
+  "memo": "Pattern: BEP in pieces = FC ÷ (P − VC); BEP in money = FC ÷ (1 − VC/P). Fixed - does not depend on the number of cups (rent), variable - you pay for each cup (ingredients, glass)."
+ },
+ "2015A-A-77": {
+  "answer": "c",
+  "question": "The business has current liabilities of $2,400 and current assets of $5,000, including $200 of inventory assets. What is the quick liquidity ratio (acid test ratio) of the enterprise (in percent)?",
+  "options": {
+   "a": "108",
+   "b": "148",
+   "c": "200",
+   "d": "220"
+  },
+  "terms": [
+   {
+    "term": "acid test ratio",
+    "ru": "quick ratio (also known as quick ratio)"
+   },
+   {
+    "term": "current ratio",
+    "ru": "current ratio"
+   },
+   {
+    "term": "current assets",
+    "ru": "current (current) assets"
+   },
+   {
+    "term": "current liabilities",
+    "ru": "short-term liabilities"
+   },
+   {
+    "term": "inventory",
+    "ru": "inventory"
+   }
+  ],
+  "solution": "The task of the quick liquidity ratio (acid test ratio, quick ratio): can the company pay off short-term debts with quickly sold assets without selling off inventories.\nFormula: (current assets - inventories) ÷ short-term liabilities × 100%.\n**Step 1.** Quick assets: 5,000 − 200 = 4,800.\n**Step 2.** 4,800 ÷ 2,400 × 100% = **200%** → c).",
+  "why": {
+   "a": "108 ≈ (5,000 − 2,400) ÷ 2,400 × 100%: liabilities subtracted from assets - this is working capital divided by debts, not the quick ratio.",
+   "b": "148 is a distracting number: none of the liquidity formulas give it with these data.",
+   "c": "**Correct.** (5,000 − 200) ÷ 2,400 = 2.0 = 200%.",
+   "d": "220 is a distracting number. Next to it lies the current ratio = 5,000 ÷ 2,400 ≈ 208% - this is what happens if you forget to subtract inventories."
+  },
+  "memo": "Acid test - “acid test”, which was used to check the authenticity of gold: a strict test, so we throw out from assets what cannot be quickly sold - stocks. Quick ratio = (current assets − inventory) ÷ current liabilities. Current ratio = current assets ÷ current liabilities - soft version, with reserves."
+ },
+ "2015A-A-78": {
+  "answer": "c",
+  "question": "The break-even point for the new product is 12,000 units per month. Fixed costs are $800,000 per month, variable costs are $20 per unit. Based on the information provided, what is the selling price of the new product?",
+  "options": {
+   "a": "46.67",
+   "b": "66.67",
+   "c": "86.67",
+   "d": "89.23"
+  },
+  "terms": [
+   {
+    "term": "BEP",
+    "full": "Break-Even Point",
+    "ru": "break-even point - revenue equals costs"
+   },
+   {
+    "term": "fixed cost",
+    "ru": "fixed costs"
+   },
+   {
+    "term": "variable cost",
+    "ru": "variable costs"
+   },
+   {
+    "term": "contribution margin per unit",
+    "ru": "contribution margin per unit: price minus variable costs"
+   },
+   {
+    "term": "selling price",
+    "ru": "sale price"
+   }
+  ],
+  "solution": "Inverse problem for the break-even point: the break-even volume is known, you need to find the price.\nFormula: BEP (pcs) = FC ÷ (P − VC).\n**Step 1.** Contribution margin per unit: P − VC = FC ÷ BEP = 800,000 ÷ 12,000 ≈ 66.67.\n**Step 2.** Price: P = 66.67 + 20 = **86.67** → c).\nCheck: (86.67 − 20) × 12,000 ≈ 800,000 - the margin exactly covers fixed costs.",
+  "why": {
+   "a": "46.67 = 66.67 − 20: variable costs were subtracted from the margin, but should have been added (P = margin + VC).",
+   "b": "66.67 = 800,000 ÷ 12,000 is the contribution margin per unit (P − VC), not the price. Forgot to add variable costs 20.",
+   "c": "**Correct.** P = VC + FC ÷ BEP = 20 + 66.67 = 86.67.",
+   "d": "89.23 is a distracting number. Check: (89.23 − 20) × 12,000 ≈ 830,800 ≠ 800,000, that is, at this price, the break-even volume would be less than 12,000."
+  },
+  "memo": "BEP (pcs.) = FC ÷ (P − VC) → hence P = VC + FC ÷ BEP. The check is always the same: at the break-even point (P − VC) × volume = FC."
+ },
+ "2015A-A-80": {
+  "answer": "c",
+  "question": "Which of the following correctly describes the protection scope of software under the WTO (World Trade Organization) Agreement on Trade-Related Aspects of Intellectual Property Rights - TRIPS (Agreement on Trade-Related Aspects of Intellectual Property Rights)?",
+  "options": {
+   "a": "Algorithms and programming languages are protected by agreement.",
+   "b": "Application programs are protected by the agreement, but basic programs such as the OS (Operating System) are not covered because the cost of the right is included in the cost of the equipment.",
+   "c": "The agreement protects both source programs and object programs.",
+   "d": "Documents describing a mathematical formula are not protected by the agreement, but the mathematical formula itself is protected."
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "TRIPS Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization"
+   },
+   {
+    "term": "source program (source code)",
+    "ru": "source program - text in a programming language"
+   },
+   {
+    "term": "object program (object code)",
+    "ru": "object program - machine code after compilation"
+   },
+   {
+    "term": "literary work",
+    "ru": "literary work - status of programs in copyright law"
+   },
+   {
+    "term": "Berne Convention",
+    "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+   }
+  ],
+  "solution": "Question about copyright protection of software according to TRIPS. The main principle of copyright is that **the form of expression is protected, not the idea** (idea/expression dichotomy).\n• Article 9(2) TRIPS: Protection does not extend to ideas, procedures, methods of work and mathematical concepts as such.\n• Article 10(1) TRIPS: Computer programs - whether in source or object code - are protected as literary works under the Berne Convention.\nThis means that the program itself is protected in any form of recording - both text in a programming language and compiled machine code → c).",
+  "why": {
+   "a": "An algorithm is a method for solving a problem, a programming language is a set of recording rules; they are ideas and methods, and copyright under TRIPS (Article 9(2)) only protects specific expression. The algorithm is sometimes protected in a different way (by a patent as part of an invention), but not as a TRIPS program.",
+   "b": "There is no division into application and system programs in TRIPS: all computer programs, including OS, are protected as literary works. The argument about “the cost of the right in the price of the equipment” has nothing to do with the scope of protection.",
+   "c": "**Correct.** Article 10(1) TRIPS: Programs in both source code and object code are protected as literary works.",
+   "d": "It's the other way around: a mathematical formula is a mathematical concept, and in itself it is not protected by copyright. The text of the document describing the formula can be protected as a specific expression."
+  },
+  "memo": "Copyright protects “as it is written”, not “what is invented”: code (source and object) - yes; algorithm, programming language, formula, idea - no. Key phrase of Art. 10 TRIPS: “whether in source or object code” is the answer."
+ }
+}

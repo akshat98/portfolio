@@ -1,0 +1,1903 @@
+{
+ "2019S-A-03": {
+  "answer": "b",
+  "question": "What is the value of the following postfix expression if variables A, B, C, and D have the values 4, 3, 5, and 6, respectively? Here, the symbols \"+\", \"−\", \"×\" and \"÷\" represent the arithmetic operations of addition, subtraction, multiplication and division, respectively.\nA B 2 × + D B ÷ C × −",
+  "options": {
+   "a": "−3",
+   "b": "0",
+   "c": "3",
+   "d": "40/3"
+  },
+  "terms": [
+   {
+    "term": "postfix notation",
+    "ru": "postfix notation: operation after operands"
+   },
+   {
+    "term": "RPN",
+    "full": "Reverse Polish Notation",
+    "ru": "reverse Polish notation (same as postfix)"
+   },
+   {
+    "term": "infix notation",
+    "ru": "infix (regular) notation: A + B"
+   },
+   {
+    "term": "operand",
+    "ru": "operand is what the operation is performed on"
+   },
+   {
+    "term": "stack",
+    "ru": "stack: last in, first out (LIFO)"
+   }
+  ],
+  "solution": "Postfix notation problem (reverse Polish notation): the operation sign comes after its two operands. We read from left to right: put the operand on the stack, remove the top two numbers at the operation sign (the first removed is the right operand), count and put the result back.\nSubstitute A = 4, B = 3, C = 5, D = 6:\n**Step 1.** A, B, 2 → stack [4, 3, 2]; × → 3 × 2 = 6, stack [4, 6]; + → 4 + 6 = 10, stack [10].\n**Step 2.** D, B → stack [10, 6, 3]; ÷ → 6 ÷ 3 = 2, stack [10, 2].\n**Step 3.** C → stack [10, 2, 5]; × → 2 × 5 = 10, stack [10, 10].\n**Step 4.** − → 10 − 10 = **0**.\nIn regular (infix) notation: (A + B × 2) − D ÷ B × C = (4 + 6) − (6 ÷ 3) × 5 = 10 − 10 = 0 → b).",
+  "why": {
+   "a": "−3 does not produce any typical error in the order of calculations. Such a number will come out, for example, if we release “2 ×” and take A + B = 7: 7 − 10 = −3 - but this is a different expression.",
+   "b": "**Correct.** (4 + 3 × 2) − (6 ÷ 3) × 5 = 10 − 10 = 0.",
+   "c": "3 also does not correspond to a natural error: rearranging the operands for “÷” (B ÷ D) gives 10 − 2.5 = 7.5, and for “−” the result remains 0. This is just a distracting number (the mirror of −3).",
+   "d": "40/3 is not obtained with any arrangement of parentheses with the same order of operands and operations; the fraction only hints at division by B = 3. A distracting option."
+  },
+  "memo": "post = “after”: in postfix the sign is **after** two operands, in prefix - **before** them, in infix - **between**. Postfix calculation is always a stack: number → push, sign → pop two, count, push result. For − and ÷, the order is important: the left operand is the one that was lower on the stack."
+ },
+ "2019S-A-04": {
+  "answer": "b",
+  "question": "Which of the following is a correct explanation of feedback control?",
+  "options": {
+   "a": "Performs controls in a predetermined order.",
+   "b": "Performs control so that the output value matches the target value.",
+   "c": "Performs control to avoid external disturbances affecting the output value.",
+   "d": "Performs control without using an output value."
+  },
+  "terms": [
+   {
+    "term": "feedback control",
+    "ru": "feedback control (closed-loop)"
+   },
+   {
+    "term": "feedforward control",
+    "ru": "feedforward control - based on measured disturbance"
+   },
+   {
+    "term": "sequence control",
+    "ru": "sequential control - steps in a given order"
+   },
+   {
+    "term": "open-loop control",
+    "ru": "open-loop control - no output measurement"
+   },
+   {
+    "term": "disturbance",
+    "ru": "disturbance - external influence on an object"
+   },
+   {
+    "term": "target value",
+    "ru": "target value (setpoint)"
+   }
+  ],
+  "solution": "The key is the word **feedback**: the output is fed back to the input. The system measures the output value, compares it with the target value and adjusts the impact based on the difference so that the output matches the target. Example: An air conditioner measures the temperature in the room and adjusts the compressor until it reaches the set temperature.\nWe are looking for an option where there is **output + target** → b).",
+  "why": {
+   "a": "Sequence control: operations are performed step by step in a predetermined order (washing machine: fill → wash → drain → spin). The output is not compared to the target.",
+   "b": "**Correct.** The output is measured, compared to the target value, and the difference is eliminated - this is feedback.",
+   "c": "Feedforward control: Disturbance is measured in advance and compensated for before it affects the output. Feedback, on the contrary, reacts to an output deviation that has already occurred.",
+   "d": "Open-loop control: The output is not measured and is not returned to the input. Feedback control is closed-loop, it is impossible without an output."
+  },
+  "memo": "feed**back** - the output is “returned back” to the input and compared with the goal: a reaction after the fact. feed**forward** - act “forward”, in advance, according to the measured disturbance: before the fact. sequence - just steps in order."
+ },
+ "2019S-A-14": {
+  "answer": "c",
+  "question": "Which of the following is the most appropriate description of a dual system?",
+  "options": {
+   "a": "The online processing program of the main (working) system (active system) is loaded into the backup system (backup system), and it is transferred to the standby state. If the primary system fails, an immediate switchover to the backup system occurs and processing continues.",
+   "b": "A redundant processor, memory, communications link, and power supply are prepared, and processing continues even if any of these devices fail.",
+   "c": "A duplicate system is provided to perform the same processing, and the correctness of the processing is verified by collating the processing results. If any of the systems fails, processing continues in degradation mode.",
+   "d": "A primary system is provided to perform online processing, while a backup system is kept on standby while performing batch processing. If the primary system fails, the system switches to the backup system and online processing continues."
+  },
+  "terms": [
+   {
+    "term": "dual system",
+    "ru": "dual system: two systems do the same thing and compare the results"
+   },
+   {
+    "term": "duplex system",
+    "ru": "duplex system: the main one is working, the backup one is waiting"
+   },
+   {
+    "term": "hot standby",
+    "ru": "hot standby: the same program is already running on the standby"
+   },
+   {
+    "term": "cold standby",
+    "ru": "cold reserve: the reserve is occupied by another or is switched off"
+   },
+   {
+    "term": "fault tolerant system",
+    "ru": "fault-tolerant system"
+   },
+   {
+    "term": "degraded operation",
+    "ru": "work in a degraded mode (with reduced capabilities)"
+   }
+  ],
+  "solution": "Question about the configuration of reliable systems. The key is a dual / duplex pair.\n• **Dual system** (dual): both systems **simultaneously** perform the same processing, the results **are compared (collate)** - this is how the error of either system is caught. If one fails, the remaining one continues to operate alone (degraded operation).\n• **Duplex system** (duplex): only the primary (primary) works, the backup (secondary) waits for a failure and at this time can be occupied by another.\nWe are looking for an option with the words “same processing” + “collating the results” → c).",
+  "why": {
+   "a": "Duplex system with hot standby: the same online program is pre-launched on the backup machine, switching is instantaneous. But the reserve is just waiting - there is no simultaneous processing and reconciliation of results.",
+   "b": "Fault tolerant system in hardware design: individual components are duplicated - processor, memory, channels, power - and work is not interrupted if any of them fails. We are talking about duplicating nodes, and not about two systems with reconciliation of results.",
+   "c": "**Correct.** Identical processing in two systems, reconciliation of results and continuation of work on the remaining system in case of failure - the definition of dual system.",
+   "d": "Duplex system with cold standby: The backup machine is normally busy with batch processing and takes over online processing only after the main one fails. There is no reconciliation of results."
+  },
+  "memo": "**Dual** - “two people do the same thing and compare the answers,” like two accountants independently calculating one report. **Duplex** - “one is working, the second is on standby”: hot standby - pick up immediately (the same program is already running), cold standby - the reserve is busy with its own (batch) or is turned off, and the program must first be launched."
+ },
+ "2019S-A-17": {
+  "answer": "c",
+  "question": "Which of the following methods transfers data between main memory and a low-speed output device through a high-speed auxiliary storage device to increase throughput of the entire system?",
+  "options": {
+   "a": "Blocking",
+   "b": "Page organization (paging)",
+   "c": "Spooling",
+   "d": "Swapping"
+  },
+  "terms": [
+   {
+    "term": "SPOOL",
+    "full": "Simultaneous Peripheral Operation On-Line",
+    "ru": "spooling: disk buffer for slow devices"
+   },
+   {
+    "term": "throughput",
+    "ru": "throughput: amount of work per unit of time"
+   },
+   {
+    "term": "auxiliary storage device",
+    "ru": "auxiliary (external) storage device, usually a disk"
+   },
+   {
+    "term": "blocking factor",
+    "ru": "blocking ratio: records per block"
+   },
+   {
+    "term": "page-in / page-out",
+    "ru": "paging into memory / swapping to disk"
+   },
+   {
+    "term": "swap-in / swap-out",
+    "ru": "returning the program to memory / dumping the entire program to disk"
+   }
+  ],
+  "solution": "Question about OS functions. Key features: **slow I/O device** (printer) + **intermediate fast disk** + goal - **throughput of the entire system**.\nThis is spooling: the program does not wait for a slow printer, but quickly dumps the output to disk (to the spool) and frees up the processor; a special OS program (writer) then itself outputs the data to the printer. The processor and device work in parallel, there is less downtime - the throughput increases.\nThe remaining options are also disk related, but they swap the contents of memory or group records, rather than servicing the slow device → c).",
+  "why": {
+   "a": "Blocking - combining several logical records into one physical block; the number of records in the block is the blocking factor. Reduces the number of disk accesses and the gaps between blocks, but does not relate to buffering output to a slow device.",
+   "b": "Page organization (paging) is a method of virtual memory: memory and disk are divided into pages of a fixed size, which are loaded (page-in) and unloaded (page-out) as needed. This is a transfer between memory and disk, not output to a slow device.",
+   "c": "**Correct.** Spooling - exchange between RAM and a slow I/O device through a fast disk (spool); the processor does not wait for the device, system throughput increases.",
+   "d": "Swap (swapping) - unloading an entire program from memory to disk (swap-out) to make room for a higher priority one, and returning it (swap-in) later. Also the memory ↔ disk exchange, but about memory management, not about output devices."
+  },
+  "memo": "SPOOL = Simultaneous Peripheral Operation On-Line - “simultaneous operation of the periphery”: while the printer is slowly printing from the spool, the processor is already busy with something else. A real-life example is the print queue in Windows. Distinguish by what goes to the disk: spool - data for a slow device; paging - fixed size pages; swapping - the entire program; blocking - records are grouped into a block."
+ },
+ "2019S-A-18": {
+  "answer": "d",
+  "question": "In the figure below, data is continuously sent for T seconds from the send task to the receiving task. If the amount of data sent per second is S and the amount of data received per second is R, which of the following ratios is appropriate for a buffer size L that will not overflow the buffer? Here, the transmission speed of the sending task is higher than the transmission speed of the receiving task, and there is enough time between transmissions.\n[In the picture: Send task —(S)→ Buffer, Size: L —(R)→ Receive task]",
+  "options": {
+   "a": "L < (R − S) × T",
+   "b": "L < (S − R) × T",
+   "c": "L ≥ (R − S) × T",
+   "d": "L ≥ (S − R) × T"
+  },
+  "terms": [
+   {
+    "term": "buffer",
+    "ru": "buffer - intermediate memory between sender and receiver"
+   },
+   {
+    "term": "buffer overflow",
+    "ru": "buffer overflow"
+   },
+   {
+    "term": "transmission speed",
+    "ru": "baud rate"
+   }
+  ],
+  "solution": "Balance task “inflow - outflow”. The buffer fills at a rate of S and empties at a rate of R. Since S > R, every second there remain S − R data units in the buffer.\n**Step 1.** Over T seconds of transmission, (S − R) × T will accumulate - this is the maximum filling (at the end of the transmission).\n**Step 2.** To avoid overflow, the buffer must accommodate this maximum: L ≥ (S − R) × T.\n**Step 3.** The clause about a sufficient interval until the next transmission means that the recipient has time to select everything accumulated, and the remainder does not accumulate from transmission to transmission. → d)\nExample: S = 10 MB/s, R = 6 MB/s, T = 5 s → (10 − 6) × 5 = 20 MB will accumulate, a buffer of at least 20 MB is needed.",
+  "why": {
+   "a": "When S > R, the difference (R − S) is negative, and the buffer size cannot be less than a negative number. In addition, the “<” sign describes a buffer that is smaller than required.",
+   "b": "The difference is correct - (S − R) × T, but the sign is inverted: the buffer is less than the accumulated volume and will overflow.",
+   "c": "The sign is correct, but the difference is inverted: R − S < 0, and the condition “L ≥ negative number” is satisfied for any L—it does not protect against overflow.",
+   "d": "**Correct.** Over T seconds, (S − R) × T accumulates in the buffer, and the buffer must be no less than this volume."
+  },
+  "memo": "A buffer is like a bathtub: the faucet pours S, the drain takes away R. (inflow − outflow) × time is collected, and the bathtub must be no less than this: L ≥ (S − R) × T. Subtract the smaller from the larger, the sign is “≥” (the buffer must accommodate)."
+ },
+ "2019S-A-20": {
+  "answer": "a",
+  "question": "A real-time OS (OS) performs priority-based preemptive scheduling and schedules two (2) tasks A and B. If A's priority is higher than B, which of the following is proper task management by a real-time OS?",
+  "options": {
+   "a": "When A runs while B is running, B becomes ready and A runs.",
+   "b": "When A runs while B is running, B becomes waiting and A runs.",
+   "c": "When B runs while A is running, A is set to ready and B is executed.",
+   "d": "When B runs while A is running, A becomes waiting and B runs."
+  },
+  "terms": [
+   {
+    "term": "RTOS",
+    "full": "Real-Time Operating System",
+    "ru": "real time operating system"
+   },
+   {
+    "term": "preemptive scheduling",
+    "ru": "preemptive scheduling - the OS can take away the CPU from a task"
+   },
+   {
+    "term": "running",
+    "ru": "execution - the task takes CPU"
+   },
+   {
+    "term": "ready",
+    "ru": "ready - the task is waiting only for the CPU to become free"
+   },
+   {
+    "term": "waiting (blocked)",
+    "ru": "waiting (blocking) - the task waits for an event or I/O"
+   }
+  ],
+  "solution": "Task state task and preemption. Three main states: **running** (running), **ready** (ready, waiting only for the CPU), **waiting / blocked** (waiting for an event - completion of I/O, signal, timer).\n**Step 1.** With preemptive scheduling by priority, the appearance of a ready task with a higher priority forces the OS to immediately take away the CPU from the lower priority one. Preemption is only possible when A runs during B; c) and d) are eliminated - B cannot displace higher priority A.\n**Step 2.** The preempted B is not waiting for anything except the processor - it is still ready for work, so it receives the **ready** status rather than waiting.\n→ a).",
+  "why": {
+   "a": "**Correct.** Higher priority A preempts B; B returns to the queue of ready tasks (running → ready) and will continue working when A releases the CPU.",
+   "b": "Waiting (waiting, blocked) - the state of a task that itself is waiting for an event, for example, the completion of I/O. The preempted B is waiting only for the CPU, so its status is ready.",
+   "c": "The lower-priority B cannot preempt A: when it starts, B simply joins the ready queue, and A continues to execute.",
+   "d": "Double error: B does not preempt the higher priority A, and in addition, the preempted task gets the status ready, not waiting."
+  },
+  "memo": "State transitions: running → ready - preemption or time slice has expired; running → waiting - the task itself is waiting for I/O or an event; waiting → ready — the event has arrived; ready → running - the dispatcher has issued the CPU. Rule: **“repressed means ready”**."
+ },
+ "2019S-A-24": {
+  "answer": "a",
+  "question": "For the given data, using the method below, a check digit is calculated, which is added to the original data. What will be the result if the given data is 7394? Here the weight is 1234, and the base number is 11.\n(1) For each data digit, calculate the product by the weight digit in the same place (radix), then calculate the sum of the products.\n(2) Calculate the remainder when the sum is divided by the base.\n(3) Subtract the remainder from the base and take the units digit of the result as a check digit.",
+  "options": {
+   "a": "73940",
+   "b": "73941",
+   "c": "73944",
+   "d": "73947"
+  },
+  "terms": [
+   {
+    "term": "check digit",
+    "ru": "check digit"
+   },
+   {
+    "term": "weight",
+    "ru": "weight coefficient (weight) of the category"
+   },
+   {
+    "term": "base number",
+    "ru": "base (module) for division"
+   },
+   {
+    "term": "remainder",
+    "ru": "remainder of division"
+   },
+   {
+    "term": "modulus 11",
+    "ru": "modulo 11 method (as in ISBN-10)"
+   }
+  ],
+  "solution": "Check digit task modulo 11 with scales: carefully perform steps (1)–(3).\n**Step 1.** We multiply each data digit by the weight digit in the same position (7↔1, 3↔2, 9↔3, 4↔4): 7×1 + 3×2 + 9×3 + 4×4 = 7 + 6 + 27 + 16 = 56.\n**Step 2.** Remainder of division by 11: 56 = 5 × 11 + 1 → remainder 1.\n**Step 3.** 11 − 1 = 10; the last digit (ones digit) is **0**.\nAdd 0 to 7394 → **73940** → a).",
+  "why": {
+   "a": "**Correct.** Sum 56, remainder 1, 11 − 1 = 10, ones place - 0 → 73940.",
+   "b": "73941 - the remainder 1 itself has been added, i.e. step (3) is skipped - subtracting the remainder from the base.",
+   "c": "73944 - the weights are taken in reverse order (7×4 + 3×3 + 9×2 + 4×1 = 59, remainder 4) and in addition step (3) is skipped. The same number gives division by 10 instead of 11: 56 mod 10 = 6, 10 − 6 = 4.",
+   "d": "73947 - weights are applied in reverse order: sum 59, remainder 4, 11 − 4 = 7. Data digits must be compared with weight digits in the same position: first with first."
+  },
+  "memo": "The scheme “multiply by weights → add → remainder to base → add to base” is a classic of check digits (this is how ISBN-10 works, for example). The distracting options are almost always “forgot step (3)” (the rest was added) or “turned over the weights.” If 11 − remainder = 10, the last digit is taken - 0."
+ },
+ "2019S-A-25": {
+  "answer": "c",
+  "question": "Which of the following explains hidden-line removal or hidden-surface removal during rendering in 3D computer graphics?",
+  "options": {
+   "a": "By analyzing the position of the light source and how much light falls on the target object, its color and brightness are determined.",
+   "b": "Of the generated image, only that part that fits on the computer screen is drawn.",
+   "c": "Only the part of the target object that is visible from the specified viewpoint is drawn.",
+   "d": "Using a wireframe model with translucency, not only the surface, but also the interior of the target object is drawn."
+  },
+  "terms": [
+   {
+    "term": "hidden-surface removal",
+    "ru": "removal of invisible (hidden) surfaces"
+   },
+   {
+    "term": "rendering",
+    "ru": "rendering - building an image from a 3D model"
+   },
+   {
+    "term": "Z-buffer",
+    "ru": "depth buffer - a typical algorithm for removing hidden surfaces"
+   },
+   {
+    "term": "shading",
+    "ru": "shading - calculating color and brightness from lighting"
+   },
+   {
+    "term": "clipping",
+    "ru": "clipping - discarding everything outside the output area"
+   },
+   {
+    "term": "wireframe model",
+    "ru": "rib frame model"
+   }
+  ],
+  "solution": "The key is the word **hidden**, “hidden”. From the point where the observer (camera) stands, some of the edges and faces are obscured by other faces or the object itself (for example, the back of a cube). Removing invisible lines and surfaces discards them and draws only what is actually visible from that point. The classic method is a Z-buffer (depth buffer): for each pixel, the point closest to the observer is left.\nWe are looking for an option about **viewable from a specified viewpoint** → c).",
+  "why": {
+   "a": "Shading: The color and brightness of a surface are calculated based on the position of the light source. This is about lighting, not about hidden parts.",
+   "b": "Clipping: Everything that extends beyond the boundaries of the screen (output window) is discarded. What is invisible is removed because of the frame, and not because of overlap with other edges.",
+   "c": "**Correct.** Only what is visible from a given viewpoint is drawn - this is the removal of invisible lines and surfaces.",
+   "d": "Wireframe with translucency: Shows the inside and back of the object - actually the opposite of removing hidden lines."
+  },
+  "memo": "Hidden - hidden by **another object** from the eye → deleted (Z-buffer). Off screen → clipping. Light and brightness → shading. Do not confuse clipping and hidden-surface removal: the first cuts along the edge of the screen, the second - along the overlap."
+ },
+ "2019S-A-26": {
+  "answer": "b",
+  "question": "An employee works in a department, which may be located in several regions. To store data about employees, departments and department locations, three tables are created - EMP, DEPT and DEPT_LOCS respectively - as shown below.\nEMP:\nEID | Ename | DNO | Salary\n11 | John Bate | 1 | 20000\n12 | Mohammed Karim | 2 | 40000\n13 | Sadat Hossain | 1 | 50000\n14 | Katherine Li | 3 | 20000\n15 | Shuvashish Bose | 3 | 40000\nDEPT:\nDNO | Dname | Manager ID\n1 | Admin | 11\n2 | Accounts | 13\n3 | Research | 15\nDEPT_LOCS:\nDNO | Region\n1 | L1\n1 | L3\n2 | L2\n3 | L3\n3 | L2\nWhat is the result of running the following SQL (Structured Query Language) query?\nSELECT EName, Salary\nFROM EMP\nWHERE DNO IN (( SELECT DNO\nFROM DEPT)\nMINUS\n(SELECT DNO\nFROM DEPT_LOCS\nWHERE Region='L2')\n))",
+  "options": {
+   "a": "Ename | Salary\nNULL | NULL",
+   "b": "Ename | Salary\nJohn Bate | 20000\nSadat Hossain | 50000",
+   "c": "Ename | Salary\nJohn Bate | 20000\nSadat Hossain | 50000\nKatherine Li | 20000\nShuvashish Bose | 40000",
+   "d": "Ename | Salary\nJohn Bate | 20000\nMohammed Karim | 40000\nSadat Hossain | 50000\nKatherine Li | 20000\nShuvashish Bose | 40000"
+  },
+  "terms": [
+   {
+    "term": "SQL",
+    "full": "Structured Query Language",
+    "ru": "structured query language"
+   },
+   {
+    "term": "MINUS",
+    "ru": "set difference (Oracle); in the SQL standard - EXCEPT"
+   },
+   {
+    "term": "IN",
+    "ru": "checking whether a value is included in a set"
+   },
+   {
+    "term": "subquery",
+    "ru": "subquery - SELECT inside another query"
+   },
+   {
+    "term": "NULL",
+    "ru": "missing (unknown) value"
+   }
+  ],
+  "solution": "A problem involving a subquery with IN and set difference MINUS (in standard SQL - EXCEPT). We count from the inside out.\n**Step 1.** SELECT DNO FROM DEPT → {1, 2, 3}.\n**Step 2.** SELECT DNO FROM DEPT_LOCS WHERE Region='L2' → rows (2, L2) and (3, L2) → {2, 3}.\n**Step 3.** {1, 2, 3} MINUS {2, 3} = {1} - departments that do not have any locations in the L2 region.\n**Step 4.** From EMP we take employees with DNO = 1: John Bate (20000) and Sadat Hossain (50000) → b).",
+  "why": {
+   "a": "A NULL string is a misrepresentation of an \"empty\" result. Even if no row satisfied the condition, the query would return zero rows, not a row of NULL. Moreover, here the set {1} is not empty.",
+   "b": "**Correct.** {1, 2, 3} MINUS {2, 3} = {1}; Department 1 is staffed by John Bate and Sadat Hossain.",
+   "c": "These are employees of departments 1 and 3, i.e. only department 2 is excluded. This happens if you skip the last line of DEPT_LOCS (3, L2) and decide that department 3 is only in L3. But department 3 has a location in L2, so MINUS excludes that too.",
+   "d": "All five employees are the result if you ignore MINUS and leave only DNO IN (SELECT DNO FROM DEPT): each employee is in an existing department."
+  },
+  "memo": "MINUS is the “minus” of sets: from the first set, discard everything that is in the second (A − B). Relatives: UNION - union (A ∪ B), INTERSECT - intersection (A ∩ B). The empty result of a SELECT is zero rows, not a row of NULL."
+ },
+ "2019S-A-31": {
+  "answer": "b",
+  "question": "Which of the following statements describes the NAT function of a router connecting multiple computers to the Internet in IPv4 (Internet Protocol version 4)?",
+  "options": {
+   "a": "It caches Internet connections to speed up your connection when you visit the same websites again.",
+   "b": "It converts between private and global IP addresses.",
+   "c": "It examines IP packets during transmission to detect possible attacks and intrusions from the Internet.",
+   "d": "It allows only IP packets destined for specific terminals to pass through."
+  },
+  "terms": [
+   {
+    "term": "NAT",
+    "full": "Network Address Translation",
+    "ru": "network address translation"
+   },
+   {
+    "term": "NAPT",
+    "full": "Network Address Port Translation",
+    "ru": "address and port translation (IP masquerade)"
+   },
+   {
+    "term": "private IP address",
+    "ru": "private address, not routed on the Internet"
+   },
+   {
+    "term": "global IP address",
+    "ru": "global (public) address, unique on the Internet"
+   },
+   {
+    "term": "proxy server",
+    "ru": "proxy server, intermediary (including caching)"
+   },
+   {
+    "term": "IDS",
+    "full": "Intrusion Detection System",
+    "ru": "intrusion detection system"
+   }
+  ],
+  "solution": "NAT stands for Network Address Translation, and that's the answer. Computers on the internal network receive private addresses (private IP address: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), which are not routed on the Internet. When sending a packet outward, the router replaces the private address of the sender with its global address, and in response packets it replaces it back. A variation of NAPT (Network Address Port Translation, IP masquerade) also translates port numbers, so that many computers share one global address. → b).",
+  "why": {
+   "a": "Caching proxy server (proxy server, cache server): stores copies of previously requested web pages and resends them without contacting the site. Has nothing to do with address translation.",
+   "b": "**Correct.** NAT converts private IP addresses on an internal network to global ones and back again.",
+   "c": "This is IDS (Intrusion Detection System) or IPS (Intrusion Prevention System): analyzes packets for signs of attacks.",
+   "d": "Packet filtering is a function of a firewall: it allows only packets allowed by rules (for example, those addressed to specific hosts) to pass through."
+  },
+  "memo": "Name = answer: NAT - Network **Address Translation**, “address translator” private ↔ global. Distracting options: cache → proxy, detect attacks → IDS, only passes packets → firewall (packet filtering)."
+ },
+ "2019S-A-32": {
+  "answer": "c",
+  "question": "Which of the following is a feature of the switching hub network device - layer 2 switch?",
+  "options": {
+   "a": "Breaks the received packet into smaller parts (fragments) at the network layer.",
+   "b": "Dynamically assigns an IP address (IP - Internet Protocol) to a terminal connected to its LAN port (LAN - Local Area Network).",
+   "c": "Forwards the received packet only to the LAN port to which the device with the packet's destination MAC address (MAC - Media Access Control) is connected.",
+   "d": "Forwards the received packet to all its LAN ports (broadcast)."
+  },
+  "terms": [
+   {
+    "term": "switching hub / L2 switch",
+    "ru": "2nd (channel) level switch"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network card (layer 2)"
+   },
+   {
+    "term": "repeater hub",
+    "ru": "repeater hub: copies the signal to all ports"
+   },
+   {
+    "term": "router",
+    "ru": "router: forwards by IP address (layer 3)"
+   },
+   {
+    "term": "DHCP",
+    "full": "Dynamic Host Configuration Protocol",
+    "ru": "protocol for automatically issuing IP addresses"
+   },
+   {
+    "term": "fragmentation",
+    "ru": "splitting an IP packet into parts"
+   }
+  ],
+  "solution": "The key is the **OSI layer** of the device. Layer 2 is the data link layer, its address is **MAC address**. This means that the switch decides where to send data via MAC, not IP.\n**Step 1. Learning.** Having received the frame, the switch remembers the sender's MAC address and the port from which it came - this is how a table of MAC addresses is built (MAC address learning).\n**Step 2. Forwarding.** Using the destination MAC address, it finds the desired port in the table and sends the frame **only there** (filtering). The rest of the ports do not see it: there is less unnecessary traffic, other people’s nodes do not receive other people’s data.\nSending to all ports occurs only as an exception - for broadcast frames and addresses that have not yet been learned.\n→ c).",
+  "why": {
+   "a": "Fragmentation at the network layer (layer 3) - the work of IP and the router: if the packet is larger than the permissible size of the next network, it is cut into pieces. A layer 2 switch does not look into the network layer.",
+   "b": "This is a DHCP server (DHCP - Dynamic Host Configuration Protocol): it issues IP addresses to connected devices. Often DHCP is built into a home router, but is not a switch function.",
+   "c": "**Correct.** Using the MAC address table, the switch knows which device is behind which port, and sends the frame only to the destination port.",
+   "d": "Broadcasting to all ports is the behavior of a repeater hub, a physical layer device (layer 1): it copies the signal to all ports without parsing addresses. The switch only does this with broadcast frames and unknown addresses."
+  },
+  "memo": "Devices by OSI levels:\n• 1 — repeater / hub: “to everyone”, does not know addresses;\n• 2 — bridge / switching hub (L2 switch): looks at **MAC**, sends to the “addressee”;\n• 3 — router / L3 switch: looks at **IP**, selects a route between networks;\n• 4 and higher - gateway: connects networks with different protocols.\nPair to remember: **L2 ↔ MAC, L3 ↔ IP**. Hub - “everyone”, switch - “addressee”. Strictly at Layer 2 the data is called a frame, but ITPEC often writes \"packet\"."
+ },
+ "2019S-A-34": {
+  "answer": "d",
+  "question": "What is the maximum number of host addresses that can be assigned on an IPv4 (Internet Protocol version 4) network with a subnet mask of 255.255.255.224?",
+  "options": {
+   "a": "14",
+   "b": "20",
+   "c": "26",
+   "d": "30"
+  },
+  "terms": [
+   {
+    "term": "subnet mask",
+    "ru": "subnet mask: 1 - network, 0 - host"
+   },
+   {
+    "term": "host address",
+    "ru": "node (host) address in the subnet"
+   },
+   {
+    "term": "network address",
+    "ru": "network address: all host bits = 0"
+   },
+   {
+    "term": "broadcast address",
+    "ru": "broadcast address: all host bits = 1"
+   },
+   {
+    "term": "CIDR",
+    "full": "Classless Inter-Domain Routing",
+    "ru": "classless addressing, write /27"
+   }
+  ],
+  "solution": "The task is to count hosts by subnet mask.\n**Step 1.** The last octet of the mask in binary: 224 = 1110 0000. The total ones in the mask are 8 + 8 + 8 + 3 = 27 (this is /27), zeros are 32 − 27 = **5**: these are the host number bits.\n**Step 2.** With five bits you can write 2⁵ = 32 addresses.\n**Step 3.** Two of them cannot be assigned: all zeros in the host part are the network address, all ones are the broadcast address. That leaves 32 − 2 = **30** → d).",
+  "why": {
+   "a": "14 = 2⁴ − 2 is the answer for the mask 255.255.255.240 (/28, 4 host bits). The .224 mask has one more host bit.",
+   "b": "20 - There is no obvious error giving this number. The number of hosts in a subnet is always 2ⁿ − 2 (2, 6, 14, 30, 62, 126, 254...), and 20 is not among them.",
+   "c": "26 is also not of the type 2ⁿ − 2, there is no obvious error behind it. It looks like “32 minus something”, but you need to subtract exactly two special addresses.",
+   "d": "**Correct.** 5 host bits → 2⁵ − 2 = 32 − 2 = 30 host addresses."
+  },
+  "memo": "Quick count: addresses in the subnet = 256 − last octet of the mask (256 − 224 = 32), hosts - 2 less (30). A number of the last octets of the mask: 128, 192, 224, 240, 248, 252 → hosts: 126, 62, 30, 14, 6, 2."
+ },
+ "2019S-A-38": {
+  "answer": "b",
+  "question": "Which of the following is a description of a brute force attack that attempts to find a private key cryptography key?",
+  "options": {
+   "a": "Finding the key by observing how the ciphertext changes when the plaintext changes by a certain amount",
+   "b": "Finding the key by sequentially searching through all combinations of the key when given a pair “plaintext - ciphertext”",
+   "c": "Finding the key using as a hint an algebraic expression describing the relationship between the plaintext, the ciphertext, and the key",
+   "d": "Finding a key using as a clue the statistical correlation between a piece of plaintext information and a piece of ciphertext information"
+  },
+  "terms": [
+   {
+    "term": "brute force attack",
+    "ru": "brute force attack (exhaustive key search)"
+   },
+   {
+    "term": "private key cryptography",
+    "ru": "here: secret key cryptography = symmetric"
+   },
+   {
+    "term": "plaintext / ciphertext",
+    "ru": "plaintext/ciphertext"
+   },
+   {
+    "term": "differential cryptanalysis",
+    "ru": "differential cryptanalysis"
+   },
+   {
+    "term": "linear cryptanalysis",
+    "ru": "linear cryptanalysis"
+   },
+   {
+    "term": "algebraic attack",
+    "ru": "algebraic attack"
+   }
+  ],
+  "solution": "Definition question. Private key cryptography here is cryptography with a secret key, that is, symmetric (one common key for the sender and recipient); the 2024S version of the question explicitly says symmetric encryption.\nBrute force - “brute force”: no analysis of the cipher design, just **searching through all possible keys** (exhaustive key search). The pair “plaintext - ciphertext” is known; the keys are tried in turn, encrypting the plaintext with each; the key that the known ciphertext gives is the one you are looking for. Protection - key length: with an n-bit key there are 2ⁿ options, on average 2ⁿ⁻¹ attempts are needed, and each extra bit doubles the work.\n→ b).",
+  "why": {
+   "a": "Differential cryptanalysis: pairs of plaintexts are encrypted with a given difference and the key is calculated based on how the difference between the ciphertexts changes. This is an analysis of the cipher structure, not brute force.",
+   "b": "**Correct.** Enumerating all the keys using the known plaintext-ciphertext pair is brute force.",
+   "c": "Algebraic attack: A cipher is described by a system of equations relating bits of the plaintext, ciphertext and key, and solved relative to the key.",
+   "d": "Linear cryptanalysis: they look for a linear relationship between individual bits of the plaintext, ciphertext and key, which is carried out with a probability noticeably different from 1/2, and recover the key bits from the statistics of many pairs of texts."
+  },
+  "memo": "brute force = “brute force” - all keys in a row, without analyzing the cipher. The remaining options are “smart” cryptanalysis, recognized by the marker word: change in plaintext → change in ciphertext - differential; statistical correlation - linear; algebraic expression - algebraic."
+ },
+ "2019S-A-39": {
+  "answer": "b",
+  "question": "Which of the following is a description of a time stamp service in information security?",
+  "options": {
+   "a": "A service that authenticates biometric information—fingerprint, voice print, vein pattern, retina, and iris—using the date and time that the information was registered in the authentication system.",
+   "b": "A service that certifies that electronic data actually existed at a specific date and time and that the data has not been tampered with since that date and time.",
+   "c": "A service that securely reports that date and time information has not been tampered with along the way - to set the clock of PCs and servers on a network.",
+   "d": "A web service that securely displays global date and time information used in official records using encrypted communications."
+  },
+  "terms": [
+   {
+    "term": "time stamp service",
+    "ru": "time stamp service"
+   },
+   {
+    "term": "TSA",
+    "full": "Time Stamping Authority",
+    "ru": "authority (center) for issuing time stamps"
+   },
+   {
+    "term": "message digest",
+    "ru": "hash value (digest) of the document"
+   },
+   {
+    "term": "falsified / modified",
+    "ru": "falsified/changed data"
+   },
+   {
+    "term": "biometric authentication",
+    "ru": "authentication based on physical characteristics of a person"
+   },
+   {
+    "term": "NTP",
+    "full": "Network Time Protocol",
+    "ru": "network clock synchronization protocol"
+   }
+  ],
+  "solution": "Determination task. A timestamp proves two things about a document: **existence** (exist) at a certain moment and **integrity** - it has not changed since that moment.\nHow it works: the user sends a document hash to the TSA (Time Stamping Authority); TSA adds the exact time to the hash and signs the result with its private key - a timestamp token (TS token) is obtained. Later, anyone can check the TSA signature and compare the hash with the document: it matches - the document existed at that moment and has not been changed since then.\nWe are looking for an option with the words **exist on a particular date and time** + **not falsified since** → b).",
+  "why": {
+   "a": "This is biometric authentication - identity verification based on physical characteristics. The time of registration of the sample has nothing to do with it: the time stamp certifies the data, not the person.",
+   "b": "**Correct.** Exactly two properties of a timestamp: the data existed at the specified moment and has not been falsified since then.",
+   "c": "This is secure time synchronization - the task of protocols like NTP (Network Time Protocol). It sets accurate clocks on devices, but does not verify anything about specific data.",
+   "d": "This is a service for distributing (displaying) exact reference time - a site with official time. Showing the time over an encrypted channel does not prove that a document existed at that moment."
+  },
+  "memo": "The signature answers the question “**by whom** and has it been changed,” the timestamp answers “**when** and has it been changed since.” I saw in the option exist at a particular time + not modified since - this is a timestamp."
+ },
+ "2019S-A-44": {
+  "answer": "a",
+  "question": "Which of the following is a method in which an attack and intrusion is actually attempted on a system in order to identify security-related vulnerabilities of a computer or network?",
+  "options": {
+   "a": "Penetration test",
+   "b": "Regression testing",
+   "c": "Software inspection",
+   "d": "Walk-through"
+  },
+  "terms": [
+   {
+    "term": "penetration test",
+    "ru": "penetration test, imitation of a real attack"
+   },
+   {
+    "term": "vulnerability",
+    "ru": "vulnerability"
+   },
+   {
+    "term": "regression test",
+    "ru": "regression test: did the change break the old one?"
+   },
+   {
+    "term": "inspection",
+    "ru": "inspection: formal inspection led by a moderator"
+   },
+   {
+    "term": "walk-through",
+    "ru": "end-to-end viewing: the author guides participants through the document or code"
+   }
+  ],
+  "solution": "Key words are **actually attempting an attack and intrusion** and **security vulnerabilities**. This is a penetration test: a specialist in an agreement with the owner acts as an attacker - looking for open ports, weak passwords, uninstalled patches - and shows which vulnerabilities can actually be exploited.\nThe other three options are not about security: regression testing is a type of software testing after changes, and inspection and walk-through are review methods in which documents and code are read and not attacked → a).",
+  "why": {
+   "a": "**Correct.** Penetration test - checking security through a real (authorized) attempt to attack and penetrate a system or network.",
+   "b": "Regression testing is re-testing after a program change to make sure that the correction did not ruin previously working functions. Doesn't attack.",
+   "c": "Software inspection is a formal type of review: a moderator leads, participants use checklists to look for defects in documents or code, and the results are recorded. This is a static check without triggering and without attacks.",
+   "d": "Walk-through is an informal type of review: the author himself leads his colleagues through his program or project step by step, and they look for errors. Also a static check, not an attack."
+  },
+  "memo": "Penetrate = “penetrate”: penetration test - “trying to penetrate like a real hacker.” A couple of reviews: inspection - led by a moderator, formally; walk-through - the author leads, walking through the code."
+ },
+ "2019S-A-46": {
+  "answer": "d",
+  "question": "Which of the following relationships in a UML (Unified Modeling Language) class diagram represents the relationship between classes shown in the figure below?\n[The figure shows two rectangles: Class1 on the left and Class2 on the right. They are connected by a solid line, for Class1 it ends with an open (hollow) triangle, the tip of which is directed towards Class1: Class2 -▷ Class1.]",
+  "options": {
+   "a": "Aggregation",
+   "b": "Association",
+   "c": "Composition",
+   "d": "Generalization"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization - “is” relation (inheritance)"
+   },
+   {
+    "term": "association",
+    "ru": "association - structural connection between classes"
+   },
+   {
+    "term": "aggregation",
+    "ru": "aggregation - “part-whole”, parts live separately"
+   },
+   {
+    "term": "composition",
+    "ru": "composition is a strict “part-whole”, the parts live together with the whole"
+   }
+  ],
+  "solution": "Question on notation of connections in UML. Looking at the end of the line:\n• solid line without icons – association;\n• hollow rhombus ◇ for the “whole” – aggregation;\n• filled diamond ◆ for the “whole” – composition;\n• **hollow triangle ▷ for a superclass—generalization**.\nIn the figure, the hollow triangle is directed towards Class1: Class2 is a subclass, Class1 is a superclass (Class2 “is” a variation of Class1) → d).",
+  "why": {
+   "a": "Aggregation is indicated by a hollow diamond ◇ on the side of the “whole”: a “part-whole” relationship, where a part can exist without the whole (team and players). There is no rhombus in the picture.",
+   "b": "Association - a simple solid line (possibly with an open navigation arrow and multiples), without triangles or diamonds. Here at the end there is a hollow triangle.",
+   "c": "Composition is indicated by a filled diamond ◆: strict “part-whole”, the parts are destroyed along with the whole (house and rooms). The picture is not a rhombus.",
+   "d": "**Correct.** The hollow triangle at the end of the solid line is generalization: Class2 inherits from Class1, the arrow points to the superclass."
+  },
+  "memo": "Triangle ▷ = “arrow to parent”: from child to superclass, read “is-a” (Class2 is Class1). Rhombus = “has-a”: hollow ◇ - aggregation (weak, the part lives on its own), filled ◆ - composition (strong, the part dies with the whole)."
+ },
+ "2019S-A-47": {
+  "answer": "b",
+  "question": "Which of the following is an explanation of encapsulation in object orientation?",
+  "options": {
+   "a": "Abstraction and sorting of multiple objects of the same nature.",
+   "b": "Combining data and procedures that operate on this data into a single object and hiding them from the environment external to the object.",
+   "c": "Identification of the nature (properties) common to several classes and creation of a base class.",
+   "d": "Inheritance of the nature (properties) of a base class by a subclass."
+  },
+  "terms": [
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - data + methods in one object, hidden from the outside"
+   },
+   {
+    "term": "information hiding",
+    "ru": "hiding information"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization - highlighting the base class"
+   },
+   {
+    "term": "classification",
+    "ru": "classification - grouping similar objects into a class"
+   },
+   {
+    "term": "base class / subclass",
+    "ru": "base class/subclass (derived class)"
+   }
+  ],
+  "solution": "A question to determine one of the principles of OOP. Encapsulation is two things at once: (1) **combining** data (attributes) and procedures (methods) working with them in one object; (2) **hiding** internal structure - from the outside, data is accessed only through object methods (information hiding).\nSign in the variant: data + procedures → single object + concealment. This is b).\nThe remaining options are other principles of OOP: classification, generalization, inheritance.",
+  "why": {
+   "a": "Classification / abstraction: objects with the same properties are combined into a class. There is nothing here about hiding data.",
+   "b": "**Correct.** Data and procedures are combined into one object and hidden from the outside world - this is encapsulation.",
+   "c": "Generalization: common properties of several classes are transferred to the base class (superclass). This is a bottom-up movement in the hierarchy, not a hiding.",
+   "d": "Inheritance: The subclass receives the properties of the base class. This is the other side of generalization and has nothing to do with encapsulation."
+  },
+  "memo": "encapsulation - from capsule: the medicine (data) is sealed in a shell, only the capsule is visible from the outside. Look for the pair “bundle + conceal/hide” in the option. General → base class = generalization; base class → subclass = inheritance."
+ },
+ "2019S-A-50": {
+  "answer": "a",
+  "question": "Among the software development activities listed, which of the following corresponds to refactoring, which is also emphasized in agile development?",
+  "options": {
+   "a": "To improve the maintainability of software, the internal structure of the program is changed without any change to the external specifications.",
+   "b": "To improve software quality, two (2) programmers work together and write code for one (1) program.",
+   "c": "To get feedback from users, a prototype of the provided software is created at an early stage.",
+   "d": "To quickly develop software for operation, test scenarios (test cases) are specified in advance, and then the program code is written."
+  },
+  "terms": [
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - ease of changing and fixing software"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming"
+   },
+   {
+    "term": "prototyping",
+    "ru": "prototyping"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development (tests first, code later)"
+   },
+   {
+    "term": "XP",
+    "full": "Extreme Programming",
+    "ru": "extreme programming (agile methodology)"
+   }
+  ],
+  "solution": "All four options are flexible development practices (agile, especially XP - Extreme Programming), they must be distinguished by description.\n**Refactoring** (refactoring) - changing the **internal structure** of the code **without changing the external behavior** (specifications) for the sake of readability and maintainability: rename, highlight a method, remove duplication. Correctness is checked by tests - before and after they pass the same way.\nSigns in the option: internal structure changed + without change in the external specifications + maintainability → a).",
+  "why": {
+   "a": "**Correct.** The internal structure changes, the external specifications do not, the goal is maintainability. This is the definition of refactoring.",
+   "b": "Pair programming: one writes the code (driver), the other immediately checks it (navigator). XP practice for code quality, but this is not refactoring.",
+   "c": "Prototyping: An early sample of the system to show users and refine requirements based on their feedback.",
+   "d": "Test-driven development (TDD - Test-Driven Development, test-first): first they write tests, then the code that passes them. By the way, refactoring is the third step of the TDD cycle “red → green → refactor”, but the option itself is described by test-first."
+  },
+  "memo": "Re-factor - like factoring in algebra: 2 × 6 = 3 × 4, different notation, same meaning. Nothing changes on the outside (external specifications), but the inside is cleaner. Cheat sheet for XP: “two programmers - one program” = pair programming; “tests first, code later” = TDD; \"early review sample\" = prototyping."
+ },
+ "2019S-A-51": {
+  "answer": "c",
+  "question": "Which of the following is a correct explanation of the PERT diagram shown in the figure below?\n[The figure shows an arrow diagram (operation name and duration in days):\nStart → A (2) → node 2; Start → B (4) → node 3;\nnode 2 → C (2) → node 4; node 3 → F (4) → node 4;\nnode 3 → D (2) → node 5;\nknot 4 → G (4) → finish; node 5 → H (5) → finish.]",
+  "options": {
+   "a": "Critical path - A - C - G.",
+   "b": "This project requires a minimum of 11 days.",
+   "c": "If activity F becomes unnecessary, the project will end 1 day early.",
+   "d": "If activity H is delayed by 2 days, it will delay the project by 2 days."
+  },
+  "terms": [
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "method of program evaluation and analysis (network diagram)"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path in the network"
+   },
+   {
+    "term": "float / slack",
+    "ru": "operation time reserve"
+   }
+  ],
+  "solution": "Critical path problem and reserves.\n**Step 1.** All paths from start to finish:\n• A – C – G = 2 + 2 + 4 = 8;\n• B – F – G = 4 + 4 + 4 = **12** – critical path;\n• B – D – H = 4 + 2 + 5 = 11.\nThe project lasts 12 days.\n**Step 2.** Check c): without F the paths A – C – G = 8 and B – D – H = 11 remain → the project will take 11 days, that is, **1 day earlier**. Right.\n**Step 3.** Check d): reserve H = 12 − 11 = 1 day. Delaying H by 2 days gives path B – D – H = 13 → the project will be delayed by 1 day rather than 2.\n→ c).",
+  "why": {
+   "a": "A – C – G lasts only 8 days - this is the shortest route. The critical path is the longest: B – F – G = 12 days.",
+   "b": "11 days is the length of the path B – D – H, but the longest path is B – F – G = 12 days, so the project needs a minimum of 12 days.",
+   "c": "**Correct.** Without F, B – D – H = 11 days instead of 12 becomes critical - the project will end 1 day earlier.",
+   "d": "H has a reserve of 1 day (path B – D – H = 11 with project length 12). A delay of 2 days “eats up” the reserve and shifts the project only by 1 day - to 13."
+  },
+  "memo": "A delay in a non-critical activity shifts the project by (delay − float) if it is positive. Reducing the critical activity speeds up the project only until the next longest path becomes critical - so without F, the gain is 12 − 11 = 1 day, not 4."
+ },
+ "2019S-A-52": {
+  "answer": "c",
+  "question": "Using the triangular distribution formula of the three-point estimation technique, what is the expected duration (in days) required for the operation? The ratings are shown below.\nConditions - estimates of the duration of the operation:\nCase 1: two (2) days - if an experienced employee is assigned to this operation.\nCase 2: Four (4) days - if a regular employee is assigned to this operation.\nCase 3: twelve (12) days - if an inexperienced employee is assigned to this operation.",
+  "options": {
+   "a": "4",
+   "b": "5",
+   "c": "6",
+   "d": "7"
+  },
+  "terms": [
+   {
+    "term": "three-point estimating",
+    "ru": "three point assessment"
+   },
+   {
+    "term": "triangular distribution",
+    "ru": "triangular distribution: (O + M + P) / 3"
+   },
+   {
+    "term": "beta distribution (PERT)",
+    "ru": "beta distribution (PERT): (O + 4M + P) / 6"
+   },
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "program evaluation and analysis method"
+   },
+   {
+    "term": "expected duration",
+    "ru": "expected duration"
+   }
+  ],
+  "solution": "Three-point estimation problem; the main thing is what formula is required. It says **triangular distribution** (triangular distribution) - which means a simple average of three estimates.\n**Step 1.** We determine the points: optimistic O = 2 (experienced employee), most likely M = 4 (ordinary employee), pessimistic P = 12 (inexperienced employee).\n**Step 2.** Triangular distribution: tE = (O + M + P) / 3 = (2 + 4 + 12) / 3 = 18 / 3 = **6** → c).\nFor comparison, according to the beta distribution (PERT) it would be (2 + 4 × 4 + 12) / 6 = 30 / 6 = 5 - this is trap b).",
+  "why": {
+   "a": "4 is simply the most likely estimate of M (an ordinary employee), without taking into account the optimistic and pessimistic ones.",
+   "b": "5 = (2 + 4 × 4 + 12) / 6 - beta distribution formula (PERT, beta distribution). It is true for PERT, but the question clearly requires a triangular distribution.",
+   "c": "**Correct.** Triangular distribution: (2 + 4 + 12) / 3 = 6.",
+   "d": "7 = (2 + 12) / 2 - the middle between optimistic and pessimistic estimates; the most probable estimate is lost."
+  },
+  "memo": "Triangle - three vertices are equal: (O + M + P) / 3. Beta / PERT - the “most likely” is given a weight of 4: (O + 4M + P) / 6. Look at the condition: triangular → divide by 3, beta or PERT → divide by 6."
+ },
+ "2019S-A-53": {
+  "answer": "c",
+  "question": "The project is planned to be completed in 12 months, the budget for the project is $100,000. Six months later, it turns out that $60,000 has been spent, but only 40% of the work has been completed. If the CPI (Cost Performance Index) does not change, what is the estimated dollar amount needed to complete the **remaining tasks** of the project?",
+  "options": {
+   "a": "40,000",
+   "b": "60,000",
+   "c": "90,000",
+   "d": "150,000"
+  },
+  "terms": [
+   {
+    "term": "CPI",
+    "full": "Cost Performance Index",
+    "ru": "cost performance index, EV/AC"
+   },
+   {
+    "term": "EV",
+    "full": "Earned Value",
+    "ru": "mastered volume - budget cost of work performed"
+   },
+   {
+    "term": "AC",
+    "full": "Actual Cost",
+    "ru": "actual costs"
+   },
+   {
+    "term": "BAC",
+    "full": "Budget at Completion",
+    "ru": "budget upon completion (entire project budget)"
+   },
+   {
+    "term": "ETC",
+    "full": "Estimate to Complete",
+    "ru": "cost forecast for remaining work"
+   },
+   {
+    "term": "EAC",
+    "full": "Estimate at Completion",
+    "ru": "forecast of the total cost of the project"
+   }
+  ],
+  "solution": "Task on EVM (Earned Value Management - earned value management). They ask ETC how much more we will spend, and not how much the entire project will cost (EAC).\n**Step 1.** EV = 40% × 100,000 = 40,000; AC = 60,000.\n**Step 2.** CPI = EV / AC = 40,000 / 60,000 = 2/3 ≈ 0.67 - each dollar only produces 67 cents worth of work.\n**Step 3.** Remaining Budget Work: BAC − EV = 100,000 − 40,000 = 60,000.\n**Step 4.** With CPI unchanged: ETC = (BAC − EV) / CPI = 60,000 ÷ 2/3 = **90,000** → c).\nCheck: EAC = AC + ETC = 60,000 + 90,000 = 150,000 = BAC / CPI.",
+  "why": {
+   "a": "40,000 = BAC − AC = 100,000 − 60,000 is simply the remaining money in the budget. He does not take into account that the work goes beyond the plan.",
+   "b": "60,000 = BAC − EV - cost of remaining work at planned prices (CPI = 1). But according to the condition, the CPI remains at the level of 0.67, which means that the work will cost more.",
+   "c": "**Correct.** ETC = (BAC − EV) / CPI = 60,000 / (2/3) = 90,000.",
+   "d": "150,000 = BAC / CPI is the EAC (Estimate at Completion) including the 60,000 already spent. They only ask about the remaining tasks."
+  },
+  "memo": "A pair of EAC and ETC: EAC = BAC / CPI - “how much will everything cost”, ETC = EAC − AC - “how much more will I have to pay”. I saw remaining in the question - subtract the already spent AC."
+ },
+ "2019S-A-54": {
+  "answer": "a",
+  "question": "Which of the following cost estimation techniques is appropriate—one that estimates the cost of an operation or project using historical data from a similar project?",
+  "options": {
+   "a": "Analogous estimating",
+   "b": "Bottom-up estimating",
+   "c": "Function point method",
+   "d": "Parametric estimating"
+  },
+  "terms": [
+   {
+    "term": "analogous estimating",
+    "ru": "assessment based on analogues (based on a similar previous project)"
+   },
+   {
+    "term": "bottom-up estimating",
+    "ru": "“bottom-up” assessment - the sum of estimates for small jobs"
+   },
+   {
+    "term": "parametric estimating",
+    "ru": "parametric assessment - based on statistical dependence"
+   },
+   {
+    "term": "function point",
+    "ru": "function point - a measure of software size"
+   },
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work structure"
+   }
+  ],
+  "solution": "Keywords - **historical data from a similar project** (data from a similar past project). According to PMBOK, comparable estimating takes the actual cost/duration of a similar project and applies it to the current one, adjusting for differences. Fast and cheap, but not very accurate - used in the early stages, when there are few parts.\nanalogous = “similar”, similar = “similar” → a).",
+  "why": {
+   "a": "**Correct.** Analogous estimating is the transfer of the cost of a similar past project to the current one.",
+   "b": "Bottom-up estimating: work is divided according to WBS (Work Breakdown Structure - hierarchical work structure) into small packages, each is evaluated, and the estimates are summed up. The most accurate, but labor-intensive; relies on detail rather than similar design.",
+   "c": "Function point method: software size is measured by the number and complexity of functions (inputs, outputs, queries, files), then the size is converted into labor costs. Relies on the functions of the system rather than on a similar design.",
+   "d": "Parametric estimating: cost is calculated based on statistical dependence on parameters (for example, cost per 1 m² × area, or COCOMO model on the number of lines of code). Uses historical data in the form of a formula rather than transferring an entire similar project."
+  },
+  "memo": "analogous = by analogy, “by analogy” with a similar project. Pair to remember: analogous - a completely similar project (quick, rough); parametric — formula “parameter × rate”; bottom-up - the sum of small estimates (slow, accurate)."
+ },
+ "2019S-A-55": {
+  "answer": "a",
+  "question": "Which of the following is the most appropriate description of how data will be backed up on the new system?",
+  "options": {
+   "a": "Taking into account the possible increase in response time in business processes, the backup schedule is configured so that it does not interfere with the execution of business processes.",
+   "b": "To store backup data for a long time, use random-access medium.",
+   "c": "To reduce the recovery time from backup data, differential backup is used.",
+   "d": "To reduce the time required for the backup process, the backup data is placed on the same media as the original data."
+  },
+  "terms": [
+   {
+    "term": "response time",
+    "ru": "system response time"
+   },
+   {
+    "term": "random-access medium",
+    "ru": "random access media (disk)"
+   },
+   {
+    "term": "sequential access",
+    "ru": "serial access (magnetic tape)"
+   },
+   {
+    "term": "differential backup",
+    "ru": "a copy of the changes from the last full copy"
+   },
+   {
+    "term": "full backup",
+    "ru": "full backup"
+   }
+  ],
+  "solution": "Task on the principles of organizing backup. We check each option for common sense:\n• copying loads the disks, processor and network - if it occurs during operation, the response for users increases; therefore, it is installed for a time outside of business processes (at night, on weekends) - this is reasonable;\n• the backup copy must survive the failure of the original media - which means it is on another media;\n• it is quickest to recover from a full copy, and a differential one saves the time of the copy itself.\nOnly a) is correct.",
+  "why": {
+   "a": "**Correct.** Backup creates load and increases response time, so its schedule is separated from work processes.",
+   "b": "For long-term storage, capacity, low price and safety of the media are important, but random access is not needed: the archive is rarely read in its entirety. Classically, magnetic tape is used for this - a sequential access medium.",
+   "c": "Differential copying is chosen to reduce the time and volume of copying compared to full copying. To restore, you need a full copy plus a differential one, so the fastest way to restore is from a full backup, and not from a differential one.",
+   "d": "A copy on the same media will die along with the original if this media fails - the meaning of backup is lost. The copy is kept on a separate medium, or better yet, in another place."
+  },
+  "memo": "Two backup commandments: do not interfere with work (copy outside of working hours) and do not store next to the original (another medium, another place). Full - fastest recovery; differential / incremental - make a copy faster."
+ },
+ "2019S-A-56": {
+  "answer": "c",
+  "question": "For servers, the total cost of ownership (TCO - Total Cost of Ownership) is calculated over a period of 5 years. The server purchase price is $120,500, other annual costs are listed below.\nCost Item | Annual costs ($)\nInsurance | 2,030\nMaintenance | 1,000\nRepair, average | 700\nRegistration | 270\nWhat is the TCO of servers (in dollars)?",
+  "options": {
+   "a": "28,100",
+   "b": "120,500",
+   "c": "140,500",
+   "d": "622,500"
+  },
+  "terms": [
+   {
+    "term": "TCO",
+    "full": "Total Cost of Ownership",
+    "ru": "total cost of ownership"
+   },
+   {
+    "term": "initial cost",
+    "ru": "initial costs (purchase, implementation)"
+   },
+   {
+    "term": "running cost",
+    "ru": "current (operating) costs"
+   }
+  ],
+  "solution": "TCO task (Total Cost of Ownership): all costs for the entire life cycle = initial costs (purchase) + ongoing costs × number of years.\n**Step 1.** Annual operating costs: 2,030 + 1,000 + 700 + 270 = 4,000.\n**Step 2.** Over 5 years: 4,000 × 5 = 20,000.\n**Step 3.** TCO = 120,500 + 20,000 = **140,500** → c).\nThe purchase is paid once, only annual costs are multiplied by the number of years.",
+  "why": {
+   "a": "28,100 = 120,500 / 5 + 4,000 = 24,100 + 4,000 is the cost per **one year** (purchase spread over 5 years, plus annual expenses), and they are asking TCO for the entire period.",
+   "b": "120,500 is the purchase price only. TCO was invented to keep the ongoing costs of ownership in mind.",
+   "c": "**Correct.** 120,500 + (2,030 + 1,000 + 700 + 270) × 5 = 120,500 + 20,000 = 140,500.",
+   "d": "622,500 = (120,500 + 4,000) × 5 - error: the purchase price was multiplied by 5 years, as if servers were purchased every year."
+  },
+  "memo": "TCO = initial cost (one time) + running cost × years. First, add up all the annual items, then multiply - and do not multiply the purchase."
+ },
+ "2019S-A-57": {
+  "answer": "c",
+  "question": "In ITIL (Information Technology Infrastructure Library), reducing the value of an indicator expressing maintainability is cited as an example of a KPI (Key Performance Index) in availability management. Which of the following indicators corresponds to such an index?",
+  "options": {
+   "a": "Mean time between failures",
+   "b": "Mean time between service incidents",
+   "c": "Mean time to restore service",
+   "d": "Number of interruptions (service interruptions) over a certain period"
+  },
+  "terms": [
+   {
+    "term": "availability management",
+    "ru": "availability management"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - how quickly it recovers after a failure"
+   },
+   {
+    "term": "reliability",
+    "ru": "reliability - how long it works without failures"
+   },
+   {
+    "term": "MTRS",
+    "full": "Mean Time to Restore Service",
+    "ru": "average service recovery time"
+   },
+   {
+    "term": "MTBF",
+    "full": "Mean Time Between Failures",
+    "ru": "mean time between failures"
+   },
+   {
+    "term": "MTBSI",
+    "full": "Mean Time Between Service Incidents",
+    "ru": "average time between service incidents (MTBF + MTRS)"
+   }
+  ],
+  "solution": "ITIL accessibility challenge:\n• **reliability** (reliability) - how long it works without failure → MTBF, MTBSI;\n• **maintainability** (maintainability) - how quickly it can be repaired → MTRS.\nAn indicator of maintainability that is good to **reduce** (reduction) is recovery time: the less, the faster we repair. This is MTRS → c).\n(In ITIL, KPI usually stands for Key Performance Indicator; in this question it is written Index - the meaning is the same.)",
+  "why": {
+   "a": "MTBF (Mean Time Between Failures) is an indicator of reliability. It should not be reduced, but raised.",
+   "b": "MTBSI (Mean Time Between Service Incidents - the average time between service incidents) = MTBF + MTRS is also an indicator of reliability, which it is advisable to increase.",
+   "c": "**Correct.** MTRS (Mean Time to Restore Service) measures maintainability; its reduction is a KPI for availability management.",
+   "d": "The number of interruptions per period characterizes the frequency of failures, i.e. reliability, and not the speed of recovery."
+  },
+  "memo": "“Between” - time BETWEEN failures → reliability, we want more. “To restore/repair” - time FOR repair → maintainability, we want less. Maintain = to maintain, repair → MTRS."
+ },
+ "2019S-A-58": {
+  "answer": "c",
+  "question": "Which of the following system audit implementation structures **should be avoided** from the point of view of independence of the system auditors?",
+  "options": {
+   "a": "An employee transferred to the Audit Department five (5) years ago from a development manager position in the Information Systems Department is reviewing the status of Internet usage in the Marketing Department.",
+   "b": "An employee of the audit department checks the status of personal information management with an external contractor to whom the processing of personal data has been outsourced.",
+   "c": "The general affairs department employee, assigned as a member of the audit team, works with other team members to review the status of entry and exit controls in the general affairs department.",
+   "d": "An employee of the legal department, at the request of the audit department, assists auditors in checking the validity of outsourcing agreements."
+  },
+  "terms": [
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited object"
+   },
+   {
+    "term": "self-review",
+    "ru": "self-audit - audit of one’s own work or one’s department"
+   },
+   {
+    "term": "general affairs department",
+    "ru": "administrative and economic (general) department"
+   },
+   {
+    "term": "entrance and exit control",
+    "ru": "physical access control (entrance/exit)"
+   },
+   {
+    "term": "outsourcing",
+    "ru": "outsourcing - transfer of functions to an external contractor"
+   }
+  ],
+  "solution": "The key principle is **auditor independence**: the auditor should not check the department to which he belongs, or the work for which he is responsible (otherwise this is a self-review, and there is no objectivity).\nWe check the options: a General Affairs employee checks **his own** General Affairs department - a direct conflict of interest. The other options do not contain such a conflict: the former developer has been in the audit department for a long time and checks someone else’s department, the contractor is checked by the audit department, and the lawyer only helps as an expert.\n→ c)",
+  "why": {
+   "a": "The employee has been in the audit department for five years and is auditing the marketing department, with which he has never been associated. There is no conflict of interest.",
+   "b": "Checking an external contractor to whom operations with personal data have been transferred is a regular audit of outsourcing. The auditor from the audit department is not connected with the contractor - independence is maintained.",
+   "c": "**Correct.** An employee checks his own department - a violation of external independence (self-check). Even the participation of other group members does not correct this.",
+   "d": "Involving a specialist (using the work of experts) at the request of the audit department is acceptable: a lawyer helps evaluate contracts, and responsibility for the conclusion remains with the auditors."
+  },
+  "memo": "Independence = “don’t check yourself.” Look for the option where the auditor’s department coincides with the department being audited (general affairs checks general affairs) - this is what you should avoid."
+ },
+ "2019S-A-59": {
+  "answer": "a",
+  "question": "Which of the following actions is appropriate for a system auditor performing an access control audit?",
+  "options": {
+   "a": "Checking (confirming) the status of data access control",
+   "b": "Creating and storing a software access control table",
+   "c": "Setting a Network Access Control Policy",
+   "d": "Implementation of operational access control to equipment"
+  },
+  "terms": [
+   {
+    "term": "system auditor",
+    "ru": "system auditor (IT systems auditor)"
+   },
+   {
+    "term": "access control",
+    "ru": "access control, access control"
+   },
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited activity"
+   }
+  ],
+  "solution": "The key is the role of the auditor: he **checks and evaluates**, but does not himself create, install or carry out what he checks. Otherwise he would check his own work and lose independence.\nThree options are the work of the verified party (create a table, approve a policy, conduct operation). Audit work is “confirmation” only → a).",
+  "why": {
+   "a": "**Correct.** Testing how data access is actually controlled is a typical audit procedure.",
+   "b": "Creating and storing the access rights table is the job of the system administrator (the verified party). The auditor may check this table, but not maintain it.",
+   "c": "Establishing an access control policy is the responsibility of management and information security, not the auditor.",
+   "d": "Operational access control is the job of operations personnel. If the auditor does this himself, he will lose independence."
+  },
+  "memo": "Auditor - verb “to check” (confirm, check, evaluate, recommend). If in the option the auditor creates something (create), installs (establish) or performs (implement) - this is not his role."
+ },
+ "2019S-A-61": {
+  "answer": "a",
+  "question": "Which of the following is an example of how customer service in a call center can be improved by applying pattern recognition or machine learning to accumulated data?",
+  "options": {
+   "a": "Displaying in real time the most appropriate response from related materials and the entire previous support history - in accordance with the content of the client’s request.",
+   "b": "Display digital content of a response manual or basic customer information in a pop-up window on the screen in response to agent queries.",
+   "c": "Repeated role play training for new operators: an experienced operator acts as a teacher, and the training material is an answer guide.",
+   "d": "Transferring a phone call or related support screen to an experienced operator or dedicated employee when the operator on the phone with the customer is unable to provide an answer."
+  },
+  "terms": [
+   {
+    "term": "pattern recognition",
+    "ru": "recognition of patterns (patterns) in data"
+   },
+   {
+    "term": "machine learning",
+    "ru": "machine learning - the system itself learns from data"
+   },
+   {
+    "term": "accumulated data",
+    "ru": "accumulated data (call history)"
+   },
+   {
+    "term": "escalation",
+    "ru": "escalation - transfer of a request to a more experienced specialist"
+   },
+   {
+    "term": "role play training",
+    "ru": "role training"
+   }
+  ],
+  "solution": "The key is in the condition - **the machine itself extracts patterns from the accumulated data**: pattern recognition and machine learning find similar cases in past requests and predict the best answer.\nWe check the options for two signs: 1) whether the accumulated data is being used (support history); 2) whether the conclusion is made by the system itself, and not by a person. Both signs are present only in a): the system parses the content of the request, compares it with the entire support history and prompts the optimal response in real time. In b) the system only shows the finished document; in c) and d) people work. → a)",
+  "why": {
+   "a": "**Correct.** The system compares a new request with the entire past support history (accumulated data) and itself derives the most appropriate response in real time - a typical application of AI (Artificial Intelligence) in a call center.",
+   "b": "Regular output of help information: an electronic version of the manual and a client card appear on the screen at the operator’s request. The system produces what was asked of it, according to predetermined rules - it does not recognize anything and does not learn.",
+   "c": "Role play training - training people: an experienced operator teaches beginners the manual. It is the operators who learn, not the machine, and the accumulated data is not used—a trap in the word “training.”",
+   "d": "Escalation: a request that the operator cannot answer is transferred to a more experienced employee. This is an organizational support procedure - the decision is made by a person, not an algorithm."
+  },
+  "memo": "Sign of ML/AI in the variant: **accumulated data / history → the system itself outputs** (derives, predicts, recognizes). If the system only shows what is prepared in advance (manual, pop-up), and people think and learn (training, transfer to an experienced operator) - this is not machine learning."
+ },
+ "2019S-A-62": {
+  "answer": "a",
+  "question": "When UML (Unified Modeling Language) is used for business modeling, which of the following diagrams can represent a workflow, such as the flow of business processes and condition-based branching?",
+  "options": {
+   "a": "Activity diagram",
+   "b": "class diagram",
+   "c": "Component diagram",
+   "d": "object diagram"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram - flow of activities with branches"
+   },
+   {
+    "term": "class diagram",
+    "ru": "class diagram - static structure"
+   },
+   {
+    "term": "component diagram",
+    "ru": "component diagram - system and communication modules"
+   },
+   {
+    "term": "object diagram",
+    "ru": "object diagram - snapshot of instances"
+   },
+   {
+    "term": "workflow",
+    "ru": "work process, work flow"
+   }
+  ],
+  "solution": "The key is the words **workflow**, **execution sequence** and **branching based on conditions**. This is behavior (dynamics), and in the form of a block diagram. In UML, the activity diagram is responsible for this: actions (rounded rectangles), flow arrows, decision diamonds (decision), parallel branches (fork/join), and for business processes - “paths” (swimlanes) by participants.\nThe remaining options are structural (static) diagrams → a).",
+  "why": {
+   "a": "**Correct.** An activity diagram is a UML “block diagram”: a sequence of actions, conditions and branches, convenient for modeling business processes.",
+   "b": "Class diagram (class diagram): classes, their attributes, operations and relationships (associations, inheritance). This is a static structure, there is no order of execution.",
+   "c": "Component diagram: what software components (modules) the system consists of and through what interfaces they are connected. Implementation structure, not work flow.",
+   "d": "Object diagram: a “snapshot” of specific instances of classes and their relationships at a certain moment. Also static."
+  },
+  "memo": "activity = “activity, actions” → chain of actions with diamond conditions = flowchart in UML. If the question is workflow / flow / branching / business process - this is an activity diagram. Class, object, component - “what it consists of” (structure); activity, sequence, state machine, use case - “how it works” (behavior)."
+ },
+ "2019S-A-63": {
+  "answer": "a",
+  "question": "Which of the following is a description of SOA (Service Oriented Architecture)?",
+  "options": {
+   "a": "A system design concept in which software functions are viewed as components, called services, and combined.",
+   "b": "The concept of increasing sales efficiency and quality through the use of IT in sales activities to increase sales and profits and improve customer satisfaction.",
+   "c": "The concept of redesigning business processes to innovatively (radically) improve cost, quality, service and speed.",
+   "d": "Outsourcing internal operations that are not related to core businesses in order to focus management resources on the core business."
+  },
+  "terms": [
+   {
+    "term": "SOA",
+    "full": "Service Oriented Architecture",
+    "ru": "service-oriented architecture"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Re-engineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "BPO",
+    "full": "Business Process Outsourcing",
+    "ru": "business process outsourcing"
+   },
+   {
+    "term": "core business",
+    "ru": "main (core) business"
+   }
+  ],
+  "solution": "The key is the word **Service** in the SOA name. Service-oriented architecture: software functions are designed as independent loosely coupled “building blocks” - services (for example, “check credit”, “calculate delivery”) with a clear interface, and the system is assembled from a combination of them. Services can be reused in different systems.\nThe option where there is **functions as services + combining** is a). → a)",
+  "why": {
+   "a": "**Correct.** Software functions are component services, and a system is built by combining them. Exactly the definition of SOA.",
+   "b": "This is SFA (Sales Force Automation - automation of the sales department): IT to improve sales efficiency and customer satisfaction.",
+   "c": "This is BPR (Business Process Re-engineering): redesigning processes for the sake of dramatically improving cost, quality, service, speed (formulation by Hammer and Champy).",
+   "d": "This is outsourcing of non-core functions / BPO (Business Process Outsourcing) in order to focus on core competence."
+  },
+  "memo": "SOA = Service + Architecture: “assemble a system from services, like from LEGO bricks.” In the options, look for the words services + combining. Distracting options - a classic set: SFA (sales), BPR (re-designing, cost/quality/service/speed), BPO (outsourcing, core business)."
+ },
+ "2019S-A-64": {
+  "answer": "b",
+  "question": "Which of the following is a scheme in which the user connects to the service provider's system via the Internet and online uses only the required functions of the applications provided by the provider at the required time?",
+  "options": {
+   "a": "ERP (Enterprise Resource Planning - enterprise resource planning)",
+   "b": "SaaS (Software as a Service - software as a service)",
+   "c": "SCM (Supply Chain Management)",
+   "d": "XBRL (eXtensible Business Reporting Language - extensible business reporting language)"
+  },
+  "terms": [
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "software as a service"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "XBRL",
+    "full": "eXtensible Business Reporting Language",
+    "ru": "XML financial reporting language"
+   },
+   {
+    "term": "service provider",
+    "ru": "service provider"
+   }
+  ],
+  "solution": "Signs in question: **via the Internet**, **apps from the vendor**, the user takes **only the features they need at the right time** (and usually pays for use). This is a SaaS (Software as a Service) cloud service model: the software is not installed on the client’s premises, but runs on the provider’s servers and is accessible, for example, through a browser (Gmail, Microsoft 365, Salesforce) → b).",
+  "why": {
+   "a": "ERP is a concept and software package for the integrated management of all enterprise resources (finance, production, personnel, procurement) in a single database. It's **what** the system is, not the way it's delivered; ERP can work both locally and as SaaS.",
+   "b": "**Correct.** SaaS - the application runs at the provider, the user accesses it via the Internet and uses the necessary functions as needed.",
+   "c": "SCM - management of the entire supply chain from raw materials to the buyer (purchasing, production, logistics) to reduce inventories and lead times. This is a management approach, not a software access model.",
+   "d": "XBRL is an XML-based language standard for the exchange of financial and business reporting (electronic filing of reports with regulators). This is a data format, not a service."
+  },
+  "memo": "Cloud models by layers - “what they provide as a service”: IaaS - infrastructure (servers, networks), PaaS - platform (OS, DBMS, development environment), SaaS - ready-made application. You see “use application functions via the Internet” - this is SaaS."
+ },
+ "2019S-A-65": {
+  "answer": "c",
+  "question": "The Company selects products and services that are recognized as actively addressing environmental concerns. What is the name of this initiative?",
+  "options": {
+   "a": "CSR (Corporate Social Responsibility)",
+   "b": "Environmental assessment, environmental impact assessment (environmental assessment)",
+   "c": "Green procurement",
+   "d": "Macro environment analysis"
+  },
+  "terms": [
+   {
+    "term": "green procurement",
+    "ru": "green (environmentally friendly) purchasing"
+   },
+   {
+    "term": "CSR",
+    "full": "Corporate Social Responsibility",
+    "ru": "corporate social responsibility"
+   },
+   {
+    "term": "environmental assessment",
+    "ru": "environmental impact assessment"
+   },
+   {
+    "term": "PEST analysis",
+    "full": "Political, Economic, Social, Technological",
+    "ru": "analysis of the macroenvironment by four factors"
+   }
+  ],
+  "solution": "Two signs: the company **selects/buys** (procurement - purchases) and the selection criterion - **concern for the environment** (green). Green procurement is a policy in which, when purchasing goods and services, preference is given to those that are less harmful to the environment (energy efficiency, recycled materials, suppliers with environmental certification).\n→ c).",
+  "why": {
+   "a": "CSR (Corporate Social Responsibility) is the company’s overall responsibility to society: ethics, ecology, workers’ rights, charity. Green purchasing can be part of CSR, but the question describes a specific initiative - choosing green products when purchasing.",
+   "b": "Environmental assessment (EIA) is an assessment of how a planned project (construction, plant) will affect the environment. This is an assessment of your project, and not a choice of purchased goods.",
+   "c": "**Correct.** Green procurement - priority procurement of goods and services with less impact on the environment.",
+   "d": "Macro environment analysis (for example PEST) - the study of external factors: politics, economics, society, technology. This is a strategic analysis, not a purchasing policy."
+  },
+  "memo": "procurement = “purchase” (as in RFP, e-procurement). Green + procurement = buy “green”. You see in the description “selects environmentally friendly products/suppliers” - this is green procurement."
+ },
+ "2019S-A-67": {
+  "answer": "c",
+  "question": "Which of the following strategies in Ansoff's growth matrix is used to expand a business with an existing product in an existing market?",
+  "options": {
+   "a": "Diversification",
+   "b": "Market development",
+   "c": "Market penetration",
+   "d": "Product development"
+  },
+  "terms": [
+   {
+    "term": "Ansoff growth matrix",
+    "ru": "Ansoff growth matrix: product × market"
+   },
+   {
+    "term": "market penetration",
+    "ru": "market penetration: old product, old market"
+   },
+   {
+    "term": "market development",
+    "ru": "market development: old product, new market"
+   },
+   {
+    "term": "product development",
+    "ru": "product development: new product, old market"
+   },
+   {
+    "term": "diversification",
+    "ru": "diversification: new product, new market"
+   }
+  ],
+  "solution": "Ansoff Matrix - 2x2 table: **product** (existing / new) × **market** (existing / new). Each cell has its own direction of growth:\n• existing product × existing market - **market penetration**: sell more of the same to the same customers (advertising, discounts, loyalty programs, competitors’ share);\n• existing product × new market - **market development**: the same product to new customers (different region, country, segment);\n• new product × existing market - **product development**: new products for our customers;\n• new product × new market - **diversification**: new in everything, the most risky path.\nThey ask about existing product + existing market → c).",
+  "why": {
+   "a": "Diversification - a new product in a new market, entering an unfamiliar area. In question, both the product and the market exist.",
+   "b": "Market development - an existing product is introduced to a new market: to another region, country or to another customer segment. The market here is new.",
+   "c": "**Correct.** Market penetration is growth without changing the product and market: we sell more of the same thing to the same customers and take away share from competitors.",
+   "d": "Product development is a new product for an existing market, that is, for its own customers. The product here is new."
+  },
+  "memo": "The name says that in the strategy there is **new**: market **development** - we are developing a new market, product **development** - we are developing a new product. There is nothing new - **penetration**, we are “biting” deeper into our market. Everything is new - **diversification**, “diversity”.\nIn April 2020, they asked for the reverse cell: a new product in a new market → Diversification."
+ },
+ "2019S-A-68": {
+  "answer": "d",
+  "question": "Which of the following is a characteristic of the growth stage in the product life cycle?",
+  "options": {
+   "a": "Demand is declining, and some companies are leaving the market. You need to decide whether it is possible to gain a foothold in the market at this stage. A transition to an alternative market is also being considered.",
+   "b": "Demand is episodic, and the key to success is capturing new demand. Confidence in success in a specific target market is necessary.",
+   "c": "Demand peaks and product differentiation and market segmentation become clear. Competition among competitors is also increasing, and it is important to add new product varieties and reduce costs.",
+   "d": "The market begins to understand the value of the product. It is necessary to expand both the product line and sales channels. At this stage, sales increase and investments are also required."
+  },
+  "terms": [
+   {
+    "term": "product life cycle",
+    "ru": "product life cycle"
+   },
+   {
+    "term": "introduction stage",
+    "ru": "implementation stage (marketing)"
+   },
+   {
+    "term": "growth stage",
+    "ru": "growth stage"
+   },
+   {
+    "term": "maturity stage",
+    "ru": "maturity stage"
+   },
+   {
+    "term": "decline stage",
+    "ru": "decline stage"
+   },
+   {
+    "term": "product line",
+    "ru": "product line, product range"
+   }
+  ],
+  "solution": "The task is for four stages of the product life cycle: introduction → growth → maturity → decline. Each option describes one stage; you need to identify it based on the demand and objectives of the company.\n• Growth: the market has “tested” the product, sales are growing rapidly, the company is expanding its product line and distribution channels and investing money - investments are still needed.\n• Key words in the option: **market starts to understand the worth**, **expand product line and channel**, **increase in sales**, **requires investment** → d).",
+  "why": {
+   "a": "Decline stage: demand falls, competitors leave, they decide whether to stay in the market or leave for another (withdrawal, migration).",
+   "b": "Introduction stage: demand is sporadic, few people know the product, the main thing is to create new demand and focus on a specific target market.",
+   "c": "Maturity stage: demand is at its peak, the market is segmented, fierce competition - they fight with differentiation, new modifications and cost reduction.",
+   "d": "**Correct.** The market recognizes the value of the product, sales increase, the line and distribution channels need to be expanded and investment is the classic stage of growth."
+  },
+  "memo": "Find out the stage by demand: occasional (episodic) → implementation; increase in sales + investment → growth; peak + fierce competition + cost reduction → maturity; decreases + withdrawal → decline. The peak of demand is maturity, not growth."
+ },
+ "2019S-A-69": {
+  "answer": "b",
+  "question": "Which of the following marketing approaches is a push strategy?",
+  "options": {
+   "a": "The manufacturer divides customers into profitable and non-profitable ones in order to provide priority service to profitable customers.",
+   "b": "A manufacturer tries its best to predict what customers want before producing a product or service.",
+   "c": "The manufacturer receives requests from customers for their own version of the goods or services they need, in order to then produce them.",
+   "d": "The manufacturer strives for much closer, individual (one-to-one) contact with customers to create new products."
+  },
+  "terms": [
+   {
+    "term": "push strategy",
+    "ru": "push strategy: from manufacturer to market"
+   },
+   {
+    "term": "pull strategy",
+    "ru": "pull strategy: based on customer demand"
+   },
+   {
+    "term": "one-to-one marketing",
+    "ru": "one-on-one personalized marketing"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   }
+  ],
+  "solution": "Push (pushing) and pull (pulling) differ in **who starts the process**:\n• push - initiator **manufacturer**: he himself predicts demand, produces in advance and “pushes” the product to the market (through distributors, sellers, promotions);\n• pull — initiator **client**: the client’s demand “pulls” the product, it is produced according to his request.\nAn option where the manufacturer first **predicts** customer desires and only then produces is push → b).",
+  "why": {
+   "a": "Dividing clients into profitable and unprofitable with priority service to the former - analysis of client profitability within the framework of CRM (Customer Relationship Management). Has nothing to do with push/pull.",
+   "b": "**Correct.** The manufacturer himself predicts needs and produces in advance, and then promotes the finished product - this is push logic.",
+   "c": "Production at the request of the client according to his option is pull (pulling by demand), close to production to order (build-to-order) and mass customization.",
+   "d": "Close individual contact with each client - one-to-one marketing: personalization, not pushing."
+  },
+  "memo": "Push - “I push from myself”: the manufacturer predicts and promotes. Pull - “pull towards you”: the client asks, and they produce for him. The same meaning as in production: MRP (according to plan/forecast) - push, kanban (according to consumption) - pull."
+ },
+ "2019S-A-70": {
+  "answer": "c",
+  "question": "Which of the following can benefit from the cell production method?",
+  "options": {
+   "a": "Products that need to be mass produced to improve productivity",
+   "b": "Products requiring division of labor based on standardization, simplification and specialization",
+   "c": "Products requiring flexible production to produce multiple varieties",
+   "d": "Products whose specifications have not changed for a long time"
+  },
+  "terms": [
+   {
+    "term": "cell production",
+    "ru": "cell production: a small team assembles the entire product"
+   },
+   {
+    "term": "line production",
+    "ru": "continuous (conveyor) production"
+   },
+   {
+    "term": "high-mix low-volume",
+    "ru": "multi-item small-scale production"
+   },
+   {
+    "term": "division of labor",
+    "ru": "division of labor"
+   }
+  ],
+  "solution": "Contrasting two methods of organizing production.\n• **Conveyor** (line production): each worker performs one narrow operation, the line is configured for one product - beneficial for mass production of unchanged products.\n• **Cell** (cell production): one worker or a small team in a compact (often U-shaped) area assembles the product from start to finish. The cell is easy to reconfigure, so it is beneficial when there are many models and small batches.\nThree options describe the conditions for the pipeline, and only one describes diversity and flexibility. → c)",
+  "why": {
+   "a": "Mass production for the sake of productivity is the strength of the line production, not the cell.",
+   "b": "Division of labor based on standardization, simplification and specialization (the “3S” principle - standardization, simplification, specialization) is the basis of conveyor production, where everyone performs one operation. In a cell, on the contrary, a worker performs many operations.",
+   "c": "**Correct.** Multiple varieties and flexible production (multi-item, small-scale production) are exactly what production cells are designed for.",
+   "d": "Unchangeable specifications allow you to set up a specialized line once and work on it for a long time - this is a condition for a conveyor; Cell flexibility is not needed here."
+  },
+  "memo": "The conveyor is “a lot of the same thing,” the cell is “a little bit of different things.” If in the option mass, standardization, specialization, unchanged - this is a conveyor; variety, flexible is cell."
+ },
+ "2019S-A-71": {
+  "answer": "a",
+  "question": "Which of the following is **not** suitable as an example of an IoT (Internet of Things) application?",
+  "options": {
+   "a": "A computer that performs file management, arithmetic and logical operations, printing, and other tasks on its own without contacting a server to avoid Internet security problems.",
+   "b": "A system that allows the manufacturer to know in real time via the Internet the operating status, fault locations and parts requiring replacement, thanks to the sensors and communication functions built into large construction equipment.",
+   "c": "A system that collects real-time vehicle location data and disseminates traffic information through communication between vehicles or between vehicles and road side units.",
+   "d": "An electricity meter, which, instead of a controller taking readings, transmits data on electricity consumption by contacting the energy company."
+  },
+  "terms": [
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "smart meter",
+    "ru": "smart meter with remote transmission of readings"
+   },
+   {
+    "term": "ITS",
+    "full": "Intelligent Transport Systems",
+    "ru": "intelligent transport systems"
+   },
+   {
+    "term": "standalone",
+    "ru": "stand-alone, not connected to the network"
+   }
+  ],
+  "solution": "IoT is **things** (equipment, machines, meters) with built-in sensors and **communication via a network** that themselves transmit data for monitoring and control.\nNegative question: we are looking for an option where there is either no “thing” or a network.\nIn a) an ordinary standalone computer is described, which **does not specifically connect** to the server and the Internet. No network - no IoT → a).",
+  "why": {
+   "a": "**Correct.** This is a standalone computer that works without connection to the server or the Internet. In IoT, things just exchange data over a network, so this is not an example of IoT.",
+   "b": "Remote monitoring of construction equipment through sensors and communications (telematics, like Komatsu's KOMTRAX) is a classic example of IoT: predictive maintenance.",
+   "c": "Vehicle-to-vehicle and vehicle-to-roadside device (V2V, V2I) data exchange for traffic jam information - IoT in ITS (Intelligent Transport Systems).",
+   "d": "A smart meter, which itself transmits readings to the energy company, is a typical example of IoT."
+  },
+  "memo": "IoT = “thing + sensor + network”. If the option underlines without accessing a server / not connected to the Internet, this is definitely not IoT."
+ },
+ "2019S-A-72": {
+  "answer": "b",
+  "question": "Which of the following is a description of CGM (Consumer Generated Media)?",
+  "options": {
+   "a": "Allows the company's customers who wish to subscribe to the mailing list to register in it and periodically receive information by e-mail.",
+   "b": "Allows digital content produced by an individual to be delivered to viewers or audiences and exchanged between users.",
+   "c": "Provides functions for trading goods in an auction format and acts as an intermediary for consumers in trade between individuals.",
+   "d": "Provides a common platform for online stores of individual store owners and undertakes the issuance of general bonus points and processing of credit card payments."
+  },
+  "terms": [
+   {
+    "term": "CGM",
+    "full": "Consumer Generated Media",
+    "ru": "media filled by users themselves"
+   },
+   {
+    "term": "UGC",
+    "full": "User Generated Content",
+    "ru": "user generated content"
+   },
+   {
+    "term": "mail magazine / mailing list",
+    "ru": "e-mail newsletter by subscription"
+   },
+   {
+    "term": "online auction",
+    "ru": "online auction (C2C)"
+   },
+   {
+    "term": "online shopping mall",
+    "ru": "online shopping center, cybermall"
+   }
+  ],
+  "solution": "The transcript suggests the answer: Consumer **Generated** Media - media whose content **is created by consumers themselves**, and not by the company. These are blogs, SNS (Social Networking Service - social networks), video hosting, wikis, review sites: an ordinary person publishes his content, others watch and share it.\nWe are looking for an option where the author of the content is a private person and there is an exchange between users: “digital contents prepared by an individual... sharing between the users” → b).\nThe remaining options are other Internet services, where content or goods are provided by a company or site operator.",
+  "why": {
+   "a": "E-mail distribution by subscription (mailing list, mail magazine): the company itself prepares information and regularly sends it to subscribers. Content is not created by the consumer.",
+   "b": "**Correct.** Content is prepared by an individual, delivered to an audience, and shared among users—this is CGM.",
+   "c": "An online auction is an intermediary in trade between consumers (C2C - Consumer to Consumer). This is e-commerce, not media.",
+   "d": "Internet shopping center (online shopping mall, cybermall): the operator unites the stores of individual sellers on one site and takes over the overall points and card payments. Also e-commerce (B2C - Business to Consumer)."
+  },
+  "memo": "Consumer Generated = “consumer generated”: if the content author is a regular user (blog, YouTube, reviews), this is CGM. Where goods are sold - this is e-commerce, where the company sends letters - this is a mailing list."
+ },
+ "2019S-A-73": {
+  "answer": "d",
+  "question": "Which of the following describes a “long tail”?",
+  "options": {
+   "a": "A link to a company is posted on a website or blog, and the company pays a referral fee when a product is purchased through that link.",
+   "b": "With direct shipping from manufacturers or wholesalers, you can sell products on your website without taking on the risk of holding inventory.",
+   "c": "Carrying out the necessary processing, including the comprehensive and systematic management and delivery of digital content such as texts and images that make up web content.",
+   "d": "The accumulated sales of groups of poorly selling goods constitute such a share in the total sales of an online store that cannot be neglected."
+  },
+  "terms": [
+   {
+    "term": "long tail",
+    "ru": "long tail - total sales of rare goods"
+   },
+   {
+    "term": "drop shipping",
+    "ru": "direct delivery from the manufacturer without its own warehouse"
+   },
+   {
+    "term": "CMS",
+    "full": "Content Management System",
+    "ru": "website content management system"
+   },
+   {
+    "term": "affiliate marketing",
+    "ru": "affiliate marketing with payment for sales via a link"
+   }
+  ],
+  "solution": "Long tail (Chris Anderson): If you arrange products in descending order of sales, the graph is a high “head” of hits and a very long “tail” of rarely sold items. In a regular store, the tail is unprofitable (the shelves and warehouse are expensive), but in an online store it is almost free to keep a huge assortment, and **the amount of sales of the tail becomes comparable to hits**.\nWe are looking for an option about **accumulated sales of products not selling well + cannot be ignored + Internet shopping** - this is d).",
+  "why": {
+   "a": "Affiliate marketing: A website or blog posts a link to a company and receives compensation for sales made through that link.",
+   "b": "Drop shipping: the seller accepts the order, and the goods are shipped to the buyer directly from the manufacturer or wholesaler - without their own warehouse and inventory risk.",
+   "c": "CMS (Content Management System): comprehensive management of texts, images and other digital content of the site and its publication.",
+   "d": "**Correct.** The accumulated share of sales of many unpopular products in online commerce, which cannot be neglected, is long tail."
+  },
+  "memo": "Draw a sales graph: on the left is a high “head” of hits, on the right is a long, low “tail” of niche products. Long tail = the tail is thin, but long, so the total weight. Neighbor traps: drop shipping (no warehouse), affiliate (commission for a link), CMS (content management)."
+ },
+ "2019S-A-74": {
+  "answer": "c",
+  "question": "Which of the following is an example of using deep learning to improve the performance of an in-car device?",
+  "options": {
+   "a": "The accelerometer detects the vehicle colliding with a wall and causes the air bag to inflate, thereby protecting the occupant from injury.",
+   "b": "Thanks to the installation of equipment that automatically stops the engine at idle (idling stop), fuel efficiency increases compared to the case when the car is driven by a driver with extensive driving experience.",
+   "c": "By receiving and processing a large number of images, the driver assistance system can more reliably distinguish a pedestrian from a car.",
+   "d": "The navigation system updates the software via mobile communications and updates the map."
+  },
+  "terms": [
+   {
+    "term": "deep learning",
+    "ru": "deep learning - multilayer neural networks"
+   },
+   {
+    "term": "machine learning",
+    "ru": "machine learning (deep learning is its subtype)"
+   },
+   {
+    "term": "image recognition",
+    "ru": "image recognition"
+   },
+   {
+    "term": "driver assistance system",
+    "ru": "driver assistance system (ADAS)"
+   },
+   {
+    "term": "idling stop",
+    "ru": "Automatic engine stop at idle (start-stop)"
+   },
+   {
+    "term": "OTA",
+    "full": "Over-The-Air",
+    "ru": "wireless software update over the air"
+   }
+  ],
+  "solution": "Question about typical applications of deep learning. Deep learning is a type of machine learning based on multilayer neural networks: the network is trained on **large amounts of data** and finds the signs itself, so it is strongest in pattern recognition - images, speech.\nWe are looking for an option with the attributes “numerous images” + “distinguish” (many images → recognition): the driver assistance system learns to distinguish a pedestrian from a car. The remaining options are a sensor with a threshold, automation according to a strict rule, and software updating over the network: none of them involve training on data.\n→ c)",
+  "why": {
+   "a": "A regular embedded system with a strict rule: the accelerometer sensor detects a sharp deceleration above the threshold - the airbag is triggered. There is no training on data.",
+   "b": "The automatic start-stop system (idling stop) works according to a fixed rule: the car is stationary - the engine is turned off. Savings come from automation rather than training; comparison with an experienced driver is a distracting detail.",
+   "c": "**Correct.** The neural network is trained on a huge number of images and itself identifies the features by which it distinguishes a pedestrian from a car - a classic application of deep learning (image recognition).",
+   "d": "This is a remote update of software and maps via a mobile network - OTA (Over-The-Air - update over the air), a connected car function. The data is updated, but nothing is learned."
+  },
+  "memo": "Deep = “deep”, that is, many layers of the neural network. If the option contains “numerous images / large amount of data” and “recognize / distinguish” - this is deep learning. A sensor + a fixed rule (“if there is a blow, open the airbag”) is not training, but ordinary automation."
+ },
+ "2019S-A-75": {
+  "answer": "a",
+  "question": "Which of the following is the main role of the CIO (Chief Information Officer)?",
+  "options": {
+   "a": "When developing a computerization strategy, the CIO creates a plan that optimizes the impact of investments in information resources throughout the company to support the business strategy.",
+   "b": "The CIO makes recommendations to the information systems department by auditing whether the information system is functioning properly as it relates to the company's operations.",
+   "c": "The CIO receives information system inquiries and problem reports and gives specific instructions to the responsible department so that the entire company's information system can be managed optimally.",
+   "d": "The CIO monitors the status of information system development and operation and gives specific directions on what to improve so that the entire company's information system functions optimally."
+  },
+  "terms": [
+   {
+    "term": "CIO",
+    "full": "Chief Information Officer",
+    "ru": "Director of Information Technology"
+   },
+   {
+    "term": "computerization strategy",
+    "ru": "information strategy (IT strategy)"
+   },
+   {
+    "term": "IT investment",
+    "ru": "IT investments"
+   },
+   {
+    "term": "system audit",
+    "ru": "information systems audit"
+   },
+   {
+    "term": "service desk",
+    "ru": "customer support"
+   }
+  ],
+  "solution": "Question about role level. The CIO is a member of senior management (C-level): he is responsible for ensuring that IT serves the business strategy - he forms the IT strategy and decides what and how much to invest in IT throughout the company.\nSign of the correct option: **business strategy + investment + entire company**. The remaining options describe audit or day-to-day operational management - this is the work of other roles. → a)",
+  "why": {
+   "a": "**Correct.** Strategic level: A company-wide plan for investing in information resources in support of business strategy.",
+   "b": "This is the job of a system auditor: he must be independent of the systems being audited. The CIO is responsible for these systems himself, so he cannot check himself.",
+   "c": "Receiving requests and messages about problems is a function of the service desk (service desk / help desk), i.e., the operational level of operation, and not the task of a top manager.",
+   "d": "Monitoring the progress of development and operations and providing specific direction for fixes is the job of the IT or project manager (operational management), not the strategic role of the CIO."
+  },
+  "memo": "The CIO thinks in strategy and money, not in tickets: he saw strategy, investment, the entire company - this is CIO. The words auditing → auditor, queries/reports on problems → service desk, specific instructions → line IT manager."
+ },
+ "2019S-A-76": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic feature of OJT (On-the-Job Training)?",
+  "options": {
+   "a": "Training with full concentration is possible due to the fact that it takes place away from the workplace.",
+   "b": "Since a boss or senior colleague imparts practical knowledge and teaches technical skills while being close to the actual work, the required competencies can be acquired.",
+   "c": "You can receive training that focuses on generalized knowledge and technology.",
+   "d": "Regardless of the qualifications of a boss or senior colleague, it is possible to obtain professional knowledge of a certain standard level."
+  },
+  "terms": [
+   {
+    "term": "OJT",
+    "full": "On-the-Job Training",
+    "ru": "on-the-job training"
+   },
+   {
+    "term": "Off-JT",
+    "full": "Off-the-Job Training",
+    "ru": "off-the-job training (courses, seminars)"
+   },
+   {
+    "term": "competency",
+    "ru": "competence - knowledge and skills for work"
+   }
+  ],
+  "solution": "Contrast OJT and Off-JT. In OJT, an employee is taught by a supervisor or senior colleague directly in the course of real work: the skills are specific and immediately applicable, but the quality of training depends on the mentor.\nOff-JT - courses, seminars, trainings outside the workplace: you can concentrate on your studies, systematic general knowledge of the same level is provided.\nOJT sign in the variant: **boss / senior + hands-on + close to practical affairs**. → b)",
+  "why": {
+   "a": "Off-the-Job Training (Off-the-Job Training), such as courses or seminars.",
+   "b": "**Correct.** A boss or senior colleague teaches practical skills on the job - the essence of OJT.",
+   "c": "Generalized, systematic knowledge is provided by courses and trainings, i.e. Off-JT. OJT, on the other hand, teaches specific skills for a specific job.",
+   "d": "It's the other way around: the main disadvantage of OJT is that the result highly depends on the qualifications of the mentor. A single standard level is an advantage of Off-JT."
+  },
+  "memo": "On the job = “right at work”: the boss teaches specific skills along the way, the quality depends on the mentor. Off the job = “outside work”: courses, general knowledge, the same level for everyone."
+ },
+ "2019S-A-77": {
+  "answer": "b",
+  "question": "Which of the following is a description of ABC analysis?",
+  "options": {
+   "a": "Analyzes the region in more detail based on various data (population, purchasing power, etc.), dividing the region into a grid into many sections.",
+   "b": "Orders products in descending order of sales or gross profit, divides them into tiers based on cumulative ratio, and then plans to increase sales of the top tier products.",
+   "c": "Classifies and aggregates multiple pieces of survey data into factors and analyzes sales potential and purchasing patterns of the same products.",
+   "d": "Repeatedly interviews the same panel members (respondents). This data is used to understand regional trends or changes among buyers."
+  },
+  "terms": [
+   {
+    "term": "ABC analysis",
+    "ru": "ABC analysis - division into groups A/B/C by contribution"
+   },
+   {
+    "term": "Pareto principle",
+    "ru": "Pareto principle (“80/20”)"
+   },
+   {
+    "term": "cumulative ratio",
+    "ru": "accumulated share"
+   },
+   {
+    "term": "gross margin / gross profit",
+    "ru": "gross margin/gross profit"
+   },
+   {
+    "term": "panel survey",
+    "ru": "panel study - repeated survey of the same people"
+   },
+   {
+    "term": "cross tabulation",
+    "ru": "cross-tabulation, contingency table"
+   }
+  ],
+  "solution": "ABC analysis is based on the Pareto principle (80/20): a small number of products generate the bulk of sales.\n**How ​​to do it:** goods are sorted in descending order of sales (or gross profit), the accumulated share (cumulative ratio) is calculated and a Pareto diagram is built. Group A - goods that provide the first ~70–80% of the accumulated share; B – next ~10–20%; C is the remainder. Management efforts (inventory, promotion) are concentrated on group A.\nWe are looking for an option with **sorting in descending order + accumulated share + division into levels** → b).",
+  "why": {
+   "a": "Dividing the territory into a grid of areas and analysis by population and purchasing power - regional grid analysis (grid square / mesh analysis), an area marketing tool.",
+   "b": "**Correct.** Sorting by sales or margin, dividing into levels by accumulated share, and focusing on the top level (A) is ABC analysis.",
+   "c": "Classification and aggregation of survey data by factors - cross tabulation: answers are laid out in a table according to characteristics (gender, age, region, etc.).",
+   "d": "Repeated survey of the same group of respondents - panel survey: shows changes over time among the same people."
+  },
+  "memo": "A-B-C - from major to minor. You see in the option “in order of high sales” + “cumulative ratio” (accumulated share) - this is ABC analysis / Pareto chart. “Same panelists repeatedly” - panel research; “grid with multiple sections” - regional analysis on a grid."
+ },
+ "2019S-A-78": {
+  "answer": "a",
+  "question": "Which of the following is a financial statement that presents the assets, liabilities and net assets of a company at a particular point in time and shows the financial position of the company?",
+  "options": {
+   "a": "Balance sheet",
+   "b": "Cash flow statement",
+   "c": "Income statement",
+   "d": "Statement of changes in equity (statements of shareholders’ equity)"
+  },
+  "terms": [
+   {
+    "term": "balance sheet",
+    "ru": "balance sheet (statement of financial position)"
+   },
+   {
+    "term": "assets",
+    "ru": "assets"
+   },
+   {
+    "term": "liabilities",
+    "ru": "liabilities (borrowed funds, debts)"
+   },
+   {
+    "term": "net assets",
+    "ru": "net assets = equity"
+   },
+   {
+    "term": "income statement",
+    "ru": "profit and loss report"
+   },
+   {
+    "term": "cash flow statement",
+    "ru": "cash flow statement"
+   }
+  ],
+  "solution": "The key is **at a certain point of time** (at a certain moment) and the composition: assets, liabilities, net assets. The balance sheet is a “snapshot” of the company as of a date (for example, March 31): what it has (assets) and how it was obtained (liabilities + equity). Balance sheet equation: Assets = Liabilities + Net Assets.\nThe remaining three reports describe not a moment, but a **period** - what happened during the year or quarter. → a)",
+  "why": {
+   "a": "**Correct.** Assets, liabilities and net assets on a particular date is the balance sheet, it shows the financial position of the company.",
+   "b": "Cash flow statement: receipts and payments of money for the period for three types of activities - operating, investing and financing.",
+   "c": "Income statement: revenue, expenses and profit for the period - shows operating results, not financial position.",
+   "d": "Statement of changes in equity (statement of shareholders’ equity): how capital changed over the period - profit, dividends, issue of shares. Shows only one part of the balance and in dynamics."
+  },
+  "memo": "Balance sheet - photo (as of date), other reports - video (for the period). “Balance” - because the two sides are always balanced: Assets = Liabilities + Net assets (Equity)."
+ },
+ "2019S-A-79": {
+  "answer": "b",
+  "question": "Which of the following is a method of making decisions based on the sum of future cash flows discounted at a discount rate?",
+  "options": {
+   "a": "Internal Rate of Return Method (IRR)",
+   "b": "Net Present Value Method (NPV - net present value)",
+   "c": "Payback Period Method (PBP)",
+   "d": "Return on Investment Method (ROI)"
+  },
+  "terms": [
+   {
+    "term": "NPV",
+    "full": "Net Present Value",
+    "ru": "net present value (discounted) value"
+   },
+   {
+    "term": "IRR",
+    "full": "Internal Rate of Return",
+    "ru": "internal rate of return: the rate at which NPV = 0"
+   },
+   {
+    "term": "PBP",
+    "full": "PayBack Period",
+    "ru": "investment payback period"
+   },
+   {
+    "term": "ROI",
+    "full": "Return on Investment",
+    "ru": "ROI: profit ÷ investment"
+   },
+   {
+    "term": "discount rate",
+    "ru": "discount rate"
+   },
+   {
+    "term": "present value",
+    "ru": "present value of future money"
+   }
+  ],
+  "solution": "The key is the words **sum of the future cashflows discounted** (“sum of discounted future cashflows”).\nDiscounting converts future money into today's money: PV = CF ÷ (1 + r)ⁿ. If we add up the given flows and subtract the initial investments, we get NPV = Σ CFₜ ÷ (1 + r)ᵗ − I₀. Solution: NPV > 0 - the investment is profitable, NPV < 0 - not.\nThe method that makes a decision based specifically on this amount is Net Present Value → b).",
+  "why": {
+   "a": "IRR (Internal Rate of Return) is not a sum, but a rate: a discount rate at which NPV = 0. It is compared with the required return.",
+   "b": "**Correct.** NPV is the sum of future cash flows given at the discount rate, minus investments; the decision is made based on the sign and magnitude of this sum.",
+   "c": "PBP (PayBack Period) - how many years it takes for the accumulated cash flow to cover the investment. In its simple form, it does not take into account discounting and flows after payback at all.",
+   "d": "ROI (Return on Investment) - the ratio of profit to investment as a percentage; usually considered without discounting."
+  },
+  "memo": "Present Value = “today’s value” of future money; Net = \"net of investments.\" Amount in money → NPV, rate in % (at which NPV = 0) → IRR, time in years → Payback, ratio of profit to investment → ROI."
+ },
+ "2019S-A-80": {
+  "answer": "c",
+  "question": "Which of the following is an offense involving a computer virus under the Convention on Cybercrime?",
+  "options": {
+   "a": "A person creates a new virus in order to develop and test antivirus software.",
+   "b": "A person forwards a received email infected with a virus, without knowing about the infection.",
+   "c": "A person who discovers a virus created by an unauthorized person stores this virus with the goal of later running it on another person's computer.",
+   "d": "The person who receives and discovers the virus passes it on to an antivirus organization, clearly indicating that it is a virus."
+  },
+  "terms": [
+   {
+    "term": "Convention on Cybercrime",
+    "ru": "Convention on Cybercrime (Budapest, Council of Europe, 2001)"
+   },
+   {
+    "term": "misuse of devices",
+    "ru": "misuse of devices and programs (Article 6)"
+   },
+   {
+    "term": "intent",
+    "ru": "intent: the act was committed consciously, with the aim of"
+   },
+   {
+    "term": "without right",
+    "ru": "unlawfully, without legal basis"
+   }
+  ],
+  "solution": "The task is on the signs of a crime, not on technology. The Convention on Cybercrime (Budapest Convention of the Council of Europe, 2001) requires that acts committed **intentionally** and **without lawful** (without right) be punished. Article 6 “Misuse of devices” directly names not only the creation and distribution of malicious programs, but also their **storage (possession) for the purpose** of committing a crime; however, it stipulates that creation and storage for the purpose of authorized testing or protection of systems is not a crime.\nWe check each option using two questions: “did the person know?” and “why?” Only in c) there is both awareness and a criminal goal - to launch a virus on someone else’s computer → c).",
+  "why": {
+   "a": "Creating a virus for the sake of developing and testing an antivirus is a legitimate defensive purpose; the convention directly excludes such cases (authorized testing or protection of a computer system). There is no intention to infect other people's computers.",
+   "b": "Forwarding an infected letter without knowledge of the infection - there is no intent. Careless distribution without knowledge of the virus does not fall under this article.",
+   "c": "**Correct.** Possessing a virus with the intention of then running it on someone else's computer is an intentional act without legal basis; Possession with a criminal purpose is included in the convention as misuse of devices, even if the virus was created by someone else.",
+   "d": "Submitting a virus to an antivirus organization with a clear indication that it is a virus is a legitimate purpose: to help develop protection. The recipient has been warned, there is no deception or intent to cause harm."
+  },
+  "memo": "Crime = intent + unlawful purpose. Look for the option with the words “for the purpose of running it on another person’s computer.” The purpose “for antivirus / for protection” and the action “without being aware” are not a crime."
+ }
+}

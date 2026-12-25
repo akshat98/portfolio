@@ -1,0 +1,1372 @@
+{
+ "2016A-A-20": {
+  "answer": "a",
+  "question": "Which of the following is an open source integrated development environment that includes software and supporting tools for application development?",
+  "options": {
+   "a": "Eclipse",
+   "b": "Perl",
+   "c": "PHP",
+   "d": "Ruby"
+  },
+  "terms": [
+   {
+    "term": "IDE",
+    "full": "Integrated Development Environment",
+    "ru": "integrated development environment"
+   },
+   {
+    "term": "open source",
+    "ru": "open source"
+   },
+   {
+    "term": "Eclipse",
+    "ru": "open IDE with plugins (originally for Java)"
+   },
+   {
+    "term": "PHP",
+    "full": "PHP: Hypertext Preprocessor",
+    "ru": "server-side scripting language for web development"
+   },
+   {
+    "term": "Perl",
+    "ru": "scripting language for text processing"
+   },
+   {
+    "term": "Ruby",
+    "ru": "object-oriented scripting language"
+   }
+  ],
+  "solution": "The type of question is “distinguish an instrument from a tongue.” IDE (Integrated Development Environment) is not a programming language, but a developer’s “workshop” program: code editor, compiler/interpreter, debugger, assembly, version control - all in one window.\nOf the IDE options, only Eclipse: an open project (originally IBM, now the Eclipse Foundation), extensible with plugins; Java native, supports C/C++, PHP and other languages ​​via plugins. Perl, PHP and Ruby are scripting languages, not development environments.\n→ a).",
+  "why": {
+   "a": "**Correct.** Eclipse is an open source integrated development environment with a plugin architecture: editor, debugger, builder, and other tools in one program.",
+   "b": "Perl is an interpreted scripting programming language, strong in text processing (regular expressions, reports, system administration). It's a language, not a development environment.",
+   "c": "PHP (PHP: Hypertext Preprocessor) is a server-side scripting language for web development. It's a language, not an IDE; PHP, on the contrary, is written in an IDE - for example, in Eclipse with the PDT plugin.",
+   "d": "Ruby is an object-oriented scripting language (author - Yukihiro Matsumoto, Japan), known for the Ruby on Rails web framework. It's a language, not a development environment."
+  },
+  "memo": "Look for the “superfluous” option: three scripting languages (Perl, PHP, Ruby) and one development environment. Other IDEs that may appear on the exam: Visual Studio, NetBeans, IntelliJ IDEA, Xcode."
+ },
+ "2016A-A-32": {
+  "answer": "c",
+  "question": "Which of the following is a correct description of network devices?",
+  "options": {
+   "a": "A bridge forwards frames based on IP (Internet Protocol) addresses.",
+   "b": "The gateway converts protocols from the first to the third level of the basic OSI (Open Systems Interconnection) reference model.",
+   "c": "A repeater increases transmission range by amplifying signals between segments of the same type.",
+   "d": "The router forwards frames based on MAC (Media Access Control) addresses."
+  },
+  "terms": [
+   {
+    "term": "repeater",
+    "ru": "repeater - level 1, amplifies the signal"
+   },
+   {
+    "term": "bridge",
+    "ru": "bridge - layer 2, forwarding frames to MAC addresses"
+   },
+   {
+    "term": "router",
+    "ru": "router - layer 3, forwarding packets to IP addresses"
+   },
+   {
+    "term": "gateway",
+    "ru": "gateway - layers 4–7, protocol conversion"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface"
+   },
+   {
+    "term": "OSI",
+    "full": "Open Systems Interconnection",
+    "ru": "seven-layer open systems interconnection reference model"
+   }
+  ],
+  "solution": "A question about the compliance of a network device with the OSI model level. Staircase from bottom to top:\n• level 1 (physical) - repeater, hub: only amplifies and restores the signal, does not look at addresses;\n• level 2 (channel) - bridge, switch (L2 switch): forwards frames to **MAC addresses**;\n• layer 3 (network) – router: forwards packets to **IP addresses**;\n• layers 4–7—gateway: converts upper-layer protocols between heterogeneous networks.\nOnly the repeater is described correctly: it connects segments of the same type and amplifies the fading signal, increasing the transmission range → c).",
+  "why": {
+   "a": "A bridge operates at the data link layer (layer 2) and forwards frames to **MAC addresses** rather than IP. Forwarding IP addresses is the job of a router.",
+   "b": "Gateway is a device of layers 4–7: it converts protocols of transport and higher layers, connecting networks of different architectures. Layers 1–3 cover the repeater, bridge, and router.",
+   "c": "**Correct.** Repeater - Physical layer device (layer 1): amplifies and restores the signal to increase the length of the line; The connected segments must be of the same type.",
+   "d": "A router operates at the network layer (layer 3) and selects the route of packets based on **IP addresses**. Forwarding frames to MAC addresses is the work of a bridge or switch. In a) and d) the addresses are deliberately rearranged."
+  },
+  "memo": "From bottom to top: Repeater (1, signal) → Bridge (2, MAC) → Router (3, IP) → Gateway (4–7, protocols). I saw “bridge + IP” or “router + MAC” - the addresses were rearranged, the option was incorrect."
+ },
+ "2016A-A-42": {
+  "answer": "b",
+  "question": "Which of the following methods is most effective in detecting falsification of web server content?",
+  "options": {
+   "a": "Communication with the web server is monitored to ensure that there are no connections other than HTTP (HyperText Transfer Protocol) and HTTPS (HTTP Secure).",
+   "b": "The hash value of each web server content file is stored and periodically compared with the hash value recalculated for each file.",
+   "c": "The web server's memory usage is periodically checked to ensure that buffer overflow has not occurred.",
+   "d": "The update date of each web server content file is stored and periodically compared with the current update date of each file."
+  },
+  "terms": [
+   {
+    "term": "hash value",
+    "ru": "hash value - a “fingerprint” of data of a fixed length"
+   },
+   {
+    "term": "falsification / tampering",
+    "ru": "falsification, unauthorized change"
+   },
+   {
+    "term": "web defacement",
+    "ru": "deface - substitution of website pages"
+   },
+   {
+    "term": "integrity",
+    "ru": "integrity - data is not changed without permission"
+   },
+   {
+    "term": "buffer overflow",
+    "ru": "buffer overflow"
+   }
+  ],
+  "solution": "**Integrity check task**. The hash function calculates a short fixed-length value—a “fingerprint”—from the contents of the file. Changing even one bit gives a completely different hash, and it is almost impossible to find a changed file with the same hash.\nScheme: calculate the hashes of all files in advance and save them in a safe place (not on the web server itself, so that the attacker does not overwrite them), then regularly recalculate and compare. If it doesn’t match, the file has been changed, and it doesn’t matter how the attacker changed it. This is how file integrity monitoring tools (for example, Tripwire) work.\n→ b).",
+  "why": {
+   "a": "Protocol control is essentially traffic filtering: it closes some penetration paths, but does not detect substitution. You can also change the content via HTTP/HTTPS - for example, through a vulnerability in a web application - and such traffic will pass inspection.",
+   "b": "**Correct.** Comparing the saved and recalculated hashes reveals any change in the contents of the file.",
+   "c": "Memory monitoring is related to another attack - buffer overflow, and it cannot be reliably detected. The substitution of files itself does not affect memory consumption.",
+   "d": "The modification date is just file system metadata: an attacker can easily return the previous date (for example, with the touch command) or change the contents without touching it. The hash depends on the content itself, so it is more reliable."
+  },
+  "memo": "A hash is a “fingerprint” of a file: a date is easy to fake, a fingerprint is not. You see in the question detect falsification / tampering / unauthorized change, and in the option hash value / message digest - this is the answer (integrity check)."
+ },
+ "2016A-A-47": {
+  "answer": "c",
+  "question": "Which of the following descriptions of test-driven development, TDD (Test Driven Development), is correct for software development in small projects?",
+  "options": {
+   "a": "All functionality is defined at the beginning of the project. Code and test cases are developed together, and all features are developed simultaneously.",
+   "b": "While writing code using automated testing, continuous testing is performed. This process eliminates the need for system testing.",
+   "c": "Development is done in increments of functionality: test cases are executed, and the code is refined to pass those test cases before moving on to the next increment.",
+   "d": "Test cases are executed at the end of each stage of the development process, with all code first having to pass the test case before it can move on to the next stage."
+  },
+  "terms": [
+   {
+    "term": "TDD",
+    "full": "Test Driven Development",
+    "ru": "test driven development"
+   },
+   {
+    "term": "test case",
+    "ru": "test script (test case)"
+   },
+   {
+    "term": "increment",
+    "ru": "increment - a small portion of functionality"
+   },
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code without changing behavior"
+   },
+   {
+    "term": "automated testing",
+    "ru": "automated testing"
+   }
+  ],
+  "solution": "The essence of TDD is that tests “drive” development: **first** a test is written for a small portion of functionality, it fails (there is no code yet); then just enough code is written to make the test pass; then the code is cleaned (refactored) - and the cycle is repeated for the next increment.\nWe are looking for an option with two signs: **small increments** and **code is written to pass tests** before moving on. This is c). → c)",
+  "why": {
+   "a": "Defining all functionality at the beginning is a sign of a waterfall model, and developing all functions at the same time is a big bang approach. TDD, on the contrary, increases functionality in small steps.",
+   "b": "This is a description of continuous testing in the spirit of continuous integration (CI). The claim that it replaces system testing is false: TDD unit tests do not replace entire system testing.",
+   "c": "**Correct.** Development in small increments, where code is written to pass pre-prepared tests, and then moving on to the next increment, is a TDD cycle.",
+   "d": "Tests are performed at the **end** of each stage - this is a classic step-by-step test (as in the cascade or V-model, V-model): testing comes after the code. In TDD, the test is written before the code."
+  },
+  "memo": "Test-Driven - the test drives, the code catches up. Cycle Red → Green → Refactor: wrote a failing test (red), added the minimum amount of code to make it pass (green), cleaned the code - and on to the next small increment."
+ },
+ "2016A-A-48": {
+  "answer": "a",
+  "question": "There is a software module that executes only when the value of an integer x satisfies the condition 25 ≤ x < 50. Which of the following combinations of values is appropriate for testing this module using boundary value analysis?",
+  "options": {
+   "a": "24, 25, 49, 50",
+   "b": "24, 25, 50, 51",
+   "c": "25, 26, 49, 50",
+   "d": "25, 26, 50, 51"
+  },
+  "terms": [
+   {
+    "term": "boundary value analysis",
+    "ru": "boundary value analysis"
+   },
+   {
+    "term": "equivalence partitioning",
+    "ru": "partitioning into equivalence classes"
+   },
+   {
+    "term": "valid / invalid equivalence class",
+    "ru": "valid/invalid input value class"
+   },
+   {
+    "term": "black box testing",
+    "ru": "black box testing - according to specification"
+   }
+  ],
+  "solution": "Boundary value analysis problem - black box testing technique. Errors most often sit at the edges of the range (< and ≤ are confused), so at each boundary a pair of adjacent values ​​is tested: the last on one side and the first on the other.\n**Step 1.** We translate the condition into a segment of integers: 25 ≤ x < 50 → the module is satisfied at x = 25...49 (the sign of 50 is strict, 50 is no longer included).\n**Step 2.** Lower bound: 24 (last invalid) and 25 (first acceptable).\n**Step 3.** Upper limit: 49 (last valid) and 50 (first invalid).\nTotal: 24, 25, 49, 50 → a).",
+  "why": {
+   "a": "**Correct.** Acceptable range is 25...49; on each border there is a pair “on opposite sides”: 24|25 and 49|50.",
+   "b": "24, 25, 50, 51 — set for the condition 25 ≤ x ≤ 50 (25...50 are acceptable): the strict sign “<” is read as “≤”. The lower boundary is checked correctly, but at the top neither 50 nor 51 modules are executed - the transition 49 → 50 is not checked.",
+   "c": "25, 26, 49, 50 — set for the condition 25 < x < 50 (26...49 are acceptable): the left sign “≤” is read as strict. At the top everything is correct, but at the bottom both 25 and 26 are valid - the last invalid value 24 is not checked.",
+   "d": "25, 26, 50, 51 - set for the condition 25 < x ≤ 50 (26...50 are acceptable): both characters are read backwards. In the pairs 25|26 and 50|51, both numbers lie on the same side of the boundary, so neither boundary is really tested."
+  },
+  "memo": "First, turn the inequality into a segment of integers [min; max], then take min−1, min, max, max+1. The strict sign shifts the boundary inward by one: x < 50 → max = 49; x > 25 → min = 26. Self-test: in each pair of adjacent numbers, one value must be modulo and the other must not."
+ },
+ "2016A-A-49": {
+  "answer": "a",
+  "question": "Which of the following categories of system maintenance corresponds to maintenance performed to change the system to cope with changes in the software environment (for example, DBMS (Database Management System), operating system)?",
+  "options": {
+   "a": "Adaptive maintenance",
+   "b": "Corrective maintenance",
+   "c": "Perfective maintenance",
+   "d": "Preventive maintenance"
+  },
+  "terms": [
+   {
+    "term": "adaptive maintenance",
+    "ru": "adaptive support - to suit the changed environment"
+   },
+   {
+    "term": "corrective maintenance",
+    "ru": "corrective support - error correction"
+   },
+   {
+    "term": "perfective maintenance",
+    "ru": "improving support - improvements and improvements"
+   },
+   {
+    "term": "preventive maintenance",
+    "ru": "preventive support - elimination of hidden defects"
+   },
+   {
+    "term": "DBMS",
+    "full": "Database Management System",
+    "ru": "database management system"
+   }
+  ],
+  "solution": "Question on the classification of types of software support (ISO/IEC 14764, SWEBOK). Key words - **changes in the software environment (DBMS, OS)**: the system is not broken and is not being improved - it is being adapted to the new environment (new version of OS, DBMS, other equipment). This is adaptive support (adapt - “adapt”).\nAll four:\n• corrective — correct an error that has already appeared;\n• adaptive - adapt to a changed environment;\n• perfective - improve: performance, maintainability, new functions based on user requests;\n• preventive - find and eliminate hidden defects before they cause a failure.\n→ a)",
+  "why": {
+   "a": "**Correct.** Adaptive maintenance - changing software after commissioning so that it remains operational in a changed or changing environment: transition to a new OS, a new version of the DBMS, other equipment.",
+   "b": "Corrective maintenance is a reaction to a detected error: eliminating a defect that has already appeared. In the question, the system is working properly - its environment is changing.",
+   "c": "Perfective maintenance - improving performance, usability, maintainability, or adding features based on user requests. The goal is to do better, not to adapt to a new OS or DBMS.",
+   "d": "Preventive maintenance is the search and elimination of hidden (latent) defects before they lead to failure. This is a prevention of future failures, not a reaction to a changing environment."
+  },
+  "memo": "Look at the root of the word: correct - correct a mistake, adapt - adapt to the environment, perfect - improve, prevent - prevent. You see in the question “new OS / DBMS / hardware / environment” → adaptive."
+ },
+ "2016A-A-50": {
+  "answer": "b",
+  "question": "Which of the following orders of the six phases used in any SDLC (Software Development Life Cycle) model is correct?",
+  "options": {
+   "a": "Requirements Analysis → Design → Programming → Deployment → Testing → Maintenance",
+   "b": "Requirements Analysis → Design → Programming → Testing → Deployment → Maintenance",
+   "c": "Requirements Analysis → Design → Programming → Testing → Maintenance → Deployment",
+   "d": "Requirements Analysis → Programming → Testing → Design → Maintenance → Deployment"
+  },
+  "terms": [
+   {
+    "term": "SDLC",
+    "full": "Software Development Life Cycle",
+    "ru": "software development life cycle"
+   },
+   {
+    "term": "requirements analysis",
+    "ru": "requirements analysis"
+   },
+   {
+    "term": "deployment",
+    "ru": "deployment, commissioning"
+   },
+   {
+    "term": "maintenance",
+    "ru": "support (support) after input"
+   }
+  ],
+  "solution": "Life cycle logic task: each phase uses the result of the previous one.\n• First we find out **what** is needed (requirements analysis), then we decide **how** to do it (design), then we do it (programming).\n• Code should be **tested before release** → tested before deployment.\n• You can only support what is already **working for users** → the latest support.\nWe get: Requirements Analysis → Design → Programming → Testing → Deployment → Maintenance. → b)",
+  "why": {
+   "a": "Deployment comes before testing—users would be given an untested system. The error is in the order Testing ↔ Deployment.",
+   "b": "**Correct.** Requirements → Design → Programming → Testing → Deployment → Maintenance is the classic order of SDLC phases.",
+   "c": "Maintenance costs before deployment - there is nothing to maintain until the system is put into operation.",
+   "d": "Design turned out to be after programming and testing - you cannot write and check code without having a project. Plus the same error as in c): maintenance before deployment."
+  },
+  "memo": "Chain of questions: “What?” (requirements) → “How?” (project) → “Done” (code) → “Does it work?” (test) → “Deployment” → “We support” (maintenance). You can't release something that hasn't been verified, and you can't support something that hasn't been released."
+ },
+ "2016A-A-51": {
+  "answer": "c",
+  "question": "According to the PMBOK (Project Management Body of Knowledge), which of the following correctly describes the definition of a project?",
+  "options": {
+   "a": "It is a group of related projects, routines, and program activities that are managed in a coordinated manner to achieve benefits not available when managed individually.",
+   "b": "These are several people brought together to perform a common job consisting of different tasks, with the goal of completing all tasks in a timely manner and satisfying their customers or stakeholders.",
+   "c": "It is a temporary endeavor undertaken to create a unique product, service, or result.",
+   "d": "It is the application of knowledge, skills, tools and techniques to a program to meet program requirements and achieve benefits and control not available when managing projects individually."
+  },
+  "terms": [
+   {
+    "term": "PMBOK",
+    "full": "Project Management Body of Knowledge",
+    "ru": "Project Management Body of Knowledge (PMI)"
+   },
+   {
+    "term": "temporary endeavor",
+    "ru": "temporary enterprise (undertaking)"
+   },
+   {
+    "term": "program",
+    "ru": "program - a group of related projects"
+   },
+   {
+    "term": "program management",
+    "ru": "program management"
+   },
+   {
+    "term": "portfolio",
+    "ru": "portfolio - projects and programs for strategic purposes"
+   },
+   {
+    "term": "stakeholder",
+    "ru": "interested party"
+   }
+  ],
+  "solution": "Definition question from PMBOK. Classic formulation: **a project is a temporary undertaking undertaken to create a unique product, service or result**.\nTwo features of the project:\n• **temporary** - there is a beginning and an end;\n• **unique** - the result is something new, non-repetitive operational activity.\nWe are looking for an option with temporary + unique → c).",
+  "why": {
+   "a": "PMBOK definition of **program**: a group of related projects, routines, and activities managed in a coordinated manner to achieve benefits not available through separate management.",
+   "b": "This is a description of a **team** - a group of people working on a common task. Not the PMBOK project definition.",
+   "c": "**Correct.** Temporary endeavor + unique product, service, or result is the literal definition of a project according to PMBOK.",
+   "d": "Definition of **program management**: the application of knowledge, skills, tools and techniques to a program. By analogy: project management is the same thing, but in relation to a project."
+  },
+  "memo": "Project = **temporary + unique** PMBOK hierarchy: project ⊂ program (a group of related projects for common benefit) ⊂ portfolio (projects and programs for strategic goals). If the definition includes “the application of knowledge, skills, tools and methods”, this is not an object, but its management."
+ },
+ "2016A-A-52": {
+  "answer": "c",
+  "question": "A project is defined and contains activities with the time required to complete them, as shown in the table below. Which of the following paths is the critical path for this project?\nWork number | Work | Time (weeks) | Numbers of immediately preceding works (immediate predecessors)\n1 | Collection requirements | 3 | —\n2 | Analyze process | 2 | 1\n3 | Analyze data | 2 | 2\n4 | Design Process | 6 | 2\n5 | Design data | 3 | 3\n6 | Design screens | 2 | 3.4\n7 | Design reports | 4 | 4.5\n8 | Programming | 5 | 6.7\n9 | Test and Documentation | 7 | 7\n10 | Installation | 2 | 8.9",
+  "options": {
+   "a": "1-2-3-5-7-9-10",
+   "b": "1-2-3-5-7-8-10",
+   "c": "1-2-4-7-9-10",
+   "d": "1-2-4-6-8-10"
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest chain of work"
+   },
+   {
+    "term": "immediate predecessor",
+    "ru": "immediately preceding work"
+   },
+   {
+    "term": "ES / EF",
+    "full": "Early Start / Early Finish",
+    "ru": "early start / early finish"
+   },
+   {
+    "term": "float (slack)",
+    "ru": "work reserve time"
+   }
+  ],
+  "solution": "Critical path problem using precedence table. We consider the early finish EF (Early Finish) of each job: EF = max(EF predecessors) + duration.\n**Step 1.** 1: 0 + 3 = 3; 2: 3 + 2 = 5; 3: 5 + 2 = 7; 4: 5 + 6 = 11; 5: 7 + 3 = 10.\n**Step 2.** 6: max(7, 11) + 2 = 13; 7: max(11, 10) + 4 = 15.\n**Step 3.** 8: max(13, 15) + 5 = 20; 9: 15 + 7 = 22; 10: max(20, 22) + 2 = **24** weeks.\n**Step 4.** We check the options (sum of durations):\n• a) 3 + 2 + 2 + 3 + 4 + 7 + 2 = 23\n• b) 3 + 2 + 2 + 3 + 4 + 5 + 2 = 21\n• c) 3 + 2 + 6 + 4 + 7 + 2 = **24**\n• d) 3 + 2 + 6 + 2 + 5 + 2 = 20\nThe length of 24 weeks (= duration of the project) gives only 1-2-4-7-9-10 → c).",
+  "why": {
+   "a": "23 weeks: the path through data analysis and design (3 → 5) is shorter than through process design (4): 2 + 3 = 5 weeks versus 6. Reserve 1 week.",
+   "b": "Week 21: programming was added to the branch after 3 and 5 (8.5 weeks) instead of longer testing (9.7 weeks).",
+   "c": "**Correct.** 3 + 2 + 6 + 4 + 7 + 2 = 24 weeks - maximum, coincides with the early end of the last job 10.",
+   "d": "20 weeks: screen design (6) and programming (8) - short work; this path has a large reserve."
+  },
+  "memo": "The critical path is the LONGEST path. In the precedence table, count forward: EF = max(EF of all predecessors) + duration; the path on which max “wins” every time is the critical path."
+ },
+ "2016A-A-53": {
+  "answer": "d",
+  "question": "Which of the following is used in the Earned Value Management (EVM) method to calculate the Cost Performance Index (CPI)?",
+  "options": {
+   "a": "Earned value (EV) − planned volume (Planned Value, PV)",
+   "b": "Earned Value (EV) / Planned Value (PV)",
+   "c": "Earned Value (EV) − Actual Cost (AC)",
+   "d": "Earned Value (EV) / Actual Cost (AC)"
+  },
+  "terms": [
+   {
+    "term": "EVM",
+    "full": "Earned Value Management",
+    "ru": "earned value management"
+   },
+   {
+    "term": "CPI",
+    "full": "Cost Performance Index",
+    "ru": "cost performance index"
+   },
+   {
+    "term": "EV",
+    "full": "Earned Value",
+    "ru": "mastered volume - budget cost of work performed"
+   },
+   {
+    "term": "PV",
+    "full": "Planned Value",
+    "ru": "planned volume - budget cost of planned work"
+   },
+   {
+    "term": "AC",
+    "full": "Actual Cost",
+    "ru": "actual costs"
+   },
+   {
+    "term": "SPI",
+    "full": "Schedule Performance Index",
+    "ru": "deadline index"
+   }
+  ],
+  "solution": "Question on EVM formulas. Two signs:\n• **Index** (index) is a **ratio** (division), and **Variance** (deviation) is a **difference**;\n• **Cost** compares EV with **actual AC costs**, **Schedule** compares with **PV plan**.\nCPI = EV / AC → d).\nCPI > 1 - the work costs less than the budget, CPI < 1 - overspending.",
+  "why": {
+   "a": "EV − PV = **SV** (Schedule Variance). The difference, not the index, and about the timing, not about the cost.",
+   "b": "EV / PV = **SPI** (Schedule Performance Index). Index, but by timing.",
+   "c": "EV − AC = **CV** (Cost Variance). About the cost, but this is a difference (deviation), not an index.",
+   "d": "**Correct.** CPI = EV / AC: how much of the budgeted value of the work is “earned” for each ruble actually spent."
+  },
+  "memo": "In EVM, it all starts with EV: EV is always in the numerator/left. Cost ↔ Actual (AC), Schedule ↔ Plan (PV). Index → ​​divide (CPI = EV / AC, SPI = EV / PV), Variance → subtract (CV = EV − AC, SV = EV − PV). Index > 1 and deviation > 0 are good."
+ },
+ "2016A-A-54": {
+  "answer": "d",
+  "question": "According to PMBOK (Project Management Body of Knowledge), which of the following project management knowledge areas includes activities such as make-or-buy decisions, developing time and material contracts, and selecting bidders?",
+  "options": {
+   "a": "Project Communication Management",
+   "b": "Project Cost Management",
+   "c": "Project Integration Management",
+   "d": "Project Procurement Management"
+  },
+  "terms": [
+   {
+    "term": "procurement",
+    "ru": "procurement (purchasing from external suppliers)"
+   },
+   {
+    "term": "make-or-buy decision",
+    "ru": "“make it yourself or buy it” decision"
+   },
+   {
+    "term": "T&M contract",
+    "full": "Time and Material contract",
+    "ru": "“time and materials” contract (payment at a rate for time + materials)"
+   },
+   {
+    "term": "bidder",
+    "ru": "bidder (bidder)"
+   },
+   {
+    "term": "RFP",
+    "full": "Request for Proposal",
+    "ru": "request for commercial proposals"
+   }
+  ],
+  "solution": "All three actions are related to **external suppliers**: decide whether to do it yourself or buy (make-or-buy), enter into a contract (time and material is one of the types of contracts) and select a seller from the bidders. This is the area of ​​**procurement management** (procurement management): procurement planning, procurement (selection of seller), procurement control (execution of contracts).\nWords contract, seller, bidder, make-or-buy → d).",
+  "why": {
+   "a": "Communication management - planning and disseminating project information among stakeholders. Contracts and vendors are not included here.",
+   "b": "Cost management - cost estimation, budget development and cost control (including EVM). The cost of the contract is factored into the budget, but the choice of vendor and type of contract is procurement.",
+   "c": "Integration management is the integration and coordination of all project processes: project charter, project management plan, general change management.",
+   "d": "**Correct.** Make-or-buy, types of contracts (fixed price, cost-reimbursable, time and material) and choice of seller are the core of procurement management."
+  },
+  "memo": "procure = “produce, acquire” → procurement = purchases from external parties. I saw contract / seller / vendor / bidder / make-or-buy / RFP - this is procurement management. Three types of PMBOK contracts: fixed price, cost-reimbursable, time and material (hybrid)."
+ },
+ "2016A-A-55": {
+  "answer": "d",
+  "question": "To verify that the system is working properly, users from the system user department and operators from the system operations department jointly conduct operational testing before going into full operation. Which of the following correctly describes what **users** should check first during testing?",
+  "options": {
+   "a": "Verifying that all application programs operate according to specifications.",
+   "b": "Verifying that online processing, batch processing and other processing are carried out in accordance with operational procedures.",
+   "c": "Verifying that the performance objective has been achieved.",
+   "d": "Verifying that the system operates in accordance with predefined business procedures."
+  },
+  "terms": [
+   {
+    "term": "operational testing",
+    "ru": "operational (experimental) testing"
+   },
+   {
+    "term": "acceptance test",
+    "ru": "acceptance testing"
+   },
+   {
+    "term": "business procedures",
+    "ru": "business procedures (order of work)"
+   },
+   {
+    "term": "operational procedures",
+    "ru": "operational procedures (regulations for working with the system)"
+   },
+   {
+    "term": "batch processing",
+    "ru": "batch processing"
+   }
+  ],
+  "solution": "Question about roles in operational testing. The test is carried out by two sides, and each checks **its own**:\n• **users** (user department) - whether their real work can be done with the system, that is, whether it corresponds to business procedures;\n• **operators** (operations department) - can the system be operated according to regulations: launching online and batch jobs, operating procedures.\nThe developer checks compliance with specifications and performance at the system testing stage.\nUser priority - business procedures → d).",
+  "why": {
+   "a": "The operation of programs according to specifications is the task of **developers** at the stages of unit, integration and system testing (system test). Users usually do not check program specifications.",
+   "b": "Performing online and batch processing against operational procedures is what the **operations department** tests in this test, not the users.",
+   "c": "Achieving target performance is the subject of **performance testing** (performance test), which is carried out by developers/operations during the system testing phase.",
+   "d": "**Correct.** It is important for the user that the system can be used to perform work according to pre-defined business procedures."
+  },
+  "memo": "Everyone checks “their” language: user - **business** procedures (my work), operator - **operational** procedures (my regulations), developer - **specifications** and performance (my project)."
+ },
+ "2016A-A-56": {
+  "answer": "c",
+  "question": "When business operations department data is entered by the information systems department on a data sheet, which of the following tasks performed by the information systems department is appropriate?",
+  "options": {
+   "a": "To prevent unauthorized use or leakage of confidential information, data forms are destroyed immediately after completion of entry.",
+   "b": "Data forms are stored in the information systems department until the due date, and verification, including reconciliation of the number of forms received, is carried out for all forms at once immediately before this due date.",
+   "c": "To allow the business unit to verify the processing results of each form, a processing results list is sent to the business unit.",
+   "d": "If there is an error in the data form - and only when it is obvious - the form is corrected and the data is entered at the discretion of the entry officer alone."
+  },
+  "terms": [
+   {
+    "term": "information system department",
+    "ru": "information systems department: enters and processes data"
+   },
+   {
+    "term": "business operations department",
+    "ru": "business unit: data owner, issues forms"
+   },
+   {
+    "term": "data sheet",
+    "ru": "form (form) of initial data for input"
+   },
+   {
+    "term": "processing results list",
+    "ru": "list of processing results for reconciliation"
+   },
+   {
+    "term": "due date",
+    "ru": "processing time"
+   },
+   {
+    "term": "detective control",
+    "ru": "detective control: finds errors that have already occurred"
+   }
+  ],
+  "solution": "The key is **who owns the data**. The forms and their contents belong to the business unit: it created them and is responsible for their accuracy. The information systems department only enters and processes. Here's the order of operation:\n• upon reception - immediately count the forms to see if any are lost;\n• do not correct the error in the form yourself, but return the form to the owner for checking and correction;\n• after processing - send the owner a list of results so that he can check each form;\n• store the originals according to the rules, and not destroy them - they are needed for reconciliation and audit.\nThis order only corresponds to sending a list of results → c).",
+  "why": {
+   "a": "You cannot destroy forms immediately after entering: until the owner has verified the results, the original is needed to check and correct errors, and then as confirmation for the audit. Leakage is prevented by storing it under lock and key and destroying it properly rather than immediately.",
+   "b": "The number of forms is checked **immediately upon receipt**, and not before the deadline: if the form is lost or has not arrived, it will become clear when there is no time to correct it. Postponing the check “until the last minute” is an extra risk of missing the deadline.",
+   "c": "**Correct.** The list of processing results is returned to the owner of the data - the business unit, and he checks each form with what was included in the system. This is detective control: this is how input errors and omissions are found.",
+   "d": "You cannot correct the form yourself, even if there is an “obvious” error: the business unit is responsible for the content. The form is returned to the owner for verification and correction; unauthorized editing by the operator is an incident."
+  },
+  "memo": "Rule: **data - owner, input - IT.** The business unit compiles and corrects forms, the information systems department enters and reports with a list of results.\nCycle: accepted → immediately recalculated → entered → returned the list of results for reconciliation. Options where the IT department decides something itself (edits, destroys, postpones verification) are incorrect."
+ },
+ "2016A-A-57": {
+  "answer": "b",
+  "question": "Among the structures and characteristics of a service desk organization, which of the following describes a local service desk?",
+  "options": {
+   "a": "By combining service desks on one site or in a limited number of places, you can effectively distribute service personnel and process a large number of requests.",
+   "b": "By placing the service desk close to users, users with different languages and cultures, as well as VIP (Very Important Person) clients, can be served by dedicated service personnel.",
+   "c": "By centralizing and integrating the management of all service personnel, including employees at remote (dispersed) sites, well-controlled services can be provided.",
+   "d": "Through the use of communication technologies, it is possible to provide services as a single service desk, even if service personnel are dispersed across several regions and departments."
+  },
+  "terms": [
+   {
+    "term": "service desk",
+    "ru": "service desk, support service - single point of contact"
+   },
+   {
+    "term": "local service desk",
+    "ru": "local service desk close to users"
+   },
+   {
+    "term": "centralized service desk",
+    "ru": "centralized service desk in one place"
+   },
+   {
+    "term": "virtual service desk",
+    "ru": "virtual service desk: distributed employees, single view"
+   },
+   {
+    "term": "follow the sun",
+    "ru": "“following the sun” - around the clock across time zones"
+   }
+  ],
+  "solution": "Question on ITIL service desk structures: local, centralized, virtual, follow the sun. The key is the word **local** (“local”): the service desk is physically located near the users. It's expensive, but it allows you to take into account local language, culture, time zone and highlight specific people for VIP.\nWe look for “near the users” → b).",
+  "why": {
+   "a": "Centralized service desk: everything is collected in one or more places for the sake of efficiency and handling a large flow of requests. This is the opposite of local.",
+   "b": "**Correct.** Location close to users, consideration of different languages and cultures, dedicated staff for VIP - the classic description of a local service desk.",
+   "c": "Centralized management of all personnel, including remote sites, is about unified management and control, and not about proximity to users. This is not a separate ITIL structure and is not suitable for a local service desk.",
+   "d": "Virtual service desk: employees are dispersed, but thanks to technology, the user sees a single service desk."
+  },
+  "memo": "Four structures by keyword: local - near the users (language, culture, VIP); centralized - single site, many calls, savings; virtual - communication technology, “as if one”; follow the sun - time zones, 24/7."
+ },
+ "2016A-A-59": {
+  "answer": "b",
+  "question": "Which of the following descriptions of the implementation structure of a system audit is correct?",
+  "options": {
+   "a": "When auditing development progress in an information systems division, the audit team consists of employees from that division who are intimately familiar with the details of the development.",
+   "b": "To enable the person requesting the audit to provide direction for improvements based on the audit report, the system auditor reports the audit results to the audit requester.",
+   "c": "If an information system audit is conducted as part of a business operations audit, the audit team is formed from employees of the user's department.",
+   "d": "If the system auditor accepts the assistance of an expert, the expert is responsible for decisions about the amount of assistance, methods and results of the audit."
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit (information systems audit)"
+   },
+   {
+    "term": "person requesting the audit",
+    "ru": "audit client (usually senior management)"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited entity"
+   },
+   {
+    "term": "business operations audit",
+    "ru": "audit of business operations (operational audit)"
+   },
+   {
+    "term": "user's department",
+    "ru": "system user department"
+   }
+  ],
+  "solution": "Question on two principles of system audit:\n• **Independence:** the auditor cannot audit himself—neither the developers nor the users of the system being audited are included in the audit team.\n• **Distribution of roles:** the auditor evaluates and reports the results to the **audit client** (usually senior management); It is the customer who gives instructions for improvements to those being inspected. And the auditor himself is responsible for the conclusion of the audit, even if he was assisted by experts.\nOption with the correct chain “auditor → report → customer → instructions” → b).",
+  "why": {
+   "a": "This is a self-review: developers evaluating their own development are not independent of the auditee. Knowledge of details is no substitute for independence.",
+   "b": "**Correct.** The auditor reports to the audit client, and he, having the authority, gives instructions to the auditees about improvements.",
+   "c": "Independence is violated: system users are an interested party (they work with the system being audited and are themselves part of the audited object). The group is formed from independent auditors, for example from the internal audit service.",
+   "d": "Expert assistance does not relieve the responsibility of the auditor: the amount and methods of use of assistance, as well as judgment on the audit results remain the responsibility of the system auditor himself."
+  },
+  "memo": "Auditor: independent (does not check his own), reports to the customer (does not command himself), is responsible for the conclusion himself (even with experts). The option where the team is formed from “insiders” or the responsibility goes to an expert is always wrong."
+ },
+ "2016A-A-61": {
+  "answer": "b",
+  "question": "Which of the following is the goal of BPM (Business Process Management) in the context of enterprise activities?",
+  "options": {
+   "a": "Analysis and effective use of information resources.",
+   "b": "Continuous improvement of business processes.",
+   "c": "Effective use of management resources.",
+   "d": "Customer information management and analysis."
+  },
+  "terms": [
+   {
+    "term": "BPM",
+    "full": "Business Process Management",
+    "ru": "business process management"
+   },
+   {
+    "term": "PDCA",
+    "full": "Plan-Do-Check-Act",
+    "ru": "“plan-do-check-act” cycle"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Re-engineering",
+    "ru": "business process reengineering - radical restructuring"
+   }
+  ],
+  "solution": "The answer is hidden in the name itself: Business **Process** Management - management of **processes**. BPM is an approach in which business processes are modeled, executed, monitored and improved in a circular manner (PDCA cycle). The key word is **continuous** process improvement.\nWe are looking for an option with the words business processes + improvement - this is b). → b)",
+  "why": {
+   "a": "This is information resource management (IRM, Information Resource Management): data and information as a company resource. The object is information, not processes.",
+   "b": "**Correct.** BPM is a continuous cycle of business process improvement: model, execute, measure, improve.",
+   "c": "Effective use of management resources (people, goods, money, information) is the goal of ERP (Enterprise Resource Planning). This is about resources, not processes.",
+   "d": "Management and analysis of customer information is CRM (Customer Relationship Management)."
+  },
+  "memo": "Listen to the last word of the acronym-goal: BPM - Process → process improvement; ERP - Resource → resources; CRM - Customer → clients. Distinguish BPM from BPR: BPM is a continuous gradual improvement in a cycle, BPR (Re-engineering) is a one-time radical restructuring “from scratch.”"
+ },
+ "2016A-A-62": {
+  "answer": "b",
+  "question": "If a workflow system is used to improve business, which of the following effects can be reasonably expected?",
+  "options": {
+   "a": "It is possible to provide a standard protocol used to exchange data between a company and its customers.",
+   "b": "You can increase the speed of processing office procedures - from document submission to its approval.",
+   "c": "You can provide services, such as a discount, depending on the amount of the customer's purchases.",
+   "d": "You can automate the shipment and receipt of stored goods in a warehouse."
+  },
+  "terms": [
+   {
+    "term": "workflow system",
+    "ru": "electronic routing and document approval system"
+   },
+   {
+    "term": "approval",
+    "ru": "approval, agreement"
+   },
+   {
+    "term": "EDI",
+    "full": "Electronic Data Interchange",
+    "ru": "electronic data exchange between companies"
+   },
+   {
+    "term": "FSP",
+    "full": "Frequent Shoppers Program",
+    "ru": "loyalty program"
+   },
+   {
+    "term": "automated warehouse",
+    "ru": "automated warehouse"
+   }
+  ],
+  "solution": "The key is to understand what the workflow system automates. Workflow is the route along which a document passes between people: application → verification → approval → approval. The system converts this route into electronic form: it itself transfers the document to the next approver, reminds about the deadlines, shows the status, and stores the history. Papers do not get lost and do not lie on tables - the “submission → approval” procedure is accelerated.\nWe are looking for an option about **document submission → approval** → b).",
+  "why": {
+   "a": "The standard data exchange protocol between the company and external partners is EDI (Electronic Data Interchange). It is about inter-corporate exchange, and not about internal coordination routes.",
+   "b": "**Correct.** Speeding up office procedures from document submission to approval is the main goal of a workflow system: electronic routing and approval of documents.",
+   "c": "Discounts and services depending on the amount of purchases - loyalty program, FSP (Frequent Shoppers Program - a program to reward regular customers), part of CRM (Customer Relationship Management - customer relationship management).",
+   "d": "Automation of shipment and acceptance of goods - automated warehouse and WMS (Warehouse Management System - warehouse management system). This is warehouse logistics, not office document flow."
+  },
+  "memo": "workflow = work + flow, “work flow”: the document “flows” from person to person along the approval route. I saw in the option submission, approval, routing, circulation of documents - this is workflow."
+ },
+ "2016A-A-63": {
+  "answer": "c",
+  "question": "The table below shows the result of an analysis of the daily activities of a sales representative. Thanks to the implementation of SFA (Sales Force Automation - automation of the work of sales personnel), the time for preparing for visits to clients can be reduced by 0.1 hour for each visit. How many hours must be reduced from Other working time to increase the number of customer visits to six (6) per day without changing the total work hours and the time per customer visit?\nAnalysis of working time per day (hours):\nTotal working hours: 8.0\n• Time of visits to clients: 5.0\n• Office work: 3.0, including:\n  – time to prepare for visits: 1.5\n  – other working hours: 1.5\nNumber of customer visits per day: 5",
+  "options": {
+   "a": "0.3",
+   "b": "0.5",
+   "c": "0.7",
+   "d": "1.0"
+  },
+  "terms": [
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the work of sales representatives"
+   },
+   {
+    "term": "customer visit time",
+    "ru": "time spent with clients"
+   },
+   {
+    "term": "other working time",
+    "ru": "other working (office) time"
+   }
+  ],
+  "solution": "Task for distribution of working time: the total total is 8.0 hours fixed.\n**Step 1.** Now for one visit: 5.0 / 5 = 1.0 hours for the client and 1.5 / 5 = 0.3 hours for preparation.\n**Step 2.** After SFA, preparation for one visit: 0.3 − 0.1 = 0.2 hours.\n**Step 3.** For 6 visits: clients 6 × 1.0 = 6.0 hours, preparation 6 × 0.2 = 1.2 hours.\n**Step 4.** All that remains is: 8.0 − 6.0 − 1.2 = 0.8 hours. It was 1.5 → you need to reduce 1.5 − 0.8 = **0.7** hours → c).",
+  "why": {
+   "a": "0.3 = 1.5 − 1.2 is how much the total preparation time for visits will decrease, not other time. At the same time 0.3 - initial preparation for one visit.",
+   "b": "0.5 is obtained if we apply the new standard of preparation to only 5 visits and forget that the sixth visit also requires preparation: 8.0 − 6.0 − 5 × 0.2 = 1.0 → 1.5 − 1.0 = 0.5.",
+   "c": "**Correct.** 8.0 − 6 × 1.0 − 6 × 0.2 = 0.8; reduction of other time 1.5 − 0.8 = 0.7.",
+   "d": "1.0 - only the additional hour for the sixth visit is taken into account, and the preparation time is left the same (1.5): the effect of SFA and preparation for the sixth visit are ignored."
+  },
+  "memo": "Template: first the norm **for one visit** (visit and preparation separately), then multiply by the new number of visits, the remainder of the total time is the new “other”. Answer = old other - new other."
+ },
+ "2016A-A-64": {
+  "answer": "a",
+  "question": "Which of the following is an explanation of SOA (Service Oriented Architecture)?",
+  "options": {
+   "a": "It is a concept that views software functions as components called services and combines these services to develop application systems.",
+   "b": "It is a concept that improves the efficiency and quality of sales activities through the use of IT to increase sales and profits and improve customer satisfaction.",
+   "c": "It is a concept that fundamentally redesigns business processes to innovatively (radically) improve cost, quality, service and speed.",
+   "d": "This is the outsourcing of internal activities that are not related to the core business in order to concentrate management resources on the core business."
+  },
+  "terms": [
+   {
+    "term": "SOA",
+    "full": "Service Oriented Architecture",
+    "ru": "service-oriented architecture"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Re-engineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "BPO",
+    "full": "Business Process Outsourcing",
+    "ru": "business process outsourcing"
+   },
+   {
+    "term": "core business",
+    "ru": "main (core) business"
+   }
+  ],
+  "solution": "The key is the word **Service** in the SOA name. Service-oriented architecture: software functions are designed as independent loosely coupled “building blocks” - services (for example, “check credit”, “calculate delivery”) with a clear interface, and the system is assembled from a combination of them. Services can be reused in different systems.\nThe option where there is **functions as services + combine** is a). → a)",
+  "why": {
+   "a": "**Correct.** Software functions are component services, and application systems are built by combining these services. Exactly the definition of SOA.",
+   "b": "This is SFA (Sales Force Automation - automation of the sales department): IT to improve sales efficiency and customer satisfaction.",
+   "c": "This is BPR (Business Process Re-engineering): fundamental redesign of processes for the sake of dramatically improving cost, quality, service, speed (formulation by Hammer and Champy).",
+   "d": "This is outsourcing of non-core functions / BPO (Business Process Outsourcing) in order to focus on core competence."
+  },
+  "memo": "SOA = Service + Architecture: “assemble a system from services, like from LEGO bricks.” In the options, look for the words services + combining. Distracting options - a classic set: SFA (sales), BPR (redesign, cost/quality/service/speed), BPO (outsourcing, core business)."
+ },
+ "2016A-A-65": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of application architecture, which is part of enterprise architecture?",
+  "options": {
+   "a": "It systematically maps the business processes and information flows required for business strategy.",
+   "b": "It systematically displays the data content required for a business transaction, the relationships between the data, and the structure of the data.",
+   "c": "It systematically displays the functions and configuration of the system supporting a business process.",
+   "d": "It systematically displays the technical components necessary for the development and operation of an information system."
+  },
+  "terms": [
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "BA",
+    "full": "Business Architecture",
+    "ru": "business architecture: processes and information flows"
+   },
+   {
+    "term": "DA",
+    "full": "Data Architecture",
+    "ru": "data architecture: content, connections, data structure"
+   },
+   {
+    "term": "AA",
+    "full": "Application Architecture",
+    "ru": "application architecture: functions and composition of systems"
+   },
+   {
+    "term": "TA",
+    "full": "Technology Architecture",
+    "ru": "technological architecture: hardware and software components"
+   }
+  ],
+  "solution": "EA (Enterprise Architecture) describes a company in four layers, from top to bottom:\n• **BA** (Business) – business processes and information flows;\n• **DA** (Data) - what data is needed, their connections and structure;\n• **AA** (Application) - which systems/functions support business processes;\n• **TA** (Technology) - technical components (hardware, OS, network, middleware).\nThey ask about application - we are looking for “functions and configuration of a system that supports a business process.” → c)",
+  "why": {
+   "a": "This is business architecture (BA, Business Architecture): business processes and information flows under the business strategy. The top layer of EA, there is no talk about systems yet.",
+   "b": "This is a data architecture (DA, Data Architecture): data content, connections and structure - data models, ER diagrams.",
+   "c": "**Correct.** Application architecture (AA) describes the functions and configuration of information systems that support business processes.",
+   "d": "This is a technology architecture (TA, Technology Architecture): technical components (hardware, software, networks) for the development and operation of systems. Bottom layer EA."
+  },
+  "memo": "Four layers of EA from top to bottom - B-D-A-T: **B**usiness (processes) → **D**ata (data) → **A**pplication (system functions) → **T**echnology (hardware and platforms). Key words: process/information flow → BA; data relations/structure → DA; functions/system configuration → AA; technical components → TA."
+ },
+ "2016A-A-66": {
+  "answer": "b",
+  "question": "In the table below, investment category and KPI (Key Performance Indicator) are organized by investment purpose. Which of the following is consistent with investment objective C? Here, each of options a)–d) corresponds to one of the goals A–D.\nInvestment Purpose | Investment category | KPI\nA | Business efficiency improvement investment | Meeting delivery deadlines and the number of days required for monthly account closures\nB | Information utilization investment | Number of registered offers and number of offers to clients\nC | Strategic investment | ROI (Return On Investment) of a new business and market share of a new product\nD | IT infrastructure investment | Number of system failures and search response time",
+  "options": {
+   "a": "Improving the workflow and improving the quality of work.",
+   "b": "Creating a business and creating competitive advantages.",
+   "c": "Reducing the cost of maintaining and managing the system and increasing system performance.",
+   "d": "Visualization and sharing of knowledge."
+  },
+  "terms": [
+   {
+    "term": "KPI",
+    "full": "Key Performance Indicator",
+    "ru": "key performance indicator"
+   },
+   {
+    "term": "ROI",
+    "full": "Return On Investment",
+    "ru": "return on investment"
+   },
+   {
+    "term": "strategic investment",
+    "ru": "strategic investments - in new business and growth"
+   },
+   {
+    "term": "competitive advantage",
+    "ru": "competitive advantage"
+   },
+   {
+    "term": "market share",
+    "ru": "market share"
+   }
+  ],
+  "solution": "Comparison task: goal → category → KPIs should talk about the same thing. Let's compare all four lines:\n• A - business efficiency, KPIs about deadlines and month-end closing → a) improvement of the process and quality of work;\n• B - use of information, KPI about the number of proposals (exchange of ideas) → d) visualization and exchange of knowledge;\n• C - **strategic** investments, KPI - ROI of **new business** and **market share** of new product → b) business creation and competitive advantages;\n• D - IT infrastructure, KPI - failures and response time → c) reduction in maintenance costs and increase in system performance.\n→ b)",
+  "why": {
+   "a": "Goal for A (Investment in Business Performance): Improvement of processes and quality of work is measured by meeting deadlines and speed of month-end close.",
+   "b": "**Correct.** Strategic investments focus on new business and competitive advantage—hence the “new business ROI” and “new product market share” KPIs.",
+   "c": "Goal for D (IT infrastructure investment): Maintenance costs and system performance are measured by the number of failures and response time.",
+   "d": "Goal for B (investment in information use): visualization and knowledge management are measured by the number of registered proposals."
+  },
+  "memo": "Link the goal with KPI using the keyword: new business / market share → strategy (growth and competition); failures / response time → infrastructure; delivery date / closing days → efficiency; proposals / knowledge → information utilization."
+ },
+ "2016A-A-67": {
+  "answer": "c",
+  "question": "SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats) is a technique that is used to identify and evaluate internal and external factors that are favorable or unfavorable to achieving the goals of a business or project. If the company's position is analyzed as shown in the table below, which of the following combinations most accurately represents the company's Strengths that give it an advantage over others, Weaknesses that put it at a disadvantage relative to others, Opportunities that are used to the company's advantage, and Threats that create problems for the business or project?\nInternal Factor, Advantage: the company sought to promote innovation, therefore it owns a significant number of patents.\nInternal factor, disadvantage (Disadvantage): the company cannot train staff due to a low budget, so many employees are forced to work ineffectively.\nExternal Factor, advantage: the international committee decided to hold a world competition next year next to the company.\nExternal factor, disadvantage: This year, heavy rains caused flooding in several places, including near the company.",
+  "options": {
+   "a": "Internal: advantage - Opportunities, disadvantage - Weaknesses.\nExternal: advantage - Strengths, disadvantage - Threats.",
+   "b": "Internal: advantage - Strengths, disadvantage - Threats.\nExternal: advantage - Opportunities, disadvantage - Weaknesses.",
+   "c": "Internal: advantage - Strengths, disadvantage - Weaknesses.\nExternal: advantage - Opportunities, disadvantage - Threats.",
+   "d": "Internal: advantage - Strengths, disadvantage - Weaknesses.\nExternal: advantage - Threats, disadvantage - Opportunities."
+  },
+  "terms": [
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   },
+   {
+    "term": "internal factor",
+    "ru": "internal factor (depending on the company itself)"
+   },
+   {
+    "term": "external factor",
+    "ru": "external factor (environment, market, nature)"
+   }
+  ],
+  "solution": "Task for creating a SWOT matrix. Two axes: **internal / external** and **plus / minus**.\n• Internal + plus = Strengths (patents are the company’s own resource).\n• Internal + minus = Weaknesses (no budget for training - own problem).\n• External + plus = Opportunities (competition nearby - an opportunity that the company did not create).\n• External + minus = Threats (flood - danger from outside).\nThis is exactly the layout in option c).",
+  "why": {
+   "a": "S and O are confused: patents are something that the company itself has (internal), which means Strength, not Opportunity; competition is an external event, which means Opportunity, not Strength.",
+   "b": "The W and T are confused: the lack of training budget is an internal Weakness, and the flood is an external Threat, and not vice versa.",
+   "c": "**Correct.** S and W are internal pros and cons, O and T are external pros and cons.",
+   "d": "O and T are confused: an external favorable factor (competition) is an opportunity (Opportunity), and an external unfavorable factor (flood) is a threat (Threat)."
+  },
+  "memo": "SW - “Self”: this is about the company itself (internal). OT - “Outside”: this is about the environment (external). The first letter in each pair is plus (S, O), the second is minus (W, T)."
+ },
+ "2016A-A-68": {
+  "answer": "d",
+  "question": "According to Philip Kotler's “competitive strategy,” which of the following companies does not have a high market share but has a strategic goal of achieving high profits and a unique position by focusing management resources on specific products and services?",
+  "options": {
+   "a": "Market challenger",
+   "b": "Market follower",
+   "c": "Market leader",
+   "d": "Market nicher"
+  },
+  "terms": [
+   {
+    "term": "market leader",
+    "ru": "market leader - largest share"
+   },
+   {
+    "term": "market challenger",
+    "ru": "challenger - attacks the leader"
+   },
+   {
+    "term": "market follower",
+    "ru": "follower - copies the leader"
+   },
+   {
+    "term": "market nicher",
+    "ru": "niche - specialization in a narrow niche"
+   }
+  ],
+  "solution": "Kotler divides companies according to their competitive position into four types: leader, challenger, follower, nicher. Signs in the condition: **no high market share** + **focusing resources on particular products** + **unique position** + **high profits**. Low share, but concentration on a narrow segment, uniqueness and high profitability - this is a company operating in a niche.\n→ d)",
+  "why": {
+   "a": "Market challenger: usually the second or third largest company with a large share that attacks the leader to increase its share. The goal is share growth, not a niche.",
+   "b": "Follower (market follower): a fairly large company that avoids direct competition and copies the products and strategies of the leader, saving on development. He is not looking for a unique position.",
+   "c": "Market leader: company with the largest market share; strives to expand the entire market and protect its share. Contradicts the “no high market share” condition.",
+   "d": "**Correct.** Market nicher: low share, concentration of resources on a narrow segment, unique position and high profitability."
+  },
+  "memo": "Niche - “niche, secluded place”: small, but its own corner of the market. Kotler's ladder by share: Leader (No. 1) → Challenger (challenges) → Follower (imitates) → Nicher (specializes)."
+ },
+ "2016A-A-69": {
+  "answer": "c",
+  "question": "Which of the following is a description of knowledge management?",
+  "options": {
+   "a": "Management that focuses on strengths that are difficult for other companies to imitate, such as the company's own know-how and technology.",
+   "b": "Management innovation achieved through benchmarking against other successful companies.",
+   "c": "Management that enhances the overall ability to solve problems by sharing knowledge scattered across the enterprise.",
+   "d": "Management that maintains a flat organizational structure with a minimum number of hierarchy levels to speed up decision making."
+  },
+  "terms": [
+   {
+    "term": "knowledge management",
+    "ru": "knowledge management"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency - something that is difficult to copy"
+   },
+   {
+    "term": "benchmarking",
+    "ru": "benchmarking - comparison with the best companies"
+   },
+   {
+    "term": "flat organization",
+    "ru": "flat organizational structure"
+   }
+  ],
+  "solution": "Definition question. Knowledge management is the collection, systematization and **sharing** of knowledge and experience of employees, which otherwise remain “in the heads” of individuals and departments. The goal is for the entire organization to solve problems better.\nWe are looking for an option with the words **sharing knowledge** + **scattered across the enterprise** → c).",
+  "why": {
+   "a": "This is core competence management: a focus on unique know-how and technologies that are difficult to replicate. There is no talk of disseminating knowledge within the company.",
+   "b": "This is benchmarking: comparing your processes with the best companies and borrowing their practices.",
+   "c": "**Correct.** Sharing disparate knowledge to increase the overall ability to solve problems is knowledge management.",
+   "d": "This is a flat organization: there are few levels of hierarchy, decisions are made faster. It concerns organizational structure, not knowledge."
+  },
+  "memo": "knowledge management = “knowledge of one → knowledge of all.” I saw in the share / scattered knowledge option - this is KM. A couple of traps: “difficult to copy” - core competence, “comparison with successful ones” - benchmarking."
+ },
+ "2016A-A-70": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic of an IC tag (IC tag; IC - Integrated Circuit), i.e. RFID (Radio Frequency IDentification)?",
+  "options": {
+   "a": "The IC tag processes a significant amount of information and therefore uses an external storage device to store information.",
+   "b": "The IC tag is dirt-resistant and the recorded information can even be read from outside the container.",
+   "c": "To read the recorded information, the IC tag must be inserted into a special magnetic reader.",
+   "d": "The IC tag uses GPS (Global Positioning System) to display location information and attribute information about the current location."
+  },
+  "terms": [
+   {
+    "term": "RFID",
+    "full": "Radio Frequency IDentification",
+    "ru": "radio frequency identification, contactless radio reading"
+   },
+   {
+    "term": "IC tag",
+    "ru": "IC tag: memory chip + antenna"
+   },
+   {
+    "term": "IC",
+    "full": "Integrated Circuit",
+    "ru": "integrated circuit, microcircuit"
+   },
+   {
+    "term": "magnetic card",
+    "ru": "magnetic card (with magnetic stripe)"
+   },
+   {
+    "term": "GPS",
+    "full": "Global Positioning System",
+    "ru": "global positioning system"
+   }
+  ],
+  "solution": "Definition of technology. RFID - radio frequency identification: tag (IC tag) = memory chip + antenna. The reader exchanges data with it **via radio, without contact** and without line of sight; The passive tag even receives power from the reader's radio waves.\nHence the main properties: data can be read **through the packaging or container**, from a distance, and dirt and scratches do not interfere with reading (unlike a barcode, which must be visible and clean). The tag stores a small amount of data in its own chip.\nThis is exactly option b). → b)",
+  "why": {
+   "a": "Incorrect: the data is stored in the memory of the tag chip itself; it does not have any external storage. And the amount of this memory is small (often only an identifier), and detailed information about the product is kept in a database on the server.",
+   "b": "**Correct.** Radio exchange without contact: the tag is read through the packaging or the wall of the container and at a distance, surface contamination does not interfere - therefore RFID is used for accounting of goods, traceability and access control.",
+   "c": "This is a description of a magnetic card (magnetic stripe card): it is inserted or swiped through a magnetic card reader. RFID is a contactless technology; you don’t need to insert anything.",
+   "d": "This is a GPS navigation system (for example, a car navigator): the location is determined by satellite signals. The IC tag has neither a GPS receiver nor a display - it only stores and transmits data at the request of the reader."
+  },
+  "memo": "RF = Radio Frequency → “on the radio” → without contact and line of sight → readable through the box and dirt. Traps: “insert / magnetic reader” - magnetic card; “GPS / location” - navigation; “large amount / external storage” is not about the label."
+ },
+ "2016A-A-71": {
+  "answer": "a",
+  "question": "Among the IT investment opportunities, if the investment effect over five (5) years is assessed on the basis of ROI (Return On Investment), which of the four (4) opportunities A-D gives the greatest effect? Here IRR (Internal Rate of Return) is equal to zero (0).\nA: Year 0 – investment amount 100; profit by years 1–5: 15, 30, 45, 30, 15\nB: Year 0 – investment amount 200; profit for years 1–5: 105, 75, 45, 15, 0\nC: Year 0 – investment amount 300; profit for years 1–5: 60, 75, 90, 75, 60\nD: Year 0 – investment amount 400; profit for years 1–5: 105, 105, 105, 105, 105",
+  "options": {
+   "a": "A",
+   "b": "B",
+   "c": "C",
+   "d": "D"
+  },
+  "terms": [
+   {
+    "term": "ROI",
+    "full": "Return On Investment",
+    "ru": "ROI = profit ÷ investment"
+   },
+   {
+    "term": "IRR",
+    "full": "Internal Rate of Return",
+    "ru": "internal rate of return"
+   },
+   {
+    "term": "payback period",
+    "ru": "payback period"
+   },
+   {
+    "term": "NPV",
+    "full": "Net Present Value",
+    "ru": "net present value"
+   }
+  ],
+  "solution": "ROI challenge. ROI = profit ÷ investment amount × 100%. The clause “IRR = 0” here literally means a zero discount rate: we do not reduce money from different years to the current value, but simply add it up.\n**Step 1.** Total profit for 5 years:\nA: 15 + 30 + 45 + 30 + 15 = 135\nB: 105 + 75 + 45 + 15 + 0 = 240\nC: 60 + 75 + 90 + 75 + 60 = 360\nD: 105 × 5 = 525\n**Step 2.** ROI = profit ÷ investment:\nA: 135 ÷ 100 = 135%\nB: 240 ÷ 200 = 120%\nC: 360 ÷ 300 = 120%\nD: 525 ÷ 400 ≈ 131%\n**Step 3.** Maximum at A (135%). If we calculate ROI by net profit (profit - investment) ÷ investment, we get 35%, 20%, 20%, ≈31% - the order is the same. → a)",
+  "why": {
+   "a": "**Correct.** ROI = 135 ÷ 100 = 135% - the greatest return on each unit invested, although the amount of profit itself is the smallest for A.",
+   "b": "ROI = 240 ÷ 200 = 120%. But B has the largest profit in the first years and the shortest payback period (payback period ≈ 2.4 years: 105 + 75 = 180, another 20 out of 45 in the third year) - B would have won by the payback method, and not by ROI.",
+   "c": "ROI = 360 ÷ 300 = 120% - on par with B, less than A.",
+   "d": "ROI = 525 ÷ 400 ≈ 131%. D has the highest absolute net return (525 − 400 = 125), a trap for those who compare amounts rather than relative to investments."
+  },
+  "memo": "ROI is a ratio, not a sum: “how much was returned for each ruble invested.” The biggest profit (D) and the fastest payback (B) are different criteria; ROI selects the best return per unit of investment (A)."
+ },
+ "2016A-A-72": {
+  "answer": "b",
+  "question": "Which of the following is an example of the use of social media in business?",
+  "options": {
+   "a": "The company publishes its business strategies for adapting to market changes in professional business magazines, thereby seeking to improve its reputation as a reliable company.",
+   "b": "A company creates a site on the Internet to share opinions—for example, about how its products are used—leading to product improvements.",
+   "c": "The company's researchers purchase the latest professional journals that are not sold domestically through online stores, which contributes to research and development activities.",
+   "d": "The sales department often places articles about the product in high-circulation magazines in an effort to increase product awareness."
+  },
+  "terms": [
+   {
+    "term": "social media",
+    "ru": "social media - platforms where users communicate and create content"
+   },
+   {
+    "term": "CGM",
+    "full": "Consumer Generated Media",
+    "ru": "media filled by consumers themselves"
+   },
+   {
+    "term": "UGC",
+    "full": "User Generated Content",
+    "ru": "user generated content"
+   },
+   {
+    "term": "R&D",
+    "full": "Research and Development",
+    "ru": "R&D, research and development"
+   },
+   {
+    "term": "mass media",
+    "ru": "media (one-way communication)"
+   }
+  ],
+  "solution": "The key is the definition of social media: these are online platforms where **users themselves create content and communicate with each other** (social networks, forums, blogs, review sites - CGM, Consumer Generated Media). The sign is two-way communication: the company is not broadcasting to the audience, but people are exchanging opinions.\nIn a) and d) - one-way publication in print magazines (traditional media), in c) - simply a purchase through an online store. Only in b) the company creates an online platform where customers share opinions and uses this feedback to improve the product → b).",
+  "why": {
+   "a": "Publishing a strategy in business magazines for the sake of reputation - PR (public relations - public relations) through traditional print media. There is no Internet, no exchange of user opinions.",
+   "b": "**Correct.** An online platform where users share opinions about a product is typical social media (CGM); The collected feedback (voice from the customer) is used to improve the product.",
+   "c": "Purchasing magazines through an online store is electronic commerce (e-commerce) used to supply R&D. There is no exchange of opinions between users here.",
+   "d": "Articles in magazines with large circulations for the sake of recognition - advertising in mass media (mass media advertising, mass marketing). The communication is one-way, the medium is print."
+  },
+  "memo": "social - “public, sociable”: in social media, **users** speak, and not just the company. One-sided publication (magazine, TV, newspaper) - traditional/mass media; people themselves exchange opinions online - social media."
+ },
+ "2016A-A-74": {
+  "answer": "d",
+  "question": "Which of the following is a role that a CIO (Chief Information Officer) should perform?",
+  "options": {
+   "a": "Construction and functioning of a legal compliance organization.",
+   "b": "Planning and implementation of the company's policy in the field of research and development.",
+   "c": "Planning and implementation of financial strategy for business management.",
+   "d": "Promoting the use of IT services (IT - Information Technology - information technology), which maximizes business value."
+  },
+  "terms": [
+   {
+    "term": "CIO",
+    "full": "Chief Information Officer",
+    "ru": "Director of Information Technology"
+   },
+   {
+    "term": "CTO",
+    "full": "Chief Technology Officer",
+    "ru": "technical director (technology, R&D)"
+   },
+   {
+    "term": "CFO",
+    "full": "Chief Financial Officer",
+    "ru": "financial director"
+   },
+   {
+    "term": "CCO",
+    "full": "Chief Compliance Officer",
+    "ru": "compliance director"
+   },
+   {
+    "term": "business value",
+    "ru": "business value"
+   },
+   {
+    "term": "IT governance",
+    "ru": "IT corporate governance"
+   }
+  ],
+  "solution": "Task for the roles of top managers (C-level). CIO is a member of senior management responsible for **information strategy**: connects IT strategy with business strategy, decides where to invest in IT, and ensures that information systems and IT services actually benefit the business (IT governance).\nWe are looking for an option about **IT + business value** → d). The remaining options are the areas of responsibility of other “Cs”.",
+  "why": {
+   "a": "The compliance system is the area of the CCO (Chief Compliance Officer) and legal service.",
+   "b": "Research and development policy (R&D) - CTO (Chief Technology Officer - technical director) zone. Not to be confused: CTO is responsible for product technology, CIO is responsible for business information systems.",
+   "c": "Financial strategy - CFO (Chief Financial Officer) zone.",
+   "d": "**Correct.** The CIO is responsible for ensuring that IT services and information systems are used to maximize business value - this is the essence of his role."
+  },
+  "memo": "Look at the second letter: CIO - Information, CFO - Finance, CTO - Technology, CCO - Compliance, COO - Operations (current activities), CEO - Executive (the entire company). Option about information systems and IT strategy - CIO; about product technology and R&D - CTO."
+ },
+ "2016A-A-75": {
+  "answer": "a",
+  "question": "Among the measures a company must take to fulfill its social responsibility, which of the following is implemented in relation to the environment?",
+  "options": {
+   "a": "Create an internal organization for green purchasing.",
+   "b": "Increase the transparency of information about the state of company management for shareholders.",
+   "c": "Create a system to support employee volunteerism after natural disasters.",
+   "d": "Establish an ethics helpline within the company."
+  },
+  "terms": [
+   {
+    "term": "CSR",
+    "full": "Corporate Social Responsibility",
+    "ru": "corporate social responsibility"
+   },
+   {
+    "term": "green purchasing",
+    "ru": "green purchasing - priority for environmentally friendly goods"
+   },
+   {
+    "term": "IR",
+    "full": "Investor Relations",
+    "ru": "investor relations"
+   },
+   {
+    "term": "disclosure",
+    "ru": "information disclosure"
+   },
+   {
+    "term": "compliance",
+    "ru": "compliance with laws and regulations (compliance)"
+   },
+   {
+    "term": "whistleblowing",
+    "ru": "reporting violations within the company"
+   }
+  ],
+  "solution": "CSR (Corporate Social Responsibility) includes several areas: ecology, responsibility to shareholders (transparency), contribution to society, ethics and compliance. The question is which measure relates to **environment**.\nGreen purchasing - when purchasing goods and services, choose those that put less burden on the environment (recycled materials, energy efficiency, eco-certificates). Creating an organization for this is an environmental measure → a).",
+  "why": {
+   "a": "**Correct.** Green purchasing - priority for environmentally friendly goods in procurement; internal organization for them is the environmental direction of CSR.",
+   "b": "Transparency of governance for shareholders - disclosure, IR (Investor Relations) and corporate governance. This is a responsibility to shareholders, not the environment.",
+   "c": "Supporting employee volunteering after disasters - social contribution (philanthropy). Caring for society, not the environment.",
+   "d": "The Ethics Hotline is an element of the compliance and whistleblowing system. This is business ethics, not ecology."
+  },
+  "memo": "green = ecology. If the option contains green (green purchasing, green procurement, green IT) - this is an environmental direction of CSR."
+ },
+ "2016A-A-76": {
+  "answer": "c",
+  "question": "Which of the following allows you to maintain employment and create jobs throughout society by reducing the working hours of each employee?",
+  "options": {
+   "a": "Cafeteria plan",
+   "b": "Free agent system",
+   "c": "Work sharing",
+   "d": "Work-life balance"
+  },
+  "terms": [
+   {
+    "term": "work sharing",
+    "ru": "division of work: fewer hours per person - more people employed"
+   },
+   {
+    "term": "cafeteria plan",
+    "ru": "flexible social package: benefits to choose from a “menu”"
+   },
+   {
+    "term": "free agent system",
+    "ru": "internal “free agent”: the employee offers himself to other departments"
+   },
+   {
+    "term": "work-life balance",
+    "ru": "work-life balance"
+   }
+  ],
+  "solution": "The key is the mechanism of “cut everyone’s hours → enough work for more people.” This is work sharing (literally “sharing work”): the total amount of labor is distributed among a large number of workers.\nUsed in a crisis to avoid layoffs (preserving employment), and as a measure against unemployment (creating jobs in society) → c).",
+  "why": {
+   "a": "The “cafeteria plan” is a system of flexible benefits: the employee himself chooses from a “menu” the benefits he needs (health insurance, training, sports) within the allocated points or amount. This is about the social package, not about working hours.",
+   "b": "Free agent system is a personnel system in which an employee himself declares his skills and desire to move to another department, and departments can invite him. This is internal mobility, not social employment.",
+   "c": "**Correct.** Work sharing is a reduction in working hours per employee in order to distribute work among a large number of people: maintain employment and create new jobs.",
+   "d": "Work-life balance is the harmony between work and family/leisure for the well-being of the employee. Reducing hours may be a means, but the goal is not social employment."
+  },
+  "memo": "work sharing = “sharing work”: the work pie is the same, but we cut it into more pieces - more people are employed. cafeteria - “self-service dining room with a choice of dishes” → selection of benefits from the menu."
+ },
+ "2016A-A-77": {
+  "answer": "b",
+  "question": "Which of the following is an explanation of the ABC analysis method?",
+  "options": {
+   "a": "The same panelists are interviewed multiple times. This data is used to understand regional trends and changes in buyer groups.",
+   "b": "Products are ordered by descending sales or gross margin, then divided into several levels by cumulative ratio. After this, an increase in sales volume is planned for upper-level products.",
+   "c": "Regions are divided into a grid into many sections, and detailed regional analysis is carried out based on various data such as population and purchasing power.",
+   "d": "A product's sales potential and purchase history are analyzed by classifying and aggregating multiple survey data items into factors."
+  },
+  "terms": [
+   {
+    "term": "ABC analysis",
+    "ru": "ABC analysis - division into groups A/B/C by contribution"
+   },
+   {
+    "term": "Pareto principle",
+    "ru": "Pareto principle (“80/20”)"
+   },
+   {
+    "term": "cumulative ratio",
+    "ru": "accumulated share"
+   },
+   {
+    "term": "gross margin / gross profit",
+    "ru": "gross margin/gross profit"
+   },
+   {
+    "term": "panel survey",
+    "ru": "panel study - repeated survey of the same people"
+   },
+   {
+    "term": "cross tabulation",
+    "ru": "cross-tabulation, contingency table"
+   }
+  ],
+  "solution": "ABC analysis is based on the Pareto principle (80/20): a small number of products generate the bulk of sales.\n**How ​​to do it:** goods are sorted in descending order of sales (or gross profit), the accumulated share (cumulative ratio) is calculated and a Pareto diagram is built. Group A - goods that provide the first ~70–80% of the accumulated share; B – next ~10–20%; C is the remainder. Management efforts (inventory, promotion) are concentrated on group A.\nWe are looking for an option with **sorting in descending order + accumulated share + division into levels** → b).",
+  "why": {
+   "a": "Repeated survey of the same group of respondents - panel survey: shows changes over time among the same people.",
+   "b": "**Correct.** Sorting by sales or margin, dividing into levels by accumulated share, and focusing on the top level (A) is ABC analysis.",
+   "c": "Dividing the territory into a grid of areas and analysis by population and purchasing power - regional grid analysis (grid square / mesh analysis), an area marketing tool.",
+   "d": "Classification and aggregation of survey data by factors - cross tabulation: answers are laid out in a table according to characteristics (gender, age, region, etc.)."
+  },
+  "memo": "A-B-C - from major to minor. You see in the option “in order of high sales” + “cumulative ratio” (accumulated share) - this is ABC analysis / Pareto chart. “Same panelists repeatedly” - panel research; “grid with multiple sections” - regional analysis on a grid."
+ },
+ "2016A-A-79": {
+  "answer": "c",
+  "question": "Which of the following methods allows you to discover useful information and relationships in large volumes of customer and market data accumulated by a company?",
+  "options": {
+   "a": "Data dictionary",
+   "b": "Data flow diagram",
+   "c": "Data mining",
+   "d": "Data warehouse"
+  },
+  "terms": [
+   {
+    "term": "data mining",
+    "ru": "Data Mining: Finding Hidden Patterns"
+   },
+   {
+    "term": "data warehouse",
+    "ru": "data warehouse for analysis and decision making"
+   },
+   {
+    "term": "data dictionary",
+    "ru": "data dictionary: description of data elements (metadata)"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "association rule",
+    "ru": "associative rule: “if A buys, B will also buy”"
+   }
+  ],
+  "solution": "Definition question. Keywords - **discover useful information and relationships** in **large amounts of data**. This is how data mining is described: statistical methods and machine learning methods look for hidden patterns in the accumulated data - associative rules (“buyers of product A often buy product B”), groups of similar customers (clusters), trends.\nNot to be confused with a data warehouse: a warehouse is **where** the collected and integrated data is stored, and data mining is a **technique** that finds patterns in them. → c)",
+  "why": {
+   "a": "Data dictionary is a reference book of metadata: names, types, lengths, meaning and acceptable values of data elements. It describes the data, but does not look for anything in it.",
+   "b": "Data Flow Diagram (DFD) - modeling notation: processes, data flows, stores and external entities. It is used in the analysis and design of the system, and not for the analysis of accumulated data.",
+   "c": "**Correct.** Data mining is a technique for discovering useful patterns and relationships in large amounts of data.",
+   "d": "Data warehouse is a domain-specific, integrated, immutable and historical database for decision support. This is a source of data for data mining, but it is not the technique of finding patterns itself that is the main pitfall of the question."
+  },
+  "memo": "mining - “mining”: they dig into the “mountain” of data to find “nuggets” - patterns. Warehouse - “warehouse”: data is only stored there. First we collected it for a warehouse (warehouse), then we dig (mining)."
+ },
+ "2016A-A-80": {
+  "answer": "a",
+  "question": "Which of the following descriptions regarding personal data is **not** appropriate from the perspective of the OECD Guidelines on the Protection of Privacy and Transborder Flows of Personal Data?",
+  "options": {
+   "a": "It should be allowed to receive personal data without announcing the fact of its collection.",
+   "b": "Personal data should be handled within the scope of the purpose of use agreed to by the persons whose personal data is collected.",
+   "c": "Personal data should be kept accurate, complete and current to the extent of the purpose of use.",
+   "d": "Personal data should be outsourced to a third party after obtaining the prior consent of the persons whose personal data is collected."
+  },
+  "terms": [
+   {
+    "term": "OECD",
+    "full": "Organisation for Economic Co-operation and Development",
+    "ru": "Organization for Economic Cooperation and Development (OECD)"
+   },
+   {
+    "term": "Collection Limitation Principle",
+    "ru": "collection limitation principle"
+   },
+   {
+    "term": "Purpose Specification Principle",
+    "ru": "goal determination principle"
+   },
+   {
+    "term": "Use Limitation Principle",
+    "ru": "principle of limitation of use"
+   },
+   {
+    "term": "Data Quality Principle",
+    "ru": "data quality principle"
+   },
+   {
+    "term": "Openness Principle",
+    "ru": "principle of openness"
+   }
+  ],
+  "solution": "Objective on 8 principles of OECD (1980): limitation of collection, quality of data, definition of purpose, limitation of use, security measures, openness, subject participation, accountability. We are looking for an option that **contradicts** them.\nThe Collection Limitation principle requires data to be collected by lawful and fair means and, where appropriate, with the knowledge or consent of the data subject; the principle of Openness—transparency of data processing practices. Hidden “unannounced” collection violates both → a).",
+  "why": {
+   "a": "**True** (this is an inappropriate description). Collection without notification violates the principle of Collection Limitation (legally, fairly, with the knowledge or consent of the subject) and the principle of Openness.",
+   "b": "Complies with the principles of Purpose Specification and Use Limitation: data is used only for the stated purpose.",
+   "c": "This is the principle of Data Quality: data should be accurate, complete and current to the extent required by the purpose of use.",
+   "d": "Complies with the principle of Use Limitation: transfer of data to third parties is permitted with the consent of the data subject (or by law). Prior consent is the right approach."
+  },
+  "memo": "In questions with **not** about personal data, look for the option without consent or notification (“without announcing”, “without consent”) - this is a violation. All 8 OECD principles boil down to one thing: collect fairly and openly, use only for the purpose, keep data accurate and secure, give the subject access to it."
+ }
+}

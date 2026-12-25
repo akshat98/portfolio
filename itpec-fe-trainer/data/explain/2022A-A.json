@@ -1,0 +1,2684 @@
+{
+ "2022A-A-04": {
+  "answer": "d",
+  "question": "What is the meaning of the following arithmetic expression written in reverse Polish notation?\n9 2 1 + − 3 ×",
+  "options": {
+   "a": "0",
+   "b": "4",
+   "c": "10",
+   "d": "18"
+  },
+  "terms": [
+   {
+    "term": "RPN",
+    "full": "Reverse Polish Notation",
+    "ru": "reverse Polish (postfix) notation"
+   },
+   {
+    "term": "postfix notation",
+    "ru": "postfix notation: operator after operands"
+   },
+   {
+    "term": "stack",
+    "ru": "stack (LIFO) to calculate postfix entry"
+   }
+  ],
+  "solution": "In reverse Polish notation, the operator appears after its operands. We calculate using the stack: we put a number on the stack, the operator removes the top two numbers (first the right operand, then the left one) and puts the result back.\n**Step 1.** 9, 2, 1 → stack [9, 2, 1].\n**Step 2.** + : 2 + 1 = 3 → [9, 3].\n**Step 3.** − : 9 − 3 = 6 → [6].\n**Step 4.** 3 → [6, 3]; × : 6 × 3 = **18** → d).\nIn regular notation: (9 − (2 + 1)) × 3 = 18.",
+  "why": {
+   "a": "0 = 9 − (2 + 1) × 3: The multiplication is done before the subtraction, as in normal precedence notation. But in reverse Polish notation, “−” comes before “×” and is used first.",
+   "b": "There is no typical error that gives a 4; this number turns out, for example, as 9 − (2 + 1 × 3), which does not correspond to the order of the operators in the expression.",
+   "c": "There is also no natural error giving 10: it comes out, for example, as (9 − 2) + 1 × 3, that is, with an arbitrary arrangement of operations, not in the order of recording.",
+   "d": "**Correct.** (9 − (2 + 1)) × 3 = 6 × 3 = 18."
+  },
+  "memo": "RPN = stack: number - push, operator - pop two (right, then left), count, push result. Each operator is applied to the two closest values ​​on the left; there are no priorities or parentheses—the order is determined by the entry itself."
+ },
+ "2022A-A-05": {
+  "answer": "c",
+  "question": "What is the Hamming distance between bit strings 10101 and 11110?",
+  "options": {
+   "a": "0",
+   "b": "2",
+   "c": "3",
+   "d": "5"
+  },
+  "terms": [
+   {
+    "term": "Hamming distance",
+    "ru": "Hamming distance: number of mismatched bits"
+   },
+   {
+    "term": "bit string",
+    "ru": "bit string"
+   },
+   {
+    "term": "XOR",
+    "full": "Exclusive OR",
+    "ru": "XOR: 1 if bits are different"
+   }
+  ],
+  "solution": "Hamming distance is the number of positions at which two strings of the same length differ. It is convenient to count through XOR: the result bit is equal to 1 where the bits are different.\n**Step 1.** Compare bit by bit:\n10101\n11110\nXOR = 01011\n**Step 2.** There are three units in 01011 (positions 2, 4 and 5) → distance = **3** → c).",
+  "why": {
+   "a": "0 — distance between identical lines. Here the lines are different.",
+   "b": "2 is the number of matching positions (1st and 3rd), that is, 5 − 3. Coincidences are counted instead of differences.",
+   "c": "**Correct.** 10101 XOR 11110 = 01011 - three different digits.",
+   "d": "5 is just the length of the lines; This would only be the case if all the digits were different."
+  },
+  "memo": "Hamming = XOR + units counting. Coincidences don't count, only differences."
+ },
+ "2022A-A-08": {
+  "answer": "d",
+  "question": "A two-dimensional array A(5,5) is located in computer memory (i.e., in a one-dimensional array) either in row order (row-major, row-directional order) or in column order (column-major, column-directional order). How many elements occupy the same memory addresses in both cases?\nHere the first element of A(1,1) is in any case placed at the same starting address.",
+  "options": {
+   "a": "2",
+   "b": "3",
+   "c": "4",
+   "d": "5"
+  },
+  "terms": [
+   {
+    "term": "row-major order",
+    "ru": "placement by row: first the entire 1st row, then the 2nd..."
+   },
+   {
+    "term": "column-major order",
+    "ru": "placement by columns: first the entire 1st column..."
+   },
+   {
+    "term": "two-dimensional array",
+    "ru": "two-dimensional array"
+   }
+  ],
+  "solution": "Problem on addressing elements of a two-dimensional array. We calculate the offset of the element A(i,j) from the starting address (indices starting from 1, size 5 × 5).\n**Step 1.** Row by row: offset = (i − 1) × 5 + (j − 1).\n**Step 2.** By column: offset = (j − 1) × 5 + (i − 1).\n**Step 3.** Equate: 5(i − 1) + (j − 1) = 5(j − 1) + (i − 1) → 4(i − 1) = 4(j − 1) → i = j.\nOnly the elements of the main diagonal coincide: A(1,1), A(2,2), A(3,3), A(4,4), A(5,5) - their **5** → d).\nChecking for A(2,2): on the lines in front of it there are 5 elements of line 1 and A(2,1) - offset 6; along the columns - 5 elements of column 1 and A(1,2) - also 6.",
+  "why": {
+   "a": "2 - only the “angles” A(1,1) and A(5,5) are taken into account (the first and last elements coincide in any order), and the remaining elements of the diagonal are forgotten.",
+   "b": "3 - for example, corners plus center A(3,3), “symmetrical by eye”; but A(2,2) and A(4,4) also occupy common addresses.",
+   "c": "4 - diagonal without A(1,1), if you do not count the element whose match is given in the condition. But A(1,1) is also located at a common address, and it must be counted.",
+   "d": "**Correct.** The offsets coincide exactly when i = j - that's 5 diagonal elements."
+  },
+  "memo": "The transition between row-major and column-major is a transposition: A(i,j) replaces A(j,i). The only elements that remain in place are those that do not move during transposition—the diagonal. For a square N × N matrix, the answer is N."
+ },
+ "2022A-A-12": {
+  "answer": "d",
+  "question": "There is a computer with an average instruction execution time of 20 nanoseconds.\nWhat is the performance of this computer in MIPS (Million Instructions Per Second)?",
+  "options": {
+   "a": "5",
+   "b": "10",
+   "c": "20",
+   "d": "50"
+  },
+  "terms": [
+   {
+    "term": "MIPS",
+    "full": "Million Instructions Per Second",
+    "ru": "million commands per second - a measure of performance"
+   },
+   {
+    "term": "average instruction execution time",
+    "ru": "average execution time per command"
+   },
+   {
+    "term": "ns",
+    "full": "nanosecond",
+    "ru": "nanosecond, 10⁻⁹ s"
+   }
+  ],
+  "solution": "The task of recalculating the command time in MIPS. MIPS - how many millions of commands the machine executes in 1 second, that is, the reciprocal of the time of one command.\n**Step 1.** Commands per second: 1 / (20 × 10⁻⁹ s) = 50,000,000 = 50 × 10⁶.\n**Step 2.** Divide by a million: 50 × 10⁶ / 10⁶ = **50 MIPS** → d).\nShort formula: MIPS = 1000 / (command time in ns) = 1000 / 20 = 50.",
+  "why": {
+   "a": "5 - there is no obvious error giving this number; This would only happen if the order were shifted (100/20 instead of 1000/20). 5 MIPS would correspond to 200 ns per instruction.",
+   "b": "10 - the typical error behind this number is also not visible. 10 MIPS would mean 100 ns per instruction (1000 / 100), and we have 20 ns.",
+   "c": "20 is the number from the condition, taken as it is: instruction time (20 ns) is confused with performance. 20 MIPS would be at 50 ns per instruction.",
+   "d": "**Correct.** 1 / 20 ns = 50 × 10⁶ commands per second = 50 MIPS."
+  },
+  "memo": "MIPS and command time are reciprocals: MIPS = 1000 / t(ns) = 1 / t(μs). The shorter the command, the higher the MIPS. Reference points: 1 ns per instruction → 1000 MIPS, 1 µs → 1 MIPS."
+ },
+ "2022A-A-13": {
+  "answer": "c",
+  "question": "There is a disk drive with a capacity of 8 GB (Gigabyte - gigabyte). The drive has five (5) platters with two (2) surfaces: 10,000 tracks per surface and 200 sectors per track. How many bytes are in each sector? Here 1 GB is equal to 1,000,000,000 bytes.",
+  "options": {
+   "a": "100",
+   "b": "200",
+   "c": "400",
+   "d": "800"
+  },
+  "terms": [
+   {
+    "term": "platter",
+    "ru": "drive plate (disk)"
+   },
+   {
+    "term": "surface",
+    "ru": "working surface of the plate (the plate has two of them)"
+   },
+   {
+    "term": "track",
+    "ru": "track - a concentric ring on the surface"
+   },
+   {
+    "term": "sector",
+    "ru": "sector - the minimum unit of read/write on a track"
+   }
+  ],
+  "solution": "Disk capacity problem: capacity = number of surfaces × tracks per surface × sectors per track × bytes per sector. Hence bytes per sector = capacity / total number of sectors.\n**Step 1.** Surfaces: 5 plates × 2 = 10.\n**Step 2.** Total sectors: 10 × 10,000 × 200 = 20,000,000.\n**Step 3.** Bytes per sector: 8,000,000,000 / 20,000,000 = **400** → c).",
+  "why": {
+   "a": "100 - there is no obvious error giving this number: this would happen if there were four times as many sectors (80,000,000).",
+   "b": "200 - surfaces are taken into account twice (5 × 2 = 10 was taken as the number of plates and multiplied by 2 again): 8,000,000,000 / (20 × 10,000 × 200) = 200. In addition, 200 is the number of sectors per track from the condition.",
+   "c": "**Correct.** 8 × 10⁹ / (5 × 2 × 10,000 × 200) = 8 × 10⁹ / (2 × 10⁷) = 400 bytes.",
+   "d": "800 - two surfaces of the plate are forgotten: 8,000,000,000 / (5 × 10,000 × 200) = 800."
+  },
+  "memo": "Chain from top to bottom: plates → surfaces (× 2) → tracks → sectors → bytes. Capacity is the product of all levels; unknown level = capacity ÷ product of the others. The main pitfall is to forget \"× 2 surfaces\"."
+ },
+ "2022A-A-14": {
+  "answer": "c",
+  "question": "Which of the following storage devices stores programs or data recorded at the factory and allows only read operation for the stored programs or data?",
+  "options": {
+   "a": "DRAM (Dynamic Random Access Memory - dynamic random access memory)",
+   "b": "Flash memory",
+   "c": "Mask ROM (mask ROM; ROM - Read Only Memory - read-only memory, read-only memory)",
+   "d": "SRAM (Static Random Access Memory)"
+  },
+  "terms": [
+   {
+    "term": "ROM",
+    "full": "Read Only Memory",
+    "ru": "ROM, read-only memory, non-volatile"
+   },
+   {
+    "term": "mask ROM",
+    "ru": "Mask ROM: contents are specified at manufacture"
+   },
+   {
+    "term": "RAM",
+    "full": "Random Access Memory",
+    "ru": "RAM: read/write, volatile"
+   },
+   {
+    "term": "flash memory",
+    "ru": "flash memory, a type of EEPROM"
+   },
+   {
+    "term": "non-volatility",
+    "ru": "non-volatile: data is not lost without power"
+   }
+  ],
+  "solution": "The condition has two characteristics - we are looking for an option where both are satisfied.\n• **only has the read operation** - read only: this is ROM (Read Only Memory), not RAM, where you can both read and write. This is how DRAM and SRAM are cut off.\n• **stores programs or data in factories** - the contents are recorded at the factory: in a mask ROM, the data is specified by a photomask (mask) directly during the manufacture of the microcircuit; the user cannot write anything to it.\nFlash memory is also non-volatile, but it can be erased and rewritten electrically—recording by the user is possible.\n→ c)",
+  "why": {
+   "a": "DRAM is dynamic RAM: the bit is stored by the charge of a capacitor, which leaks over time, so regeneration is needed. It is read and written; when the power is turned off, the data is lost; used as main memory.",
+   "b": "Flash memory is a type of EEPROM: data is erased electrically in blocks and written again, although the number of rewrites is limited. This is memory that is written by the user (USB drives, SSDs), and not “read only”.",
+   "c": "**Correct.** Mask ROM is a ROM whose contents are written at the factory during manufacture; the user only reads it.",
+   "d": "SRAM - static RAM on flip-flops (flip-flop): fast, does not require regeneration, but expensive and low capacity - used in cache memory and registers. This is read-write, volatile memory."
+  },
+  "memo": "Mask is a photo template (mask) from which the crystal is “printed” at the factory: the data is hardwired into the circuit itself, so it cannot be changed. ROM ladder for write freedom: mask ROM (factory only) → PROM (user writes once) → UV-EPROM (ultraviolet erase) → EEPROM (electrically erasable) → flash (electrically, in blocks)."
+ },
+ "2022A-A-18": {
+  "answer": "b",
+  "question": "In the OS (Operating System), task scheduling is performed using the priority order method. The table below shows the priorities for the three (3) tasks A-C, as well as the sequence and time of the CPU (Central Processing Unit) and I/O (Input/Output) devices for each task when it is executed separately. What is the CPU idle time in milliseconds from the time all three (3) tasks are placed in the ready state until all tasks are completed? Here there is one (1) CPU, the CPU consists of one (1) core, there is no I/O contention, OS overhead (overhead) is not taken into account. The numbers in brackets in the table indicate the execution time of each operation.\nProblem | Priority | Sequence and execution time (ms) when executed separately\nA | high | CPU(3) → I/O(5) → CPU(2)\nB | medium | CPU(2) → I/O(6) → CPU(2)\nC | low | CPU(1) → I/O(5) → CPU(1)",
+  "options": {
+   "a": "2",
+   "b": "3",
+   "c": "4",
+   "d": "5"
+  },
+  "terms": [
+   {
+    "term": "task scheduling",
+    "ru": "task planning: who to allocate the CPU to"
+   },
+   {
+    "term": "priority order method",
+    "ru": "priority method: the CPU gets the highest priority ready task"
+   },
+   {
+    "term": "ready state",
+    "ru": "ready state: task is waiting for CPU"
+   },
+   {
+    "term": "idle time",
+    "ru": "CPU idle time"
+   },
+   {
+    "term": "I/O contention",
+    "ru": "task competition for I/O device"
+   },
+   {
+    "term": "overhead",
+    "ru": "OS switching overhead"
+   }
+  ],
+  "solution": "Timing diagram problem. Rules: CPU one; while the task is in I/O, the CPU is free for others; I/O of different tasks proceed in parallel (there is no competition); Of the ready tasks, the CPU receives the highest priority.\n**Step 1. Build by milliseconds.**\n• 0–3: A on CPU (highest priority), B and C wait;\n• 3–5: A went to I/O (3–8), CPU → B;\n• 5–6: B went to I/O (5–11), CPU → C;\n• 6–8: C went to I/O (6–11), all three to I/O — **idle 2 ms**;\n• 8–10: A returned, CPU(2), at 10 ms A completed;\n• 10–11: B and C still in I/O - **idle 1 ms**;\n• 11–13: B and C returned simultaneously, CPU → B (higher priority), at 13 ms B completed;\n• 13–14: C, at 14 ms everything is completed.\n**Step 2.** Simple: 2 + 1 = **3ms**.\n**Check:** CPU busy 3 + 2 + 2 + 2 + 1 + 1 = 11 ms, end - 14 ms → 14 − 11 = 3.\nPreemption is never needed here: at 8 and 11 ms the CPU is free. → b).",
+  "why": {
+   "a": "2 ms - only the first downtime (6–8) is taken into account and the second (10–11) is skipped, when A has already completed and B and C are still in I/O. The same number will come out if you mistakenly move tasks from low to high priority.",
+   "b": "**Correct.** Idle 6–8 ms (all three tasks in I/O) and 10–11 ms (A completed, B and C in I/O): 2 + 1 = 3. Check: 14 ms total − 11 ms CPU work = 3.",
+   "c": "With a correct diagram, 4 ms does not work: the CPU works for 11 ms, and everything ends at 14 ms, which means that the downtime is exactly 3. The extra millisecond is a shift when constructing the diagram.",
+   "d": "5 ms is the duration of I/O task A (3–8). This will happen if we assume that the CPU is idle the entire time A is in I/O. But at this time, B (3–5) and C (5–6) are running on the CPU - this is the meaning of multitasking."
+  },
+  "memo": "Template: **simple CPU = end time - sum of all CPU segments.** The diagram is needed to find the end time (here 14), then subtract the occupancy (11).\nDiagram rules: while a task is in I/O, the CPU is given the next priority; I/O of different tasks run in parallel; when returning from I/O at the same time, the higher priority task goes first.\nIn October 2020 (Q18), using a similar table, they were asked to select a time diagram - the technique was the same."
+ },
+ "2022A-A-21": {
+  "answer": "c",
+  "question": "Using a sensor that detects changes in shape, infrastructure such as elevated highways can be monitored and maintained. Which of the following sensors is used for this purpose?",
+  "options": {
+   "a": "Gyro",
+   "b": "Hall sensor (Hall element)",
+   "c": "Strain gage",
+   "d": "Thermistor"
+  },
+  "terms": [
+   {
+    "term": "strain gage (gauge)",
+    "ru": "strain gauge - measures strain"
+   },
+   {
+    "term": "strain",
+    "ru": "deformation (tension, compression)"
+   },
+   {
+    "term": "gyro (gyroscope)",
+    "ru": "gyroscope - measures angular velocity"
+   },
+   {
+    "term": "Hall element",
+    "ru": "Hall sensor - measures the magnetic field"
+   },
+   {
+    "term": "thermistor",
+    "ru": "thermistor - temperature sensor"
+   }
+  ],
+  "solution": "The key is “changes in shape” - this is deformation, in English strain.\nStrain gage is a thin conductor (usually metal foil) that is glued to the structure. When a beam is stretched or compressed, the conductor is deformed along with it, and its electrical resistance changes. By changing the resistance, deformation is judged, and therefore load and wear. Such sensors are installed on bridges and overpasses and continuously collect data from them in order to detect a dangerous condition in time.\n→ c).",
+  "why": {
+   "a": "Gyroscope (gyro) measures angular velocity - rotation and change in orientation of an object (smartphones, drones, navigation, camera stabilization). It does not measure the deformation of the structure.",
+   "b": "The Hall sensor (Hall element) reacts to a magnetic field (Hall effect: a voltage proportional to the field appears). It is used for non-contact determination of position, rotation speed, lid opening, etc., and not for measuring deformation.",
+   "c": "**Correct.** A strain gauge (strain gage) measures deformation by changes in electrical resistance—namely, the “change in shape” of the structure.",
+   "d": "A thermistor is a resistor whose resistance strongly depends on temperature; This is a temperature sensor, not a strain sensor."
+  },
+  "memo": "strain - “deformation, stretching”; strain gage - “strain meter”. Russian \"tenso-\" - from lat. tendere, “to stretch.” Pairs sensor → magnitude: gyro → rotation, Hall → magnetic field, thermistor (thermo-) → temperature, strain gage → deformation."
+ },
+ "2022A-A-22": {
+  "answer": "d",
+  "question": "Which of the following uses a flip-flop circuit in a memory cell?",
+  "options": {
+   "a": "DRAM (Dynamic Random Access Memory - dynamic random access memory)",
+   "b": "EEPROM (Electrically Erasable Programmable Read-Only Memory - electrically erasable reprogrammable ROM)",
+   "c": "SDRAM (Synchronous DRAM - synchronous dynamic memory)",
+   "d": "SRAM (Static Random Access Memory)"
+  },
+  "terms": [
+   {
+    "term": "flip-flop",
+    "ru": "flip-flop: bistable circuit, stores 1 bit"
+   },
+   {
+    "term": "SRAM",
+    "full": "Static RAM",
+    "ru": "static RAM: flip-flop cell, no regeneration"
+   },
+   {
+    "term": "DRAM",
+    "full": "Dynamic RAM",
+    "ru": "dynamic RAM: charge in capacitor, needs regeneration"
+   },
+   {
+    "term": "refresh",
+    "ru": "regeneration: periodically rewriting charge to DRAM"
+   },
+   {
+    "term": "SDRAM",
+    "full": "Synchronous DRAM",
+    "ru": "DRAM running synchronously with the bus clock"
+   },
+   {
+    "term": "EEPROM",
+    "full": "Electrically Erasable Programmable ROM",
+    "ru": "Electrically erasable ROM"
+   }
+  ],
+  "solution": "Question about the device of a memory cell. **Trigger (flip-flop)** is a logic circuit with two stable states: switched to 0 or 1, it holds this state as long as there is power. The cell on the trigger is a sign of **SRAM** (Static RAM): “static” because the data is stored without recharging.\nBy comparison, in **DRAM** (Dynamic RAM), a bit is a charge in a tiny capacitor. The charge leaks, and it must be periodically rewritten (refresh) - hence the “dynamic”. SDRAM is a type of DRAM.\nTotal: trigger → static → SRAM → d).",
+  "why": {
+   "a": "DRAM (dynamic RAM) stores bits using the charge of a capacitor. The circuit is simple, so the density is high and the memory is cheap - the main memory is made from it, but the charge leaks and regeneration is needed (refresh).",
+   "b": "EEPROM is a non-volatile read-only memory (ROM) that is electrically erased and rewritten; the number of rewrites is limited, flash memory is a type of it. The data in it is saved even without power, and the trigger without power loses its state.",
+   "c": "SDRAM (Synchronous DRAM) - the same DRAM, only operating synchronously with the bus clock signal; the cell is still on the capacitor. Trap: The S here is Synchronous, not Static.",
+   "d": "**Correct.** SRAM builds a cell on a flip-flop: the state is maintained as long as there is power, no regeneration is needed. It is fast, but complex and expensive, so cache memory and registers are made from it."
+  },
+  "memo": "**S**RAM = **S**tatic = “clicked and standing” trigger. **D**RAM = **D**ynamic = capacitor is leaking, needs refresh.\nContrast: SRAM - fast, expensive, small, cache; DRAM - slower, cheaper, a lot of main memory. Be careful: **S**DRAM is **S**ynchronous DRAM, that is, it is still DRAM."
+ },
+ "2022A-A-23": {
+  "answer": "a",
+  "question": "For given decimal data, the method below calculates a check digit and appends it to the original data. What will be the result if the given data is 7394? Here the weight is 1234, and the base number is 11.\n(1) For each data digit, calculate the product by the weight digit in the same place (radix) and calculate the sum of these products.\n(2) Calculate the remainder when the sum is divided by the base.\n(3) Subtract the remainder from the base and treat the last digit of the result as the check digit.",
+  "options": {
+   "a": "73940",
+   "b": "73941",
+   "c": "73944",
+   "d": "73947"
+  },
+  "terms": [
+   {
+    "term": "check digit",
+    "ru": "check digit"
+   },
+   {
+    "term": "weight",
+    "ru": "weight coefficient (weight) of the category"
+   },
+   {
+    "term": "base number",
+    "ru": "base (module) for division"
+   },
+   {
+    "term": "remainder",
+    "ru": "remainder of division"
+   },
+   {
+    "term": "modulus 11",
+    "ru": "modulo 11 method (as in ISBN-10)"
+   }
+  ],
+  "solution": "Check digit task modulo 11 with scales: carefully perform steps (1)–(3).\n**Step 1.** We multiply each data digit by the weight digit in the same position (7↔1, 3↔2, 9↔3, 4↔4): 7×1 + 3×2 + 9×3 + 4×4 = 7 + 6 + 27 + 16 = 56.\n**Step 2.** Remainder of division by 11: 56 = 5 × 11 + 1 → remainder 1.\n**Step 3.** 11 − 1 = 10; the last digit (ones digit) is **0**.\nAdd 0 to 7394 → **73940** → a).",
+  "why": {
+   "a": "**Correct.** Sum 56, remainder 1, 11 − 1 = 10, ones place - 0 → 73940.",
+   "b": "73941 - the remainder 1 itself has been added, i.e. step (3) is skipped - subtracting the remainder from the base.",
+   "c": "73944 - the weights are taken in reverse order (7×4 + 3×3 + 9×2 + 4×1 = 59, remainder 4) and in addition step (3) is skipped. The same number gives division by 10 instead of 11: 56 mod 10 = 6, 10 − 6 = 4.",
+   "d": "73947 - weights are applied in reverse order: sum 59, remainder 4, 11 − 4 = 7. Data digits must be compared with weight digits in the same position: first with first."
+  },
+  "memo": "The scheme “multiply by weights → add → remainder to base → add to base” is a classic of check digits (this is how ISBN-10 works, for example). The distracting options are almost always “forgot step (3)” (the rest was added) or “turned over the weights.” If 11 − remainder = 10, the last digit is taken - 0."
+ },
+ "2022A-A-24": {
+  "answer": "c",
+  "question": "Which of the following most accurately explains augmented reality, AR (Augmented Reality)?",
+  "options": {
+   "a": "By influencing the five senses with equipment such as a head-mounted display, a person can experience places or worlds that do not exist as if they were real.",
+   "b": "A three-dimensional virtual space that is natural to a person is constructed, and it changes in accordance with the person's movements, so that he can feel himself being in this place.",
+   "c": "By seamlessly interweaving computer-generated information into the physical world, the viewer can perceive it as an integral, immersive part of the real environment.",
+   "d": "By watching a video recorded in the past, the viewer can feel as if he is in that era and place."
+  },
+  "terms": [
+   {
+    "term": "AR",
+    "full": "Augmented Reality",
+    "ru": "augmented reality - digital over real"
+   },
+   {
+    "term": "VR",
+    "full": "Virtual Reality",
+    "ru": "virtual reality - a completely artificial world"
+   },
+   {
+    "term": "MR",
+    "full": "Mixed Reality",
+    "ru": "mixed reality - virtual objects interact with real ones"
+   },
+   {
+    "term": "head-mounted display",
+    "ru": "head-mounted display, VR helmet or glasses"
+   },
+   {
+    "term": "immersive",
+    "ru": "immersive, creating an immersive effect"
+   }
+  ],
+  "solution": "The key is the word augmented. AR does not replace the real world, but **supplements** it: on top of what a person sees through a smartphone camera or transparent glasses, computer objects and hints are superimposed in real time (Pokémon GO, HUD projection on the windshield, trying on furniture in the room).\nWe are looking for an option where there is both a real and digital world at the same time: **computer-generated information + physical world** → c).",
+  "why": {
+   "a": "Virtual reality, VR (Virtual Reality - virtual reality): the head-mounted display completely replaces the picture of the real world with an artificial one, “non-existent worlds”. The real environment is not used.",
+   "b": "The same description of VR (immersive virtual space with motion tracking): the 3D world is completely virtual, it only reacts to human movements. The real world is not complementary.",
+   "c": "**Correct.** The seamless overlay of computer-generated information onto the physical world, perceived as part of the real environment, is the definition of AR.",
+   "d": "Watching recorded video (including 360° panoramic) gives the effect of being present in the past, but does not impose anything on the current real world - this is not AR."
+  },
+  "memo": "Augment = “increase, supplement”: AR = real world + digital layer. Virtual = “unreal”: VR = the real world has been completely replaced. If the option contains physical/real world along with computer-generated - this is AR; if “worlds that do not exist” and the helmet is VR."
+ },
+ "2022A-A-25": {
+  "answer": "b",
+  "question": "Which of the following is a correct description of the mapping between a relational model and a relational database as its implementation?",
+  "options": {
+   "a": "A domain is mapped to a character type or character string type.",
+   "b": "The relationship is mapped to a table.",
+   "c": "Attributes and columns are ordered from left to right.",
+   "d": "Neither tuples nor rows contain duplicates."
+  },
+  "terms": [
+   {
+    "term": "relation",
+    "ru": "relation is a set of tuples; in the DBMS - table"
+   },
+   {
+    "term": "tuple",
+    "ru": "motorcade; in the DBMS - row (row)"
+   },
+   {
+    "term": "attribute",
+    "ru": "attribute; in the DBMS - column (column)"
+   },
+   {
+    "term": "domain",
+    "ru": "domain - set of valid attribute values"
+   },
+   {
+    "term": "mapping",
+    "ru": "correspondence, mapping one to another"
+   }
+  ],
+  "solution": "Vocabulary task “theory ↔ implementation”. The relational model is a mathematical abstraction, the relational DBMS is its embodiment in the form of SQL tables. Correspondence of terms:\n• relation → table\n• tuple → row\n• attribute → column\n• domain → column data type\nDifferences: in the model, the relation is a **set** (set), so the tuples are not repeated or ordered, and the attributes are also not ordered (they are accessed by name). In an SQL table, columns have an order, and rows can be duplicated. Without reservations, only the basic correspondence relation → table → b) is true.",
+  "why": {
+   "a": "Domain is a set of valid attribute values; in the DBMS it corresponds to the column data type - any: numeric, date, character, etc. (or the user domain CREATE DOMAIN). Reducing a domain to character types only is incorrect.",
+   "b": "**Correct.** The relation of the relational model is implemented in the DBMS as a table - this is the basic correspondence.",
+   "c": "Only half is true: in a table, the columns do indeed appear in the order of declaration (this can be seen, for example, by SELECT *), but in the relational model the attributes are not ordered - the relationship is defined by a set of attributes that are accessed by name.",
+   "d": "This is also only half true: in the model, tuples are not repeated (the relation is a set), but in a SQL table without a primary key or UNIQUE constraint, duplicate rows are allowed, and SELECT without DISTINCT returns repetitions. A table is a multiset (bag, multiset)."
+  },
+  "memo": "Dictionary “theory → SQL”: relation → table, tuple → row, attribute → column, domain → data type. Everything that the model prohibits (order, duplicates) follows from the fact that a relation is a **set** (set); An SQL table is not a set, so it has an order of columns and duplicate rows are possible."
+ },
+ "2022A-A-26": {
+  "answer": "b",
+  "question": "What is the appropriate purpose of defining a foreign key in a relational database?",
+  "options": {
+   "a": "Prevent record storage area fragmentation due to repeated deletion and insertion of records",
+   "b": "Set a constraint to maintain referential consistency between records of related tables",
+   "c": "Recover as many crashed records as possible based on the relationships between tables",
+   "d": "Speed up searching and updating related tables by storing them closer together"
+  },
+  "terms": [
+   {
+    "term": "foreign key",
+    "ru": "foreign key - a reference to the primary key of another table"
+   },
+   {
+    "term": "primary key",
+    "ru": "primary key - uniquely identifies a row"
+   },
+   {
+    "term": "referential integrity",
+    "ru": "referential consistency"
+   },
+   {
+    "term": "constraint",
+    "ru": "integrity constraint that the DBMS checks"
+   },
+   {
+    "term": "reorganization",
+    "ru": "database reorganization - eliminates fragmentation"
+   }
+  ],
+  "solution": "Question about assigning a foreign key. A foreign key is a column whose values ​​must match the value of the primary key in the associated (reference) table or be NULL.\nExample: Order(customer_id) refers to Customer(id). The DBMS will not allow you to insert an order with customer_id = 2 if there is no customer 2, and will not allow you to delete the customer to which the orders refer (if a cascade action is not specified). This is the referential integrity constraint - references “to nowhere” are impossible → b).",
+  "why": {
+   "a": "Fragmentation is a physical storage problem; it is eliminated by reorganizing the database. A logical constraint like a foreign key does not affect it.",
+   "b": "**Correct.** A foreign key is a constraint that allows a row to reference only an existing row in a related table (referential integrity).",
+   "c": "Recovery after a failure is the task of the log and backup copies: roll forward and rollback. Relationships between tables are not used to restore data.",
+   "d": "Storing related records nearby is clustering, and speeding up search is index; This is a physical optimization. A foreign key does not improve speed: checking it even slows down insertion and deletion a little."
+  },
+  "memo": "foreign - “foreign”: a foreign key is someone else’s primary key recorded in my table. You can only refer to something that exists, hence referential integrity."
+ },
+ "2022A-A-27": {
+  "answer": "b",
+  "question": "Which of the following SQL (Structured Query Language) statements is appropriate during table implementation to remove a column from an existing table?",
+  "options": {
+   "a": "ALTER TABLE table_name\nDELETE COLUMN column_name",
+   "b": "ALTER TABLE table_name\nDROP COLUMN column_name",
+   "c": "UPDATE TABLE table_name\nDELETE COLUMN column_name",
+   "d": "UPDATE TABLE table_name\nDROP COLUMN column_name"
+  },
+  "terms": [
+   {
+    "term": "DDL",
+    "full": "Data Definition Language",
+    "ru": "data definition language: CREATE, ALTER, DROP"
+   },
+   {
+    "term": "DML",
+    "full": "Data Manipulation Language",
+    "ru": "data manipulation language: SELECT, INSERT, UPDATE, DELETE"
+   },
+   {
+    "term": "ALTER TABLE",
+    "ru": "change the structure of an existing table"
+   },
+   {
+    "term": "DROP",
+    "ru": "delete schema object (table, column, view)"
+   },
+   {
+    "term": "DELETE",
+    "ru": "delete rows (records) from a table"
+   }
+  ],
+  "solution": "The key is the difference between the structure of a table and its data.\n• The structure (schema) is changed by **DDL** (Data Definition Language): CREATE - create, ALTER - change, DROP - delete an object.\n• Data is changed by **DML** (Data Manipulation Language): INSERT - add rows, UPDATE - change values, DELETE - delete rows.\nThe column is part of the structure, so the table modification command ALTER TABLE is needed, and the column itself as a schema object is deleted with the word DROP: **ALTER TABLE table_name DROP COLUMN column_name**. Tested in SQLite: This statement executes and the DELETE COLUMN and UPDATE TABLE options give a syntax error.\n→ b)",
+  "why": {
+   "a": "ALTER TABLE is selected correctly, but DELETE is a DML statement, it deletes rows: DELETE FROM table_name WHERE ... . There is no DELETE COLUMN construct in SQL.",
+   "b": "**Correct.** ALTER TABLE changes the structure of an existing table, DROP COLUMN removes a column from it.",
+   "c": "Both parts are wrong. UPDATE is a DML statement, it changes values ​​in rows: UPDATE table_name SET column = ... WHERE ... ; There are no words UPDATE TABLE and DELETE COLUMN in SQL.",
+   "d": "DROP COLUMN is the correct part, but there is no UPDATE TABLE statement: UPDATE works with data, and only ALTER TABLE changes the table structure."
+  },
+  "memo": "Structure - DDL: CREATE / ALTER / DROP. Data - DML: INSERT / UPDATE / DELETE. A column, table, view is a structure, which means only words from DDL: add a column - ALTER TABLE ... ADD, delete - ALTER TABLE ... DROP COLUMN, delete the entire table - DROP TABLE. DELETE erases lines, DROP erases objects."
+ },
+ "2022A-A-29": {
+  "answer": "b",
+  "question": "The company tracks received orders on a monthly basis based on the customer file, product file, person-in-charge file, and received orders file for the current month. If the elements of each file are as shown in the table below, which of the following can be obtained from orders received for the current month and the previous three (3) months using these four (4) files?\nFile | Elements | Note\nCustomer | customer code, name, responsible person code, amount of orders received in previous month, amount of orders received two (2) months ago, amount of orders received three (3) months ago | Each client has one (1) person in charge\nProduct | product code, name, amount of orders received in the previous month, amount of orders received two (2) months ago, amount of orders received three (3) months ago | —\nPerson-in-charge (responsible persons) | code of the responsible person, name of the responsible person | —\nCurrent month’s received orders | customer code, product code, amount of orders received | total amount of orders received in the current month",
+  "options": {
+   "a": "Received orders for each client by product (customer-wise by product)",
+   "b": "Received orders for each client by responsible person (customer-wise by the person in charge)",
+   "c": "Received orders for each responsible person by product (person-in-charge-wise by product)",
+   "d": "Received orders for each product by customer (product-wise by customer)"
+  },
+  "terms": [
+   {
+    "term": "received order",
+    "ru": "received (accepted) order"
+   },
+   {
+    "term": "person in charge",
+    "ru": "responsible person, client manager"
+   },
+   {
+    "term": "X-wise",
+    "ru": "“for each X”, in the context of X"
+   }
+  ],
+  "solution": "The problem is what data is actually stored in the files. For the past three months there are only **totals for one dimension**: in Customer - the amounts for each client, in Product - the amounts for each product. There is no breakdown of “customer × product” for previous months anywhere - it is only in the file for the current month.\n**Step 1.** Product cuts (a, c, d) require a combination of product with a customer or person responsible for previous months - there is nowhere to get it from.\n**Step 2.** Check b): amounts for the client for the last 3 months - from Customer; for the current month - the sum of Current month’s received orders records with this customer code. Each client has exactly one person responsible, his code is in Customer, his name is in Person-in-charge. This means that clients can be grouped by responsibility without losing data → b).",
+  "why": {
+   "a": "We need amounts for the “customer × product” pair. For the current month they are, but for past months Customer stores only the total total of the client, and Product stores the total total of the product; It is impossible to separate them into pairs.",
+   "b": "**Correct.** Customer results for 4 months are taken from Customer and the current month file, and the “customer → one responsible” connection allows you to show them by responsible person.",
+   "c": "We need amounts for the pair “responsible × product”. The person in charge is connected only with clients, and there is no product breakdown by client for the past months - there is not enough data for 3 months.",
+   "d": "Same as a), on the other hand: “product × customer” amounts for previous months are not stored - there is no customer code in Product."
+  },
+  "memo": "Look for a cross-section that is built from the totals of one dimension plus a many-to-one relationship. Clients → one responsible: customer results can be grouped by responsible. But the results for clients and the results for products cannot be collected in the “customer × product” table."
+ },
+ "2022A-A-30": {
+  "answer": "b",
+  "question": "In an IP network of four (4) hosts, two (2) L2 switches and a router shown below, a packet is transmitted from PC01 to PC03. Which of the following combinations of source and destination addresses does this packet have as it leaves Switch1?\n[In the picture: PC01 (IP: 192.168.1.31, MAC: aa:aa:aa:aa:aa:aa) and PC02 (IP: 192.168.1.32, MAC: bb:bb:bb:bb:bb:bb) are connected to Switch1. Switch1 is connected to port 01 of the Router (IP: 192.168.1.11, MAC: cc:cc:cc:cc:cc:cc). Port 02 of the router (IP: 192.168.2.11, MAC: dd:dd:dd:dd:dd:dd) is connected to Switch2. Connected to Switch2 are PC03 (IP: 192.168.2.31, MAC: ee:ee:ee:ee:ee:ee) and PC04 (IP: 192.168.2.32, MAC: ff:ff:ff:ff:ff:ff).]\nOption columns: destination MAC | source MAC | destination IP | Source IP",
+  "options": {
+   "a": "cc:cc:cc:cc:cc:cc | aa:aa:aa:aa:aa:aa | 192.168.1.11 | 192.168.1.31",
+   "b": "cc:cc:cc:cc:cc:cc | aa:aa:aa:aa:aa:aa | 192.168.2.31 | 192.168.1.31",
+   "c": "ee:ee:ee:ee:ee:ee | aa:aa:aa:aa:aa:aa | 192.168.1.11 | 192.168.1.31",
+   "d": "ee:ee:ee:ee:ee:ee | aa:aa:aa:aa:aa:aa | 192.168.2.31 | 192.168.1.31"
+  },
+  "terms": [
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface"
+   },
+   {
+    "term": "L2 switch",
+    "ru": "link layer switch: forwards frames over MAC"
+   },
+   {
+    "term": "router",
+    "ru": "router: forwards packets between networks over IP"
+   },
+   {
+    "term": "default gateway",
+    "ru": "default gateway: router port on its network"
+   },
+   {
+    "term": "ARP",
+    "full": "Address Resolution Protocol",
+    "ru": "IP address to MAC address resolution protocol"
+   }
+  ],
+  "solution": "Key: IP addresses are end-to-end (from the sender to the final recipient), MAC addresses are only within one section of the network (to the next node).\n**Step 1.** PC01 (192.168.1.31) and PC03 (192.168.2.31) are on different networks (192.168.1.x and 192.168.2.x), with a router between them. Therefore, PC01 sends the frame to its default gateway - port 01 of the router; the MAC recognizes it via ARP.\n**Step 2.** The IP header is the same throughout the entire path: source 192.168.1.31 (PC01), destination 192.168.2.31 (PC03).\n**Step 3.** Frame in the section PC01 → Router: source MAC aa:aa:aa:aa:aa:aa (PC01), destination MAC cc:cc:cc:cc:cc:cc (port 01). The L2 switch does not change the address and forwards the frame as is → b).\nOnly the router, forwarding the packet to the 192.168.2.x network, will form a new frame: source MAC dd:dd:dd:dd:dd:dd, destination MAC ee:ee:ee:ee:ee:ee.",
+  "why": {
+   "a": "The MAC addresses are correct, but the destination IP 192.168.1.11 is the router port address. The packet is addressed to PC03, the router is only an intermediate node; The destination IP is not changed along the way.",
+   "b": "**Correct.** MAC - to the next node (port 01 of the router), IP - from PC01 to the end PC03.",
+   "c": "Both addressing are mixed up: MAC ee:ee:ee:ee:ee:ee belongs to PC03 in another segment, and IP 192.168.1.11 belongs to the router port. It should be the other way around: MAC - router, IP - PC03.",
+   "d": "The IPs are correct, but the destination MAC ee:ee:ee:ee:ee:ee is the PC03 address. This would be the case if PC03 were on the same network; behind the router, this MAC will appear only in the section Router → Switch2 → PC03."
+  },
+  "memo": "“IP is the address of the final destination, MAC is the address of the next hop.” The L2 switch does not rewrite anything; the router (L3) rewrites the MAC addresses of the frame, but leaves the IP addresses (if there is no NAT)."
+ },
+ "2022A-A-31": {
+  "answer": "a",
+  "question": "Which of the following protocols in the TCP/IP stack (Transmission Control Protocol / Internet Protocol) is used to find the MAC (Media Access Control) address corresponding to an IP address?",
+  "options": {
+   "a": "ARP (Address Resolution Protocol)",
+   "b": "ICMP (Internet Control Message Protocol)",
+   "c": "IP (Internet Protocol)",
+   "d": "RARP (Reverse Address Resolution Protocol)"
+  },
+  "terms": [
+   {
+    "term": "ARP",
+    "full": "Address Resolution Protocol",
+    "ru": "IP address → MAC address"
+   },
+   {
+    "term": "RARP",
+    "full": "Reverse Address Resolution Protocol",
+    "ru": "MAC address → IP address"
+   },
+   {
+    "term": "ICMP",
+    "full": "Internet Control Message Protocol",
+    "ru": "error messages and diagnostics (ping)"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface"
+   },
+   {
+    "term": "broadcast",
+    "ru": "broadcast to all nodes on the segment"
+   }
+  ],
+  "solution": "We need a protocol that uses a known IP address (network layer) to find a MAC address (link layer) - this is **ARP**.\nHow it works: the node sends out a broadcast ARP request “who has IP 192.168.1.11?”, the owner of the address responds with his MAC address; the result is stored in the ARP table (ARP cache). → a).\nRARP solves the inverse problem: it finds an IP address using the MAC address.",
+  "why": {
+   "a": "**Correct.** ARP converts an IP address to a MAC address so that the frame can be sent over the local network.",
+   "b": "ICMP - service messages about errors and IP diagnostics (destination unreachable, TTL has expired); ping and traceroute work on it. Doesn't match addresses.",
+   "c": "IP is the network layer protocol itself: addressing and routing packets. It uses the ARP result, but does not look for MAC addresses.",
+   "d": "RARP - reverse direction: a node recognizes its IP address by its MAC address (this is how diskless stations were loaded; now BOOTP and DHCP have been superseded)."
+  },
+  "memo": "ARP: IP → MAC. RARP = Reverse ARP: MAC → IP. In the question “from an IP address” - forward direction, which means without R."
+ },
+ "2022A-A-32": {
+  "answer": "b",
+  "question": "Which of the following subnet masks corresponds to the Internet Protocol (IP) address written in slash notation, 192.168.22.31/27?",
+  "options": {
+   "a": "255.255.255.192",
+   "b": "255.255.255.224",
+   "c": "255.255.255.248",
+   "d": "255.255.255.252"
+  },
+  "terms": [
+   {
+    "term": "subnet mask",
+    "ru": "subnet mask: ones - network part, zeros - host part"
+   },
+   {
+    "term": "slash notation",
+    "ru": "record /N - number of unit bits of the mask (prefix)"
+   },
+   {
+    "term": "CIDR",
+    "full": "Classless Inter-Domain Routing",
+    "ru": "classless addressing, it gives the entry /N"
+   },
+   {
+    "term": "network prefix",
+    "ru": "network prefix - the network part of the address"
+   }
+  ],
+  "solution": "/27 means: in a 32-bit mask, the first 27 bits are ones, the remaining 32 − 27 = 5 bits are zeros.\n**Step 1.** The first 24 ones produce three octets 255.255.255.\n**Step 2.** In the last octet, 27 − 24 = 3 units remain: 11100000₂ = 128 + 64 + 32 = 224.\n**Step 3.** Mask - 255.255.255.224 → b).\nThe address .31 itself does not affect the mask. (By the way, 192.168.22.31 is the broadcast address of the subnet 192.168.22.0/27: block 2⁵ = 32 addresses, .0 ... .31.)",
+  "why": {
+   "a": "192 = 11000000₂ - there are two ones in the last octet: 24 + 2 = /26.",
+   "b": "**Correct.** 224 = 11100000₂ - three units: 24 + 3 = /27.",
+   "c": "248 = 11111000₂ - five units: 24 + 5 = /29.",
+   "d": "252 = 11111100₂ - six units: 24 + 6 = /30 (subnet of 4 addresses, 2 hosts - typical for a point-to-point link)."
+  },
+  "memo": "Mask octet values for 1...8 units: 128, 192, 224, 240, 248, 252, 254, 255 - each time the next power of two is added (128 + 64 + 32 ...). Fast way: octet = 256 − block size; /27 → block 2^(32−27) = 32 → 256 − 32 = 224."
+ },
+ "2022A-A-33": {
+  "answer": "c",
+  "question": "Which of the following protocols supports congestion control?",
+  "options": {
+   "a": "ARP (Address Resolution Protocol)",
+   "b": "ICMP (Internet Control Message Protocol)",
+   "c": "TCP (Transmission Control Protocol)",
+   "d": "UDP (User Datagram Protocol)"
+  },
+  "terms": [
+   {
+    "term": "congestion control",
+    "ru": "network congestion control"
+   },
+   {
+    "term": "flow control",
+    "ru": "flow control: protect receiver from overflow"
+   },
+   {
+    "term": "congestion window",
+    "ru": "TCP congestion window"
+   },
+   {
+    "term": "TCP",
+    "full": "Transmission Control Protocol",
+    "ru": "transport protocol with connection and reliable delivery"
+   },
+   {
+    "term": "UDP",
+    "full": "User Datagram Protocol",
+    "ru": "transport protocol without connection and acknowledgment"
+   }
+  ],
+  "solution": "Congestion control - regulates the sending speed so as not to overload the network (channels and routers between the sender and recipient). This requires a connection and feedback via acknowledgments (ACKs) - this is **TCP**.\nTCP mechanisms: congestion window, slow start, congestion avoidance; TCP considers packet loss to be a sign of congestion and reduces speed. → c).\nNot to be confused with flow control - it protects not the network, but the recipient (reception window); it is also in TCP.",
+  "why": {
+   "a": "ARP - determining the MAC address from the IP address within the local segment. It does not control data transfer and its speed.",
+   "b": "ICMP - IP service and diagnostic messages (ping, traceroute, “destination unreachable”). There was a Source Quench message (“reduce speed”), but it has long been considered obsolete; ICMP does not have a congestion control function.",
+   "c": "**Correct.** TCP is a connection-oriented transport protocol; speed is regulated by the overload window (slow start, congestion avoidance).",
+   "d": "UDP is a connectionless transport protocol: it sends datagrams without acknowledgment, retransmission, flow control, or congestion. But it is fast and has low overhead (video streaming, VoIP, DNS)."
+  },
+  "memo": "TCP - “reliable and careful”: connection, acknowledgments, retry, order, flow control and congestion control. UDP - “send and forget”. If in a question about the transport layer they ask about any reliability or speed control function, it is TCP."
+ },
+ "2022A-A-34": {
+  "answer": "b",
+  "question": "Which of the following is a global IPv4 (Internet Protocol version 4) address?",
+  "options": {
+   "a": "10.10.10.10",
+   "b": "129.10.9.7",
+   "c": "172.16.1.5",
+   "d": "192.168.20.3"
+  },
+  "terms": [
+   {
+    "term": "global IP address",
+    "ru": "global (public) address, unique throughout the Internet"
+   },
+   {
+    "term": "private IP address",
+    "ru": "private address for internal networks, not routed to the Internet"
+   },
+   {
+    "term": "IPv4",
+    "full": "Internet Protocol version 4",
+    "ru": "Internet Protocol version 4, 32-bit address"
+   },
+   {
+    "term": "NAT",
+    "full": "Network Address Translation",
+    "ru": "network address translation: private ↔ global"
+   }
+  ],
+  "solution": "Task on private address ranges (private address, RFC 1918). There are three of them - one each in classes A, B and C:\n• 10.0.0.0 – 10.255.255.255 (10.0.0.0/8);\n• 172.16.0.0 – 172.31.255.255 (172.16.0.0/12);\n• 192.168.0.0 – 192.168.255.255 (192.168.0.0/16).\nPrivate addresses are used within organizations and at home; They access the Internet via NAT. The address outside these ranges (and outside the service ranges - 127.x.x.x loopback, 224.0.0.0 and higher - multicast and reserve) is global.\nWe check: 10.10.10.10 - in block 10/8, 172.16.1.5 - in 172.16/12, 192.168.20.3 - in 192.168/16. Only 129.10.9.7 does not fall into any block → b).",
+  "why": {
+   "a": "Private address from block 10.0.0.0/8 (class A). Used only on internal networks; Internet routers do not allow it.",
+   "b": "**Correct.** 129.10.9.7 is not in any private range - it is a global Class B address (first octet 128-191).",
+   "c": "Private address from block 172.16.0.0/12 (172.16.0.0 – 172.31.255.255, class B). Trap: 129.x and 172.x are both Class B, but only the 172.16–172.31 chunk is private.",
+   "d": "The private address from block 192.168.0.0/16 (class C) is the most common one, distributed by home routers."
+  },
+  "memo": "Three private blocks: “10 - 172.16 - 192.168”. Block B has boundaries: the second octet is from 16 to 31 (this is /12), so 172.15.x.x or 172.32.x.x are already global. Everything that is not in these three blocks and is not service is global."
+ },
+ "2022A-A-35": {
+  "answer": "d",
+  "question": "The three properties of information security are confidentiality, integrity and availability.\nWhich of the following is an integrity attack?",
+  "options": {
+   "a": "DDoS (Distributed Denial of Service)",
+   "b": "Phishing",
+   "c": "Shoulder surfing",
+   "d": "Defacement - substitution of website content (website defacement)"
+  },
+  "terms": [
+   {
+    "term": "CIA",
+    "full": "Confidentiality, Integrity, Availability",
+    "ru": "triad of information security properties"
+   },
+   {
+    "term": "integrity",
+    "ru": "integrity - data is accurate, complete and not changed without permission"
+   },
+   {
+    "term": "DDoS",
+    "full": "Distributed Denial of Service",
+    "ru": "distributed denial of service attack"
+   },
+   {
+    "term": "website defacement",
+    "ru": "deface - replacing pages of a hacked site"
+   },
+   {
+    "term": "shoulder surfing",
+    "ru": "sneaking a password or PIN from behind your back"
+   },
+   {
+    "term": "phishing",
+    "ru": "luring out data with a fake letter or website"
+   }
+  ],
+  "solution": "CIA triad problem. For each attack, we ask what it does with the information: **reveals** to outsiders (confidentiality), **changes** (integrity) or **makes it inaccessible** (availability).\nDefacement: an attacker hacks a web server and replaces the contents of pages with his own slogans, the inscription “hacked by...”, etc. This is an unauthorized change of information, that is, a violation of integrity → d).",
+  "why": {
+   "a": "DDoS: many infected machines (botnet) simultaneously flood the server with requests, and it stops responding to legitimate users. This is an attack on availability - the data does not change.",
+   "b": "Phishing: a fake letter or website disguised as a bank or service lures out a password, card number, etc. The goal is to take over someone else’s information, that is, this is an attack on confidentiality.",
+   "c": "Shoulder surfing - peering at the screen or keyboard when the victim enters a password or PIN; social engineering technique. Information is disclosed but not changed—confidentiality.",
+   "d": "**Correct.** Defacement is an unauthorized substitution of site content, a direct violation of integrity."
+  },
+  "memo": "deface = “disfigure the face”: the “face” of the site is its pages; they were replaced → data changed → integrity. By verbs: spy, lure, intercept → C; change, replace, fake → I; stop, reload → A."
+ },
+ "2022A-A-36": {
+  "answer": "a",
+  "question": "When designing a database system, one of the security requirements is that the data must be encrypted with a key before being stored in the database, and when the data is read, the same key is required to decrypt it. Which of the following algorithms is suitable to satisfy this security requirement?",
+  "options": {
+   "a": "AES (Advanced Encryption Standard - improved encryption standard)",
+   "b": "Diffie-Hellman",
+   "c": "RSA (Rivest–Shamir–Adleman - by the names of the authors: Rivest, Shamir, Adleman)",
+   "d": "SHA-256 (Secure Hash Algorithm, 256 bits - secure hashing algorithm)"
+  },
+  "terms": [
+   {
+    "term": "symmetric (common key) cryptography",
+    "ru": "symmetric encryption: one key encrypts and decrypts"
+   },
+   {
+    "term": "public key cryptography",
+    "ru": "asymmetric encryption: public/private key pair"
+   },
+   {
+    "term": "AES",
+    "full": "Advanced Encryption Standard",
+    "ru": "symmetric block cipher, US standard"
+   },
+   {
+    "term": "key exchange",
+    "ru": "key exchange - developing a shared secret"
+   },
+   {
+    "term": "hash function",
+    "ru": "hash function - irreversible “fingerprint” of data"
+   }
+  ],
+  "solution": "The key words are “the same key”: they use the same key to encrypt and decrypt. This is **symmetric encryption** (symmetric, also known as common key / secret key cryptography).\nOf the options, there is only one symmetric cipher - AES: a block cipher with a block of 128 bits and a key of 128, 192 or 256 bits. It is fast and suitable for large volumes, so it is used to encrypt data in the database.\nThe remaining options are other classes of algorithms: RSA - asymmetric (different keys), Diffie - Hellman - key exchange, SHA-256 - hashing without decryption → a).",
+  "why": {
+   "a": "**Correct.** AES is a symmetric block cipher: the same secret key both encrypts and decrypts data.",
+   "b": "Diffie-Hellman key exchange protocol: two parties generate a shared secret key over an open channel. It does not encrypt the data itself—the generated key is then passed on to a symmetric cipher like AES.",
+   "c": "RSA - public key cryptography: they encrypt with the recipient's public key, decrypt it with the private key - the keys are different. Slow, not used for mass data; used to transfer keys and digital signatures.",
+   "d": "SHA-256 - hash function: gives a 256-bit “fingerprint” (digest) of the data, from which the original data cannot be restored. There is no key or decryption - it is used to check the integrity and store passwords."
+  },
+  "memo": "Find out the class of the algorithm by the sign in the condition: “same key” → symmetric (AES, DES, 3DES); \"public / private key pair\" → asymmetric (RSA, ECC); \"key exchange\" → Diffie-Hellman; “fixed-length digest, irreversible” → hash (SHA, MD5)."
+ },
+ "2022A-A-37": {
+  "answer": "a",
+  "question": "Which of the following is a cyberattack that uses DNS (Domain Name System) manipulation to redirect the victim to a fake website to obtain personal information from them?",
+  "options": {
+   "a": "Pharming",
+   "b": "Phishing",
+   "c": "Spamming",
+   "d": "Trojan horse"
+  },
+  "terms": [
+   {
+    "term": "pharming",
+    "ru": "pharming - redirection to a fake website via DNS spoofing"
+   },
+   {
+    "term": "phishing",
+    "ru": "phishing - luring you to a fake website with an email with a link"
+   },
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "domain name system: name → IP address"
+   },
+   {
+    "term": "DNS cache poisoning",
+    "ru": "DNS server cache poisoning with false entries"
+   },
+   {
+    "term": "Trojan horse",
+    "ru": "Trojan - malware disguised as a useful program"
+   }
+  ],
+  "solution": "The key is the words “manipulating DNS”. DNS translates a domain name into an IP address. Pharming replaces this correspondence by poisoning the DNS server cache (DNS cache poisoning) or editing the hosts file on the victim’s computer. The user enters the **correct** bank address, but ends up on a fake site and enters his login and password there → a).\nDifference from phishing: with phishing, the victim is lured with a link from an email, and the fake address can be noticed; When pharming, the address in the browser looks real.",
+  "why": {
+   "a": "**Correct.** Pharming - redirecting a victim to a fake website by spoofing DNS name resolution (or hosts file) in order to steal personal data.",
+   "b": "Phishing is a fake letter or message on behalf of a bank or service with a link to a fake website. The goal is the same - personal data, but the DNS is not touched: the victim himself follows the fake link.",
+   "c": "Spam (spamming) - mass sending of unwanted messages (advertising, fraud). It can serve as a channel for phishing, but does not replace DNS and does not redirect anywhere.",
+   "d": "Trojan horse is a malicious program disguised as a useful one; after launch, it secretly performs harmful actions (opens a backdoor, steals data). This is a type of malware and not a DNS attack."
+  },
+  "memo": "The word pharming is a combination of phishing + farming. Phishing - “fishing”: the victim himself bites on the letter bait. Pharming - “farm”: the harvest is taken from everyone who came to the site through the “poisoned” DNS, no bait is needed. You see DNS, hosts, redirect with the correct address → pharming."
+ },
+ "2022A-A-38": {
+  "answer": "c",
+  "question": "When security risk management processes are built using a PDCA (Plan, Do, Check, Act) cycle approach, which of the following processes is part of the Act phase?",
+  "options": {
+   "a": "Establish a security policy and develop a security risk management plan.",
+   "b": "Implement a security risk management plan.",
+   "c": "Maintain and improve the security risk management plan by learning from incidents.",
+   "d": "Track (monitor) security risks as outlined in the risk management plan."
+  },
+  "terms": [
+   {
+    "term": "PDCA",
+    "full": "Plan, Do, Check, Act",
+    "ru": "Deming cycle - continuous improvement"
+   },
+   {
+    "term": "ISMS",
+    "full": "Information Security Management System",
+    "ru": "information security management system"
+   },
+   {
+    "term": "security policy",
+    "ru": "Security policy is the top document of an organization's information security"
+   },
+   {
+    "term": "incident",
+    "ru": "security incident"
+   }
+  ],
+  "solution": "The task is to correlate actions with the stages of the PDCA cycle. In ISMS (ISO/IEC 27001), each stage has its own verb:\n• **Plan** — establish: policy, risk assessment, plan → a);\n• **Do** — implement and operate: implement a plan and protective measures → b);\n• **Check** — monitor and review: monitoring, measurement, audit → d);\n• **Act** — maintain and improve: corrective and improving actions based on the results of inspections and incidents → c).\nSigns of Act - maintain, improve, corrective action, lessons learned → c).",
+  "why": {
+   "a": "This is the Plan: define the security policy and goals, assess the risks and create a plan to handle them - this is where the cycle begins.",
+   "b": "This is Do: implement the drawn up plan and operate the selected protection measures.",
+   "c": "**Correct.** Act: based on the results of the inspection and lessons learned from the incidents, take corrective and improving measures, update the plan - and the cycle goes into a new round.",
+   "d": "This is Check: monitor risks and the effectiveness of measures, conduct audits and analyzes - compare the actual state with the plan."
+  },
+  "memo": "PDCA in ISMS - four verbs ISO/IEC 27001: Establish → Implement & operate → Monitor & review → Maintain & improve. You see improve, corrective, lessons learned → Act; monitor, measure, audit → Check."
+ },
+ "2022A-A-39": {
+  "answer": "c",
+  "question": "Which of the following protocols is used with HTTP (HyperText Transfer Protocol) in HTTPS (HTTP Secure)?",
+  "options": {
+   "a": "SHA (Secure Hash Algorithm - secure hashing algorithm)",
+   "b": "SSH (Secure Shell - secure shell)",
+   "c": "TLS (Transport Layer Security - transport layer security protocol)",
+   "d": "VPN (Virtual Private Network)"
+  },
+  "terms": [
+   {
+    "term": "HTTPS",
+    "full": "HTTP Secure (HTTP over SSL/TLS)",
+    "ru": "HTTP over SSL/TLS encrypted channel"
+   },
+   {
+    "term": "TLS",
+    "full": "Transport Layer Security",
+    "ru": "Transport Layer Security Protocol, successor to SSL"
+   },
+   {
+    "term": "SSL",
+    "full": "Secure Sockets Layer",
+    "ru": "predecessor of TLS"
+   },
+   {
+    "term": "SSH",
+    "full": "Secure Shell",
+    "ru": "secure remote login (port 22)"
+   },
+   {
+    "term": "SHA",
+    "full": "Secure Hash Algorithm",
+    "ru": "family of hash functions"
+   },
+   {
+    "term": "VPN",
+    "full": "Virtual Private Network",
+    "ru": "virtual private network, secure tunnel"
+   }
+  ],
+  "solution": "HTTPS is HTTP over SSL/TLS: the HTTP messages themselves are not modified, but are transmitted over an encrypted channel that TLS (Transport Layer Security, the successor to SSL) establishes.\nTLS provides encryption, integrity control and server authentication using a digital certificate. The default port for HTTPS is 443 (for HTTP it is 80).\n→ c).",
+  "why": {
+   "a": "SHA is a family of hash functions (SHA-1, SHA-256, etc.). It's an algorithm, not a protocol; TLS can use SHA internally, but it is TLS that works together with HTTP in HTTPS.",
+   "b": "SSH is a separate protocol for secure remote login and execution of commands on the server (port 22); SFTP and SCP also run on it. It is not used from HTTP to HTTPS.",
+   "c": "**Correct.** HTTPS = HTTP over TLS (formerly over SSL).",
+   "d": "VPN is not a specific protocol, but a technology of a secure “tunnel” through a common network (implemented by IPsec, SSL-VPN, etc.). HTTPS encrypts the individual browser-server connection rather than building a private network."
+  },
+  "memo": "HTTPS = HTTP + S, where S is SSL/TLS. SMTPS, POP3S, IMAPS, FTPS are arranged in the same way: “S” at the end - “over SSL/TLS”. The exception is SFTP: the \"S\" in front, and that's SSH."
+ },
+ "2022A-A-40": {
+  "answer": "c",
+  "question": "Which of the following terms is appropriate for a fraudulent activity in which an attacker impersonates an authorized person?",
+  "options": {
+   "a": "Destruction",
+   "b": "Falsification",
+   "c": "Spoofing - substitution of identity (Spoofing)",
+   "d": "Interception - listening (Tapping)"
+  },
+  "terms": [
+   {
+    "term": "spoofing",
+    "ru": "spoofing: impersonate someone else (user, address, sender)"
+   },
+   {
+    "term": "impersonation",
+    "ru": "impersonation"
+   },
+   {
+    "term": "falsification (tampering)",
+    "ru": "falsification, illegal change of data"
+   },
+   {
+    "term": "tapping (wiretapping)",
+    "ru": "interception, listening to transmitted data"
+   },
+   {
+    "term": "destruction",
+    "ru": "destruction or erasure of data"
+   }
+  ],
+  "solution": "Question about the names of information security threats. The key word is **impersonating**.\nImpersonating a legitimate user (logging in with someone else's password, faking the sender address or source IP address) is **spoofing**. The remaining options are also threats, but they act on the data itself: they destroy, change or intercept it, and do not replace the identity → c).",
+  "why": {
+   "a": "Destruction - malicious destruction or erasure of files and data. It hits on availability; no one can replace the personality.",
+   "b": "Falsification (falsification, tampering) is an unlawful change of content, such as the text of a letter or a web page. Data is falsified, not identity; integrity is violated.",
+   "c": "**Correct.** Spoofing is fraudulent activity on behalf of another person (for example, an authorized user). Protection against it is authentication.",
+   "d": "Tapping (interception, wiretapping) - a third party secretly receives transmitted data. Confidentiality is violated, but the attacker is not pretending to be anyone."
+  },
+  "memo": "spoof in English - “prank, swindle”: pretend to be someone. Four threats are classified according to security properties: tapping → confidentiality (encryption), falsification → integrity (hash, digital signature), destruction → availability (backups), spoofing → authenticity (authentication)."
+ },
+ "2022A-A-41": {
+  "answer": "d",
+  "question": "The attacker calls the corporate help desk, masquerading as an employee who has forgotten his password. The helpdesk employee resets the password to the company's default password \"password1\". The attacker then uses this password to gain access to the corporate network and information on the server. What is this type of attack called?",
+  "options": {
+   "a": "Buffer overflow attack",
+   "b": "Denial-of-Service attack",
+   "c": "Shoulder surfing",
+   "d": "Social engineering"
+  },
+  "terms": [
+   {
+    "term": "social engineering",
+    "ru": "social engineering - deceiving people for access"
+   },
+   {
+    "term": "masquerading",
+    "ru": "impersonating someone else (masquerade)"
+   },
+   {
+    "term": "shoulder surfing",
+    "ru": "spying on password entry over your shoulder"
+   },
+   {
+    "term": "DoS",
+    "full": "Denial of Service",
+    "ru": "denial of service"
+   },
+   {
+    "term": "buffer overflow",
+    "ru": "buffer overflow"
+   }
+  ],
+  "solution": "The key is what was hacked: not a program or a network, but a **person**. The attacker posed as an employee over the phone and persuaded the support team to reset the password. Obtaining passwords and access through people's trust, desire to help or haste is social engineering → d).",
+  "why": {
+   "a": "Buffer overflow is a technical attack: the program is given data longer than the buffer, overwrites neighboring memory (for example, the return address) and executes its code. No program is being attacked here.",
+   "b": "DoS (Denial of Service) - overload a service so that it becomes unavailable. The goal is to disrupt accessibility, not to obtain the password.",
+   "c": "Shoulder surfing - look for a password or PIN while standing behind the person entering it. This is also a type of social engineering, but here no one was spying on anyone - the password was stolen by calling.",
+   "d": "**Correct.** Deceiving an employee by pretending to be a colleague to reset their password is classic social engineering."
+  },
+  "memo": "Social engineering = “human hacking.” Signals in the condition: call, impersonating an employee, boss or technical support, request to reset or name the password, digging in the trash (trashing), peeping."
+ },
+ "2022A-A-42": {
+  "answer": "a",
+  "question": "Which of the following points is most appropriate to consider when implementing a biometric authentication system?",
+  "options": {
+   "a": "Configure the device to account for both probabilities: that an authorized user will be incorrectly rejected (incorrectly rejecting an authorized user) and that an unauthorized user will be incorrectly accepted (incorrectly accepting an unauthorized user).",
+   "b": "Avoid reducing the likelihood of erroneously denying an authorized user by using a product that frequently updates the malware definition file.",
+   "c": "Request an entrusted third party to issue a digital certificate for the authenticated entity.",
+   "d": "Set the appropriate amount of knowledge for authentication, balancing knowledge that cannot be easily guessed with knowledge that the person being authenticated is able to remember."
+  },
+  "terms": [
+   {
+    "term": "biometric authentication",
+    "ru": "authentication based on physical or behavioral characteristics of a person"
+   },
+   {
+    "term": "FRR",
+    "full": "False Rejection Rate",
+    "ru": "proportion of false refusals: they didn’t let us in"
+   },
+   {
+    "term": "FAR",
+    "full": "False Acceptance Rate",
+    "ru": "proportion of false admissions: a stranger was allowed in"
+   },
+   {
+    "term": "malware definition file",
+    "ru": "antivirus signature file (= pattern file)"
+   },
+   {
+    "term": "digital certificate",
+    "ru": "digital public key certificate issued by CA"
+   }
+  ],
+  "solution": "The key is that biometrics has two errors, and they pull in different directions. The read feature (fingerprint, face, veins) never matches the standard exactly, so the system decides based on the **similarity threshold**:\n• **FRR** (False Rejection Rate)—false refusal: an authorized user was not allowed in (incorrectly rejecting an authorized user);\n• **FAR** (False Acceptance Rate) - false admission: a stranger was allowed in (incorrectly accepting an unauthorized user).\nThe threshold is stricter - FAR falls, but FRR grows (our own people get stuck at the entrance); the threshold is softer - vice versa. It is impossible to reset both errors, so during implementation the device is configured taking into account **both** probabilities for the task: for a server room a low FAR is more important, for an office entrance a tolerable FRR is more important.\nIn the variant exactly these two probabilities are named → a).",
+  "why": {
+   "a": "**Correct.** FRR and FAR are related through a matching threshold: decreasing one, increasing the other. Therefore, the setting is chosen by weighing both - security versus convenience.",
+   "b": "A mixture of two themes. Malware definition file, also known as pattern file, is an antivirus signature database for the pattern matching method. It does not affect how the sensor recognizes a finger or a face: the FRR depends on the threshold and quality of the sensor.",
+   "c": "A digital certificate from a trusted third party - a certification authority, CA (Certificate Authority) - is needed in PKI (Public Key Infrastructure): it confirms that the public key belongs to this person. This is key authentication, not biometrics.",
+   "d": "This is about a password - authentication by something you know: the password should be both difficult to guess and remember. There is no need to remember anything in biometrics - the sign is always with the person."
+  },
+  "memo": "Like a security guard at the entrance: **FRR** - “he didn’t let someone in” (Rejection), **FAR** - “he let someone else in” (Acceptance). They are like a swing: the stricter the threshold - less FAR, more FRR. The point where they are equal is EER (Equal Error Rate), which is used to compare the accuracy of devices.\nYou see a question about the introduction of biometrics - look for an option about **both** probability of errors. Password, certificate, antivirus in options are other protection measures."
+ },
+ "2022A-A-43": {
+  "answer": "c",
+  "question": "What is the purpose of using a Message Authentication Code (MAC)?",
+  "options": {
+   "a": "Check message encryption method",
+   "b": "Check message summary",
+   "c": "Confirm that the message has not been falsified (no falsification)",
+   "d": "Ensure the confidentiality of the message"
+  },
+  "terms": [
+   {
+    "term": "MAC",
+    "full": "Message Authentication Code",
+    "ru": "message authentication code"
+   },
+   {
+    "term": "falsification / tampering",
+    "ru": "forgery, unauthorized modification of data"
+   },
+   {
+    "term": "integrity",
+    "ru": "integrity - data has not been changed"
+   },
+   {
+    "term": "confidentiality",
+    "ru": "confidentiality - the data will not be read by strangers"
+   },
+   {
+    "term": "common key",
+    "ru": "common (symmetric) key of the sender and recipient"
+   }
+  ],
+  "solution": "Question on the purpose of the protection mechanism: what property of information is provided by the MAC.\nMAC is a short value that is calculated from the message text **and the common secret key** (common key) of the sender and recipient. The sender attaches a MAC to the message. The recipient, using the same key, recalculates the MAC from the received text and compares: it matches - the message in transit has not been changed. An outsider without a key cannot change the text and fit the correct MAC to it.\nThis means that MAC provides **integrity** - falsification detection. The text itself is not encrypted → c).",
+  "why": {
+   "a": "MAC does not say anything about the encryption algorithm - a message from MAC can generally be transmitted in clear text. The parties agree on the algorithms in advance or in the protocol (for example, when establishing a TLS connection).",
+   "b": "The contents of the message cannot be determined from the MAC: it is a fixed-length value from which the text cannot be recovered. The distractor plays on the word digest (message digest, hash value): the digest is a fingerprint for checking integrity, not a summary.",
+   "c": "**Correct.** A match between the recalculated MAC and the received one confirms that the message has not been tampered with or altered during transmission.",
+   "d": "Confidentiality is provided by encryption. The MAC is only attached to the message, and the text itself remains readable to anyone who intercepts it."
+  },
+  "memo": "Property → mechanism: confidentiality → encryption; integrity (no tampering) → MAC or hash; integrity + who sent + non-repudiation → digital signature. MAC on a shared key does not provide non-repudiation: the recipient could also calculate the same MAC."
+ },
+ "2022A-A-44": {
+  "answer": "d",
+  "question": "Which of the following is an explanation for WAF?",
+  "options": {
+   "a": "Centrally stores and manages operation logs across multiple systems to quickly detect and analyze events that may pose a security risk.",
+   "b": "It is a wireless LAN (Local Area Network) encryption method standard certified by the Wi-Fi Alliance and supports AES (Advanced Encryption Standard) encryption.",
+   "c": "Equipped with firewall functions and has antivirus, intrusion detection and other functions that work together, allowing you to manage multiple security functions in a comprehensive manner.",
+   "d": "Monitors requests to the website and, upon detecting a pattern similar to the actions of the attacker, blocks these requests."
+  },
+  "terms": [
+   {
+    "term": "WAF",
+    "full": "Web Application Firewall",
+    "ru": "Firewall for web applications: HTTP request filter"
+   },
+   {
+    "term": "SIEM",
+    "full": "Security Information and Event Management",
+    "ru": "collection and correlation of security logs"
+   },
+   {
+    "term": "UTM",
+    "full": "Unified Threat Management",
+    "ru": "single device with a set of protection functions"
+   },
+   {
+    "term": "WPA2",
+    "full": "Wi-Fi Protected Access 2",
+    "ru": "Wi-Fi security standard with AES encryption"
+   },
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection - substitution of SQL code into input data"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting"
+   }
+  ],
+  "solution": "The key is in the decryption: WAF = **Web Application Firewall**, web application level firewall. A regular firewall filters packets by IP addresses and ports, and WAF parses the **contents of HTTP/HTTPS requests** to a website and searches for patterns of attacks on the application: SQL injection, cross-site scripting (XSS, Cross-Site Scripting), directory traversal. Suspicious requests are blocked before reaching the web server.\nSign in option: **website + pattern from an attacker + blocks** → d).",
+  "why": {
+   "a": "This is SIEM (Security Information and Event Management): it collects logs from many systems in one place and compares them to quickly notice an incident. SIEM detects and analyzes, but does not block traffic to the site itself.",
+   "b": "This is WPA2 (Wi-Fi Protected Access 2): a wireless security standard certified by the Wi-Fi Alliance, with AES encryption. It protects the radio channel, not the web application.",
+   "c": "This is UTM (Unified Threat Management): one device combines firewall, antivirus, IDS/IPS (intrusion detection and prevention), web filter and is managed centrally. WAF is just one narrow feature of web application security.",
+   "d": "**Correct.** WAF analyzes website requests (HTTP requests) and blocks those that match attack patterns."
+  },
+  "memo": "Expand the acronym: **W**eb **A**pplication **F**irewall - “wall” in front of a web application. Trap pairs: SIEM - logs, UTM - “all in one” (unified), WPA2 - Wi-Fi + AES, WAF - website + attack blocking (SQL injection, XSS)."
+ },
+ "2022A-A-45": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of a UML (Unified Modeling Language) use case diagram?",
+  "options": {
+   "a": "It shows behavior during the life cycle of an object using finite state transitions.",
+   "b": "It shows the exchange of messages between objects and the lifelines of objects in time sequence.",
+   "c": "It shows the flow from one activity to another in a system or business process.",
+   "d": "It shows scenarios of how actors, i.e. external users or machines, interact with the system."
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "use case diagram",
+    "ru": "use case diagram"
+   },
+   {
+    "term": "actor",
+    "ru": "actor (actor) - external user or system"
+   },
+   {
+    "term": "state machine diagram",
+    "ru": "state diagram (state machine)"
+   },
+   {
+    "term": "sequence diagram",
+    "ru": "sequence diagram"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram"
+   }
+  ],
+  "solution": "Use case diagram definition question. It describes the system **from the outside**: human actors (actors - users or external systems), ovals - use cases - what the system does for the actor) and lines between them. Answers the question “who can do what with the system”, without details of internal implementation.\nThe feature in the variant is the word **actors** and their interaction with the system → d).\nThe remaining options are definitions of other UML diagrams: state, sequence, activity.",
+  "why": {
+   "a": "This is a state machine diagram (state diagram): the states of an object throughout its life and transitions between them by events.",
+   "b": "This is a sequence diagram: messages between objects along lifelines, ordered by time from top to bottom.",
+   "c": "This is an activity diagram: a flow from one activity to another with branches - a UML “flow diagram”, convenient for business processes.",
+   "d": "**Correct.** A use case diagram shows how actors—external users or machines—interact with a system."
+  },
+  "memo": "use case = “use case”: how the system is USED externally. I saw actor / external user / functions of the system - this is a use case diagram. Cheat sheet: life cycle + states → state machine; lifelines + time → sequence; flow of activities → activity; actors → use case."
+ },
+ "2022A-A-46": {
+  "answer": "c",
+  "question": "Which of the following diagrams in UML (Unified Modeling Language) 2.0 represents interactions between objects in a time series?",
+  "options": {
+   "a": "Activity diagram",
+   "b": "Component diagram",
+   "c": "Sequence diagram",
+   "d": "State transition diagram"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "sequence diagram",
+    "ru": "sequence diagram - messaging over time"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram - flow of activities, like a flowchart"
+   },
+   {
+    "term": "component diagram",
+    "ru": "component diagram - composition of a system of components"
+   },
+   {
+    "term": "state machine diagram",
+    "ru": "state diagram (finite state machine) of one object"
+   },
+   {
+    "term": "lifeline",
+    "ru": "lifeline of an object in a sequence diagram"
+   }
+  ],
+  "solution": "Two signs: **interactions between objects** (interaction of several objects) + **time series** (in time). This is the definition of a **sequence diagram**: objects are arranged horizontally, with a lifeline running down from each, time flows from top to bottom, and the arrows between the lines represent messages in the order they were sent.\n→ c).",
+  "why": {
+   "a": "**An activity diagram** shows the flow of actions and process branches (similar to a flowchart), rather than the exchange of messages between objects over time.",
+   "b": "**Component diagram** - a structural diagram: what software components the system consists of and how they are connected through interfaces. There is no time for it.",
+   "c": "**Correct.** A sequence diagram is an interaction diagram where messages between objects are ordered by time from top to bottom.",
+   "d": "**State transition / state machine diagram** describes the states of **one** object and transitions between them by events, and not the interaction of several objects."
+  },
+  "memo": "sequence = “sequence”: messages between objects are in time order, time goes from top to bottom. If in the question “interactions between objects” + “time / chronological order” - this is a sequence diagram; if “interactions” + “links between objects” without time - communication diagram."
+ },
+ "2022A-A-47": {
+  "answer": "a",
+  "question": "Which of the following structural design patterns allows classes with incompatible interfaces to work together?",
+  "options": {
+   "a": "Adapter",
+   "b": "Factory",
+   "c": "Iterator",
+   "d": "Singleton"
+  },
+  "terms": [
+   {
+    "term": "design pattern",
+    "ru": "design pattern"
+   },
+   {
+    "term": "structural pattern",
+    "ru": "structural pattern - how to arrange classes and objects"
+   },
+   {
+    "term": "Adapter",
+    "ru": "adapter - adapter between incompatible interfaces"
+   },
+   {
+    "term": "creational pattern",
+    "ru": "generative pattern - how to create objects"
+   },
+   {
+    "term": "behavioral pattern",
+    "ru": "behavioral pattern - how objects interact"
+   }
+  ],
+  "solution": "The key is **incompatible interfaces to work together**: the client expects one interface, and the ready-made class provides another. We need an “adapter” that takes the call in the expected form and redirects it to an existing method - the “Adapter” pattern.\nIn the GoF (Gang of Four) directory it has two forms: **object adapter** (object adapter) stores a reference to the object being adapted and delegates a call to it; **class adapter** (class adapter) inherits from the class being adapted.\nOf the options, only Adapter is classified as a structural template. → a)",
+  "why": {
+   "a": "**Correct.** Adapter is a structural pattern that maps the interface of an existing class to the interface expected by the client.",
+   "b": "Factory (Factory Method) is a creational pattern: the creation of objects is placed in a separate method or class, and the client does not know the specific class of the object being created. Interface compatibility doesn't matter.",
+   "c": "Iterator is a behavioral pattern: it gives sequential access to the elements of a collection without revealing its internal structure.",
+   "d": "Singleton is a parenting pattern: it guarantees that a class has exactly one instance and gives it a global access point."
+  },
+  "memo": "Adapter = adapter for socket: plug (client) is the same, socket (class) is the same, between them is an adapter. Three GoF groups: generative “how to create” (Factory, Singleton), structural “how to connect” (Adapter, Facade, Composite), behavioral “how to interact” (Iterator, Observer, Strategy)."
+ },
+ "2022A-A-48": {
+  "answer": "a",
+  "question": "Which of the following most accurately describes a stack trace used to debugging a program?",
+  "options": {
+   "a": "Trace (trace) of methods/functions/subroutines in the call stack",
+   "b": "Accumulation/collection of traces left by other programs",
+   "c": "Traces left in memory from the stack data structure",
+   "d": "Keep track of the stack data structure used in a program"
+  },
+  "terms": [
+   {
+    "term": "stack trace",
+    "ru": "stack trace - chain of active calls"
+   },
+   {
+    "term": "call stack",
+    "ru": "subroutine call stack"
+   },
+   {
+    "term": "stack frame",
+    "ru": "stack frame: return address, parameters, local variables"
+   },
+   {
+    "term": "debugging",
+    "ru": "debugging - finding and fixing errors"
+   },
+   {
+    "term": "memory dump",
+    "ru": "memory dump - a snapshot of the contents of memory"
+   }
+  ],
+  "solution": "The key is to understand which stack we are talking about. Each time a function is called, a frame is placed on the **call stack** (call stack): return address, parameters, local variables; when returning, the frame is removed.\nStack trace is a printout of these frames at the moment of the error: in which function and line it occurred, who called this function, who called that one - and so on until main. It is displayed when an exception or crash occurs (in Python this is traceback), and it is used to find the location and path to the error → a).",
+  "why": {
+   "a": "**Correct.** Stack trace is a list of methods/functions/routines that are on the call stack at the time of the error.",
+   "b": "Pun: stack as in “to pile up.” Collecting traces of other programs is more likely to be logs and their collection (logs, log collection) has nothing to do with stack traces.",
+   "c": "The remaining data in memory is residual data or a memory dump. Stack trace is not “garbage”, but a chain of current calls.",
+   "d": "Monitoring the program's own stack (push/pop) is a common monitoring of variables in the debugger (watch). A stack trace is about the system call stack, not the stack as a programmer data structure."
+  },
+  "memo": "Stack trace = “who called who”: read from the error location to main. You see in the option call stack and functions/subroutines - this is it."
+ },
+ "2022A-A-49": {
+  "answer": "a",
+  "question": "Among the software development activities listed, which of the following corresponds to refactoring, which is emphasized in agile development?",
+  "options": {
+   "a": "To improve the maintainability of a program, the internal structure of the program is changed without any change to the external specifications.",
+   "b": "To improve the quality of a program, two (2) programmers work together and write code for one (1) program.",
+   "c": "To get feedback from users, a software prototype is created at an early stage.",
+   "d": "To quickly develop a program, test scenarios (test cases) are specified in advance, and then the program code is written."
+  },
+  "terms": [
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - ease of changing and fixing software"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming"
+   },
+   {
+    "term": "prototyping",
+    "ru": "prototyping"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development (tests first, code later)"
+   },
+   {
+    "term": "XP",
+    "full": "Extreme Programming",
+    "ru": "extreme programming (agile methodology)"
+   }
+  ],
+  "solution": "All four options are flexible development practices (agile, especially XP - Extreme Programming), they must be distinguished by description.\n**Refactoring** (refactoring) - changing the **internal structure** of the code **without changing the external behavior** (specifications) for the sake of readability and maintainability: rename, highlight a method, remove duplication. Correctness is checked by tests - before and after they pass the same way.\nSigns in the option: internal structure changed + without change in the external specifications + maintainability → a).",
+  "why": {
+   "a": "**Correct.** The internal structure changes, the external specifications do not, the goal is maintainability. This is the definition of refactoring.",
+   "b": "Pair programming: one writes the code (driver), the other immediately checks it (navigator). XP practice for code quality, but this is not refactoring.",
+   "c": "Prototyping: An early sample of the system to show users and refine requirements based on their feedback.",
+   "d": "Test-driven development (TDD - Test-Driven Development, test-first): first they write tests, then the code that passes them. By the way, refactoring is the third step of the TDD cycle “red → green → refactor”, but the option itself is described by test-first."
+  },
+  "memo": "Re-factor - like factoring in algebra: 2 × 6 = 3 × 4, different notation, same meaning. Nothing changes on the outside (external specifications), but the inside is cleaner. Cheat sheet for XP: “two programmers - one program” = pair programming; “tests first, code later” = TDD; \"early review sample\" = prototyping."
+ },
+ "2022A-A-50": {
+  "answer": "b",
+  "question": "Which of the following is recommended as practice in Extreme Programming, XP (eXtreme Programming)?",
+  "options": {
+   "a": "Inspection",
+   "b": "Pair programming",
+   "c": "Structured design",
+   "d": "Use case utilization"
+  },
+  "terms": [
+   {
+    "term": "XP",
+    "full": "eXtreme Programming",
+    "ru": "extreme programming - flexible (agile) methodology"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming: two people on one computer"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test driven development"
+   },
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code without changing behavior"
+   },
+   {
+    "term": "inspection",
+    "ru": "inspection - formal group review of documents and code"
+   }
+  ],
+  "solution": "You need to remember the practices of XP - the flexible (agile) methodology of Kent Beck. The main ones: **pair programming**, test-driven development (TDD, test first), refactoring, continuous integration, frequent small releases, collective ownership, simple design, on-site customer, coding standards, sustainable pace.\nOf the options, this list only includes pair programming → b).",
+  "why": {
+   "a": "**Inspection** is a formal review method with roles (moderator, author, reader) and protocols from “heavy” methodologies. In XP, her role is to continuously review the code with her partner during pair programming.",
+   "b": "**Correct.** Pair programming is a signature XP practice: one writes the code (driver), the second immediately checks and thinks about the direction (navigator), roles change regularly.",
+   "c": "**Structured design** is a classic method of dividing a program into modules by function (top to bottom), characteristic of waterfall development. XP practice is not; XP requires simple design and refactoring.",
+   "d": "**Use cases** are a way of describing requirements in UML and the Unified Process (RUP). In XP, requirements are written as user stories, not use cases."
+  },
+  "memo": "XP = “extreme” we take good practices to the limit: if code review is useful, we review constantly (pair programming); if the tests are useful, we write them before the code (TDD); if integration is useful, we integrate continuously (CI)."
+ },
+ "2022A-A-51": {
+  "answer": "c",
+  "question": "A project consisting of several activities has a single critical path. Which of the following is a correct description of the critical path activities of this project?",
+  "options": {
+   "a": "Critical path operations can be executed in parallel.",
+   "b": "Critical path activities have a non-zero total float.",
+   "c": "For each activity on the critical path, the early start is equal to the late start.",
+   "d": "The longest duration activity in a project is one of the critical path activities."
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path in the network"
+   },
+   {
+    "term": "total float",
+    "ru": "total time reserve"
+   },
+   {
+    "term": "early start / late start",
+    "ru": "early/late start of surgery"
+   }
+  ],
+  "solution": "Question on the properties of the critical path. The critical path is the longest chain of operations from the beginning to the end of the project; it sets the deadline for the project. Any delay on it shifts the deadline, that is, there is no reserve: total float = LS − ES = 0, which means **ES = LS** (and EF = LF).\n→ c).",
+  "why": {
+   "a": "The critical path is one sequential chain: each of its operations begins after the previous one. In parallel with them, there are non-critical operations, and not operations of the same path.",
+   "b": "On the contrary: critical path operations have a total float of zero. A non-zero reserve is a sign of a non-critical operation.",
+   "c": "**Correct.** Zero float means that early and late starts are the same: ES = LS.",
+   "d": "The longest single operation may lie on a short path. Criticality is determined by the sum of the durations of the entire path, and not by the length of one operation."
+  },
+  "memo": "Critical path = “no reserve”: float = 0 ⇔ ES = LS ⇔ EF = LF. It is the longest **path** that is critical, not the longest **operation**."
+ },
+ "2022A-A-52": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate description of the Responsibility Assignment Matrix used in project human resource management?",
+  "options": {
+   "a": "Distribution of work packages among those responsible for project work",
+   "b": "Determining the boundaries of responsibility of the project sponsor (project sponsor)",
+   "c": "Definition of technical specifications / terms of reference (terms of reference) of the project",
+   "d": "Monitoring the current level of engagement of stakeholders"
+  },
+  "terms": [
+   {
+    "term": "RAM",
+    "full": "Responsibility Assignment Matrix",
+    "ru": "responsibility distribution matrix"
+   },
+   {
+    "term": "RACI",
+    "full": "Responsible, Accountable, Consulted, Informed",
+    "ru": "executes, responds, advises, is informed - type of RAM"
+   },
+   {
+    "term": "work package",
+    "ru": "work package - lower level WBS"
+   },
+   {
+    "term": "stakeholder engagement assessment matrix",
+    "ru": "stakeholder engagement assessment matrix"
+   },
+   {
+    "term": "terms of reference",
+    "ru": "terms of reference, terms of reference (ToR)"
+   }
+  ],
+  "solution": "A question to determine the RAM (Responsibility Assignment Matrix) according to PMBOK: this is a table where on one axis there are works (WBS work packages or operations), on the other there are people/roles, and in the cells there is who is responsible for what. The most famous type is the RACI matrix.\nWe are looking for an option where **work packages are contacted by those responsible** → a).",
+  "why": {
+   "a": "**Correct.** RAM links work packages to the people responsible for them - shows who is responsible for what.",
+   "b": "The role and powers of the project sponsor are specified at the initiation of the project and in the charter, and not by the responsibility matrix; RAM distributes work among executors.",
+   "c": "The terms of reference of the project (goals, scope, powers) are a document at the project charter level, and not a work distribution matrix.",
+   "d": "This is about Monitor Stakeholder Engagement and the stakeholder engagement assessment matrix. Has nothing to do with the distribution of work."
+  },
+  "memo": "The name speaks for itself: Responsibility Assignment = “assignment of responsibility.” Matrix = jobs × people. Remember RACI: in each cell - R (does), A (answers), C (consults), I (informed)."
+ },
+ "2022A-A-53": {
+  "answer": "b",
+  "question": "Which of the following is a valid purpose for using a WBS (work breakdown structure) in a software development project?",
+  "options": {
+   "a": "Clarify the time sequence of work and understand the critical path, which needs to be managed especially carefully.",
+   "b": "Decompose the development task into smaller subtasks of manageable size and organize them into a hierarchical structure.",
+   "c": "Optimize total cost when there is a trade-off relationship between the number of days and the costs required for development.",
+   "d": "Show the work schedule using bars and clarify the start and end dates of work, as well as the progress to date."
+  },
+  "terms": [
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work structure"
+   },
+   {
+    "term": "work package",
+    "ru": "work package - lower level WBS"
+   },
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "method of program evaluation and analysis (network diagram)"
+   },
+   {
+    "term": "Gantt chart",
+    "ru": "Gantt chart (bars on timeline)"
+   },
+   {
+    "term": "crashing",
+    "ru": "compression of the schedule due to additional resources (time-cost trade-off)"
+   }
+  ],
+  "solution": "Question on the purpose of planning tools. The name WBS suggests: **breakdown** - “breakdown”. A WBS breaks down the entire scope of a project's work from top to bottom—system → subsystems → tasks → work packages—down to chunks of a size that can be estimated, assigned, and controlled. The result is a tree (hierarchy) of work.\nSequence, timing, cost and progress are shown by other tools built **based on** the WBS.\nDecomposition into manageable subtasks + hierarchy → b).",
+  "why": {
+   "a": "This is the purpose of the **arrow diagram / PERT** (network diagram) and the critical path method (CPM - Critical Path Method): sequence of work and critical path. There are no “what goes with what” relationships in a WBS.",
+   "b": "**Correct.** WBS is a hierarchical breakdown of work into subtasks of manageable size.",
+   "c": "This is a **time-cost trade-off analysis, for example schedule compression (crashing) or the MCX (Minimum Cost eXpediting) method: which work should be accelerated so that the total costs are minimal.",
+   "d": "This is a **Gantt chart**: bars on a timeline show the start, finish, and current progress of each job."
+  },
+  "memo": "WBS = “what to do” (work tree), PERT/arrow chart = “in what order” (critical path), Gantt chart = “when and how ready” (bars), crashing/MCX = “how to speed it up cheapest.” I saw decompose / hierarchical / manageable size - this is WBS."
+ },
+ "2022A-A-54": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of group decision-making techniques used in the process of estimating activity duration?",
+  "options": {
+   "a": "Estimates obtained using these methods may include contingency reserves, sometimes called time reserves or buffers, in the project schedule to account for schedule uncertainty.",
+   "b": "These are team-based approaches, such as brainstorming, the Delphi method, or the nominal group technique, that are useful for getting involved team members to improve the accuracy of their estimates and commit to those estimates.",
+   "c": "These methods use statistical relationships between historical data and project parameters to calculate an estimate of the cost, budget, or duration of a project.",
+   "d": "Using these methods, a team of experts can use historical data to provide duration estimates or recommended maximum activity durations for past similar projects."
+  },
+  "terms": [
+   {
+    "term": "group decision-making techniques",
+    "ru": "group decision making methods"
+   },
+   {
+    "term": "Delphi technique",
+    "ru": "Delphi method - anonymous multiple survey of experts"
+   },
+   {
+    "term": "nominal group technique",
+    "ru": "nominal group method - ideas + voting/ranking"
+   },
+   {
+    "term": "expert judgment",
+    "ru": "expert assessment"
+   },
+   {
+    "term": "reserve analysis",
+    "ru": "reserve analysis"
+   },
+   {
+    "term": "parametric estimating",
+    "ru": "parametric estimation"
+   }
+  ],
+  "solution": "Question on PMBOK process tools “Estimate Activity Durations”. All options are real tools of this process; it is group decision making that you need to learn.\nThe key is the word **group/team**: the team makes the decision together. Signs in the text: **team-based approaches**, **brainstorming, Delphi, nominal group** - and the goal: to involve performers so that the estimates are more accurate and the team itself “signs up” for them (commit).\n→ b).",
+  "why": {
+   "a": "This is reserve analysis: adding contingency reserves (buffers) to the schedule for uncertain timing.",
+   "b": "**Correct.** Group decision making - team approaches (brainstorming, Delphi, nominal groups) that increase the accuracy of estimates and team engagement.",
+   "c": "This is parametric estimating: a statistical relationship between historical data and parameters (for example, hours per unit × number of units).",
+   "d": "This is an expert judgment: experts, based on historical data from past similar projects, give estimates. There is no team discussion here—reliance on the experience of individual specialists."
+  },
+  "memo": "Recognize a tool by its “signature”: group/team, brainstorming, Delphi, nominal group → group decision-making; experts + historical information → expert judgment; contingency reserves, buffers → reserve analysis; statistical relationship → parametric estimating."
+ },
+ "2022A-A-55": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate meaning of the term “mission-critical system”?",
+  "options": {
+   "a": "Like an operating system, it is an indispensable system required for the functioning of a business system.",
+   "b": "This is a system that, if a failure occurs, has a significant impact on the company's activities and on society.",
+   "c": "This is a system that is first implemented on a trial basis, and if successful, a full-scale implementation is carried out.",
+   "d": "This is a system whose performance is close to its maximum."
+  },
+  "terms": [
+   {
+    "term": "mission-critical system",
+    "ru": "critical system - its failure is unacceptable"
+   },
+   {
+    "term": "failure",
+    "ru": "failure, failure"
+   },
+   {
+    "term": "indispensable",
+    "ru": "indispensable, indispensable"
+   },
+   {
+    "term": "on a trial basis",
+    "ru": "in trial (pilot) mode"
+   },
+   {
+    "term": "full-scale installation",
+    "ru": "full-scale implementation"
+   }
+  ],
+  "solution": "Definition question. Mission-critical - “critical for the mission,” that is, for the main activities of the organization. These are systems without which it cannot perform its main task: banking and payment systems, ticket booking, control of train traffic, and energy networks.\nThe defining feature is **consequences of failure**: stopping such a system causes serious damage to the company and society. Therefore, they are subject to high requirements for reliability and availability (duplication, backup sites, clusters).\nWe are looking for an option about **significant impact… when a failure occurs** → b).",
+  "why": {
+   "a": "This is a description of the basic (platform) software - like an OS or middleware, without which application business systems do not work. Indispensability for other systems is a sign of infrastructure, and mission-critical is determined by the consequences of failure for business and society.",
+   "b": "**Correct.** A mission-critical system is a system whose failure seriously affects the company’s operations and society, so it is designed with increased reliability and availability.",
+   "c": "This is a pilot introduction (pilot run): the system is first launched in trial mode, and if successful, it is fully deployed. This is a method of implementation, not a characteristic of the importance of the system.",
+   "d": "This is a system operating at the capacity limit (load is close to 100%) - the topic of capacity management. High load does not make a system critical."
+  },
+  "memo": "mission - “main task”, critical - “critical”: if the system crashes, the mission is failed. You see in the option “failure → significant impact on business/society” - this is mission-critical."
+ },
+ "2022A-A-56": {
+  "answer": "a",
+  "question": "Which of the following statements correctly describes the relationship between an incident record and a problem record in IT service management?",
+  "options": {
+   "a": "The problem record contains a cross-reference to the incident that caused the problem record to be created.",
+   "b": "If at the time the problem record is closed there are known errors, then the record of the incident that served as the reason for the problem record is deleted.",
+   "c": "One (1) problem record is always associated with one (1) incident record.",
+   "d": "Problems are classified and recorded using a different criterion from the incident classification."
+  },
+  "terms": [
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or deterioration of service"
+   },
+   {
+    "term": "problem",
+    "ru": "problem - unknown cause of one or more incidents"
+   },
+   {
+    "term": "known error",
+    "ru": "known error - problem with an identified cause"
+   },
+   {
+    "term": "KEDB",
+    "full": "Known Error Database",
+    "ru": "known bug database"
+   },
+   {
+    "term": "cross-reference",
+    "ru": "cross reference"
+   }
+  ],
+  "solution": "Question about linking records in ITSM. A problem is the cause of one or **more** incidents. Therefore, a problem record necessarily refers to related incidents (cross-reference), and for ease of linking, incidents and problems are classified according to the **same** category scheme. The records are not deleted; they are needed for analysis and history.\nCorrect: The issue record is cross-referenced to the source incident → a).",
+  "why": {
+   "a": "**Correct.** An issue record cross-references the incident(s) that caused the issue to ensure traceability.",
+   "b": "Incorrect: Incident records are not deleted even when the cause is found and registered as a known error in the KEDB. History is needed for trend analysis and auditing.",
+   "c": "Incorrect: One-to-many relationship - one problem can cause many incidents. “Always one to one” is a trap.",
+   "d": "Incorrect: ITIL recommends that problems be classified using the same category scheme as incidents so that they can be easily compared."
+  },
+  "memo": "Problem = cause of many incidents: 1:N relationship, general classification, links to each other, nothing is deleted. Options with “always one”, “deleted”, “different criterion” are traps."
+ },
+ "2022A-A-57": {
+  "answer": "d",
+  "question": "The system is planned to operate 22 hours a day. However, within 100 days, two (2) failures occurred with downtime of 0.5 hours and 1.5 hours. Which of the following values ​​approximately equals the MTBF (Mean Time Between Failures) of this system over the specified period, in hours?",
+  "options": {
+   "a": "0.00091",
+   "b": "1.0",
+   "c": "2.0",
+   "d": "1100"
+  },
+  "terms": [
+   {
+    "term": "MTBF",
+    "full": "Mean Time Between Failures",
+    "ru": "mean time between failures"
+   },
+   {
+    "term": "MTTR",
+    "full": "Mean Time To Repair",
+    "ru": "average recovery time"
+   },
+   {
+    "term": "downtime",
+    "ru": "downtime"
+   },
+   {
+    "term": "failure rate",
+    "ru": "failure rate λ = 1 / MTBF"
+   },
+   {
+    "term": "availability",
+    "ru": "availability factor = MTBF / (MTBF + MTTR)"
+   }
+  ],
+  "solution": "MTBF task: divide the total time of **proper operation** by the number of failures.\n**Step 1.** Planned operating time for the period: 22 hours × 100 days = 2,200 hours.\n**Step 2.** Subtract a simple one: 0.5 + 1.5 = 2 hours → operating time 2,200 − 2 = 2,198 hours.\n**Step 3.** MTBF = 2.198 ÷ 2 = 1.099 h ≈ **1100** → d).\nAt the same time: MTTR = 2 ÷ 2 = 1.0 hours, availability factor = 1.099 ÷ (1.099 + 1) ≈ 0.999. A downtime of 2 hours against a background of 2,200 hours has almost no effect on the answer - that’s why the question says “aproximate”.",
+  "why": {
+   "a": "0.00091 ≈ 2 ÷ 2.198 — failure rate (failure rate, λ = 1 / MTBF): number of failures per hour of operation. It is the reciprocal of MTBF, not MTBF itself.",
+   "b": "1.0 = (0.5 + 1.5) ÷ 2 is MTTR (Mean Time To Repair): the average downtime per failure, not the time between failures.",
+   "c": "2.0 is the total downtime (0.5 + 1.5 = 2 hours), which is also the number of failures. Neither is MTBF.",
+   "d": "**Correct.** MTBF = (22 × 100 − 2) ÷ 2 = 1.099 ≈ 1100 hours."
+  },
+  "memo": "MTBF - Between Failures: time when the system worked between failures (long). MTTR - To Repair: repair time (short). Both are calculated as “sum of time ÷ number of failures.” Availability = MTBF ÷ (MTBF + MTTR), failure rate λ = 1 ÷ MTBF - if the options have a tiny number like 0.0009, it's λ."
+ },
+ "2022A-A-58": {
+  "answer": "b",
+  "question": "When developing a Business Continuity Plan (BCP) to account for the possibility of system failure, which of the following is performed as part of a business impact analysis?",
+  "options": {
+   "a": "Joint training of involved employees on alternative and recovery procedures in the event of information system failure",
+   "b": "Determining the maximum allowable downtime of an information system",
+   "c": "Conducting testing to verify the effectiveness of BCP",
+   "d": "Revision of the content of the BCP taking into account changes in the internal and external environment of the information system"
+  },
+  "terms": [
+   {
+    "term": "BCP",
+    "full": "Business Continuity Plan",
+    "ru": "business continuity plan"
+   },
+   {
+    "term": "BIA",
+    "full": "Business Impact Analysis",
+    "ru": "business impact analysis"
+   },
+   {
+    "term": "MTPD",
+    "full": "Maximum Tolerable Period of Disruption",
+    "ru": "maximum permissible interruption period"
+   },
+   {
+    "term": "RTO",
+    "full": "Recovery Time Objective",
+    "ru": "recovery time target"
+   },
+   {
+    "term": "RPO",
+    "full": "Recovery Point Objective",
+    "ru": "recovery point target (tolerable data loss)"
+   }
+  ],
+  "solution": "The key is what **BIA (Business Impact Analysis) is**. This is the analytical stage **before** developing measures: they find out which processes are critical, what damage would be caused by stopping them and **how much downtime the business can tolerate** (MTPD), and from here - recovery time objectives (RTO) and priorities.\nTraining, testing, and plan revision are the subsequent stages of the BCP life cycle (implementation, exercise, maintenance).\n→ b)",
+  "why": {
+   "a": "Training employees in procedures is the training and awareness stage when the plan has already been developed.",
+   "b": "**Correct.** Determining the maximum allowable downtime is a central outcome of the BIA, from which RTO and recovery priorities are derived.",
+   "c": "Checking the effectiveness of BCP - testing and exercising a ready-made plan.",
+   "d": "Revision of the plan when the environment changes - maintaining and keeping the BCP up to date (maintenance / review)."
+  },
+  "memo": "BIA is an “analysis”: it answers the question “what will happen if it stops, and how long can we wait?” Teaching, testing, revising - these are already actions with a ready-made plan."
+ },
+ "2022A-A-59": {
+  "answer": "a",
+  "question": "Which of the following is the most appropriate purpose for which a system auditor communicates with the audited department on a draft version of an audit report?",
+  "options": {
+   "a": "Ensure that there are no factual errors in the findings and recommendations that will be stated in the audit report",
+   "b": "Issue an audit report to the audited unit before it is presented to the person ordering the audit",
+   "c": "Obtain the approval of the responsible person of the audited unit regarding the recommendations set out in the audit report",
+   "d": "Replace additional audit procedures for that part of the report for which there is insufficient evidence with verbal confirmation from the audited unit"
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit - independent verification of IT systems and their management"
+   },
+   {
+    "term": "audited department",
+    "ru": "inspected (audited) division"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report (auditor's conclusion)"
+   },
+   {
+    "term": "findings",
+    "ru": "conclusions, identified audit facts"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   }
+  ],
+  "solution": "Question about the procedure for preparing an audit report. Before issuing the report, the auditor discusses the draft with the audited unit with exactly one goal - **to exclude factual errors** (misunderstood circumstances, outdated data). The auditor formulates the conclusions and recommendations themselves **independently**: the approval of those being audited is not required, the report is addressed to the audit client (usually management), and the lack of evidence is eliminated by additional verification, and not by verbal assurances.\n→ a)",
+  "why": {
+   "a": "**Correct.** Exchange of views on the draft is necessary to verify the factual accuracy of the findings and recommendations before the report is released.",
+   "b": "The report is addressed to the audit customer (management), and is not issued to the audited unit in advance. Review of the draft is not the release of the report.",
+   "c": "Recommendations are the independent opinion of the auditor; they do not need to be approved by those being audited. Requiring their approval would undermine the independence of the auditor.",
+   "d": "If the evidence is insufficient, additional audit procedures are needed to obtain sufficient and appropriate audit evidence. Verbal confirmation does not replace them."
+  },
+  "memo": "The draft report is shown to those being audited to verify **facts**, and not to agree on **opinions**. The facts are general, the opinion is only of the auditor."
+ },
+ "2022A-A-60": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate action for a system auditor reviewing access control?",
+  "options": {
+   "a": "Create and store access control logs for software",
+   "b": "Developing an access control policy for a network",
+   "c": "Implementation of access control procedures for equipment",
+   "d": "Viewing (studying) data access control rules"
+  },
+  "terms": [
+   {
+    "term": "access control",
+    "ru": "access management (control)"
+   },
+   {
+    "term": "system audit",
+    "ru": "system audit - independent verification of IT systems and their management"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "access control policy",
+    "ru": "access control policy"
+   }
+  ],
+  "solution": "Question about the role of the auditor. An auditor is an independent **checker**: he studies (reviews) documents, rules, journals and settings, collects evidence and evaluates them. He himself **does not create, install or implement anything** in the area under review - otherwise he will check his own work and lose independence.\nCreating logs, developing policies, implementing procedures are the responsibilities of the audited party (administrators, system owners). Viewing access rules is an auditor action.\n→ d)",
+  "why": {
+   "a": "Creating and storing access logs is an operational task for system administrators. The auditor studies such journals, but does not maintain them.",
+   "b": "Developing an access policy is the task of management and the security service. If an auditor writes it, he will then check himself.",
+   "c": "Implementing access procedures is the job of the operating unit, not the auditor.",
+   "d": "**Correct.** Studying (reviewing) data access control rules - collecting audit evidence (audit evidence), a typical action of the auditor."
+  },
+  "memo": "The auditor only **looks and evaluates** (view, review, inspect, check), but does not **do** (create, establish, implement). The action verb in the option immediately cuts off incorrect answers."
+ },
+ "2022A-A-61": {
+  "answer": "b",
+  "question": "Which of the following is a description of SOA (Service-Oriented Architecture)?",
+  "options": {
+   "a": "Consists of four (4) core concepts - business schema, data schema, application and processing schema, technical schema - and aims to optimize business and system.",
+   "b": "Makes it easier to respond to business changes by building software from components called services.",
+   "c": "Performs component-level design using a combination of three (3) logical structures—sequence, selection, and iteration.",
+   "d": "Uses a data flow diagram and simultaneously creates an information model and a function model."
+  },
+  "terms": [
+   {
+    "term": "SOA",
+    "full": "Service-Oriented Architecture",
+    "ru": "service-oriented architecture"
+   },
+   {
+    "term": "service",
+    "ru": "service - a business function with an open interface"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "structured programming",
+    "ru": "structured programming"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   }
+  ],
+  "solution": "The definition question is a clue in the acronym itself: **Service**-Oriented Architecture. The system is assembled from loosely coupled **services** - independent components, each of which performs a business function and is accessible through a standard interface. As the business changes, services can be reused and recombined rather than rewriting the system.\nSign — **components called services** + **change in the business** → b).",
+  "why": {
+   "a": "EA (Enterprise Architecture): four layers - business (BA), data (DA), applications (AA), technology (TA) - to optimize the entire business and IT.",
+   "b": "**Correct.** Building software from services to more easily respond to business changes is the essence of SOA.",
+   "c": "Structured programming: any algorithm is built from three basic structures - sequence, branching, cycle (Böhm-Iacopini theorem). This is a logic design method, not a service architecture.",
+   "d": "Structured analysis: DFD (Data Flow Diagram) simultaneously shows data (flows and storage) and functions (processes). Has nothing to do with SOA."
+  },
+  "memo": "SOA = Service: “we assemble a system from services, like from cubes, and easily rebuild it for the business.” The four architectures (BA, DA, AA, TA) are EA; sequence/selection/iteration - structured programming; DFD - structural analysis."
+ },
+ "2022A-A-62": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of BPR (Business Process Reengineering)?",
+  "options": {
+   "a": "BPR is a management practice used to govern an organization in a business process environment to improve agility and operational efficiency.",
+   "b": "BPR is a management strategy for automating key business processes that helps save time, improve efficiency and ultimately reduce costs to add value to an organization.",
+   "c": "BPR is a management system used in marketing and business to automate sales activities: contact management, receiving and fulfilling orders, information exchange, inventory control and analysis of sales forecasts.",
+   "d": "BPR is a management technique used to redesign and reengineer an organization's value-creating processes to achieve significant gains in productivity, profitability, service and quality by maximizing the potential of people and teams."
+  },
+  "terms": [
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "BPM",
+    "full": "Business Process Management",
+    "ru": "business process management"
+   },
+   {
+    "term": "BPA",
+    "full": "Business Process Automation",
+    "ru": "business process automation"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   }
+  ],
+  "solution": "Definition question. BPR (Hammer and Champy) - **fundamental rethinking and radical redesign (redesign)** of business processes for the sake of a sharp improvement in indicators: costs, quality, service, speed. This is not automation of an existing process, but its restructuring from scratch.\nSign – **redesign and restructure** + **significant benefits** → d).",
+  "why": {
+   "a": "BPM (Business Process Management): continuous management and improvement of processes for the sake of flexibility and operational efficiency. This is an ongoing practice, not a radical redesign.",
+   "b": "BPA (Business Process Automation): Automate key processes to save time and costs. The process is automated as is, rather than redesigned.",
+   "c": "SFA (Sales Force Automation - automation of the sales department): management of contacts, orders, sales forecast. The words “sales activities” give out SFA.",
+   "d": "**Correct.** Redesigning and reengineering value-creating processes to achieve significant gains in productivity, profit, service and quality is BPR."
+  },
+  "memo": "Re-engineering - “to redesign”: look for redesign / restructure / radical / dramatic. Distinguish between the three BP-: BPR - rebuild (radically, one-time), BPM - manage and improve (continuously), BPA - automate (as is)."
+ },
+ "2022A-A-63": {
+  "answer": "c",
+  "question": "Which of the following is a usage scenario when implementing UML (Unified Modeling Language) as a method for visualizing business processes?",
+  "options": {
+   "a": "Diagrams are built using a data-oriented approach, in which objects are viewed as entities, their attributes, and relationships between entities.",
+   "b": "To represent processes using data flows, data sources and sinks, data stores, and data processing processes are connected by arrows representing data flow.",
+   "c": "To represent processes from multiple viewpoints, purpose-specific modeling techniques are used, and each model is depicted using standardized object modeling notation rules.",
+   "d": "To comprehensively represent the functions of a process, events that occur in response to a single request are described in the form of conditional branches."
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified object modeling language"
+   },
+   {
+    "term": "OMG",
+    "full": "Object Management Group",
+    "ru": "consortium standardizing UML"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "E-R diagram",
+    "full": "Entity-Relationship diagram",
+    "ru": "entity-relationship diagram"
+   },
+   {
+    "term": "DOA",
+    "full": "Data Oriented Approach",
+    "ru": "data driven approach"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram (work flow)"
+   }
+  ],
+  "solution": "The task “learn the notation from the description.” UML is the OMG standard for object-oriented modeling. This is not one diagram, but a **set of diagrams**, each showing a system or business from its own side. For business processes, they usually take, for example, a use case diagram - who is doing what, an activity diagram - the flow of work with branches and “paths” of participants, a sequence diagram - the exchange of messages over time.\nFeatures of UML in the variant: **multiple viewpoints + purpose-specific modeling methods + standardized notation + object modeling** → c).\nThe remaining options are descriptions of other notations: a) - E-R diagram, b) - DFD.",
+  "why": {
+   "a": "Description of the E-R diagram (ERD, Entity-Relationship Diagram): entities, attributes, relationships - a data model in a data-oriented approach (DOA - Data Oriented Approach). This is one look at the data, not a set of UML models.",
+   "b": "Description of DFD (Data Flow Diagram): processes, data sources/receivers (external entities), storage and flow arrows. This is a structural analysis notation, not UML.",
+   "c": "**Correct.** Several models for different purposes, each in a standardized object modeling notation: this is UML.",
+   "d": "Description of conditional “if-then” logic for one request - this is how a decision tree, decision table or flowchart works. One notation and one point of view, without a standard set of object models."
+  },
+  "memo": "Unified - “unified”: one standard, many diagrams = many points of view. Cheat sheet for options: entities/attributes/relationships → E-R; data flows/sources/sinks/data stores → DFD; multiple viewpoints + object modeling → UML."
+ },
+ "2022A-A-64": {
+  "answer": "a",
+  "question": "Which of the following actions should you perform when planning automation (computerization planning)?",
+  "options": {
+   "a": "When planning the organizational structure of system development, clarify what roles are assigned to business units and the IT department (information-system department); when considering costs, clarify the basis for calculating the cost of development, operation and maintenance.",
+   "b": "Define interfaces, such as screens and forms, based on the requirements definition document and describe them in a design document.",
+   "c": "Maintain and manage the system to ensure it fits the business and environment, analyzing the details of modification requests and understanding their potential impact.",
+   "d": "Schedule system startup and shutdown, file monitoring and maintenance, and verify that business operations are running smoothly."
+  },
+  "terms": [
+   {
+    "term": "computerization planning",
+    "ru": "automation (system) planning - pre-development stage"
+   },
+   {
+    "term": "SLCP",
+    "full": "Software Life Cycle Process",
+    "ru": "software life cycle processes"
+   },
+   {
+    "term": "requirements definition",
+    "ru": "requirements definition"
+   },
+   {
+    "term": "modification request",
+    "ru": "change request"
+   },
+   {
+    "term": "maintenance / operation",
+    "ru": "maintenance / operation"
+   }
+  ],
+  "solution": "Task for the stages of the system life cycle (SLCP - Software Life Cycle Process, software life cycle processes): planning → determination of requirements → development (design, programming, tests) → operation → maintenance. You need to find out which option belongs to the very first stage.\nAutomation planning (computerization planning) resolves issues “before development”: goals and boundaries of the system, project plan, **organization** (who is responsible for what - business or IT), **budget** and the basis for calculating costs for the entire life cycle, evaluation of the effect.\nRoles of departments + cost basis → a). The remaining options are design, maintenance and operation.",
+  "why": {
+   "a": "**Correct.** The distribution of roles between business and IT in the organizational structure of the project and the basis for calculating the costs of development, operation and maintenance are typical automation planning tasks.",
+   "b": "This is the design stage (system design / external design): interfaces - screens, forms - are designed according to ready-made requirements. Comes after planning and defining requirements.",
+   "c": "This is a maintenance process: the system is already working, it is adjusted to changes in the business and environment, requests for changes and their impact are analyzed (impact analysis).",
+   "d": "This is the operation process: scheduled startup and shutdown, monitoring, file maintenance, making sure the business runs smoothly."
+  },
+  "memo": "Determine the stage by the “verb”: plan roles / cost basis - planning; determine screens and forms - design; modification requests - support; startup, shutdown, monitoring - operation. The more “abstract” and “more monetary” the action (roles, budget), the earlier the stage."
+ },
+ "2022A-A-65": {
+  "answer": "c",
+  "question": "The information system is purchased according to the steps shown in the figure below. What word or phrase should be inserted in blank B?\n[The figure shows the sequence of steps A → B → C → D:]\nA: The customer communicates the automation goal (systemization) and business details to the supplier and requests information.\nB: The customer informs the supplier of the system being purchased and the terms of purchase and requests the submission of a proposal document (proposal).\nC: The customer determines the procurement source based on the proposal document and the supplier's capabilities.\nD: The customer and the procurement source mutually confirm their roles and distribution of responsibilities in the document.",
+  "options": {
+   "a": "Concluding a contract",
+   "b": "RFI (Request for Information)",
+   "c": "RFP (Request for Proposal)",
+   "d": "Selecting a provider"
+  },
+  "terms": [
+   {
+    "term": "RFI",
+    "full": "Request for Information",
+    "ru": "request information from suppliers"
+   },
+   {
+    "term": "RFP",
+    "full": "Request for Proposal",
+    "ru": "request for commercial proposals"
+   },
+   {
+    "term": "proposal",
+    "ru": "supplier proposal (technical and commercial)"
+   },
+   {
+    "term": "orderer",
+    "ru": "customer"
+   },
+   {
+    "term": "procurement",
+    "ru": "purchase"
+   }
+  ],
+  "solution": "The procedure for purchasing an information system: RFI → RFP → selection of a supplier → conclusion of a contract.\n• A - the customer talks about the goals and asks for **information** → RFI (Request for Information).\n• B - the customer describes the system and conditions of the purchase and asks for a **proposal document → RFP (Request for Proposal).\n• C - choose a supplier based on offers and opportunities → selecting a provider.\n• D - roles and responsibilities are recorded in the document → including a contract.\nIn Pass B - RFP → c).",
+  "why": {
+   "a": "Concluding a contract - step D: the parties establish roles and responsibilities in writing.",
+   "b": "RFI (Request for Information) - step A: the customer is still collecting information about solutions and suppliers, does not ask for a proposal.",
+   "c": "**Correct.** The customer specifies the subject and terms of the purchase and asks for a proposal (proposal) - this is an RFP.",
+   "d": "Selecting a provider - step C: the decision is made based on the proposals received."
+  },
+  "memo": "The letter in the middle tells you what they are asking for: RF**I** - Information (find out first), RF**P** - Proposal (then receive an offer). Order: I → P → choice → contract."
+ },
+ "2022A-A-66": {
+  "answer": "c",
+  "question": "Which of the following strategies in Ansoff's growth matrix is used to expand a business with an existing product in an existing market?",
+  "options": {
+   "a": "Diversification",
+   "b": "Market development",
+   "c": "Market penetration",
+   "d": "Product development"
+  },
+  "terms": [
+   {
+    "term": "Ansoff growth matrix",
+    "ru": "Ansoff growth matrix: product × market"
+   },
+   {
+    "term": "market penetration",
+    "ru": "market penetration: old product, old market"
+   },
+   {
+    "term": "market development",
+    "ru": "market development: old product, new market"
+   },
+   {
+    "term": "product development",
+    "ru": "product development: new product, old market"
+   },
+   {
+    "term": "diversification",
+    "ru": "diversification: new product, new market"
+   }
+  ],
+  "solution": "Ansoff Matrix - 2x2 table: **product** (existing / new) × **market** (existing / new). Each cell has its own direction of growth:\n• existing product × existing market - **market penetration**: sell more of the same to the same customers (advertising, discounts, loyalty programs, competitors’ share);\n• existing product × new market - **market development**: the same product to new customers (different region, country, segment);\n• new product × existing market - **product development**: new products for our customers;\n• new product × new market - **diversification**: new in everything, the most risky path.\nThey ask about existing product + existing market → c).",
+  "why": {
+   "a": "Diversification - a new product in a new market, entering an unfamiliar area. In question, both the product and the market exist.",
+   "b": "Market development - an existing product is introduced to a new market: to another region, country or to another customer segment. The market here is new.",
+   "c": "**Correct.** Market penetration is growth without changing the product and market: we sell more of the same thing to the same customers and take away share from competitors.",
+   "d": "Product development is a new product for an existing market, that is, for its own customers. The product here is new."
+  },
+  "memo": "The name says that in the strategy there is **new**: market **development** - we are developing a new market, product **development** - we are developing a new product. There is nothing new - **penetration**, we are “biting” deeper into our market. Everything is new - **diversification**, “diversity”.\nIn April 2020, they asked for the reverse cell: a new product in a new market → Diversification."
+ },
+ "2022A-A-67": {
+  "answer": "a",
+  "question": "PEST analysis (PEST analysis - analysis of the external environment according to four groups of factors, designated by the letters P, E, S, T) is used to analyze the external environment when determining a business strategy. Which of the following sets correctly lists the environmental factors that PEST analysis analyzes?",
+  "options": {
+   "a": "Politics, Economics, Society, Technology",
+   "b": "Politics, Enterprises, Society, Time",
+   "c": "Price, Economics, Satisfaction, Technology",
+   "d": "Price, Enterprises, Safety, Time"
+  },
+  "terms": [
+   {
+    "term": "PEST",
+    "full": "Politics, Economics, Society, Technology",
+    "ru": "political, economic, social, technological factors"
+   },
+   {
+    "term": "external environment",
+    "ru": "external (macro) environment of the company"
+   },
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   }
+  ],
+  "solution": "Question to decipher the abbreviation. PEST analysis is a tool for analyzing the **macroenvironment**: external factors that the company does not influence, but which influence it.\n• P - Politics: laws, regulation, taxes, political stability.\n• E - Economics: economic growth, inflation, exchange rates, interest rates.\n• S - Society: demography, lifestyle, values, culture.\n• T - Technology: new technologies, innovations.\nAll four are external, “big” forces → a).",
+  "why": {
+   "a": "**Correct.** PEST = Politics, Economics, Society, Technology - four groups of macroenvironmental factors.",
+   "b": "Politics and Society are true, but Enterprises and Time are not PEST factors. Competitors-enterprises are already an industry analysis (for example, Porter's five forces), and not a macro environment.",
+   "c": "Economics and Technology are correct, but Price is an element of the 4P marketing mix, and Satisfaction is a customer indicator; these are not macroenvironmental factors.",
+   "d": "Not a single letter is deciphered correctly: Price, Enterprises, Safety, Time - a random set of words starting with the same letters."
+  },
+  "memo": "PEST = P-E-S-T: Politics, Economics, Society, Technology - reads almost the same in Russian. Extended versions: STEP, PESTLE (+ Legal, Environmental). If an option has Price, it’s from 4P, not PEST."
+ },
+ "2022A-A-68": {
+  "answer": "d",
+  "question": "In the process aimed at creating an ideal technology, technology goes through an evolutionary path: introduction stage, growth stage, maturity stage and decline stage. Then it moves to the next technological phase. Which of the following is used to represent this process of technology evolution?",
+  "options": {
+   "a": "Bathtub curve",
+   "b": "demand curve",
+   "c": "learning curve",
+   "d": "Technology S-curve"
+  },
+  "terms": [
+   {
+    "term": "technology S-curve",
+    "ru": "S-curve of technology development"
+   },
+   {
+    "term": "bathtub curve",
+    "ru": "“bathtub” curve—failure rate over time"
+   },
+   {
+    "term": "learning curve",
+    "ru": "learning curve (experience)"
+   },
+   {
+    "term": "demand curve",
+    "ru": "demand curve - dependence of demand on price"
+   },
+   {
+    "term": "PLC",
+    "full": "Product Life Cycle",
+    "ru": "product life cycle"
+   }
+  ],
+  "solution": "The key is **technology evolution** through growth, maturity and decline and **movement to the next technology**.\nThe technological S-curve is a graph where the horizontal line is time (or the effort invested in development), and the vertical line is the level (productivity) of technology. At first, progress is slow, then rapid growth, then saturation at the physical limit - the curve looks like the letter S. When a technology reaches the limit and declines, it is replaced by a new technology with its own S-curve; the sequence of such curves shows the “transition to the next technological phase.”\nThe remaining curves describe failures, prices and experience, rather than the evolution of technology → d).",
+  "why": {
+   "a": "Bathtub curve - the rate of equipment failures over time: high during the period of early failures, low during the period of random failures and increasing again during the period of wear. This is a topic of reliability, not technology development.",
+   "b": "Demand curve is an economic concept: how much of a product is purchased at each price (the higher the price, the lower the demand). It has nothing to do with the evolution of technology.",
+   "c": "Learning curve - time spent or cost per unit of production decreases as experience is gained (repetition of work). Describes the development, not the life stages of technology and the change of generations.",
+   "d": "**Correct.** The technology S-curve shows a slow start, rapid growth, saturation, and decline of a technology, followed by a transition to a new technology."
+  },
+  "memo": "Shape → curve: S (slow → fast → saturation) - development of technology, chain of S-curves - change of generations of technology; U-shaped \"bathtub\" - failures; falling - demand from price; decreasing costs with experience - learning curve."
+ },
+ "2022A-A-69": {
+  "answer": "a",
+  "question": "In trial production of components installed in electrical appliances, which of the following development methods is the cheapest? Here, the duration of each process is six (6) months for the creation process, three (3) months for the modification process and two (2) months for the evaluation process. The cost of one (1) person-month is $6,000 for the creation process and $10,000 for each of the revision and evaluation processes. Costs other than procurement cost, outsourcing cost and man-month cost are not taken into account.\nDevelopment method | Purchase cost (USD) | Outsourcing Cost (USD) | Number of people per month: creation | revision | assessment\na) Purchasing samples and modifying them on your own | 200,000 | 0 | 0 | 4 | 1\nb) Outsourcing in packages | 0 | 350,000 | 0 | 0 | 0\nc) Refinement of own developments | 0 | 0 | 0 | 10 | 3\nd) Creating new products in-house | 0 | 0 | 10 | 0 | 2",
+  "options": {
+   "a": "Purchasing samples and modifying them in-house",
+   "b": "Outsourcing in batches",
+   "c": "Refinement of own developments (modifying in-house assets)",
+   "d": "Creating new products in-house"
+  },
+  "terms": [
+   {
+    "term": "person-month",
+    "ru": "man-month: work of one person for a month"
+   },
+   {
+    "term": "trial production",
+    "ru": "trial (pilot) production"
+   },
+   {
+    "term": "outsourcing",
+    "ru": "transfer of work to an external contractor"
+   },
+   {
+    "term": "in-house",
+    "ru": "on our own, within the company"
+   }
+  ],
+  "solution": "The task of calculating labor costs in man-months.\nProcess cost = number of people × duration (months) × rate per person-month.\n• Creation: 6 months. × 6,000 = 36,000 per person.\n• Revision: 3 months. × 10,000 = 30,000 per person.\n• Estimate: 2 months. × 10,000 = 20,000 per person.\n**Step 1.** a) 200,000 + 4 × 30,000 + 1 × 20,000 = 200,000 + 120,000 + 20,000 = **340,000**.\n**Step 2.** b) 350,000 (outsourcing only).\n**Step 3.** c) 10 × 30,000 + 3 × 20,000 = 300,000 + 60,000 = 360,000.\n**Step 4.** d) 10 × 36,000 + 2 × 20,000 = 360,000 + 40,000 = 400,000.\nMinimum - 340,000 → a).",
+  "why": {
+   "a": "**Correct.** 200,000 + 4 x 3 x 10,000 + 1 x 2 x 10,000 = 340,000 is the cheapest option.",
+   "b": "350,000 - only the cost of outsourcing, without internal costs. Close to a), but 10,000 more expensive: you need to compare the full amounts, and not the “presence/absence” of your labor costs.",
+   "c": "10 x 3 x 10,000 + 3 x 2 x 10,000 = 360,000. There is no procurement, but there are a lot of people on expensive processes.",
+   "d": "10 × 6 × 6,000 + 2 × 2 × 10,000 = 400,000 - the most expensive: the rate is lower, but the creation process lasts 6 months."
+  },
+  "memo": "Person-months = people × months; cost = man-months × rate. Don’t forget to multiply by **process duration** - the table only shows the number of people per month."
+ },
+ "2022A-A-70": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic feature of MRP (Material Requirements Planning)?",
+  "options": {
+   "a": "Development, design and preparation for production of a product are carried out simultaneously, in parallel.",
+   "b": "The required number of components is calculated based on the standard production plan of the product.",
+   "c": "Production of the product begins after receiving an order from the customer.",
+   "d": "Work instructions and transportation instructions are transmitted using worksheets."
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "product specification (composition of components)"
+   },
+   {
+    "term": "MPS",
+    "full": "Master Production Schedule",
+    "ru": "main (main) production plan"
+   },
+   {
+    "term": "concurrent engineering",
+    "ru": "parallel (combined) design"
+   },
+   {
+    "term": "kanban",
+    "ru": "Kanban - instruction cards in the just-in-time system"
+   }
+  ],
+  "solution": "Determination task. Decipher the abbreviation: **Material Requirements Planning** - “materials requirements planning.”\nMRP takes the production plan of finished products (how many and when to release), breaks down each product according to the bill of materials (BOM) into parts, subtracts inventory balances and gets **how many of which components** and by what time it needs to be ordered or manufactured.\nWe are looking for an option to calculate the number of components from the production plan → b).",
+  "why": {
+   "a": "Parallel (combined) design (concurrent engineering): the stages of development, design and pre-production occur simultaneously in order to reduce the product launch period. It has nothing to do with the calculation of materials.",
+   "b": "**Correct.** Calculating the need for components according to the production plan and specification is the essence of MRP.",
+   "c": "Production to order (build-to-order, make-to-order, BTO): production begins only after the customer’s order. This is a type of production organization and not a material planning method.",
+   "d": "Kanban system from TPS (Toyota Production System): Kanban cards convey instructions for production and movement of parts. This is the “pull” method, which is the opposite of the “push” planning MRP."
+  },
+  "memo": "Decoding is half the answer: Material Requirements → “how many materials are needed.” MRP “push” from the plan, kanban “pull” from consumption. Concurrent = “simultaneously” → parallel design."
+ },
+ "2022A-A-71": {
+  "answer": "b",
+  "question": "Which of the following is an explanation of the Kanban (just-in-time) system?",
+  "options": {
+   "a": "To improve the efficiency of each operation, parts and semi-finished products are purchased with standardized specifications.",
+   "b": "To minimize intermediate stock, parts needed by the production line are obtained from the previous process based on the production plan.",
+   "c": "To purchase parts efficiently, they are purchased from affiliated companies.",
+   "d": "To procure higher quality parts, they are procured through competitive bidding among designated suppliers."
+  },
+  "terms": [
+   {
+    "term": "Kanban",
+    "ru": "Kanban - order card between processes (Toyota)"
+   },
+   {
+    "term": "JIT",
+    "full": "Just-In-Time",
+    "ru": "“just in time” - what you need, in the right quantity, when you need it"
+   },
+   {
+    "term": "pull system",
+    "ru": "pull system - the next process takes from the previous one"
+   },
+   {
+    "term": "intermediate stock",
+    "ru": "intermediate inventories, work in progress"
+   },
+   {
+    "term": "competitive bidding",
+    "ru": "competitive bidding"
+   }
+  ],
+  "solution": "Kanban is a way to implement JIT (Just-In-Time) in the Toyota production system. The subsequent process takes from the previous one exactly those parts and in the quantity that it needs now; the kanban card serves as an order for this. The previous process produces only what was taken from it.\nThe production plan is set by the final line, and the remaining processes are “pulled” behind it (pull system), so the reserves between processes are minimal.\nFeatures in the option: **minimize intermediate stock + previous process** → b).",
+  "why": {
+   "a": "This is the standardization (unification) of parts (parts standardization) - reducing the number of different specifications for the sake of efficiency. There is nothing here about when and how many details to submit.",
+   "b": "**Correct.** Parts are received from the previous process only in the required quantity - intermediate inventories are minimal; this is the essence of Kanban/JIT.",
+   "c": "These are purchases within a group of related companies (keiretsu) - selection of a supplier. Kanban answers not the question “who has”, but “when and how much”.",
+   "d": "This is competitive bidding - choosing a supplier based on price and quality. Does not apply to parts flow and inventory management."
+  },
+  "memo": "Kanban in Japanese means “signboard, card.” The card goes back along the line: “I used 10 - give me 10 more.” They pull (pull) rather than push (push) → there is no excess inventory. I saw in the option minimize stock, previous process, just-in-time - this is kanban."
+ },
+ "2022A-A-72": {
+  "answer": "c",
+  "question": "Which of the following is a description of the online-to-offline (O2O) model in a network business?",
+  "options": {
+   "a": "This is a business model in which a basic service or product is provided for free, but advanced or special features are charged for.",
+   "b": "This is a mechanism to prevent problems in e-commerce - for example, when money is paid and the goods are not delivered, or when the goods are sent and money is not paid.",
+   "c": "This is a mechanism that leads a customer using mobile devices to a purchase, directing him from a virtual store to a real one or from a real store to a virtual one.",
+   "d": "This is a scheme in which the production of the final product begins after receiving an order from the customer in order to realize customization according to the customer's requirements."
+  },
+  "terms": [
+   {
+    "term": "O2O",
+    "full": "Online to Offline",
+    "ru": "“from online to offline”: a connection between the Internet and real stores"
+   },
+   {
+    "term": "freemium",
+    "ru": "freemium: basic free, advanced - paid"
+   },
+   {
+    "term": "escrow",
+    "ru": "escrow: the intermediary holds the money until the goods are received"
+   },
+   {
+    "term": "BTO",
+    "full": "Build To Order",
+    "ru": "production to order"
+   }
+  ],
+  "solution": "The name speaks for itself: Online-to-Offline - transfer the buyer **from online to offline** (and back). A typical example: a coupon in an application that is used to buy in a real store, or a QR code in a store that leads to an online store.\nWe are looking for an option with the transition **virtual store ↔ real store** → c).",
+  "why": {
+   "a": "Freemium (freemium = free + premium): the basic version is free, you pay for advanced features.",
+   "b": "Escrow service: a trusted intermediary holds payment until the buyer confirms receipt of the goods - protecting both parties to the transaction.",
+   "c": "**Correct.** Attracting a customer from a mobile device and directing them from a virtual store to a real one (or vice versa) is O2O.",
+   "d": "BTO (Build To Order): assembly of the final product begins only after the customer’s order, according to his specifications."
+  },
+  "memo": "Online-to-Offline reads literally: from the network → to a real store. If in the virtual store option ↔ real store, this is O2O."
+ },
+ "2022A-A-73": {
+  "answer": "a",
+  "question": "A smart electricity meter is a highly functional electricity meter with communication functions and control functions for other devices. Which of the following is **not** suitable as a purpose for installing a smart meter?",
+  "options": {
+   "a": "Continues power supply for a fixed time by acting as an auxiliary power source during a power outage.",
+   "b": "Increasing the efficiency of meter readings through automatic meter reading.",
+   "c": "Increasing awareness of energy saving issues by visualizing the amount of electricity consumed.",
+   "d": "Containing peak power by managing electricity demand using a demand response mechanism."
+  },
+  "terms": [
+   {
+    "term": "smart meter",
+    "ru": "intelligent (smart) electricity meter"
+   },
+   {
+    "term": "AMR",
+    "full": "Automatic Meter Reading",
+    "ru": "automatic remote reading"
+   },
+   {
+    "term": "demand response",
+    "ru": "demand management: reducing consumption during peak hours"
+   },
+   {
+    "term": "peak power",
+    "ru": "peak load, peak consumption"
+   },
+   {
+    "term": "auxiliary power source",
+    "ru": "auxiliary (backup) power supply"
+   }
+  ],
+  "solution": "Negative question (**not appropriate**) - we are looking for something that a smart meter cannot do.\nSmart meter = meter + communication + device management. This means that its goals are everything related to **measurement, data transfer and consumption management**: remote readings, visual consumption statistics for the client, smoothing of peaks through demand response.\nBut the meter cannot store energy and power the house in the event of an accident - it does not have a battery of the required capacity. This is a function of the UPS (UPS - Uninterruptible Power Supply) or generator → a).",
+  "why": {
+   "a": "**Correct.** This is the wrong purpose: acting as a backup power source during an outage is the function of a UPS or battery system, not a meter: the meter measures and transmits data, but does not store energy.",
+   "b": "A suitable target. Automatic remote reading (AMR - Automatic Meter Reading) eliminates the need to bypass controllers - this is the main practical meaning of the communication function.",
+   "c": "A suitable target. “Visualization” of consumption on a display or in an application shows the client how much and when he spends, and encourages him to save.",
+   "d": "A suitable target. Demand response (demand management) - reduction or transfer of consumption according to a signal from the supplier during peak hours; The device management feature makes this possible."
+  },
+  "memo": "Smart meter = “smart” only in measurement and communication: meter (measure) + communication (transmit) + management (manage). What the name doesn't say - power source - it doesn't do."
+ },
+ "2022A-A-74": {
+  "answer": "d",
+  "question": "Which of the following is an explanation of the sharing economy?",
+  "options": {
+   "a": "It is a concept that uses IT to effectively manage and operate renewable energy and urban infrastructure, leading to improved quality of life for people and helping to achieve continuous economic growth.",
+   "b": "This is the concept that the productivity of the entire economy increases as a result of the use of IT, and the gap between supply and demand is eliminated through the development of SCM (Supply Chain Management), leading to sustainable growth without inflation.",
+   "c": "It is a mechanism in which business activities combine over-the-counter and online sales, and the strengths of both channels are used and combined to increase overall sales.",
+   "d": "It is a mechanism, primarily between individuals, to share, lend or borrow idle assets owned by individuals using the community functions of social networks."
+  },
+  "terms": [
+   {
+    "term": "sharing economy",
+    "ru": "sharing economy"
+   },
+   {
+    "term": "smart city",
+    "ru": "\"smart city\""
+   },
+   {
+    "term": "new economy",
+    "ru": "“new economy” - growth without inflation due to IT"
+   },
+   {
+    "term": "click and mortar",
+    "ru": "combination of offline store and online sales"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   }
+  ],
+  "solution": "The key is the word **sharing**. The sharing economy is when individuals, through online platforms and social networks, rent, borrow or share with each other what they have idle: a car (car sharing), housing (Airbnb), things, tools. Features in the option: **between individuals** (C2C, between individuals) + **share, lend, borrow** + **idle/unused assets** (idle assets).\nThe remaining options are definitions of other exam concepts. → d).",
+  "why": {
+   "a": "Smart city: IT for efficient management of renewable energy and urban infrastructure for quality of life and sustainable growth. This is about the city, not about the exchange of things between people.",
+   "b": "New Economy: The theory that IT and SCM development bridge the gap between supply and demand and enable long-term, inflation-free growth. The macroeconomic concept has nothing to do with sharing.",
+   "c": "Click and mortar: A combination of physical and online sales to leverage the strengths of both channels. This is a company sales model, not an exchange between individuals.",
+   "d": "**Correct.** Individuals through social networks share, rent out and take unused property for temporary use - this is the sharing economy."
+  },
+  "memo": "sharing = \"share\". You see between individuals + share/lend/borrow + idle (unused) assets - this is a sharing economy. For those distracted: renewable energy + urban infrastructure → smart city; growth free from inflation → new economy; over-the-counter + Internet sales → click and mortar."
+ },
+ "2022A-A-75": {
+  "answer": "d",
+  "question": "Which of the following organizational management structures has the characteristics of both a project and a functional organization and is therefore able to respond flexibly to changes in the business environment?",
+  "options": {
+   "a": "Divisional organization",
+   "b": "Hierarchical organization",
+   "c": "Line and staff organization",
+   "d": "Matrix organization"
+  },
+  "terms": [
+   {
+    "term": "matrix organization",
+    "ru": "matrix organizational structure"
+   },
+   {
+    "term": "functional organization",
+    "ru": "functional structure (departments by function)"
+   },
+   {
+    "term": "project organization",
+    "ru": "project structure (teams for projects)"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional structure (divisions by product/region)"
+   },
+   {
+    "term": "line and staff organization",
+    "ru": "line-staff structure"
+   }
+  ],
+  "solution": "Question on types of organizational structures. Key words - **both project and functional**: a structure that is both functional and design.\nIn a matrix structure, an employee remains in his functional department (development, sales, accounting) and at the same time works in a project team, that is, he reports to two managers - functional and project. Teams are assembled for new tasks without restructuring the entire company, hence the flexibility.\n→ d)",
+  "why": {
+   "a": "Divisional structure (divisional organization): the company is divided into independent divisions (divisions) by product, region or customer, each with its own functions. There is no design “overlay” on top of functions.",
+   "b": "Hierarchical organization: a pyramid with a vertical chain of command, each with one boss. There are no two dimensions - functional and design - in it.",
+   "c": "Line and staff organization: linear chain of command plus staff advisory units - lawyers, planning department. The staff advises, but does not command; This does not create project teams.",
+   "d": "**Correct.** The matrix structure combines the functional (vertical) and project (horizontal) axes - an employee has two managers."
+  },
+  "memo": "Matrix = table with two axes: rows - functions, columns - projects. An employee stands at the intersection → two bosses (two-boss system). I saw in the question both project and functional or cross-functional team - this is a matrix organization."
+ },
+ "2022A-A-76": {
+  "answer": "b",
+  "question": "Which of the following is the process of discovering useful patterns and relationships by analyzing large amounts of data?",
+  "options": {
+   "a": "Brainstorming",
+   "b": "Data mining",
+   "c": "Decision tree",
+   "d": "Document analysis"
+  },
+  "terms": [
+   {
+    "term": "data mining",
+    "ru": "data mining - searching for patterns"
+   },
+   {
+    "term": "brainstorming",
+    "ru": "brainstorming - generating ideas in a group"
+   },
+   {
+    "term": "decision tree",
+    "ru": "decision tree"
+   },
+   {
+    "term": "document analysis",
+    "ru": "analysis of existing documentation"
+   }
+  ],
+  "solution": "Definition question. Signs: **large volumes of data** (large volumes of data) + **discovering patterns and relationships** (search for patterns and connections).\nThis is data mining - “mining” knowledge from data: statistics and machine learning find hidden rules; a classic teaching example is the analysis of the consumer basket: “who buys diapers often buys beer” → b).",
+  "why": {
+   "a": "Brainstorming: The group generates ideas freely without criticism. The source is people and their ideas, not big data analysis.",
+   "b": "**Correct.** Data mining is the process of discovering useful patterns and relationships in large volumes of data.",
+   "c": "Decision tree: a tree diagram of decision options and their outcomes (with probabilities and expected value). It can also be built using data mining methods, but this is a model/tool, and not the process of searching for patterns itself.",
+   "d": "Document analysis: a method of identifying requirements through the study of existing documents - regulations, manuals, specifications. Doesn't work with large data sets."
+  },
+  "memo": "Mining = “mining”: we dig in a mountain of data to find “gold” - hidden patterns. I saw large data + patterns → data mining."
+ },
+ "2022A-A-77": {
+  "answer": "d",
+  "question": "Which of the following is a chart that presents values over a period (usually one year) and simultaneously shows monthly (or weekly or daily), cumulative totals, and moving averages?",
+  "options": {
+   "a": "Pie intersection chart",
+   "b": "Radar chart",
+   "c": "SD diagram (SD - Semantic Differential - semantic differential)",
+   "d": "Z chart (Z chart, Z graph)"
+  },
+  "terms": [
+   {
+    "term": "Z chart",
+    "ru": "Z-chart: monthly values + running total + moving annual"
+   },
+   {
+    "term": "cumulative total",
+    "ru": "running (cumulative) total"
+   },
+   {
+    "term": "moving average",
+    "ru": "moving average"
+   },
+   {
+    "term": "radar chart",
+    "ru": "radar (radar) diagram"
+   },
+   {
+    "term": "SD",
+    "full": "Semantic Differential",
+    "ru": "semantic differential - assessment based on pairs of antonyms"
+   }
+  ],
+  "solution": "The key is **three lines on one chart for the year**: monthly values, a running total and a moving value. This is a Z chart.\nIf you draw for 12 months: at the bottom there is an almost horizontal line of monthly values, diagonally from bottom to top there is a cumulative total, at the top there is an almost horizontal moving annual total/average. Together they form the letter **Z**.\nThe slope of the “upper line” shows the trend: if it grows, the business grows, if it falls, it falls → d).",
+  "why": {
+   "a": "A combined pie chart (a type of pie chart) shows the shares of parts of the whole at one moment - without a time series, cumulative totals or moving averages.",
+   "b": "Radar chart: several indicators on rays from the center; shows the balance of characteristics (for example, assessments according to 5 criteria), rather than dynamics over time.",
+   "c": "SD-diagram (semantic differential method): profile of object ratings on scales of pairs of opposite adjectives (“expensive - cheap”); used in image studies rather than time series.",
+   "d": "**Correct.** A yearly Z chart combines monthly values, a running total, and a moving value—the three lines form the letter Z."
+  },
+  "memo": "Z is three lines: the lower one is monthly values, the diagonal is the cumulative total, the upper one is the moving annual value. You see “monthly + cumulative + moving” - this is the Z chart."
+ },
+ "2022A-A-78": {
+  "answer": "b",
+  "question": "Company A purchased a machine at original cost of $126,000. The salvage value after 6 years is $6,000. What is the annual depreciation expense (in dollars) using the straight-line method?",
+  "options": {
+   "a": "12,000",
+   "b": "20,000",
+   "c": "21,000",
+   "d": "36,000"
+  },
+  "terms": [
+   {
+    "term": "depreciation",
+    "ru": "depreciation (depreciation of fixed assets)"
+   },
+   {
+    "term": "straight-line method",
+    "ru": "linear method: equal amounts each year"
+   },
+   {
+    "term": "original cost",
+    "ru": "initial cost"
+   },
+   {
+    "term": "salvage value",
+    "ru": "liquidation (residual) value at the end of the term"
+   },
+   {
+    "term": "useful life",
+    "ru": "useful life"
+   }
+  ],
+  "solution": "Linear depreciation problem.\n**Formula:** annual depreciation = (original cost − salvage value) ÷ useful life.\n**Step 1.** Amount to be amortized: 126,000 − 6,000 = 120,000.\n**Step 2.** Divide by 6 years: 120,000 ÷ 6 = **20,000** per year → b).\nCheck: over 6 years, 6 × 20,000 = 120,000 have been written off, leaving exactly 6,000 = salvage value on the balance sheet.",
+  "why": {
+   "a": "12,000 × 6 = 72,000 - in 6 years only 72,000 would have been written off, and by the end of the period the machine would have been worth 54,000, not 6,000. Does not comply with the condition.",
+   "b": "**Correct.** (126,000 − 6,000) ÷ 6 = 20,000.",
+   "c": "21,000 = 126,000 ÷ 6 - forgot to subtract the salvage value. The most common trap.",
+   "d": "36,000 × 6 = 216,000 - more than the cost of the machine itself. With the straight-line method, the amount is the same every year, so as an annual depreciation using the straight-line method, this number is impossible (with the fixed-rate method, the first year's expense is higher than average)."
+  },
+  "memo": "Straight-line = “straight line”: the value falls in equal steps. Formula: (Cost − Salvage) ÷ Life. Salvage is not depreciated; it is deducted first."
+ },
+ "2022A-A-79": {
+  "answer": "c",
+  "question": "The estimated probabilities of the number of units sold per day are given in the table below and the profit per unit is $10. At what number of units purchased does the expected value of profit become maximum? Here, if an item remains unsold on the day of purchase, there is a disposal loss of $3 per unit.\nRows - number of purchased units, columns - number of sold units 4 | 5 | 6 | 7:\nPurchased 4: 100% | - | - | -\n5 purchased: 30% | 70% | - | -\nPurchased 6: 30% | 30% | 40% | -\nPurchased 7: 30% | 30% | 30% | 10%",
+  "options": {
+   "a": "4",
+   "b": "5",
+   "c": "6",
+   "d": "7"
+  },
+  "terms": [
+   {
+    "term": "expected value",
+    "ru": "mathematical expectation, expected value"
+   },
+   {
+    "term": "disposal loss",
+    "ru": "loss from write-off (disposal) of unsold"
+   },
+   {
+    "term": "purchased units",
+    "ru": "purchased quantity"
+   },
+   {
+    "term": "sold units",
+    "ru": "quantity sold"
+   }
+  ],
+  "solution": "Expected value task: for each purchase option, we calculate the profit in each sales scenario, multiply by the probability and add.\nProfit = 10 × sold − 3 × unsold.\n**Step 1.** Purchase 4: always sold 4 → 40. E = **40**.\n**Step 2.** Purchase 5: sold 4 → 40 − 3 = 37; sold 5 → 50.\nE = 0.3 × 37 + 0.7 × 50 = 11.1 + 35 = **46.1**.\n**Step 3.** Purchase 6: sold 4 → 40 − 6 = 34; 5 → 50 − 3 = 47; 6 → 60.\nE = 0.3 × 34 + 0.3 × 47 + 0.4 × 60 = 10.2 + 14.1 + 24 = **48.3**.\n**Step 4.** Purchase 7: sold 4 → 40 − 9 = 31; 5 → 50 − 6 = 44; 6 → 60 − 3 = 57; 7 → 70.\nE = 0.3 × 31 + 0.3 × 44 + 0.3 × 57 + 0.1 × 70 = 9.3 + 13.2 + 17.1 + 7 = **46.6**.\n**Step 5.** Maximum 48.3 when purchasing 6 units → c).",
+  "why": {
+   "a": "Purchase 4: expected profit 40 - there is no risk, but there will be no sales of more than 4. This is the minimum among all options.",
+   "b": "Purchase 5: expected profit 46.1 - less than 48.3 for purchase 6.",
+   "c": "**Correct.** Purchase 6: expected profit 0.3 × 34 + 0.3 × 47 + 0.4 × 60 = 48.3 - maximum.",
+   "d": "Purchase 7: expected profit 46.6. The seventh unit is sold only with a 10% probability, and in other cases it brings a loss of 3 - the additional stock no longer pays off."
+  },
+  "memo": "Expected value = Σ (outcome × probability). Template: for each row of the table, profit = price × sold − penalty × remainder, then weigh by probabilities and take the maximum."
+ },
+ "2022A-A-80": {
+  "answer": "c",
+  "question": "Which of the following correctly describes the scope of software protection under the WTO (World Trade Organization) Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)?",
+  "options": {
+   "a": "Algorithms and programming languages are protected.",
+   "b": "Application programs are protected, but system programs, such as the OS (Operating System), are not protected, since the cost of the right is included in the cost of the equipment.",
+   "c": "Both source programs and object programs are protected.",
+   "d": "Documents describing algorithms are protected, but programs created using these algorithms are not protected."
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "TRIPS Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization"
+   },
+   {
+    "term": "source program (source code)",
+    "ru": "source program - text in a programming language"
+   },
+   {
+    "term": "object program (object code)",
+    "ru": "object program - machine code after compilation"
+   },
+   {
+    "term": "literary work",
+    "ru": "literary work - status of programs in copyright law"
+   },
+   {
+    "term": "Berne Convention",
+    "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+   }
+  ],
+  "solution": "Question about copyright protection of software according to TRIPS. The main principle of copyright is that **the form of expression is protected, not the idea** (idea/expression dichotomy).\n• Article 9(2) TRIPS: Protection does not extend to ideas, procedures, methods of work and mathematical concepts as such.\n• Article 10(1) TRIPS: Computer programs - whether in source or object code - are protected as literary works under the Berne Convention.\nThis means that the program itself is protected in any form of recording - both text in a programming language and compiled machine code → c).",
+  "why": {
+   "a": "An algorithm is a method for solving a problem, a programming language is a set of recording rules; they are ideas and methods, and copyright under TRIPS (Article 9(2)) only protects specific expression. The algorithm is sometimes protected in a different way (by a patent as part of an invention), but not as a TRIPS program.",
+   "b": "There is no division into application and system programs in TRIPS: all computer programs, including OS, are protected as literary works. The argument about “the cost of the right in the price of the equipment” has nothing to do with the scope of protection.",
+   "c": "**Correct.** Article 10(1) TRIPS: Programs in both source code and object code are protected as literary works.",
+   "d": "Inverted logic: an algorithm as an idea is not protected, but a program written according to this algorithm is a specific expression, and it is protected. The text of a document about an algorithm may be protected as a work, but this does not deprive the program itself of protection."
+  },
+  "memo": "Copyright protects “as it is written”, not “what is invented”: code (source and object) - yes; algorithm, programming language, formula, idea - no. Key phrase of Art. 10 TRIPS: “whether in source or object code” is the answer."
+ }
+}

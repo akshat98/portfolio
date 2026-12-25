@@ -1,0 +1,2151 @@
+{
+ "2023S-A-08": {
+  "answer": "c",
+  "question": "Operations on a queue are defined below.\nENQ n: This operation adds n data to the queue.\nDEQ: This operation retrieves data from the queue.\nThe operations ENQ 1, ENQ 2, ENQ 3, DEQ, ENQ 4, ENQ 5, DEQ, ENQ 6, DEQ, DEQ are performed on an empty queue. What value will be retrieved if DEQ is performed after this?",
+  "options": {
+   "a": "1",
+   "b": "2",
+   "c": "5",
+   "d": "6"
+  },
+  "terms": [
+   {
+    "term": "queue",
+    "ru": "queue - FIFO structure"
+   },
+   {
+    "term": "FIFO",
+    "full": "First In, First Out",
+    "ru": "“first to come, first to go”"
+   },
+   {
+    "term": "ENQ (enqueue)",
+    "ru": "add element to end of queue"
+   },
+   {
+    "term": "DEQ (dequeue)",
+    "ru": "remove an element from the beginning of the queue"
+   },
+   {
+    "term": "stack",
+    "ru": "stack - LIFO structure (last in, first out)"
+   }
+  ],
+  "solution": "Queue task: it works on the **FIFO** principle - ENQ puts the element at the end, DEQ takes the element from the beginning (the oldest). Let's just trace the contents (on the left is the beginning of the queue).\n**Step 1.** ENQ 1, ENQ 2, ENQ 3 → [1, 2, 3]; DEQ extracts 1 → [2, 3].\n**Step 2.** ENQ 4, ENQ 5 → [2, 3, 4, 5]; DEQ extracts 2 → [3, 4, 5].\n**Step 3.** ENQ 6 → [3, 4, 5, 6]; DEQ extracts 3 → [4, 5, 6]; DEQ extracts 4 → [5, 6].\n**Step 4.** The next DEQ extracts the element from the beginning - **5** → c).",
+  "why": {
+   "a": "1 is the value that the very first DEQ retrieved. By the time of the question, it had long been deleted.",
+   "b": "2 is the answer for the stack (stack, LIFO), where the last added element is retrieved: with the same operations, the stack contains [1, 2] at the end, and the next pop will return 2. But in the condition there is a queue (FIFO).",
+   "c": "**Correct.** After four DEQs, 1, 2, 3, 4 left the queue; there are [5, 6] left in it, and the next DEQ will return 5.",
+   "d": "6 - last added element; he will be the last to leave the queue, after 5."
+  },
+  "memo": "Queue - a queue in a store: they stand at the back, serve from the front (FIFO). Stack - a stack of plates: take what was placed last on top (LIFO). A quick way for a queue: elements come out strictly in the order they were added, so the k-th DEQ will return the k-th added element. Here the question is about 5th DEQ → 5th ENQ, i.e. 5."
+ },
+ "2023S-A-09": {
+  "answer": "b",
+  "question": "The five-digit number a1a2a3a4a5 needs to be stored in an array using hashing. The hash function is mod (a1+a2+a3+a4+a5, 13), and the number is stored in the array element at the position corresponding to the calculated hash value. At what position in the array will the number 54321 be stored? Here mod(x, 13) is the remainder of x divided by 13.\n[The picture shows an Array with Positions 0, 1, 2, ..., 11, 12.]",
+  "options": {
+   "a": "1",
+   "b": "2",
+   "c": "7",
+   "d": "11"
+  },
+  "terms": [
+   {
+    "term": "hashing",
+    "ru": "hashing - the address of the record is calculated from the key"
+   },
+   {
+    "term": "hash function",
+    "ru": "hash function - turns a key into a position number"
+   },
+   {
+    "term": "hash value",
+    "ru": "hash value - the result of the hash function"
+   },
+   {
+    "term": "mod",
+    "ru": "remainder of division"
+   },
+   {
+    "term": "collision (synonym)",
+    "ru": "collision - different keys give the same position"
+   }
+  ],
+  "solution": "Problem to calculate a hash function: substitute the numbers of the key into the formula and take the remainder.\n**Step 1.** Digits of 54321: a1 = 5, a2 = 4, a3 = 3, a4 = 2, a5 = 1. Sum: 5 + 4 + 3 + 2 + 1 = 15.\n**Step 2.** mod (15, 13): 15 = 13 × 1 + 2 → remainder **2**.\n**Step 3.** The number is stored in the element with position 2 → b).",
+  "why": {
+   "a": "1 is the quotient of division 15 ÷ 13, not the remainder. The hash function takes the remainder (mod).",
+   "b": "**Correct.** The sum of the digits is 15, the remainder when divided by 13 is 2.",
+   "c": "7 = 54321 mod 13 - the remainder of the division of the number itself, without summing the digits. The function in the condition first adds the numbers.",
+   "d": "There is no obvious calculation error behind the number 11 - it is a red herring."
+  },
+  "memo": "The remainder hash function always gives values from 0 to (divisor − 1) - therefore, the array has exactly 13 positions, 0...12. Procedure: first what is inside the brackets (here is the sum of the numbers), then the remainder. Rearranging the numbers (12345, 54321) does not change the sum - such keys will end up in the same position, this is a collision."
+ },
+ "2023S-A-10": {
+  "answer": "c",
+  "question": "Which of the following is a program that implements dynamic processing in a web environment and runs only on a web server?",
+  "options": {
+   "a": "JavaScript",
+   "b": "Java applet",
+   "c": "Java servlet",
+   "d": "VBScript"
+  },
+  "terms": [
+   {
+    "term": "Java servlet",
+    "ru": "Java program running on a web server"
+   },
+   {
+    "term": "Java applet",
+    "ru": "Java program downloaded and executed in the client's browser"
+   },
+   {
+    "term": "server-side",
+    "ru": "server-side"
+   },
+   {
+    "term": "client-side",
+    "ru": "executed on the client side (in the browser)"
+   },
+   {
+    "term": "dynamic processing",
+    "ru": "dynamic processing - the page is generated upon request"
+   }
+  ],
+  "solution": "The key is the words **only on a web server**: server-side technology is needed. The other three options are client-side: the code is loaded along with the page and executed in the user's browser.\nA Java servlet receives an HTTP request, processes it on the server (for example, accesses a database) and returns the finished HTML to the browser - this is dynamic processing → c).",
+  "why": {
+   "a": "JavaScript is a scripting language embedded in HTML and executed by the browser on the client-side. Today it is also launched on the server (Node.js), so “only on the server” is definitely not about it.",
+   "b": "A Java applet is a small Java program that the browser downloads from the server and executes on the client’s computer. This is the opposite of a servlet.",
+   "c": "**Correct.** A Java servlet runs only on a web server (in a servlet container) and dynamically generates a response to a browser request.",
+   "d": "VBScript is a Microsoft scripting language that was embedded in web pages and executed by the Internet Explorer browser on the client side (on the server it was used in ASP, but it was not required to work “only on the server”)."
+  },
+  "memo": "Servlet = server + applet: an applet is a “small application” for the client, a servlet is the same for the server. I saw “only on a server” in the question - look for servlet (or CGI, PHP, ASP); “runs in browser” - applet or JavaScript."
+ },
+ "2023S-A-11": {
+  "answer": "c",
+  "question": "If the CPU (Central Processing Unit) has a special register used in the push and pop instructions, what is the appropriate term for this register?",
+  "options": {
+   "a": "instruction register",
+   "b": "Program counter",
+   "c": "Stack pointer",
+   "d": "status register"
+  },
+  "terms": [
+   {
+    "term": "push / pop",
+    "ru": "put on stack / remove from stack"
+   },
+   {
+    "term": "LIFO",
+    "full": "Last In, First Out",
+    "ru": "“last in, first out” (stack principle)"
+   },
+   {
+    "term": "SP",
+    "full": "Stack Pointer",
+    "ru": "stack pointer - address of the top of the stack"
+   },
+   {
+    "term": "PC",
+    "full": "Program Counter",
+    "ru": "program counter - address of the next instruction"
+   },
+   {
+    "term": "IR",
+    "full": "Instruction Register",
+    "ru": "instruction register - currently executing instruction"
+   }
+  ],
+  "solution": "The key is the words push and pop: these are two operations of a **stack** (stack) - a LIFO (Last In, First Out) structure. push puts a value on the top of the stack, pop pops it off the top.\nThe processor stack lies in main memory, and the address of its top is stored in a special register - **stack pointer** (stack pointer, SP). With each push and pop, the SP value shifts. The stack stores return addresses when calling subroutines and the contents of registers during interrupts → c).",
+  "why": {
+   "a": "Instruction Register (IR): Stores the instruction fetched from memory that the processor is currently decoding and executing. Not connected to the stack.",
+   "b": "Program counter (PC): stores the address of the **next** instruction. When a subroutine is called, its value is stored on the stack using the push command, but it does not manage the stack itself.",
+   "c": "**Correct.** The stack pointer (SP) stores the address of the top of the stack and changes with every push and pop.",
+   "d": "Status register, also known as flag register: stores flags of the operation result - zero, carry, sign, overflow; conditional transitions work on them."
+  },
+  "memo": "push/pop ↔ stack → stack pointer, “pointer to the stack.” The remaining registers have the following meaning: PC - “where to go next”, IR - “what am I doing now”, status - “what is the result”."
+ },
+ "2023S-A-12": {
+  "answer": "b",
+  "question": "Which of the following refers to internal interrupts?",
+  "options": {
+   "a": "Interruption caused by a power failure, such as a momentary power outage (commercial power supply)",
+   "b": "Interrupt caused by division-by-zero operation",
+   "c": "Interrupt caused by completion of input or output",
+   "d": "Memory parity error interrupt"
+  },
+  "terms": [
+   {
+    "term": "interrupt",
+    "ru": "interrupt - temporary stop of the program to process an event"
+   },
+   {
+    "term": "internal interrupt (trap)",
+    "ru": "internal interrupt - the reason is in the program being executed"
+   },
+   {
+    "term": "external interrupt",
+    "ru": "external interrupt - a reason outside the program being executed"
+   },
+   {
+    "term": "program interrupt",
+    "ru": "software interrupt: division by zero, overflow"
+   },
+   {
+    "term": "machine check interrupt",
+    "ru": "machine control interrupt: equipment failure, power failure"
+   },
+   {
+    "term": "SVC",
+    "full": "SuperVisor Call",
+    "ru": "calling the supervisor (OS) by the program"
+   }
+  ],
+  "solution": "Interrupt classification task. The symptom is **where the cause is**: in the executing program itself or outside it.\n• **Internal interrupt (trap)** - it is called by the executing program: program interrupt (program interrupt - division by zero, overflow) and SVC (SuperVisor Call - program access to the OS).\n• **External interrupt**—the reason is not related to the program: completion of I/O interrupt, hardware or power failure (machine check interrupt), timer interrupt.\nDivision by zero is an error in the command itself → b).",
+  "why": {
+   "a": "Power failure - **machine check interrupt**. This is an external interrupt: the cause is the hardware, not the program.",
+   "b": "**Correct.** Division by zero occurs because of the instruction itself being executed - this is a program interrupt, a type of internal one.",
+   "c": "Completion of I/O - **input/output interrupt**. External: The device reports the event regardless of what command is currently running.",
+   "d": "Memory parity error is a hardware malfunction, i.e. also **machine check interrupt**, external interrupt."
+  },
+  "memo": "Ask yourself: “was the interrupt caused by the command that the processor is executing right now?” Division by zero, overflow, SVC - yes → internal (“the program itself is to blame”, trap). Power failure, memory error, end of I/O, timer - an event comes from outside at any time, no matter what command the program executes → external."
+ },
+ "2023S-A-14": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of the function of a 3D printer?",
+  "options": {
+   "a": "It determines the shape of three-dimensional objects and produces 3D data as output.",
+   "b": "It works by pressing the pins of a high-temperature print head onto heat-sensitive paper.",
+   "c": "He creates three-dimensional objects using techniques such as fused filament fabrication.",
+   "d": "It projects computer graphics onto jagged 3D objects such as buildings and furniture."
+  },
+  "terms": [
+   {
+    "term": "3D printer",
+    "ru": "3D printer - layer-by-layer production of an object according to a model"
+   },
+   {
+    "term": "FFF",
+    "full": "Fused Filament Fabrication",
+    "ru": "filament fusion manufacturing (same as FDM)"
+   },
+   {
+    "term": "additive manufacturing",
+    "ru": "additive manufacturing - layer-by-layer addition of material"
+   },
+   {
+    "term": "3D scanner",
+    "ru": "3D scanner - reads the shape of an object into 3D data"
+   },
+   {
+    "term": "thermal printer",
+    "ru": "thermal printer - printing by heating on thermal paper"
+   },
+   {
+    "term": "projection mapping",
+    "ru": "projection mapping on volumetric surfaces"
+   }
+  ],
+  "solution": "We distinguish the direction of the data. A 3D printer is an **output device**: using a digital 3D model, it creates a physical object layer by layer (additive manufacturing). The most common method is FFF (Fused Filament Fabrication - manufacturing by fusing filament, also known as FDM - Fused Deposition Modeling): plastic filament is melted in a hot nozzle and extruded in layers. Other methods are stereolithography, SLA (Stereolithography), and selective laser sintering of powder, SLS (Selective Laser Sintering).\nWe are looking for **makes three-dimensional objects** → c).",
+  "why": {
+   "a": "3D scanner: reverse direction - an input device that reads the shape of a real object and turns it into 3D data.",
+   "b": "Thermal printer: heated elements of the print head are pressed against thermal paper, and it darkens in places of heating (cash receipts, labels). Prints on flat paper, not objects.",
+   "c": "**Correct.** Creating three-dimensional objects, such as filament deposition (FFF), is a function of a 3D printer.",
+   "d": "Projection mapping: the image is projected onto uneven volumetric surfaces (building facades, scenes), adapting to their shape. Doesn't create anything physically."
+  },
+  "memo": "The printer always outputs: 3D printer = data → item; 3D scanner = object → data. If the option is “fused filament”, “layer”, “makes objects” - this is a 3D printer."
+ },
+ "2023S-A-23": {
+  "answer": "d",
+  "question": "In which of the following cases is it appropriate to use outline fonts rather than bitmap fonts?",
+  "options": {
+   "a": "To display characters as quickly as possible",
+   "b": "To display characters in monospace",
+   "c": "To display single-byte and double-byte characters simultaneously",
+   "d": "To enlarge characters by a given scale factor"
+  },
+  "terms": [
+   {
+    "term": "outline font",
+    "ru": "outline (vector) font: the outline of the character is defined by curves"
+   },
+   {
+    "term": "bitmap font",
+    "ru": "raster (dot) font: symbol - matrix of dots"
+   },
+   {
+    "term": "jaggies",
+    "ru": "“ladder”, teeth on the edges when the raster is enlarged"
+   },
+   {
+    "term": "monospace (fixed-width) font",
+    "ru": "monospace font: all characters are the same width"
+   },
+   {
+    "term": "scale factor",
+    "ru": "scaling factor"
+   }
+  ],
+  "solution": "Question about the difference between two ways to store the outline of a character.\n• **Bitmap font** - each character is stored as a ready-made picture of dots for a specific size. It’s quick to display (just copy the points), but when enlarged, each point turns into a square - a “ladder” (jaggies) appears.\n• **Outline font**—the outline of the character is stored in the form of curves (mathematical functions). For any size, the outline is recalculated and re-rasterized so the edges remain smooth.\nThis means that the outline font wins where scaling is needed: increase the characters by a given number of times → d).",
+  "why": {
+   "a": "Speed ​​is precisely the advantage of a raster font: finished points are displayed without calculations, but the outline font must first be rasterized. This is an argument for bitmap, not outline.",
+   "b": "Monospace (fixed-width font) versus proportional font is about the width of the characters, and not about the storage method: both raster and outline fonts can be monospaced.",
+   "c": "Simultaneous output of single-byte (Latin) and double-byte (for example, Japanese characters) characters is a matter of encoding and character set in the font. It is solved in both formats and does not depend on outline/bitmap.",
+   "d": "**Correct.** The contour defined by the curves is scaled by calculation by any factor without a “ladder”, and the bitmap font becomes jagged when enlarged."
+  },
+  "memo": "outline = “outline” (formula) → any size without loss; bitmap = “point map” → “ladder” when enlarged. This is the same pair as vector and raster graphics: I saw in the enlarge / scale / resize option - the answer is for outline (vector); I saw fast display - for bitmap."
+ },
+ "2023S-A-25": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate explanation of a relational database?",
+  "options": {
+   "a": "It links a parent record and a child record using a pointer.",
+   "b": "It presents data in the form of a two-dimensional table.",
+   "c": "It represents the structure and meaning of data using tags.",
+   "d": "It stores data and procedures in a combined (encapsulated) form."
+  },
+  "terms": [
+   {
+    "term": "RDB",
+    "full": "Relational DataBase",
+    "ru": "relational database - data in two-dimensional tables"
+   },
+   {
+    "term": "relation / tuple / attribute",
+    "ru": "relation (table) / tuple (row) / attribute (column)"
+   },
+   {
+    "term": "HDB",
+    "full": "Hierarchical DataBase",
+    "ru": "hierarchical database (parent - children)"
+   },
+   {
+    "term": "NDB",
+    "full": "Network DataBase",
+    "ru": "network database (many-to-many relationships)"
+   },
+   {
+    "term": "OODB",
+    "full": "Object-Oriented DataBase",
+    "ru": "object-oriented database"
+   },
+   {
+    "term": "XML database",
+    "ru": "XML database - stores tagged documents"
+   }
+  ],
+  "solution": "Definition question: the options describe four types of databases; you need to know the relational one. The relational model represents data in **two-dimensional tables**: a table is a relation, a row is a tuple, a column is an attribute. Relationships between tables are defined not by pointers, but by matching values ​​in columns (primary and foreign keys), so data is joined and selected using relational algebra and SQL operations.\nSign — **two-dimensional table** → b).",
+  "why": {
+   "a": "These are structured databases - hierarchical (HDB, Hierarchical DataBase: a parent has many children, one-to-many relationship) and network (NDB, Network DataBase: many-to-many relationship). The entries in them are linked by pointers, and the program moves along them from parent to child. There are no pointers in a relational database—the relationship is specified by the values ​​of the keys.",
+   "b": "**Correct.** A relational database stores data in two-dimensional tables (rows × columns) - this is the definition of the relational model.",
+   "c": "It is an XML database (XML - eXtensible Markup Language): the structure and meaning of the data are described by tags, and the document is stored along with its tag structure.",
+   "d": "This is an object-oriented database (OODB, Object-Oriented DataBase): data and procedures (methods) are combined into objects, that is, encapsulated, and they work with data by sending messages to objects."
+  },
+  "memo": "Each model is recognized by one word: **table** - relational; **pointer**, parent/child - hierarchical or network; **tags** — XML database; **encapsulated** (data + procedures) - object-oriented. Relation in database theory is the table itself, and not the “connection” between tables."
+ },
+ "2023S-A-28": {
+  "answer": "b",
+  "question": "Which of the following interpretations of the conceptual data model shown in the UML (Unified Modeling Language) diagram is correct?\n[In the figure: the classes Department and Employee are connected by the association line “Belongs to” with a reading direction arrow ◀ towards Department. The multiplicity at the end of Department is 1..*, at the end of Employee is 0..*.]",
+  "options": {
+   "a": "A department cannot exist without employees.",
+   "b": "An employee can simultaneously belong to several departments.",
+   "c": "An employee may not belong to any department.",
+   "d": "The total number of employees and the total number of departments are the same."
+  },
+  "terms": [
+   {
+    "term": "multiplicity",
+    "ru": "multiplicity - how many copies are involved in the connection"
+   },
+   {
+    "term": "1..*",
+    "ru": "one or more (at least one)"
+   },
+   {
+    "term": "0..*",
+    "ru": "zero or more (may be none)"
+   },
+   {
+    "term": "conceptual data model",
+    "ru": "conceptual data model"
+   },
+   {
+    "term": "association",
+    "ru": "association - connection between classes"
+   }
+  ],
+  "solution": "UML multiplicity reading problem. Rule: **The multiplicity written for class X tells how many objects X are associated with one object at the other end.**\n**Step 1.** 1..* stands for Department → one employee has from 1 to many departments: an employee must belong to at least one department and can belong to several.\n**Step 2.** 0..* stands for Employee → in one department there are from 0 to many employees: a department can exist without employees.\n**Step 3.** Check the options: a) false (0 employees allowed), b) true (* for Department), c) false (at least 1 department), d) does not follow from anywhere.\n→ b).",
+  "why": {
+   "a": "Employee has a multiplicity of 0..*, which means the department can have zero employees - a department without employees is acceptable. The error occurs if you read 1..* “from the wrong end.”",
+   "b": "**Correct.** Multiplicity 1..* for Department: one employee is associated with one or more departments, that is, he can work in several at the same time.",
+   "c": "The lower limit for Department is 1, not 0: each employee must belong to at least one department. It would be true with a multiplicity of 0..* for Department.",
+   "d": "Multiplicities specify the allowed number of connections for one instance, and not the equality of the total number of objects. From “many to many” no coincidence of results follows."
+  },
+  "memo": "Read the multiplicity “across the line”: you stand at Employee, look at the number at Department - this is “how many departments does one employee have”. Lower limit 0 - “there may not be” (optional), 1 - “at least one is required”; top * - “maybe a lot.”"
+ },
+ "2023S-A-30": {
+  "answer": "b",
+  "question": "Which of the following is the purpose for which a user creates an index on the columns of a relational database table?",
+  "options": {
+   "a": "Allows you to save disk space when one large table is distributed and stored on several disks.",
+   "b": "Provide efficient access to data storage location to improve search speed.",
+   "c": "Ensure that no value in a column is repeated.",
+   "d": "Ensure that the value of a foreign key column matches the value of the primary key of another table."
+  },
+  "terms": [
+   {
+    "term": "index",
+    "ru": "index - an auxiliary structure for quickly searching strings"
+   },
+   {
+    "term": "primary key",
+    "ru": "primary key - uniquely identifies a row"
+   },
+   {
+    "term": "foreign key",
+    "ru": "foreign key - a reference to the primary key of another table"
+   },
+   {
+    "term": "UNIQUE constraint",
+    "ru": "column value uniqueness constraint"
+   },
+   {
+    "term": "referential integrity",
+    "ru": "referential integrity"
+   },
+   {
+    "term": "partitioning",
+    "ru": "partitioning - splitting a table into parts"
+   }
+  ],
+  "solution": "Question about the purpose of the index. An index is a separate ordered structure (usually a B-tree or hash) that stores the values ​​of a column and pointers to the rows where they lie. The DBMS finds the desired value in the index and immediately goes to where the row is stored, rather than scanning the entire table.\nThe goal is **search speed**; price - additional disk space and slower INSERT/UPDATE (the index must be updated).\nSign in option: **efficient access to the storage location … search speed** → b).",
+  "why": {
+   "a": "This is partitioning - distributing one large table across several disks for the sake of manageability and parallel access. The index does not save space, but, on the contrary, takes up additional space.",
+   "b": "**Correct.** The index indicates where the rows with the desired value are stored and speeds up searching.",
+   "c": "This is a UNIQUE constraint or primary key - an integrity rule. A unique index can help check it, but the purpose of the index itself is speed, not duplicate prohibition.",
+   "d": "This is a referential integrity constraint specified by FOREIGN KEY ... REFERENCES. It is provided by the DBMS through a constraint rather than index creation."
+  },
+  "memo": "An index is like a subject index at the end of a book: it doesn’t change the contents of the book, but tells you which page to look on. It's faster to find - but the index takes up pages and needs to be rewritten every time the text is edited."
+ },
+ "2023S-A-31": {
+  "answer": "c",
+  "question": "Which of the following is the role of DNS in a TCP/IP (Transmission Control Protocol / Internet Protocol) network?",
+  "options": {
+   "a": "The private IP address is converted to a global IP address for Internet access.",
+   "b": "A program on the server can be called only by its name, without taking into account the server's IP address.",
+   "c": "Domain names, host names, and other similar information are mapped to IP addresses.",
+   "d": "In response to an IP address assignment request from a PC or printer, an unused address is selected from the addresses registered on the server."
+  },
+  "terms": [
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "domain name system: name → IP address"
+   },
+   {
+    "term": "name resolution",
+    "ru": "name resolution - getting an IP address by name"
+   },
+   {
+    "term": "FQDN",
+    "full": "Fully Qualified Domain Name",
+    "ru": "fully qualified domain name (hostname + domain)"
+   },
+   {
+    "term": "NAT",
+    "full": "Network Address Translation",
+    "ru": "converting private addresses to global ones"
+   },
+   {
+    "term": "DHCP",
+    "full": "Dynamic Host Configuration Protocol",
+    "ru": "dynamic IP address protocol"
+   }
+  ],
+  "solution": "The key is the name itself: DNS = Domain Name System. People find it easy to remember names like www.example.com, and packets on the network are addressed by numeric IP addresses. The DNS server stores the correspondence “FQDN (fully qualified domain name = host name + domain name) ↔ IP address” and upon request issues an address - this is **name resolution**. It’s impossible to fit all the names in the world on one server, so DNS servers are organized hierarchically: the request goes from the top server to the bottom ones until the required record is found.\nIn the option we look for **domain names / host names → IP addresses** → c).",
+  "why": {
+   "a": "This is NAT (Network Address Translation - network address conversion; if port numbers are also changed - NAPT): the router replaces the private address with a global one when accessing the Internet. Here the address changes to an address, rather than the name to an address.",
+   "b": "The \"name\" trap: DNS maps IP addresses to host names, not program names. Calling a program on a remote server without knowing its address is location transparency in distributed systems, closest to RPC (Remote Procedure Call), where the server location is hidden by middleware.",
+   "c": "**Correct.** Mapping domain names and hostnames to IP addresses (name resolution) is the main function of DNS.",
+   "d": "This is DHCP (Dynamic Host Configuration Protocol): upon a device’s request, the server gives it a free address from its pool. The address is assigned, not looked up by name."
+  },
+  "memo": "Each task has its own protocol: **name → IP** - DNS; **IP → MAC** - ARP; **private IP → global IP** - NAT/NAPT; **give IP to device** - DHCP. DNS has Name - which means it’s about names."
+ },
+ "2023S-A-35": {
+  "answer": "c",
+  "question": "When it comes to using email on the Internet, which of the following is a standard that extends the header field to include audio and images in addition to text?",
+  "options": {
+   "a": "HTML",
+   "b": "MHS",
+   "c": "MIME",
+   "d": "SMTP"
+  },
+  "terms": [
+   {
+    "term": "MIME",
+    "full": "Multipurpose Internet Mail Extensions",
+    "ru": "multi-purpose Internet mail extensions"
+   },
+   {
+    "term": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "ru": "simple mail transfer protocol"
+   },
+   {
+    "term": "MHS",
+    "full": "Message Handling System",
+    "ru": "message processing system (ITU-T X.400 standard)"
+   },
+   {
+    "term": "HTML",
+    "full": "HyperText Markup Language",
+    "ru": "hypertext markup language for web pages"
+   },
+   {
+    "term": "Content-Type",
+    "ru": "MIME header field: content type (text/plain, image/jpeg…)"
+   },
+   {
+    "term": "Base64",
+    "ru": "encoding binary data into text characters"
+   }
+  ],
+  "solution": "The task of assigning postal standards. Decoding the abbreviations immediately gives the answer (therefore it is not disclosed in the translation of the options): MIME - Multipurpose Internet **Mail Extensions**, “multipurpose mail extensions”.\nInitially, Internet mail (SMTP) could only transmit text in 7-bit ASCII encoding. MIME **adds new fields** to the header: MIME-Version, **Content-Type** (content type: text/plain, image/jpeg, audio/mpeg, multipart/mixed for email with attachments) and **Content-Transfer-Encoding** (how binary data is converted into text - for example, Base64). This is how pictures, sound and any attachments get into the letter. → c)",
+  "why": {
+   "a": "HTML (HyperText Markup Language) is a web page markup language. An HTML email is itself transmitted as part of MIME (Content-Type: text/html), but HTML does not extend the email header fields.",
+   "b": "MHS (Message Handling System) is an ITU-T X.400 series email standard based on the OSI model. It is an alternative mail system and not an extension of the Internet mail format.",
+   "c": "**Correct.** MIME (Multipurpose Internet Mail Extensions) extends the message header with the Content-Type and Content-Transfer-Encoding fields and allows the transfer of audio, images and other non-text data.",
+   "d": "SMTP (Simple Mail Transfer Protocol) is a protocol for **sending and forwarding** letters between mail servers (TCP port 25). This is a transport, not a content format; in itself it is designed for text, which is why MIME was needed."
+  },
+  "memo": "MIME = Mail **Extensions**: mail “extensions” to carry more than just text. SMTP is the “truck” (deliver the letter), MIME is the “packaging” for non-text cargo. S/MIME - the same MIME plus encryption and digital signature."
+ },
+ "2023S-A-41": {
+  "answer": "a",
+  "question": "An asset worth $200,000 has a malware exposure factor of 20% and an annual rate of occurrence of 0.5. What is the annual loss expectancy (in dollars) of this asset due to malware infection?",
+  "options": {
+   "a": "20,000",
+   "b": "40,000",
+   "c": "80,000",
+   "d": "100,000"
+  },
+  "terms": [
+   {
+    "term": "ALE",
+    "full": "Annual Loss Expectancy",
+    "ru": "expected annual risk losses"
+   },
+   {
+    "term": "SLE",
+    "full": "Single Loss Expectancy",
+    "ru": "expected damage from one incident"
+   },
+   {
+    "term": "ARO",
+    "full": "Annual Rate of Occurrence",
+    "ru": "how many times per year is an incident expected?"
+   },
+   {
+    "term": "EF",
+    "full": "Exposure Factor",
+    "ru": "proportion of an asset's value lost during an incident"
+   },
+   {
+    "term": "AV",
+    "full": "Asset Value",
+    "ru": "asset value"
+   }
+  ],
+  "solution": "Risk quantification task: ALE = SLE × ARO, where SLE = asset value × exposure factor.\n**Step 1.** Damage from one infection: SLE = 200,000 × 0.2 = 40,000.\n**Step 2.** Infestation is expected 0.5 times per year, that is, once every two years: ALE = 40,000 × 0.5 = **20,000** → a).\nIn one line: ALE = AV × EF × ARO = 200,000 × 0.2 × 0.5 = 20,000.",
+  "why": {
+   "a": "**Correct.** ALE = 200,000 × 0.2 × 0.5 = $20,000 per year.",
+   "b": "40,000 = 200,000 × 0.2 is SLE (Single Loss Expectancy), damage from one incident. Forgot to multiply by ARO = 0.5.",
+   "c": "80,000 = 200,000 × (1 − 0.2) × 0.5 - exposure factor is understood in reverse, as the surviving share of the asset (80%) rather than the lost one (20%).",
+   "d": "100,000 = 200,000 × 0.5 - exposure factor is ignored, as if each infection destroys the entire asset."
+  },
+  "memo": "ALE = AV × EF × ARO: “how much does it cost → how much share do we lose at a time → how many times a year.” Here all three numbers from the condition are simply multiplied; each incorrect option is a miss or distortion of one factor."
+ },
+ "2023S-A-42": {
+  "answer": "d",
+  "question": "Which of the following is a residual risk?",
+  "options": {
+   "a": "The amount of risk by which it is reduced as a result of risk treatment",
+   "b": "A risk that exists before any risk management actions are taken.",
+   "c": "Risk identified before risk treatment is performed",
+   "d": "Risk that remains after risk treatment has been performed"
+  },
+  "terms": [
+   {
+    "term": "residual risk",
+    "ru": "residual risk: remains after risk treatment"
+   },
+   {
+    "term": "risk treatment",
+    "ru": "risk treatment: selection and application of measures"
+   },
+   {
+    "term": "inherent risk",
+    "ru": "inherent (initial) risk: before any measures"
+   },
+   {
+    "term": "risk acceptance",
+    "ru": "risk taking"
+   },
+   {
+    "term": "risk identification",
+    "ru": "identification (detection) of risks"
+   }
+  ],
+  "solution": "The key is the word residual (“residual”, from residue - remainder). According to ISO Guide 73 and ISO/IEC 27000, residual risk is the risk remaining after risk treatment.\nTreatment rarely eliminates the risk completely: even after installing an antivirus and backup, the probability and damage do not become zero. Management either consciously accepts this remainder (risk acceptance) or processes it further.\nWe are looking for a variant with the words remains after → d).",
+  "why": {
+   "a": "This is the effect of processing - risk reduction: how much the risk has decreased due to measures. Residual risk is what remains, not what has been removed.",
+   "b": "The risk before any control measures is the inherent risk. This is the opposite of residual: “before” versus “after.”",
+   "c": "The risk identified before processing is the result of the risk identification stage of the risk assessment. The measures have not yet been applied, so this is not a remainder.",
+   "d": "**Correct.** Residual risk is the risk that remains after the risk has been processed."
+  },
+  "memo": "residual = residue, “residue, residue” - what remains after processing. Pair to remember: inherent risk (before measures) − effect of measures (risk reduction) = residual risk (after measures)."
+ },
+ "2023S-A-43": {
+  "answer": "d",
+  "question": "Which of the following security measures allows users to run potentially malicious programs on a system to observe their behavior, while preventing those programs from accessing anything outside that system?",
+  "options": {
+   "a": "Firewall",
+   "b": "Honeypot",
+   "c": "IPS (Intrusion Prevention System)",
+   "d": "Sandbox"
+  },
+  "terms": [
+   {
+    "term": "sandbox",
+    "ru": "sandbox: an isolated environment for running suspicious programs"
+   },
+   {
+    "term": "honeypot",
+    "ru": "bait trap for studying the actions of attackers"
+   },
+   {
+    "term": "firewall",
+    "ru": "firewall: traffic filter at the edge of networks"
+   },
+   {
+    "term": "IPS",
+    "full": "Intrusion Prevention System",
+    "ru": "intrusion prevention system: detects and blocks"
+   },
+   {
+    "term": "IDS",
+    "full": "Intrusion Detection System",
+    "ru": "intrusion detection system: only detects"
+   },
+   {
+    "term": "malware",
+    "ru": "malware"
+   }
+  ],
+  "solution": "Definition question. Two signs in the condition: (1) **launch** the suspicious program and **observe** its behavior; (2) the program **cannot go beyond** the allocated environment.\nThis is a sandbox: an isolated environment (often a virtual machine) where the program runs “like in a real system”, but its access to files, the network and other resources from the outside is limited. This is how antiviruses and mail gateways check attachments: they run the file in the sandbox and see if it behaves like a virus (behavioral analysis).\n→ d).",
+  "why": {
+   "a": "A firewall stands on the border of the internal and external networks and allows or blocks traffic according to the rules (addresses, ports). It does not launch programs and does not study their behavior.",
+   "b": "A honeypot is a “false” server specially placed on the network that lures attackers to learn their methods. There is also surveillance, but the object is an attacker attacking the honeypot, and not a program that we ourselves run.",
+   "c": "IPS (Intrusion Prevention System) monitors traffic or events, recognizes an attack by signatures or anomalies and immediately blocks it. This is on-the-fly protection, not isolated program launch.",
+   "d": "**Correct.** Sandbox is an isolated environment: the suspicious program is executed, its behavior is recorded, and access outside the environment is limited, so the real system is not affected."
+  },
+  "memo": "Sandbox is a children's sandbox: inside the child can dig and break anything, but the sand does not go over the side. Distinguish between “observers”: sandbox - we ourselves launch a suspicious **program**; honeypot - **attacker** himself comes to the bait (honey - honey for a “bear” hacker)."
+ },
+ "2023S-A-44": {
+  "answer": "c",
+  "question": "A packet filtering firewall is installed at the point at which the internal network connects to the Internet. Which of the following combinations of filtering rules is appropriate to allow a PC on an internal network to access a web server on the Internet (port number 80)?\n[Each option is a table of two rules with columns: Source (sender) | Destination (recipient) | Source port number | Destination port number (destination port).]",
+  "options": {
+   "a": "PC → Web server: sender port 80, recipient port 1024 or higher (1024 and higher)\nWeb server → PC: sender port 80, recipient port 1024 and higher",
+   "b": "PC → Web server: sender port 80, recipient port 1024 and higher\nWeb server → PC: sender port 1024 and higher, recipient port 80",
+   "c": "PC → Web server: sender port 1024 and higher, recipient port 80\nWeb server → PC: sender port 80, recipient port 1024 and higher",
+   "d": "PC → Web server: sender port 1024 and higher, recipient port 80\nWeb server → PC: sender port 1024 and higher, recipient port 80"
+  },
+  "terms": [
+   {
+    "term": "packet filtering",
+    "ru": "packet filtering - passing/blocking packets by addresses and ports"
+   },
+   {
+    "term": "source / destination port number",
+    "ru": "sender/receiver port number"
+   },
+   {
+    "term": "well-known port number",
+    "ru": "well-known service port number (HTTP - 80)"
+   },
+   {
+    "term": "ephemeral port",
+    "ru": "temporary client port allocated by the OS (1024 and higher)"
+   }
+  ],
+  "solution": "Task for ports in a TCP client-server connection.\n**Step 1: Request** The web server listens for connections on the well-known port 80 (HTTP). Client PC: its OS allocates a temporary port from the range 1024 and higher for the connection. This means that the packet is PC → Web server: sender port **1024 and higher**, recipient port **80**.\n**Step 2. Reply.** In the response packet, the sender and recipient are swapped along with their ports: Web server → PC: sender port **80**, recipient port **1024 and higher**.\nBoth rules coincide only in c).",
+  "why": {
+   "a": "The rule for the response (Web server → PC, 80 → 1024 and higher) is correct, but the rule for the request is incorrect: the PC sends the request not from port 80, but to port 80 of the server. Requests from the temporary port to port 80 will be blocked.",
+   "b": "Both rules are “inverted”: port 80 is assigned to the PC, and 1024 and higher is assigned to the server. Such a set would allow calls from the Internet to the web server on the PC itself, rather than the PC accessing an external web server.",
+   "c": "**Correct.** Request: 1024 and above → 80; the answer is mirrored: 80 → 1024 and higher.",
+   "d": "The rule for the request is correct, but the server sends the response from its port 80 to the temporary port of the PC, and not vice versa. Web server responses will be blocked."
+  },
+  "memo": "Port 80 is stuck to the server, 1024 and higher is stuck to the client. The response is a mirror of the request: both addresses and ports are swapped in it."
+ },
+ "2023S-A-45": {
+  "answer": "d",
+  "question": "When a sender in Domain A sends an email to a recipient in Domain B, which of the following is used by Domain A's mail server to authenticate the sender?",
+  "options": {
+   "a": "APOP (Authenticated Post Office Protocol - POP with authentication)",
+   "b": "POP3S (POP3 over SSL/TLS - POP3 over SSL/TLS)",
+   "c": "S/MIME (Secure/Multipurpose Internet Mail Extensions - secure multipurpose Internet mail extensions)",
+   "d": "SMTP-AUTH (SMTP Authentication - authentication in SMTP)"
+  },
+  "terms": [
+   {
+    "term": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "ru": "mail sending and forwarding protocol"
+   },
+   {
+    "term": "SMTP-AUTH",
+    "full": "SMTP Authentication",
+    "ru": "checking user ID and password when sending"
+   },
+   {
+    "term": "POP3",
+    "full": "Post Office Protocol version 3",
+    "ru": "protocol for receiving mail from the server"
+   },
+   {
+    "term": "APOP",
+    "full": "Authenticated Post Office Protocol",
+    "ru": "POP with the password transmitted as a hash (not in clear text)"
+   },
+   {
+    "term": "POP3S",
+    "full": "POP3 over SSL/TLS",
+    "ru": "receiving mail via an encrypted channel"
+   },
+   {
+    "term": "S/MIME",
+    "full": "Secure/Multipurpose Internet Mail Extensions",
+    "ru": "encryption and electronic signature of the letter itself"
+   }
+  ],
+  "solution": "Question about postal protocols. The main thing is **who checks and at what stage**: the server of domain A receives a letter from its user for **sending**. Sending is done via SMTP, but in pure SMTP there is no user verification - so strangers could send spam through the server.\nSMTP-AUTH - SMTP extension: before accepting a letter, the server requires a user ID and password and forwards mail only to its own.\nAPOP and POP3S relate to **receiving** mail (POP3 is on the recipient side), while S/MIME protects **the message itself** and is verified by the recipient's email program, not the sender's server → d).",
+  "why": {
+   "a": "APOP (Authenticated POP) is a POP3 extension: when logging into a mailbox, the password is not transmitted in clear text, but as a hash (challenge-response). This is authentication when mail is **received** by the recipient, not when it is sent.",
+   "b": "POP3S (POP3 over SSL/TLS) - receiving mail via POP3 via an encrypted SSL/TLS channel: protects the entire session from interception. Also the **receiving side**, does not apply to sending through the server of domain A.",
+   "c": "S/MIME - encryption of the body of the letter and electronic signature (digital signature) based on certificates. The signature is verified by the **recipient's email client**; The sender's mail server does not authenticate anyone via S/MIME.",
+   "d": "**Correct.** SMTP-AUTH - the outgoing mail server of domain A checks the user ID and password before accepting the letter for sending, preventing outsiders from using the server for mailing."
+  },
+  "memo": "Send - SMTP, receive - POP/IMAP. This means that authentication when sending is **SMTP**-AUTH, and everything with “POP” in the name (APOP, POP3S) is about receiving. S/MIME - end-to-end message protection (signing and encryption), servers are not involved in it."
+ },
+ "2023S-A-46": {
+  "answer": "d",
+  "question": "The diagram below is an example of a DFD (Data Flow Diagram) that is used in the structured analysis method. Which of the following is indicated by the symbol “○” in the diagram below?\n[In the picture: rectangle on the left → arrow → circle; from the circle the arrow goes to the symbol of two parallel horizontal lines; from it the arrow goes to the second circle; from the second circle of the arrow - to the third circle; from the third circle the arrow goes to the rectangle on the right.]",
+  "options": {
+   "a": "Activity",
+   "b": "Data flow",
+   "c": "Data store",
+   "d": "Process"
+  },
+  "terms": [
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "structured analysis",
+    "ru": "structural analysis (De Marco, Jordan)"
+   },
+   {
+    "term": "process",
+    "ru": "process: converts input to output (circle)"
+   },
+   {
+    "term": "data store",
+    "ru": "data storage: file, database (two parallel lines)"
+   },
+   {
+    "term": "data flow",
+    "ru": "data flow (arrow)"
+   },
+   {
+    "term": "external entity",
+    "ru": "external entity: data source/destination (rectangle)"
+   }
+  ],
+  "solution": "DFD notation task. There are only four characters in the DFD:\n• rectangle—external entity (source/sink): source or recipient of data outside the system;\n• circle (“bubble”, bubble) – process: converts input data into output;\n• two parallel lines - data store: file, database;\n• arrow—data flow.\nIn the figure, the circles are between the arrows: they receive data and transmit it further already processed - these are processes → d).",
+  "why": {
+   "a": "Activity - an element of a UML activity diagram (a rectangle with rounded corners) or an activity on a project arrow diagram. There is no separate symbol with this name in the DFD: data processing activities are represented by the “process” symbol.",
+   "b": "Data flow on a DFD is an arrow showing where data is coming from and where it is moving. In the picture these are arrows between the figures, not circles.",
+   "c": "Data store - two parallel horizontal lines (in the middle of the figure). There the data is stored, not converted.",
+   "d": "**Correct.** A bubble in DFD is a process that turns incoming data streams into outgoing data streams."
+  },
+  "memo": "The circle “processes” - data enters and exits changed (process); two lines - “shelf” for storage (data store); rectangle - someone outside the system (external entity); arrow - data flow. Because of the circles, DFD is sometimes called a bubble chart."
+ },
+ "2023S-A-47": {
+  "answer": "c",
+  "question": "Among the definitions of software quality characteristics, which of the following characteristics refers to the ease with which a program designed for a particular computer can be changed so that it can run on a different architecture?",
+  "options": {
+   "a": "Changeability",
+   "b": "Interoperability",
+   "c": "Portability",
+   "d": "Usability"
+  },
+  "terms": [
+   {
+    "term": "portability",
+    "ru": "portability to another platform or environment"
+   },
+   {
+    "term": "changeability",
+    "ru": "mutability - ease of making changes"
+   },
+   {
+    "term": "interoperability",
+    "ru": "interoperability, ability to interact with other systems"
+   },
+   {
+    "term": "usability",
+    "ru": "ease of use"
+   },
+   {
+    "term": "ISO/IEC 9126 / 25010",
+    "ru": "software quality model standards"
+   }
+  ],
+  "solution": "Question on the software quality model (ISO/IEC 9126, then ISO/IEC 25010). Look not at “modifying”, but at **the purpose of the change**: to make the program work on **different architecture** (different hardware, OS, environment). The ease of transferring a program from one environment to another is portability. In Russian there is a direct word “porting”: “to port a game from a PC to a console.”\n→ c).",
+  "why": {
+   "a": "Changeability: ease of making changes to the program (corrections, improvements); in ISO/IEC 9126 - a subcharacteristic of maintainability. Trap: the question contains the word “modifying”, but we are talking about porting to another architecture.",
+   "b": "Interoperability: The ability of a system to interact and exchange data with other systems. About collaboration, not transference.",
+   "c": "**Correct.** The ease of adapting a program to work on another architecture or in another environment is portability.",
+   "d": "Usability: How easy it is for a user to understand, master, and use a system. Has nothing to do with computer architecture."
+  },
+  "memo": "Port = \"to carry\" (as in \"portable\"); porting = moving to another platform. Six characteristics of ISO/IEC 9126: functionality, reliability, usability, efficiency, maintainability, portability; “different environment/architecture” → portability, “fix and modify” → maintainability (changeability)."
+ },
+ "2023S-A-48": {
+  "answer": "a",
+  "question": "In the error embedding method, the number of embedded errors is S, the number of detected errors among the inserted ones is m, the number of latent errors before testing without taking into account the introduced ones is T, and the total number of detected errors is n. Which of the following expressions describes the relationship between S, T, m and n?",
+  "options": {
+   "a": "m / S = (n − m) / T",
+   "b": "m / S = T / (n − m)",
+   "c": "m / S = n / T",
+   "d": "m / S = T / n"
+  },
+  "terms": [
+   {
+    "term": "error embedding method",
+    "ru": "method of introducing (seeding) errors"
+   },
+   {
+    "term": "error seeding",
+    "ru": "the same: “seeding” the program with known errors"
+   },
+   {
+    "term": "embedded error",
+    "ru": "introduced (intentionally added) error"
+   },
+   {
+    "term": "latent error",
+    "ru": "hidden, not yet found error"
+   }
+  ],
+  "solution": "Error embedding method (error embedding, error seeding): S known errors are deliberately added to the program, testing is carried out, and based on the percentage of errors found, they estimate how many real errors were in it.\n**Step 1.** Method assumption: introduced and real errors are detected with equal probability.\n**Step 2.** Proportion of introduced errors found: m / S.\n**Step 3.** A total of n were found, of which m were contributed, which means that n − m were found as real ones. Their share of all hidden ones: (n − m) / T.\n**Step 4.** Equate the shares: m / S = (n − m) / T → a).\nHence the estimate: T = S × (n − m) / m. Example: 20 were entered, 15 errors were found and a total of 45 errors were found → 30 real errors were found, T = 20 × 30 / 15 = 40.",
+  "why": {
+   "a": "**Correct.** On the left is the proportion of introduced errors found, on the right is the proportion of real ones found (n − m from T); according to the assumption of the method, they are equal.",
+   "b": "The right fraction is inverted: T / (n − m) is the reciprocal of the fraction found (≥ 1), it cannot be equated to the fraction m / S (≤ 1).",
+   "c": "The numerator n contains all the errors found along with m introduced ones, and the denominator T contains only real ones: the fraction mixes different sets. You need to subtract m from n.",
+   "d": "Double error: the fraction is reversed and the errors introduced are not subtracted from n."
+  },
+  "memo": "“As they caught the marked ones, so they caught the real ones”: found marked / all marked = found real / all real. The same idea as counting fish in a lake using the mark-and-recapture method. The main pitfall is not subtracting m from n."
+ },
+ "2023S-A-49": {
+  "answer": "c",
+  "question": "Which of the following test cases is appropriate if you want to test with decision condition coverage (branch coverage) for the section of the program shown in the figure below?\n[The figure shows a block diagram: a diamond with the condition “A OR B”. The TRUE output leads to the \"Operation\" block, the FALSE output bypasses it; both branches then converge.]",
+  "options": {
+   "a": "One test: A = False, B = True.",
+   "b": "Two tests: (A = False, B = True); (A = True, B = False).",
+   "c": "Two tests: (A = False, B = False); (A = True, B = True).",
+   "d": "Three tests: (A = False, B = True); (A = True, B = False); (A = True, B = True)."
+  },
+  "terms": [
+   {
+    "term": "branch coverage",
+    "ru": "branch coverage: each solution is TRUE and FALSE at least once"
+   },
+   {
+    "term": "decision coverage",
+    "ru": "decision coverage is the same as branch coverage"
+   },
+   {
+    "term": "condition coverage",
+    "ru": "condition coverage: each individual condition is both TRUE and FALSE"
+   },
+   {
+    "term": "statement coverage",
+    "ru": "statement coverage: each statement is executed at least once"
+   },
+   {
+    "term": "white-box test",
+    "ru": "white box testing based on internal code structure"
+   }
+  ],
+  "solution": "White box coverage criterion problem. Branch / decision coverage requires that **the entire solution A OR B evaluates to TRUE at least once and FALSE at least once** - that is, both arrows from the diamond have been passed.\n**Step 1.** A OR B is false only when A = False and B = False. This means that the set must contain a test (False, False).\n**Step 2.** Check the options: a) F OR T = TRUE - only one branch; b) TRUE, TRUE — the FALSE branch was not passed; c) F OR F = FALSE, T OR T = TRUE - both branches; d) TRUE, TRUE, TRUE—the FALSE branch was not passed.\nOnly in c) there is a case FALSE → c). At the same time, in c) each of the conditions A and B takes both values, so the coverage of the conditions is also satisfied.",
+  "why": {
+   "a": "The only test gives A OR B = TRUE - only the branch with Operation is passed. This is statement coverage, but not branches.",
+   "b": "Here A and B each accept both True and False - this is **condition coverage**. But the solution A OR B is TRUE both times, the FALSE branch is not passed - there is no branch coverage. Classic trap.",
+   "c": "**Correct.** (False, False) gives FALSE, (True, True) - TRUE: both branches of the solution are passed.",
+   "d": "Three tests, but all give A OR B = TRUE. The number of tests is not important - without a case (False, False), the FALSE branch remains uncovered."
+  },
+  "memo": "For OR, the FALSE branch gives only “all False conditions”; for AND, the TRUE branch gives only “all True conditions” - look for this line in the options. Condition coverage ≠ branch coverage: (F,T) + (T,F) for OR iterates through conditions, but the solution is always TRUE."
+ },
+ "2023S-A-50": {
+  "answer": "d",
+  "question": "Which of the following terms is appropriate for activities such as creating a UML (Unified Modeling Language) class diagram of a program?",
+  "options": {
+   "a": "Search with return (backtracking)",
+   "b": "Forward engineering",
+   "c": "Reengineering",
+   "d": "Reverse engineering"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering: from code to models and specifications"
+   },
+   {
+    "term": "forward engineering",
+    "ru": "direct design: from models to code"
+   },
+   {
+    "term": "reengineering",
+    "ru": "reengineering: analysis and redesign of the existing system"
+   },
+   {
+    "term": "backtracking",
+    "ru": "backtracking - brute force algorithm"
+   }
+  ],
+  "solution": "We look at the direction: **from the program (code) → to the model (class diagram)**. Conventional development goes the other way around - from model to code (forward engineering). The movement “backwards”, from the finished code to the design documents, is called **reverse engineering**. Many UML tools can automatically build a class diagram from source code - this is reverse engineering.\n→ d).",
+  "why": {
+   "a": "**Search with return (backtracking)** - an algorithmic technique: we go through the options and, having reached a dead end, roll back to the last choice point (the queen problem, a labyrinth). Has nothing to do with UML.",
+   "b": "**Forward engineering** - reverse direction: generating program code according to the UML model.",
+   "c": "**Reengineering** - analysis of an existing system and its redesign into a new form (reverse engineering + change + forward engineering). Drawing a diagram of the code is only the first part of it, and not the entire reengineering.",
+   "d": "**Correct.** Obtaining a class diagram from a finished program is a typical example of reverse engineering."
+  },
+  "memo": "Code → model = reverse (back); model → code = forward (forward); reverse + forward together (disassemble and reassemble) = reengineering. If both sides are automated, this is round-trip engineering."
+ },
+ "2023S-A-51": {
+  "answer": "a",
+  "question": "When it comes to software development activities, which of the following is refactoring?",
+  "options": {
+   "a": "To improve the maintainability of a program, its internal structure is changed without any change to the external specifications.",
+   "b": "To improve the quality of a program, two programmers collaborate to code the same program.",
+   "c": "To obtain feedback from users, a prototype of the provided program is created at an early stage.",
+   "d": "To quickly develop a program for operation, test scenarios (test cases) are specified in advance, and then the program code is written."
+  },
+  "terms": [
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - ease of changing and fixing software"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming"
+   },
+   {
+    "term": "prototyping",
+    "ru": "prototyping"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development (tests first, code later)"
+   },
+   {
+    "term": "XP",
+    "full": "Extreme Programming",
+    "ru": "extreme programming (agile methodology)"
+   }
+  ],
+  "solution": "All four options are flexible development practices (agile, especially XP - Extreme Programming), they must be distinguished by description.\n**Refactoring** (refactoring) - changing the **internal structure** of the code **without changing the external behavior** (specifications) for the sake of readability and maintainability: rename, highlight a method, remove duplication. Correctness is checked by tests - before and after they pass the same way.\nFeatures in the option: internal structure modified + without any change to the external specifications + maintainability → a).",
+  "why": {
+   "a": "**Correct.** The internal structure changes, the external specifications do not, the goal is maintainability. This is the definition of refactoring.",
+   "b": "Pair programming: one writes the code (driver), the other immediately checks it (navigator). XP practice for code quality, but this is not refactoring.",
+   "c": "Prototyping: An early sample of the system to show users and refine requirements based on their feedback.",
+   "d": "Test-driven development (TDD - Test-Driven Development, test-first): first they write tests, then the code that passes them. By the way, refactoring is the third step of the TDD cycle “red → green → refactor”, but the option itself is described by test-first."
+  },
+  "memo": "Re-factor - like factoring in algebra: 2 × 6 = 3 × 4, different notation, same meaning. Nothing changes on the outside (external specifications), but the inside is cleaner. Cheat sheet for XP: “two programmers - one program” = pair programming; “tests first, code later” = TDD; \"early review sample\" = prototyping."
+ },
+ "2023S-A-52": {
+  "answer": "a",
+  "question": "Which of the following is a correct description of the stakeholders involved in the project?",
+  "options": {
+   "a": "Some stakeholders benefit from the project outcome, while others receive disadvantage (damage).",
+   "b": "Stakeholders are personally identified people, such as project managers.",
+   "c": "Stakeholders are located within the organization and do not exist outside it.",
+   "d": "Stakeholders are directly involved in the project; they are not limited to indirect involvement."
+  },
+  "terms": [
+   {
+    "term": "stakeholder",
+    "ru": "interested party"
+   },
+   {
+    "term": "internal / external stakeholder",
+    "ru": "internal/external stakeholder"
+   }
+  ],
+  "solution": "PMBOK Definition Question: A stakeholder is a person, **group, or organization** that can influence a project or is affected (or perceives itself to be affected) by the project, its decisions, and its outcome. The impact can be both positive and negative.\nHence: the parties are internal and external, direct and indirect, winning and losing → a).",
+  "why": {
+   "a": "**Correct.** The result of the project is beneficial to some (customer, users), but not to others (for example, competitors or employees whose jobs are being eliminated by automation).",
+   "b": "Stakeholders include not only specific people, but also groups and organizations (departments, regulators, society). The project manager is just one of them.",
+   "c": "There are also external stakeholders: customers, suppliers, government agencies, residents of the area.",
+   "d": "A stakeholder may be affected by the project indirectly, without participating in the work at all (for example, end users or neighbors of the construction site)."
+  },
+  "memo": "Stake - “bet, share”: the stakeholder has a stake in the outcome of the project, and he can either win or lose. Both people and organizations, inside and outside, can have a stake."
+ },
+ "2023S-A-53": {
+  "answer": "d",
+  "question": "Which of the following subject groups in project management includes processes with objective 1 and processes with objective 2?\n[Goals]\nGoal 1: Clarify the goals, deliverables, requirements, and boundaries of the project.\nGoal 2: Maximize positive and minimize negative impacts on the project resulting from changes in project goals and deliverables.",
+  "options": {
+   "a": "Communication",
+   "b": "Procurement",
+   "c": "Risks",
+   "d": "Contents (Scope)"
+  },
+  "terms": [
+   {
+    "term": "subject group",
+    "ru": "subject group (ISO 21500), analogue of the PMBOK knowledge area"
+   },
+   {
+    "term": "scope",
+    "ru": "content (framework) of the project"
+   },
+   {
+    "term": "deliverable",
+    "ru": "delivered result"
+   },
+   {
+    "term": "Define scope / Control scope",
+    "ru": "content definition / content control"
+   }
+  ],
+  "solution": "The term subject group comes from ISO 21500 (there are 10 subject groups, an analogue of PMBOK knowledge areas). Goals 1 and 2 are statements of the purpose of two processes of one group:\n• Goal 1 (objectives, deliverables, requirements, **boundaries**) - Define scope process: project boundaries = its content.\n• Goal 2 (impact of **changes** in goals and results) - Control scope process: managing scope changes.\nBoth processes are in the “Contents” group → d).",
+  "why": {
+   "a": "Communication - planning, disseminating information and managing communications between stakeholders. Does not define the boundaries and results of the project.",
+   "b": "Procurement - procurement planning, supplier selection and contract administration.",
+   "c": "Risk (risks) - also about “positive and negative impacts”, this is a trap. But risks are uncertain events in general, and goal 2 speaks specifically about changes in goals and results, that is, content. And goal 1 does not apply to risks.",
+   "d": "**Correct.** Scope Definition (Goal 1) and Scope Control (Goal 2) are Scope processes."
+  },
+  "memo": "Scope = “what is included in the project and where is its boundary.” You see boundaries / deliverables / requirements or changes in goals and results - this is Scope. Risk is recognized by the words uncertainty, threat, opportunity."
+ },
+ "2023S-A-54": {
+  "answer": "b",
+  "question": "The project was planned to be completed in six months. Six months later, the project is behind schedule. The actual cost of Activity A is $100,000. Planned value of Activity A is $80,000. Activity A is only 75% complete. What are the schedule performance index and cost performance index of the project?",
+  "options": {
+   "a": "Deadline completion index: 0.6; cost performance index: 0.75",
+   "b": "Deadline completion index: 0.75; cost performance index: 0.6",
+   "c": "Deadline completion index: 0.75; cost performance index: 1.25",
+   "d": "Deadline completion index: 1.25; cost performance index: 0.75"
+  },
+  "terms": [
+   {
+    "term": "EVM",
+    "full": "Earned Value Management",
+    "ru": "earned value management"
+   },
+   {
+    "term": "SPI",
+    "full": "Schedule Performance Index",
+    "ru": "deadline index = EV / PV"
+   },
+   {
+    "term": "CPI",
+    "full": "Cost Performance Index",
+    "ru": "cost performance index = EV/AC"
+   },
+   {
+    "term": "EV",
+    "full": "Earned Value",
+    "ru": "mastered volume - planned cost of work performed"
+   },
+   {
+    "term": "PV",
+    "full": "Planned Value",
+    "ru": "planned volume - planned cost of work for today"
+   },
+   {
+    "term": "AC",
+    "full": "Actual Cost",
+    "ru": "actual costs"
+   }
+  ],
+  "solution": "Task on EVM (Earned Value Management): first find EV, then two indices.\n**Step 1.** At this point, Activity A should have been completed completely: PV = 80,000. 75% completed → EV = 0.75 × 80,000 = 60,000.\n**Step 2.** SPI = EV / PV = 60,000 / 80,000 = **0.75**.\n**Step 3.** CPI = EV / AC = 60,000 / 100,000 = **0.6**.\n**Check for meaning:** project is behind schedule → SPI < 1; 100,000 spent, but 60,000 worth of work done → overexpenditure, CPI < 1. Both conditions are met only in b) → b).",
+  "why": {
+   "a": "Correct numbers, but rearranged: 0.6 is CPI, and 0.75 is SPI.",
+   "b": "**Correct.** SPI = 60,000 / 80,000 = 0.75; CPI = 60,000 / 100,000 = 0.6.",
+   "c": "SPI is correct, but CPI = 1.25 is obtained when dividing AC by PV (100,000 / 80,000) - the formula is incorrect. A CPI value > 1 would mean savings, but here there is a clear overspending.",
+   "d": "1.25 = AC / PV is an incorrect formula for SPI, and 0.75 is actually SPI put in the CPI column. In addition, SPI > 1 would mean that the project is ahead of schedule and behind."
+  },
+  "memo": "In EVM everything is divided into EV: SPI = EV / **P**V (**S**chedule ↔ **P**lan), CPI = EV / **A**C (**C**ost ↔ **A**ctual). EV = % completed × planned cost of work. Index < 1 - bad (lag or overrun), > 1 - good. Common sense check: “behind schedule” immediately cuts off SPI ≥ 1."
+ },
+ "2023S-A-55": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of the Function Point method for obtaining software development estimates?",
+  "options": {
+   "a": "This is a method of estimating total effort in which development work is broken down into unit work tasks. Then the total labor intensity for all tasks is calculated based on a predetermined standard labor intensity value applied to each individual task.",
+   "b": "This is a method of estimating the effort (man-hours) and duration of development, provided that the scale of development is known. It is applicable in all areas, not just business applications.",
+   "c": "It is a method of estimating the scope and effort of development based on past experience of creating similar software: similarities and differences are analyzed, using past data for similarities and past experience for differences.",
+   "d": "This is a method of assessing the scope of software in which software functionality is quantified using elements such as the number of input/output (I/O) data elements and the number of files, and then adjusts for complexity."
+  },
+  "terms": [
+   {
+    "term": "FP",
+    "full": "Function Point",
+    "ru": "function point - a unit of software functional size"
+   },
+   {
+    "term": "COCOMO",
+    "full": "Constructive Cost Model",
+    "ru": "constructive cost model (by code size)"
+   },
+   {
+    "term": "analogous estimating",
+    "ru": "assessment based on analogues (past similar projects)"
+   },
+   {
+    "term": "standard task method",
+    "ru": "method of standard tasks - the sum of standards for tasks"
+   },
+   {
+    "term": "person-hour",
+    "ru": "man-hour - unit of labor costs"
+   }
+  ],
+  "solution": "Question on development assessment methods. The function point method measures the **functional size** of software through the eyes of the user: it counts external inputs, outputs, requests, internal logic files, and external interface files, weights each by complexity, and then makes a value adjustment factor. The result is the number of FP, which is then converted into labor costs.\nSigns in the option: **number of I/O data items + number of files + adjustment based on the complexity** → d).",
+  "why": {
+   "a": "The standard task method, close to the bottom-up assessment according to WBS (Work Breakdown Structure - hierarchical structure of work): work is divided into tasks, standards are applied to each, everything is summed up. Works are counted, not software functions.",
+   "b": "COCOMO model (Constructive Cost Model): based on an already known size (thousands of lines of code), it calculates man-months and time. The size itself does not measure - on the contrary, it requires it at the input.",
+   "c": "Analogous estimating, method of analogies: they take similar past software, analyze the similarities and differences; for similarities use his actual data, for differences - expert experience.",
+   "d": "**Correct.** Quantitative counting of functions (input-output, files) adjusted for complexity is the function point method."
+  },
+  "memo": "Function Point = “we count functions, not lines of code”: inputs, outputs, queries, files × complexity. If the option says “size is known → calculate labor costs” - this is COCOMO; “similar past system” - analogy; “broken down into tasks and put together standards” - standard tasks / bottom-up."
+ },
+ "2023S-A-56": {
+  "answer": "a",
+  "question": "When terminating (decommissioning) an IT service, it is important to comprehensively identify used assets and appropriately remove or release excess assets. Which of the following events might occur due to the mistaken deletion of assets that should have remained, but do not occur due to the deletion of assets that actually should have been deleted?",
+  "options": {
+   "a": "The occurrence of incidents in other IT services that share assets with the discontinued IT service.",
+   "b": "Overpayment for technical maintenance (maintenance) of software or hardware.",
+   "c": "A waste of money on software licenses.",
+   "d": "A waste of disk space that becomes unused."
+  },
+  "terms": [
+   {
+    "term": "service retirement",
+    "ru": "decommissioning of an IT service"
+   },
+   {
+    "term": "asset",
+    "ru": "asset - equipment, software, licenses, etc."
+   },
+   {
+    "term": "shared asset",
+    "ru": "shared asset (across multiple services)"
+   },
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or deterioration of service"
+   }
+  ],
+  "solution": "Let's understand the logic: two errors are possible when displaying a service.\n• **Removed unnecessary** - removed an asset that someone else needs (for example, a shared server or database used by other services). Consequence: other services break down → **incidents**.\n• **Excesses were not removed**—unnecessary assets remained. Consequence: we continue to pay for maintenance, licenses, and take up disk space.\nThe question asks for a consequence of the first error, which is not caused by a proper deletion. Options b–d are consequences of the second error (under-deletion). There remains an incident in other asset sharing services → a).",
+  "why": {
+   "a": "**Correct.** If you mistakenly delete an asset that is shared with other services, those services stop working and incidents occur. Removing truly redundant assets does not cause this.",
+   "b": "Overpayment for support is a consequence of the fact that unnecessary assets **were not removed** and contracts for their maintenance continue to be valid. Erroneous deletion of the desired asset does not lead to this.",
+   "c": "Extra expenses on licenses arise when unused software is **left** and you continue to pay for it. This is the result of un-removed excess, not erroneous removal.",
+   "d": "Unused disk space is also a consequence of **undeleted** data and software. Erroneous deletion, on the contrary, frees up space."
+  },
+  "memo": "Deleted too much → something broke (incident). Deleted too little → you pay for unnecessary things (maintenance, licenses, disk). The question “due to erroneous deletion” - look for an option about a failure, and not about extra costs."
+ },
+ "2023S-A-57": {
+  "answer": "c",
+  "question": "When it comes to capacity management activities to evaluate the capacity, capability, and performance of a service, which of the following is trend analysis?",
+  "options": {
+   "a": "Creating, as the first stage of modeling, a model that accurately reflects current performance",
+   "b": "Generating simulated transactions and predicting response time and throughput of a service",
+   "c": "Studying the use of a specific resource historically (over time) and predicting changes in future use",
+   "d": "Using mathematical methods such as queuing theory and predicting response time and service throughput"
+  },
+  "terms": [
+   {
+    "term": "capacity management",
+    "ru": "capacity management (ITIL process)"
+   },
+   {
+    "term": "trend analysis",
+    "ru": "trend analysis: usage history → forecast"
+   },
+   {
+    "term": "baseline model",
+    "ru": "baseline current performance model"
+   },
+   {
+    "term": "simulation modelling",
+    "ru": "simulation"
+   },
+   {
+    "term": "analytical modelling",
+    "ru": "analytical (mathematical) modeling"
+   },
+   {
+    "term": "queueing theory",
+    "ru": "queuing theory"
+   }
+  ],
+  "solution": "Question on modeling methods in capacity management according to ITIL. Each technique is recognized by keywords:\n• trend analysis - data on resource use for the past period → extrapolation into the future (chronological usage, predict future);\n• baselining - the first stage of modeling: a base model that accurately reflects current performance;\n• analytical modeling - mathematical methods, for example queuing theory;\n• simulation modeling—generation of artificial transactions and their execution on a given configuration.\nTrend analysis is a chronology of resource use plus a forecast → c).",
+  "why": {
+   "a": "This creation of a base model (baselining) is the first stage of ITIL modeling: the model must accurately reproduce current performance in order to then build forecasts on it. It does not analyze the dynamics of use over time.",
+   "b": "This is simulation modeling: simulated transactions (discrete events) are generated and run on a given configuration to evaluate response time and throughput. More accurate than analytical, but more expensive and longer.",
+   "c": "**Correct.** Trend analysis: Takes accumulated data on resource usage over time (for example, CPU or disk usage by month), and uses a trend line to predict how it will change in the future.",
+   "d": "This is analytical modeling: the behavior of the system is described mathematically, for example, by queuing theory models, and response time and throughput are calculated from them."
+  },
+  "memo": "trend - “trend over time”: if the option has past → future (chronological, history, forecast), this is trend analysis. Queuing theory and mathematics → analytical, simulated transactions → simulation, “first stage, current performance” → baseline."
+ },
+ "2023S-A-58": {
+  "answer": "a",
+  "question": "Which of the following descriptions regarding system operation is correct?",
+  "options": {
+   "a": "Turning off failed components so that more important system functions can continue to function is called fall back operation.",
+   "b": "Executing a program again using data recorded at a checkpoint is called rebooting.",
+   "c": "Recording transactions to restore a database to its pre-change state is called data logging.",
+   "d": "Regularly saving files to another medium for recovery in case of failure is called restoring."
+  },
+  "terms": [
+   {
+    "term": "fallback",
+    "ru": "transition to a reduced mode while maintaining the main functions"
+   },
+   {
+    "term": "degraded operation",
+    "ru": "working with reduced functionality (fail-soft)"
+   },
+   {
+    "term": "checkpoint restart",
+    "ru": "restarting a program from a checkpoint"
+   },
+   {
+    "term": "journal file (log file)",
+    "ru": "database change log for recovery"
+   },
+   {
+    "term": "backup",
+    "ru": "backup"
+   },
+   {
+    "term": "restore",
+    "ru": "restoring data from backup"
+   }
+  ],
+  "solution": "The question “name the term”: each option has the correct description, but someone else’s name is stuck to it. We check the pairs “description → term”.\n• Disable the failed part and continue the main functions - this is **fallback**, also known as degraded operation, the **fail-soft** principle. The pair matches.\n• Restarting from checkpoint data is **checkpoint restart**, not reboot.\n• Recording changes to return the database to its previous state - maintaining a **journal** (journal file, log file); the return itself is **rollback**.\n• Regular copying to another medium - **backup**; restore is the reverse operation.\nThe correct pair is only in a) → a).",
+  "why": {
+   "a": "**Correct.** Fallback (degraded operation): failed components are disabled, but important functions continue to operate in a reduced form. This is an implementation of the fail-soft principle.",
+   "b": "**checkpoint restart** is described: the program continues from the saved intermediate state, rather than from the beginning. Reboot (reboot) - restarts the computer and OS from scratch, checkpoints are not used.",
+   "c": "The maintenance of a **transaction log** (journal file, log file) is described: data images before changes are written to it (before image), and **rollback** is performed on them. Data logging (data recording) - automatic recording of instrument and sensor readings over time, has nothing to do with database recovery.",
+   "d": "Describes **backup** (backup). Restoring is the reverse operation: load data from a backup after a failure. The actions are reversed."
+  },
+  "memo": "fall back = “fall back to a fallback position”: the system does not fall, but goes back to a reduced mode. Trap pairs: backup (make a copy) ↔ restore (return from a copy); reboot (restarting the machine from scratch) ↔ checkpoint restart (continue the program from the checkpoint)."
+ },
+ "2023S-A-59": {
+  "answer": "d",
+  "question": "Which of the following items should be checked when a control audit is conducted during the system design phase to reduce the risk that user requirements will not be met?",
+  "options": {
+   "a": "Is programming performed in accordance with established conventions and standards?",
+   "b": "Are program specifications created from system design documents?",
+   "c": "Is a test plan created based on system test requirements and has approval been obtained from the system operations department manager?",
+   "d": "Does the user department participate in the review of system design documents?"
+  },
+  "terms": [
+   {
+    "term": "control",
+    "ru": "control, control measure to reduce risk"
+   },
+   {
+    "term": "user requirements",
+    "ru": "user requirements"
+   },
+   {
+    "term": "user department",
+    "ru": "user department (system customer)"
+   },
+   {
+    "term": "design review",
+    "ru": "review (review) of the project"
+   },
+   {
+    "term": "program specifications",
+    "ru": "program specifications"
+   },
+   {
+    "term": "conventions",
+    "ru": "agreements (on coding, design)"
+   }
+  ],
+  "solution": "Question from a system audit: the auditor checks whether there is a control measure that covers a specific risk at a specific stage. We compare two conditions:\n• **risk** — “user requirements will not be met” → feedback from the users themselves is needed;\n• **stage** - system design → verification should concern design documents.\nBoth conditions are met only by the participation of the user department in the review of design documents: the users themselves confirm that the project reflects their requirements, even before programming begins. → d)",
+  "why": {
+   "a": "This is control of the programming stage: adherence to coding conventions and standards reduces the risk of low quality and poor maintainability of code. It has nothing to do with user requirements and the system design stage.",
+   "b": "This is a control of consistency (traceability) between design levels: the program specification is derived from the system design. If the project itself does not reflect user requirements, the error will simply pass on - users are not involved in this verification.",
+   "c": "This is control of the testing phase: the test plan and its approval by the operations department ensure the system is ready for operation (operability). The operations department is not the users, and the stage is not the same.",
+   "d": "**Correct.** User participation in design reviews is a direct way to ensure at the design stage that their requirements are taken into account."
+  },
+  "memo": "The system audit question template is the “risk ↔ control” pair. Risk “user requirements are not met” → control “users participate in reviews / approve” (user department participates). Discard options about another stage (programming, test) or another department (operations)."
+ },
+ "2023S-A-60": {
+  "answer": "b",
+  "question": "When the information systems department enters data sheets issued by the business operations department, which of the following tasks performed by the information systems department is appropriate?",
+  "options": {
+   "a": "Data forms are stored in the information systems department until the due date, and the number of forms received is checked and confirmed immediately before this due date.",
+   "b": "So that the business unit can check the processing results of each form, a processing results list is sent to it.",
+   "c": "To prevent unauthorized use or leakage of confidential information, data forms are destroyed immediately after completion of entry.",
+   "d": "If there is an obvious error in the data form, the form is corrected and the data is entered at the discretion of the employee responsible for entry."
+  },
+  "terms": [
+   {
+    "term": "information system department",
+    "ru": "information systems department: enters and processes data"
+   },
+   {
+    "term": "business operations department",
+    "ru": "business unit: data owner, issues forms"
+   },
+   {
+    "term": "data sheet",
+    "ru": "form (form) of initial data for input"
+   },
+   {
+    "term": "processing results list",
+    "ru": "list of processing results for reconciliation"
+   },
+   {
+    "term": "due date",
+    "ru": "processing time"
+   },
+   {
+    "term": "detective control",
+    "ru": "detective control: finds errors that have already occurred"
+   }
+  ],
+  "solution": "The key is **who owns the data**. The forms and their contents belong to the business unit: it created them and is responsible for their accuracy. The information systems department only enters and processes. Here's the order of operation:\n• upon reception - immediately count the forms to see if any are lost;\n• do not correct the error in the form yourself, but return the form to the owner for checking and correction;\n• after processing - send the owner a list of results so that he can check each form;\n• store the originals according to the rules, and not destroy them - they are needed for reconciliation and audit.\nThis order only corresponds to sending the list of results → b).",
+  "why": {
+   "a": "The number of forms is checked **immediately upon receipt**, and not before the deadline: if the form is lost or has not arrived, it will become clear when there is no time to correct it. Postponing the check “until the last minute” is an extra risk of missing the deadline.",
+   "b": "**Correct.** The list of processing results is returned to the owner of the data - the business unit, and he checks each form with what was included in the system. This is detective control: this is how input errors and omissions are found.",
+   "c": "You cannot destroy forms immediately after entering: until the owner has verified the results, the original is needed to check and correct errors, and then as confirmation for the audit. Leakage is prevented by storing it under lock and key and destroying it properly rather than immediately.",
+   "d": "You cannot correct the form yourself, even if there is an “obvious” error: the business unit is responsible for the content. The form is returned to the owner for verification and correction; unauthorized editing by the operator is an incident."
+  },
+  "memo": "Rule: **data - owner, input - IT.** The business unit compiles and corrects forms, the information systems department enters and reports with a list of results.\nCycle: accepted → immediately recalculated → entered → returned the list of results for reconciliation. Options where the IT department decides something itself (edits, destroys, postpones verification) are incorrect."
+ },
+ "2023S-A-61": {
+  "answer": "b",
+  "question": "Which of the following is an example of RPA (Robotic Process Automation) used to promote business innovation to solve management problems such as staff shortages?",
+  "options": {
+   "a": "Using robots for assembly work instead of workers assembling components on a production line.",
+   "b": "Instead of office workers, software performs standardized routine operations such as data entry and cross-checking data in a business system.",
+   "c": "Replacing staffed stores with unstaffed stores operated by cameras and an electronic payment system that analyzes IC (Integrated Circuit) tags (essentially RFID tags) and images.",
+   "d": "Replacement of manual movement of stored goods using forklifts, etc., with an automated warehouse system in which, thanks to computer control, human labor is no longer needed."
+  },
+  "terms": [
+   {
+    "term": "RPA",
+    "full": "Robotic Process Automation",
+    "ru": "robotic process automation (software robots)"
+   },
+   {
+    "term": "routine activities",
+    "ru": "routine (typical, repeating) operations"
+   },
+   {
+    "term": "clerical staff",
+    "ru": "office workers, clerks"
+   },
+   {
+    "term": "FA",
+    "full": "Factory Automation",
+    "ru": "production automation"
+   },
+   {
+    "term": "IC tag",
+    "ru": "IC tag, RFID tag"
+   }
+  ],
+  "solution": "The main trap is the word Robotic. A robot in RPA is **software**, not physical: it is software that repeats the actions of an office employee at a computer - copies data between systems, fills out forms, checks tables.\nSigns of RPA in the variant: **software** + **routine (standard, repetitive) office operations** + **instead of clerical staff**. Physical robots, warehouses and stores are other types of automation. → b).",
+  "why": {
+   "a": "Industrial robots on a conveyor belt - production automation (FA, Factory Automation). The robot is physical, and RPA automates office work through software.",
+   "b": "**Correct.** The program, instead of clerks, performs standard operations - data entry and reconciliation in the business system. This is a classic example of RPA.",
+   "c": "Unmanned store like Amazon Go: cameras, image recognition and RFID tags. This is an application of IoT and artificial intelligence (AI) in retail, not a software robot for office tasks.",
+   "d": "Automated warehouse: mechanization of the physical movement of goods under computer control. Not an office routine either."
+  },
+  "memo": "RPA = “digital clerk”: the robot lives in the computer and clicks the mouse instead of a person. If the option is a physical robot, warehouse or conveyor, this is not RPA. Look for the words software, data input, routine, clerical."
+ },
+ "2023S-A-62": {
+  "answer": "b",
+  "question": "Which of the following is a system for which it is appropriate to use a state transition diagram when designing it?",
+  "options": {
+   "a": "An electricity billing system that calculates the fee based on the amount of electricity consumed as measured by the meter.",
+   "b": "A greenhouse management system that maintains an optimal environment in the greenhouse based on data from an installed sensor.",
+   "c": "An inventory management system that collects and aggregates inventory data at the end of each month and at the close of the reporting period (settlement).",
+   "d": "A system that measures the operating status of system resources and generates a report."
+  },
+  "terms": [
+   {
+    "term": "state transition diagram",
+    "ru": "state transition diagram"
+   },
+   {
+    "term": "event",
+    "ru": "transition triggering event"
+   },
+   {
+    "term": "real-time control system",
+    "ru": "real time control system"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   }
+  ],
+  "solution": "The state transition diagram shows: **what state the system is in, what event transfers it to another state, and what action is performed**. It is needed where behavior depends on the current state and external events - in control systems and real-time systems (embedded devices, controllers).\nGreenhouse: sensor reports “too hot” → “ventilation” state; “too cold” → “heating”; “norm” → “expectation”. This is a classic state machine → b).\nThe remaining options are data processing (calculation, aggregation, reporting): DFD or flowcharts are suitable for them.",
+  "why": {
+   "a": "Calculation of fees based on indications - transformation of input data into results using a formula or tariff table. A DFD (Data Flow Diagram) or a decision table is appropriate here, not states.",
+   "b": "**Correct.** Control by sensor signals - the system responds to events and switches between modes (heating, cooling, watering, standby); this is described by a state transition diagram.",
+   "c": "Periodic aggregation of inventories at the end of the month - batch processing. Described by data flows (DFDs) rather than states.",
+   "d": "Collecting resource load indicators and generating a report - performance monitoring with report output, that is, data processing; there are no states or transitions here."
+  },
+  "memo": "If the system “reacts” (sensor, button, signal → mode change) - this is a state transition diagram. If the system “counts” (input → calculation → report) - this is a DFD."
+ },
+ "2023S-A-63": {
+  "answer": "a",
+  "question": "Which of the following is an explanation for the concept of “digital divide”?",
+  "options": {
+   "a": "This is an economic or social gap that arises due to differences in skills and abilities to use PCs and communications.",
+   "b": "These are communication and broadcasting services available to any citizen at standard rates, without any differences between regions.",
+   "c": "This is an opportunity for citizens to directly participate in the policies of the state and local governments (autonomous bodies) using the Internet.",
+   "d": "This is the provision of all services in one place for every event in the daily life of citizens or for every field of activity of companies."
+  },
+  "terms": [
+   {
+    "term": "digital divide",
+    "ru": "digital inequality, digital divide"
+   },
+   {
+    "term": "universal service",
+    "ru": "universal service (communication for everyone at an affordable price)"
+   },
+   {
+    "term": "e-democracy",
+    "ru": "e-democracy, citizen participation via the Internet"
+   },
+   {
+    "term": "one-stop service",
+    "ru": "services based on the “one window” principle"
+   },
+   {
+    "term": "ICT literacy",
+    "ru": "ICT literacy, ability to use IT"
+   }
+  ],
+  "solution": "Definition question. The clue is in the word **divide** - “division, split.” Digital divide - the gap between those who have access to computers and the Internet and know how to use them, and those who do not (by age, income, region, country). This gap in access translates into economic and social inequality: work, education, public services.\nWe are looking for an option with the word **gap** (gap) due to differences in skills and capabilities in using IT.\n→ a)",
+  "why": {
+   "a": "**Correct.** An economic or social gap due to different access to PCs and communications and skills to work with them is the digital divide.",
+   "b": "Universal service: communication and broadcasting for all citizens at standard tariffs, the same in all regions. It is a means to reduce the digital divide rather than inequality itself.",
+   "c": "Electronic democracy / electronic participation (e-democracy, e-participation): citizens directly participate in politics and local government affairs via the Internet.",
+   "d": "The “one-stop service” principle: all services for one life situation (birth of a child, moving, company registration) in one place."
+  },
+  "memo": "Divide = “to divide, split” (as in “divide and conquer”). Digital divide is a society split into “connected” and “unconnected”. Look for gap or difference in access to IT."
+ },
+ "2023S-A-64": {
+  "answer": "c",
+  "question": "The procurement is carried out using the comprehensive evaluation bidding method on the conditions given below. The bid prices and technical scores of companies A–D are shown in the table. Which company is the winning bidder?\n[Terms]\n(1) The winner is the participant with the highest composite score, which is obtained by summing the price points and technology points.\n(2) Target price is $100,000. Applications exceeding the target price will not be evaluated.\n(3) Price points are calculated using the formula: [1 − (Bid Price / Target Price)] × 100\n[Bid prices and technical scores of companies A–D]\nCompany | Bid Price ($1,000) | Technical points\nCompany A | 70 | 50\nCompany B | 80 | 65\nCompany C | 90 | 80\nCompany D | 110 | 100",
+  "options": {
+   "a": "Company A",
+   "b": "Company B",
+   "c": "Company C",
+   "d": "Company D"
+  },
+  "terms": [
+   {
+    "term": "comprehensive evaluation bidding",
+    "ru": "bidding with a comprehensive assessment (price + quality)"
+   },
+   {
+    "term": "target price",
+    "ru": "target (limit) purchase price"
+   },
+   {
+    "term": "successful bidder",
+    "ru": "winning bidder"
+   },
+   {
+    "term": "bidding price",
+    "ru": "bid price"
+   }
+  ],
+  "solution": "A task involving calculating points using a formula. Prices in the table are in thousands of dollars, target price = 100 (thousand).\n**Step 1.** We cut off orders higher than the target price: Company D (110 > 100) is not evaluated.\n**Step 2.** Price points = (1 − price / 100) × 100:\n• A: (1 − 70/100) × 100 = 30\n• B: (1 − 80/100) × 100 = 20\n• C: (1 − 90/100) × 100 = 10\n**Step 3.** Comprehensive score = pricing + technical:\n• A: 30 + 50 = 80\n• B: 20 + 65 = 85\n• C: 10 + 80 = **90**\nMaximum for Company C → c).",
+  "why": {
+   "a": "Company A is the cheapest and has the highest price points (30), but the technical points are low: 80 in total.",
+   "b": "Company B: 20 + 65 = 85 - less than C.",
+   "c": "**Correct.** Company C: 10 + 80 = 90 - the maximum composite score among accepted applications.",
+   "d": "Company D - the highest technical scores (100), but the price of 110 thousand exceeds the target 100 thousand, therefore, according to condition (2), the application is not evaluated. A trap for those who only look at points."
+  },
+  "memo": "The order in the bidding tasks: first, filter out according to restrictions (price above the limit - out), then count the points. The cheaper the application, the more price points."
+ },
+ "2023S-A-65": {
+  "answer": "c",
+  "question": "Which of the following statements is an explanation of green procurement (green procurement, sustainable procurement)?",
+  "options": {
+   "a": "A certificate that allows commercial trading of “green” electricity generated from natural energy sources - sunlight, biomass, wind and geothermal heat.",
+   "b": "Mass promotion (wide advertising) of environmental protection activities and raising funds from investors for environmental protection.",
+   "c": "Priority purchase of products and services that have less environmental burden.",
+   "d": "International standards that use labeling to demonstrate that a product helps protect the environment."
+  },
+  "terms": [
+   {
+    "term": "green procurement",
+    "ru": "“green” (ecological) procurement"
+   },
+   {
+    "term": "sustainable procurement",
+    "ru": "sustainable procurement"
+   },
+   {
+    "term": "environmental burden",
+    "ru": "environmental burden"
+   },
+   {
+    "term": "green power certificate",
+    "ru": "green electricity certificate"
+   },
+   {
+    "term": "environmental label",
+    "ru": "environmental labeling (ISO 14020)"
+   }
+  ],
+  "solution": "Definition question. Procurement - “purchases”. Green procurement is a policy in which an organization, when purchasing, **prioritizes** purchases goods and services with less environmental impact (and from suppliers who reduce this burden).\nWe are looking for an option about **purchase** (purchase) - this is c). The remaining options are about certificates, advertising and standards, and not about procurement.",
+  "why": {
+   "a": "Green power certificate: allows you to sell the environmental value of energy from renewable sources. This is about energy trading, not procurement.",
+   "b": "Environmental PR and attracting “green” investments (green finance): advertising environmental activities and collecting money from investors. There is no purchasing of goods here.",
+   "c": "**Correct.** Priority procurement of goods and services with less environmental impact is green procurement.",
+   "d": "ISO 14020 environmental labels and declarations, such as eco-labels. This is a product labeling system, not a procurement system."
+  },
+  "memo": "Procurement = procurement. Green procurement = “buy green”: look for the word purchase in the option. Electricity certificates, investor advertising and labeling standards are distracting options and don't buy anything."
+ },
+ "2023S-A-66": {
+  "answer": "d",
+  "question": "Among the mechanisms used on the Internet, which of the following is an explanation of crowdfunding?",
+  "options": {
+   "a": "This is where a company places an order with a person deemed suitable to perform a job, which it outsources to an unspecified number of people after advertising the job on a website.",
+   "b": "This is a web service for individuals that, after pre-registration of multiple account details, shows information about account transactions in several financial institutions at once - with one-time authentication.",
+   "c": "This is a payment by the advertiser to the website owner when a site visitor buys a product on an EC website (EC - Electronic Commerce - electronic commerce) by following a link from an advertisement.",
+   "d": "This is a collection of money from an indefinite number of individuals who support a business project published on a website and expect to receive products and rights in return."
+  },
+  "terms": [
+   {
+    "term": "crowdfunding",
+    "ru": "crowdfunding - collecting money from many people via the Internet"
+   },
+   {
+    "term": "crowdsourcing",
+    "ru": "crowdsourcing - transferring work to many performers via the Internet"
+   },
+   {
+    "term": "account aggregation",
+    "ru": "account aggregation - summary of accounts of different banks"
+   },
+   {
+    "term": "affiliate marketing",
+    "ru": "partner (affiliate) marketing"
+   },
+   {
+    "term": "EC",
+    "full": "Electronic Commerce",
+    "ru": "e-commerce"
+   }
+  ],
+  "solution": "Parse the word: crowd (“crowd”, many people) + funding (“financing”). Crowdfunding - collecting **money** from a large number of people through a website for a specific project; in return they receive a product, reward, or rights (such as a share).\nSigns in the option: **raising money** + **unspecified number of individuals** + **support a project**. → d).",
+  "why": {
+   "a": "This is crowdsourcing: a company publishes a task on a website for a wide range of people and assigns the work to a suitable performer. The crowd gives **labor**, not money.",
+   "b": "This is an account aggregation service: with one input you can see transactions on accounts in different banks. Does not apply to fundraising.",
+   "c": "This is affiliate marketing: the site owner receives a reward from the advertiser if a visitor buys a product through his advertising link.",
+   "d": "**Correct.** Raising money from many people supporting a project in exchange for products or rights is crowdfunding."
+  },
+  "memo": "crowd + **funding** = the crowd gives money (fund - fund, financing). crowd + **sourcing** = crowd provides work (as outsourcing). Distinguish by the second half of the word."
+ },
+ "2023S-A-67": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic of the maturity stage in the product life cycle?",
+  "options": {
+   "a": "Demand is declining and some companies are starting to exit the market. The company is determining whether it can be a strong player at this stage and is considering entering alternative markets.",
+   "b": "Demand is growing and product differentiation and market segmentation are becoming apparent. Competition is increasing and it is important to add new models and reduce costs.",
+   "c": "Demand is partial, and capturing new demand is the key to success or failure. It is necessary to confidently convince specific target groups.",
+   "d": "The market begins to understand the value of the product. It is necessary to expand both the product line and sales channels. Sales are growing, but investment is also needed at this stage."
+  },
+  "terms": [
+   {
+    "term": "product life cycle",
+    "ru": "product life cycle"
+   },
+   {
+    "term": "introduction stage",
+    "ru": "implementation stage (marketing)"
+   },
+   {
+    "term": "growth stage",
+    "ru": "growth stage"
+   },
+   {
+    "term": "maturity stage",
+    "ru": "maturity stage"
+   },
+   {
+    "term": "decline stage",
+    "ru": "decline stage"
+   },
+   {
+    "term": "market segmentation",
+    "ru": "market segmentation"
+   }
+  ],
+  "solution": "The task is for four stages of the product life cycle: introduction → growth → maturity → decline.\nAt the maturity stage, the market is saturated, all competitors are already in place: products are differentiated, the market is divided into segments, competition is maximum - they survive due to new modifications and cost reduction.\nAttention: in this version, the maturity option begins with the words “Demand grows”, so it must be identified by **differentiation**, **segmentation**, **competition intensifies**, **reduce cost** → b).",
+  "why": {
+   "a": "Decline stage: demand falls, companies leave, decide whether to stay in the market or move to others.",
+   "b": "**Correct.** Differentiation, segmentation, increased competition, new models, and cost reduction are hallmarks of the maturity stage.",
+   "c": "Introduction stage: demand is only partial, new demand needs to be created and a specific target audience must be convinced.",
+   "d": "Growth stage: the market has recognized the value of the product, sales are growing, expanding the product line and distribution channels, and investing."
+  },
+  "memo": "Find out the stage according to the company’s task: create demand → implementation; expand the line and channels, invest → growth; differentiate and cut costs in fierce competition → maturity; decide whether to leave the market → decline."
+ },
+ "2023S-A-68": {
+  "answer": "d",
+  "question": "Which of the following is predominantly tacit knowledge?",
+  "options": {
+   "a": "List of countries and their capitals",
+   "b": "Inventory (register) of assets",
+   "c": "Contents of the instructions for the washing machine",
+   "d": "How to ride a bike"
+  },
+  "terms": [
+   {
+    "term": "tacit knowledge",
+    "ru": "tacit (hidden) knowledge - experience, skills, intuition"
+   },
+   {
+    "term": "explicit knowledge",
+    "ru": "explicit knowledge - recorded in documents"
+   },
+   {
+    "term": "knowledge management",
+    "ru": "knowledge management"
+   },
+   {
+    "term": "SECI model",
+    "ru": "Nonaka–Takeuchi model: transformation of tacit knowledge into explicit knowledge and vice versa"
+   }
+  ],
+  "solution": "Contrasting two types of knowledge (knowledge management).\n• **Tacit knowledge** (tacit knowledge) - experience and skills that are difficult to express in words or write down; transmitted through practice and observation.\n• **Explicit knowledge** (explicit knowledge) - something that has already been written down or is easily written down: lists, documents, instructions.\nCheck: can you master this just by reading the text? You can’t learn to ride a bike from a book—you need experience and a sense of balance. → d)",
+  "why": {
+   "a": "A list of countries and capitals is a ready-made text or table, i.e. explicit knowledge: it can be read and learned.",
+   "b": "An inventory of assets is a document register, explicit knowledge: the data is already formalized and recorded.",
+   "c": "The instructions for a washing machine are a classic example of explicit knowledge: it is specifically written down to be passed on to others.",
+   "d": "**Correct.** The ability to balance on a bicycle is not expressed in words and is acquired only by practice - typical tacit knowledge."
+  },
+  "memo": "tacit - from lat. tacitus, “silent” (cf. tacit agreement - tacit agreement): knowledge that is “silent” - you cannot express it or write it down. Test: if you can learn from the document - explicit; if only with hands and experience - tacit."
+ },
+ "2023S-A-69": {
+  "answer": "c",
+  "question": "Which of the following is a suitable example of a core technology for creating a competitive advantage?",
+  "options": {
+   "a": "It is a development technology that combines generic (off-the-shelf) components to accelerate development and bring products to market faster.",
+   "b": "This is a device technology that uses the same CPU (Central Processing Unit) core as its competitors and improves software portability.",
+   "c": "This is a technology for reducing the idle reduction of a car engine, which competitors cannot copy (imitate).",
+   "d": "This is an interface technology whose goal is to create standard interfaces by forming an alliance and sharing them."
+  },
+  "terms": [
+   {
+    "term": "core technology",
+    "ru": "key (core) technology of the company"
+   },
+   {
+    "term": "competitive advantage",
+    "ru": "competitive advantage"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency"
+   },
+   {
+    "term": "idle reduction",
+    "ru": "start-stop system (turns off the engine when idling)"
+   },
+   {
+    "term": "alliance",
+    "ru": "alliance, union of companies"
+   }
+  ],
+  "solution": "Core technology is the technology on which a company's **competitive advantage** rests: it is unique and **difficult or impossible to copy**. This is the technological part of the core competence.\nWe check the options for uniqueness: standard components, the same processor as competitors, a common alliance standard - all this is available to others. The only technology that competitors **cannot imitate** is in option c).",
+  "why": {
+   "a": "Assembling a product from publicly available standard components (modular development) speeds time to market, but such components are available to any competitor - there is no unique advantage.",
+   "b": "The same processor as the competitors is, by definition, no different from them. Software portability is convenient, but does not create a competitive advantage.",
+   "c": "**Correct.** Technology that competitors cannot replicate is a source of competitive advantage, that is, core technology.",
+   "d": "Standardization through an alliance (industry standard, consortium): interfaces are created so that **all** participants use them. This is a general, not unique, technology."
+  },
+  "memo": "core = “core”: the core of the company’s strength, what competitors do not have. Look for the option cannot be imitated by competitors (cannot be copied). The words same as competitors, general components, common/standard are signs of “not core”."
+ },
+ "2023S-A-70": {
+  "answer": "c",
+  "question": "A product that is produced through four (4) processes A, B, C and D must be produced at a rate of 1,000 units per month. The table below shows the production time per unit, the number of machines available, and the monthly production capacity in hours per machine for each process. Which of the following processes is lacking in capability?\nProcess | Unit production time (hours) | Number of available machines (pcs.) | Monthly production capacity (hours per machine)\nA | 0.4 | 3 | 150\nB | 0.3 | 2 | 160\nC | 0.7 | 4 | 170\nD | 1.2 | 7 | 180",
+  "options": {
+   "a": "A",
+   "b": "B",
+   "c": "C",
+   "d": "D"
+  },
+  "terms": [
+   {
+    "term": "production capacity",
+    "ru": "production capacity (how many watches or pieces can be produced)"
+   },
+   {
+    "term": "manufacturing time per unit",
+    "ru": "production time for one unit"
+   },
+   {
+    "term": "bottleneck",
+    "ru": "bottleneck - a process that limits the output of an entire line"
+   }
+  ],
+  "solution": "Task to check production capacity: for each process we compare the **needed** hours with the **available** ones.\n**Step 1.** Need hours per month = 1,000 × time per unit.\n**Step 2.** There are hours per month = number of machines × power of one machine.\n**Step 3.** Compare:\n• A: need 1,000 × 0.4 = 400 hours; there are 3 × 150 = 450 hours → reserve 50 hours;\n• B: needed 1,000 × 0.3 = 300 h; there are 2 × 160 = 320 hours → reserve 20 hours;\n• C: need 1,000 × 0.7 = 700 h; there are 4 × 170 = 680 hours → **20 hours are missing**;\n• D: needed 1,000 × 1.2 = 1,200 h; there are 7 × 180 = 1,260 hours → reserve 60 hours.\nThe same in pieces: C manages to make only 680 ÷ 0.7 ≈ 971 units per month < 1,000 → c).",
+  "why": {
+   "a": "A has a power of 3 × 150 = 450 hours with the required 400 hours - a reserve of 50 hours (enough for 1,125 units). There is no error that would give A.",
+   "b": "B has the smallest reserve - 320 hours versus 300 hours (enough for about 1,067 units), but it is there. B is chosen if \"low stock\" is confused with shortage.",
+   "c": "**Correct.** C needs 1,000 × 0.7 = 700 hours, but there are only 4 × 170 = 680 hours: 20 hours are missing, only about 971 units will come out.",
+   "d": "D - trap “by eye”: the longest time per unit (1.2 hours). But 7 machines give 7 × 180 = 1,260 hours with the required 1,200 hours - a reserve of 60 hours (enough for 1,050 units)."
+  },
+  "memo": "Compare in the same units: **need** = volume × time per unit, **is** = machines × hours per machine. There is not enough where it is needed > there is a bottleneck, it limits the output of the entire chain of processes."
+ },
+ "2023S-A-71": {
+  "answer": "c",
+  "question": "Which of the following is an explanation for cryptocurrency mining, which is made possible by the blockchain?",
+  "options": {
+   "a": "Making payments or settlements using cryptocurrency in brick-and-mortar stores",
+   "b": "Receiving income from capital gains through the purchase and sale of cryptocurrency",
+   "c": "Receiving cryptocurrency as a reward for participating in verification or calculations to record cryptocurrency transactions",
+   "d": "Transferring money to an individual or organization in cryptocurrency"
+  },
+  "terms": [
+   {
+    "term": "mining",
+    "ru": "mining - “extraction” of cryptocurrency by checking blocks"
+   },
+   {
+    "term": "blockchain",
+    "ru": "blockchain - distributed ledger from a chain of blocks"
+   },
+   {
+    "term": "PoW",
+    "full": "Proof of Work",
+    "ru": "proof of work (computation)"
+   },
+   {
+    "term": "capital gain",
+    "ru": "capital gain, income from an increase in the price of an asset"
+   },
+   {
+    "term": "brick-and-mortar store",
+    "ru": "regular physical store"
+   }
+  ],
+  "solution": "The key is the meaning of the word **mining** (“mining”). There is no central bank in the blockchain, so new transactions are checked and recorded in blocks by the network participants themselves - the miners. They solve a complex computational problem (Proof of Work), and the first one to add the correct block **receives a reward with new coins** - as if they “mined” them.\nWe are looking for **reward** + **checking / record calculation of transactions** → c).",
+  "why": {
+   "a": "This is payment with cryptocurrency in a store (crypto payment) - the use of cryptocurrency as a means of payment, and not its mining.",
+   "b": "This is trading (trading) cryptocurrency for the sake of profit from the difference in rates - investing, not mining.",
+   "c": "**Correct.** Rewarding cryptocurrency for participation in verification and calculations to record transactions on the blockchain is mining.",
+   "d": "This is a remittance in cryptocurrency - one of the uses of cryptocurrency, and not a way to receive it."
+  },
+  "memo": "mining = “mining”: the gold miner spends labor and gets gold, the miner spends calculations to verify transactions and gets coins. You see reward for verifying/recording transactions - this is mining."
+ },
+ "2023S-A-72": {
+  "answer": "d",
+  "question": "Which of the following is an explanation of the sharing economy?",
+  "options": {
+   "a": "It is a concept that uses IT to effectively manage and operate renewable energy and urban infrastructure, leading to improved quality of life for people and helping to achieve continuous economic growth.",
+   "b": "This is the concept that the productivity of the entire economy increases as a result of the use of IT, and the gap between supply and demand is eliminated through the development of SCM (Supply Chain Management), leading to sustainable growth without inflation.",
+   "c": "It is a mechanism whereby business activities combine both over-the-counter and online sales, and the benefits of both channels are harnessed and combined to increase overall sales.",
+   "d": "It is a mechanism, primarily between individuals, in which community functions and other social media functions are used to share, lend, or borrow unused assets owned by individuals."
+  },
+  "terms": [
+   {
+    "term": "sharing economy",
+    "ru": "sharing economy"
+   },
+   {
+    "term": "smart city",
+    "ru": "\"smart city\""
+   },
+   {
+    "term": "new economy",
+    "ru": "“new economy” - growth without inflation due to IT"
+   },
+   {
+    "term": "click and mortar",
+    "ru": "combination of offline store and online sales"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   }
+  ],
+  "solution": "The key is the word **sharing**. The sharing economy is when individuals, through online platforms and social networks, rent, borrow or share with each other what they have idle: a car (car sharing), housing (Airbnb), things, tools. Features in the option: **between individuals** (C2C, between individuals) + **share, lend, borrow** + **idle/unused assets** (idle assets).\nThe remaining options are definitions of other exam concepts. → d).",
+  "why": {
+   "a": "Smart city: IT for efficient management of renewable energy and urban infrastructure for quality of life and sustainable growth. This is about the city, not about the exchange of things between people.",
+   "b": "New Economy: The theory that IT and SCM development bridge the gap between supply and demand and enable long-term, inflation-free growth. The macroeconomic concept has nothing to do with sharing.",
+   "c": "Click and mortar: A combination of physical and online sales to leverage the strengths of both channels. This is a company sales model, not an exchange between individuals.",
+   "d": "**Correct.** Individuals through social networks share, rent out and take unused property for temporary use - this is the sharing economy."
+  },
+  "memo": "sharing = \"share\". You see between individuals + share/lend/borrow + idle (unused) assets - this is a sharing economy. For those distracted: renewable energy + urban infrastructure → smart city; growth free from inflation → new economy; over-the-counter + Internet sales → click and mortar."
+ },
+ "2023S-A-73": {
+  "answer": "c",
+  "question": "Which of the following is a correct explanation of digital signage?",
+  "options": {
+   "a": "Technology for embedding identification information into data to prevent abuse.",
+   "b": "An economic or social gap between regions or individuals resulting from a lack of ability and ability to use information technology.",
+   "c": "An electronic billboard that displays information such as images and text.",
+   "d": "An electronic signature that is used to ensure the accuracy of information."
+  },
+  "terms": [
+   {
+    "term": "digital signage",
+    "ru": "digital signs, electronic advertising screens"
+   },
+   {
+    "term": "digital watermark",
+    "ru": "digital watermark"
+   },
+   {
+    "term": "digital divide",
+    "ru": "digital inequality (digital divide)"
+   },
+   {
+    "term": "digital signature",
+    "ru": "digital (electronic) signature"
+   }
+  ],
+  "solution": "All four options are concepts with the word “digital”. The key is the word **signage**: sign = sign, plate (like “road sign” - road sign). Digital signage is a sign on a screen: displays in stores, airports, subways, showing pictures, videos and text that can be changed over the network → c).\nNot to be confused with **signature** (signature) - a trap in option d).",
+  "why": {
+   "a": "Digital watermark: Invisibly embeds copyright information into an image, sound or video to help identify illegal copying.",
+   "b": "Digital divide: The gap between those who have access and skills to use IT and those who do not.",
+   "c": "**Correct.** Digital signage - electronic boards and screens for advertising and information (images, text, video).",
+   "d": "Digital signature: A cryptographic mechanism to verify the author and integrity of the data. Similar word sign-, but signature ≠ signage."
+  },
+  "memo": "signage = sign (sign) + -age (collection): “signs”. signature = \"signature\". Digital signage - sign on the screen; digital signature - signature in cryptography."
+ },
+ "2023S-A-74": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate description of the constituent elements of IoT (Internet of Things)?",
+  "options": {
+   "a": "They cover all objects that can connect to the Internet or a closed network.",
+   "b": "They cover all material objects, with the exception of people and living beings.",
+   "c": "They cover digital type devices and do not cover analog type devices.",
+   "d": "They only cover devices that independently collect data and perform analysis."
+  },
+  "terms": [
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "closed network",
+    "ru": "closed (isolated) network"
+   },
+   {
+    "term": "sensor",
+    "ru": "sensor"
+   },
+   {
+    "term": "A/D conversion",
+    "ru": "analog-to-digital conversion"
+   }
+  ],
+  "solution": "IoT is about connecting a variety of “things” to a network so that they can transmit data and be controlled. The only requirement for the “thing” is **the ability to connect to a network**, and not necessarily to the public Internet: closed networks are also suitable (plant local network, operator’s private network).\nDistractive options artificially narrow IoT with the words **except**, **do not cover**, **only** - this is a signal of an incorrect statement. → a).",
+  "why": {
+   "a": "**Correct.** IoT includes anything that can be connected to the Internet or a closed network.",
+   "b": "People and living beings can also be IoT objects: wearables track a person’s pulse, sensors on livestock monitor the health of animals.",
+   "c": "Analog devices are also covered: the analog sensor signal (temperature, pressure) is digitized by an analog-to-digital converter (A/D converter) and transmitted over the network.",
+   "d": "The word **only** is a trap. Most IoT devices are simple sensors that only send data; analysis is typically performed in the cloud or on a server."
+  },
+  "memo": "A sign of a trap in questions about the “coverage” of the concept: options with the words only, except, do not cover are usually incorrect - IoT is defined broadly: any “thing” that can be connected to the network."
+ },
+ "2023S-A-75": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic feature of OJT (On-the-Job Training)?",
+  "options": {
+   "a": "Full-time learning away from the workplace is possible.",
+   "b": "Since the boss or senior colleagues teach practical knowledge and technical skills while being close to the actual work, the required competencies can be acquired.",
+   "c": "You can receive training that focuses on generalized knowledge and technology.",
+   "d": "Regardless of the abilities of the boss or senior colleagues, it is possible to obtain professional knowledge of a certain standard level."
+  },
+  "terms": [
+   {
+    "term": "OJT",
+    "full": "On-the-Job Training",
+    "ru": "on-the-job training"
+   },
+   {
+    "term": "Off-JT",
+    "full": "Off-the-Job Training",
+    "ru": "off-the-job training (courses, seminars)"
+   },
+   {
+    "term": "competency",
+    "ru": "competence - knowledge and skills for work"
+   }
+  ],
+  "solution": "Contrast OJT and Off-JT. In OJT, an employee is taught by a supervisor or senior colleague directly in the course of real work: the skills are specific and immediately applicable, but the quality of training depends on the mentor.\nOff-JT - courses, seminars, trainings outside the workplace: you can concentrate on your studies, systematic general knowledge of the same level is provided.\nOJT sign in the variant: **boss / senior + hands-on + close to practical affairs**. → b)",
+  "why": {
+   "a": "Off-the-Job Training (Off-the-Job Training), such as courses or seminars.",
+   "b": "**Correct.** The boss or senior colleagues teach practical skills on the job - the essence of OJT.",
+   "c": "Generalized, systematic knowledge is provided by courses and trainings, i.e. Off-JT. OJT, on the other hand, teaches specific skills for a specific job.",
+   "d": "It's the other way around: the main disadvantage of OJT is that the result depends heavily on the abilities of the mentor. A single standard level is an advantage of Off-JT."
+  },
+  "memo": "On the job = “right at work”: the boss teaches specific skills along the way, the quality depends on the mentor. Off the job = “outside work”: courses, general knowledge, the same level for everyone."
+ },
+ "2023S-A-76": {
+  "answer": "b",
+  "question": "Which of the following concepts refers to the supervision and control of a company's activities to ensure transparency in business administration - from the point of view of such questions as: for whom the company conducts its business, how is senior management structured, and is the organization capable of self-improvement?",
+  "options": {
+   "a": "Core competence",
+   "b": "Corporate governance",
+   "c": "Corporate identity",
+   "d": "Stakeholder analysis"
+  },
+  "terms": [
+   {
+    "term": "corporate governance",
+    "ru": "corporate governance - supervision of company management"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency is the unique strength of the company"
+   },
+   {
+    "term": "CI",
+    "full": "Corporate Identity",
+    "ru": "corporate identity, corporate style"
+   },
+   {
+    "term": "stakeholder",
+    "ru": "interested party"
+   },
+   {
+    "term": "transparency",
+    "ru": "transparency"
+   }
+  ],
+  "solution": "The keywords are **transparency**, **supervises and monitors** and **how top management is structured**. Corporate governance is a system through which shareholders, the board of directors and independent directors control management: in whose interests the company operates, how management is structured and controlled, and how transparent and accountable it is.\n→ b)",
+  "why": {
+   "a": "Core competence is unique knowledge and technologies in which the company is superior to its competitors. It is a source of competitive advantage, not management oversight.",
+   "b": "**Correct.** Supervision and control of management for the sake of transparency and accountability is corporate governance.",
+   "c": "Corporate identity (CI) is a unified image of the company: mission, values, logo, corporate identity. About image, not about control.",
+   "d": "Stakeholder analysis - identifying stakeholders, their interests and influence. The question “for whom the company works” is close to it, but this is an analysis tool, not a management oversight system."
+  },
+  "memo": "governance (like government) goes back to the Latin gubernare - “to rule”: governance is “who and how governs those who govern.” You see supervise / monitor management, transparency, top management structure - this is corporate governance."
+ },
+ "2023S-A-77": {
+  "answer": "b",
+  "question": "Which of the following is a description of ABC analysis?",
+  "options": {
+   "a": "Analyzes the region in more detail based on various data (population, purchasing power, etc.), dividing the region into a grid into many sections.",
+   "b": "Orders products in descending order of sales or gross profit, divides them into tiers based on cumulative ratio, and then plans to increase sales of the top tier products.",
+   "c": "Classifies and aggregates multiple pieces of survey data into factors and analyzes sales potential and purchasing patterns of the same products.",
+   "d": "Repeatedly interviews the same panel members (respondents). This data is used to understand regional trends or changes among buyers."
+  },
+  "terms": [
+   {
+    "term": "ABC analysis",
+    "ru": "ABC analysis - division into groups A/B/C by contribution"
+   },
+   {
+    "term": "Pareto principle",
+    "ru": "Pareto principle (“80/20”)"
+   },
+   {
+    "term": "cumulative ratio",
+    "ru": "accumulated share"
+   },
+   {
+    "term": "gross margin / gross profit",
+    "ru": "gross margin/gross profit"
+   },
+   {
+    "term": "panel survey",
+    "ru": "panel study - repeated survey of the same people"
+   },
+   {
+    "term": "cross tabulation",
+    "ru": "cross-tabulation, contingency table"
+   }
+  ],
+  "solution": "ABC analysis is based on the Pareto principle (80/20): a small number of products generate the bulk of sales.\n**How ​​to do it:** goods are sorted in descending order of sales (or gross profit), the accumulated share (cumulative ratio) is calculated and a Pareto diagram is built. Group A - goods that provide the first ~70–80% of the accumulated share; B – next ~10–20%; C is the remainder. Management efforts (inventory, promotion) are concentrated on group A.\nWe are looking for an option with **sorting in descending order + accumulated share + division into levels** → b).",
+  "why": {
+   "a": "Dividing the territory into a grid of areas and analysis by population and purchasing power - regional grid analysis (grid square / mesh analysis), an area marketing tool.",
+   "b": "**Correct.** Sorting by sales or margin, dividing into levels by accumulated share, and focusing on the top level (A) is ABC analysis.",
+   "c": "Classification and aggregation of survey data by factors - cross tabulation: answers are laid out in a table according to characteristics (gender, age, region, etc.).",
+   "d": "Repeated survey of the same group of respondents - panel survey: shows changes over time among the same people."
+  },
+  "memo": "A-B-C - from major to minor. You see in the option “in order of high sales” + “cumulative ratio” (accumulated share) - this is ABC analysis / Pareto chart. “Same panelists repeatedly” - panel research; “grid with multiple sections” - regional analysis on a grid."
+ },
+ "2023S-A-78": {
+  "answer": "d",
+  "question": "There are several quality control tools, which are used mainly in production and control departments. Which of the following is a graph in which the corresponding units of measurement or attributes of the data are specified on the vertical and horizontal axes, and the measured values ​​are plotted as points, respectively?",
+  "options": {
+   "a": "Control chart",
+   "b": "Histogram",
+   "c": "Pareto chart",
+   "d": "Scatter diagram"
+  },
+  "terms": [
+   {
+    "term": "QC seven tools",
+    "full": "seven Quality Control tools",
+    "ru": "seven quality control tools"
+   },
+   {
+    "term": "scatter diagram",
+    "ru": "scatter plot"
+   },
+   {
+    "term": "control chart",
+    "ru": "control card (Shewhart card)"
+   },
+   {
+    "term": "histogram",
+    "ru": "histogram - frequency distribution"
+   },
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart"
+   },
+   {
+    "term": "correlation",
+    "ru": "correlation, connection between two quantities"
+   }
+  ],
+  "solution": "All options are from the “seven quality control tools” (QC seven tools; QC - Quality Control, quality control). The key is in the description: on **both** axes there are data features/values, and each dimension is a **point** (plotted). This is how a scatter diagram is built: one value for X (for example, temperature), another for Y (for example, the percentage of defects); the point cloud shows whether there is a **correlation** between them → d).",
+  "why": {
+   "a": "Control chart: horizontally - time or sample number, vertically - measured value, plus center line and control limits (UCL/LCL - Upper/Lower Control Limit, upper/lower control limit). Shows whether the process is stable over time.",
+   "b": "Histogram: frequency bars - horizontally, intervals of values, vertically, number of hits. Shows the shape of the distribution, not the relationship between two quantities.",
+   "c": "Pareto chart: bars by category (causes of defects) in descending order plus a line of increasing percentage. Helps identify the “top few” causes (80/20 rule).",
+   "d": "**Correct.** Scatter diagram: two quantities on the X and Y axes, each dimension a point; serves to identify correlations."
+  },
+  "memo": "scatter = “scatter”: points are scattered across the field of two axes. If the description contains two variables and dots (plotted) - scatter; time and limits - control chart; interval frequencies - histogram; descending bars + accumulated % - Pareto."
+ },
+ "2023S-A-79": {
+  "answer": "b",
+  "question": "The company plans to produce a product with a fixed cost of $128,000, a variable cost per unit of $48, and a selling price per unit of $80. Which of the following is the sales volume (in dollars) at which break-even is achieved?",
+  "options": {
+   "a": "240,000",
+   "b": "320,000",
+   "c": "480,000",
+   "d": "560,000"
+  },
+  "terms": [
+   {
+    "term": "break-even point",
+    "ru": "break-even point - revenue at which profit = 0"
+   },
+   {
+    "term": "fixed cost",
+    "ru": "fixed costs (do not depend on volume)"
+   },
+   {
+    "term": "variable cost",
+    "ru": "variable costs (increase with volume)"
+   },
+   {
+    "term": "variable cost ratio",
+    "ru": "share of variable costs in revenue"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "contribution margin = revenue − variable costs"
+   }
+  ],
+  "solution": "Break-even point problem: we are looking for revenue at which profit = 0.\n**Step 1.** Share of variable costs in price (variable cost ratio): 48 ÷ 80 = 0.6.\n**Step 2.** From each dollar of revenue, 1 − 0.6 = 0.4 remains to cover fixed costs (marginal income, contribution margin; per unit - 80 − 48 = $32).\n**Step 3.** Breakeven revenue = fixed costs ÷ (1 − variable share) = 128,000 ÷ 0.4 = **320,000** → b).\nCheck in pieces: 128,000 ÷ 32 = 4,000 pieces; 4,000 x 80 = 320,000.",
+  "why": {
+   "a": "240,000 - below the break-even point: marginal income 0.4 × 240,000 = 96,000 does not cover fixed costs 128,000, loss 32,000.",
+   "b": "**Correct.** 128,000 ÷ (1 − 48/80) = 128,000 ÷ 0.4 = 320,000; with this revenue the profit is exactly 0.",
+   "c": "480,000 - above the break-even point: 0.4 × 480,000 − 128,000 = 64,000 profit.",
+   "d": "560,000 is also above the break-even point: 0.4 × 560,000 − 128,000 = 96,000 profit."
+  },
+  "memo": "Template (FC - fixed costs, VC - variable per unit, P - price): BEP (in money) = FC ÷ (1 − VC/P); BEP (pieces) = FC ÷ (P − VC). Logic: each dollar sold covers fixed costs only with its marginal part (1 − VC/P). Either option is easy to check: profit = revenue × (1 − VC/P) − FC should be 0."
+ },
+ "2023S-A-80": {
+  "answer": "d",
+  "question": "When developing new products that are expected to be used by government agencies in WTO (World Trade Organization) countries, which of the following standards is appropriate to apply?",
+  "options": {
+   "a": "ANSI standards (American National Standards Institute)",
+   "b": "FCC standards (Federal Communications Commission)",
+   "c": "IEEE standards (Institute of Electrical and Electronics Engineers)",
+   "d": "ISO standards (International Organization for Standardization)"
+  },
+  "terms": [
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization"
+   },
+   {
+    "term": "TBT Agreement",
+    "full": "Agreement on Technical Barriers to Trade",
+    "ru": "Agreement on Technical Barriers to Trade"
+   },
+   {
+    "term": "ISO",
+    "full": "International Organization for Standardization",
+    "ru": "International Organization for Standardization"
+   },
+   {
+    "term": "ANSI",
+    "full": "American National Standards Institute",
+    "ru": "US national standards body"
+   },
+   {
+    "term": "FCC",
+    "full": "Federal Communications Commission",
+    "ru": "US Communications and Radio Frequency Regulator"
+   },
+   {
+    "term": "IEEE",
+    "full": "Institute of Electrical and Electronics Engineers",
+    "ru": "International Association of Engineers (802.x standards)"
+   }
+  ],
+  "solution": "The key is **WTO member countries** (all countries are WTO members) and **government agencies** (government procurement). The WTO agreements - on technical barriers to trade (TBT Agreement) and on government procurement - require that technical requirements be based on **international standards**, and not on national ones: otherwise the national standard becomes a hidden barrier for foreign suppliers.\nOf the options, only ISO → d) is the international standardization body representing the national bodies of all countries.",
+  "why": {
+   "a": "ANSI is the US national standards body. National standards of one country are not a common basis for all WTO members.",
+   "b": "FCC is the US government communications regulator (radio frequencies, certification of radio devices). Its requirements apply only to the US market.",
+   "c": "IEEE is a professional association of engineers that produces industry standards (for example, IEEE 802.11 - Wi-Fi). It is not an intergovernmental standards body, and the WTO does not refer to its standards as a common basis.",
+   "d": "**Correct.** ISO is an international standards organization that brings together national standards bodies; WTO agreements require that we rely on international standards."
+  },
+  "memo": "WTO = whole world → need a standard for the whole world → International (ISO). All other options are American (ANSI, FCC) or industry (IEEE)."
+ }
+}

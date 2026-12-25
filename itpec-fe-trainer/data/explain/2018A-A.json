@@ -1,0 +1,1739 @@
+{
+ "2018A-A-04": {
+  "answer": "d",
+  "question": "What is the computational complexity of the Heapsort algorithm? Here n is the number of elements to be sorted. All comparisons, exchanges and other necessary operations are performed in constant time.",
+  "options": {
+   "a": "O(log n)",
+   "b": "O(n)",
+   "c": "O(n²)",
+   "d": "O(n log n)"
+  },
+  "terms": [
+   {
+    "term": "Heapsort",
+    "ru": "heap sort (heap sort)"
+   },
+   {
+    "term": "heap",
+    "ru": "heap (pyramid): a binary tree where parent ≥ children"
+   },
+   {
+    "term": "computational complexity",
+    "ru": "computational complexity (increasing number of operations with n)"
+   },
+   {
+    "term": "Big O notation",
+    "ru": "O-notation - asymptotic estimate of the “order of growth”"
+   }
+  ],
+  "solution": "A task on knowing the complexity of standard sortings. Heapsort works in two stages:\n**Step 1.** A heap is built from n elements - a binary tree, where each parent is at least as many children; the maximum is at the root. This is O(n) (or O(n log n) for sequential insertions).\n**Step 2.** n times: the root (maximum) swaps places with the last element, the heap is shortened by 1, the new root is sifted down. The height of the heap is ≈ log₂ n, so one sift is O(log n), and all n are **O(n log n)**.\nTotal O(n) + O(n log n) = O(n log n) - both on average and in the worst case → d).",
+  "why": {
+   "a": "O(log n) - complexity of **one** heap operation (maximum insertion or extraction) or binary search. It is impossible to sort n elements faster than scanning each one at least once.",
+   "b": "O(n) - linear search or bottom-up heap building (heapify). Comparison sort cannot be faster than O(n log n) in the worst case.",
+   "c": "O(n²) - simple sorts with two nested loops: bubble, selection, insertion, and the worst case quick sort. Heapsort guarantees O(n log n) even in the worst case.",
+   "d": "**Correct.** n max extractions × O(log n) per heap height sifting = O(n log n)."
+  },
+  "memo": "Tree/bisection → log n per element → O(n log n): heap sort, merge sort, quick sort (on average). “Two nested loops” → O(n²): bubble, selection, insertion. Search: linear - O(n), binary - O(log n)."
+ },
+ "2018A-A-07": {
+  "answer": "b",
+  "question": "For integers x and y (x > y ≥ 0), the function F(x, y) is defined as follows. What is the value of F(231, 15)? Here x mod y denotes the remainder when x is divided by y.\nF(x, y) = x (for y = 0)\nF(x, y) = F(y, x mod y) (for y > 0)",
+  "options": {
+   "a": "2",
+   "b": "3",
+   "c": "5",
+   "d": "7"
+  },
+  "terms": [
+   {
+    "term": "mod",
+    "full": "modulo",
+    "ru": "remainder of division"
+   },
+   {
+    "term": "recursive function",
+    "ru": "recursive function - calls itself"
+   },
+   {
+    "term": "Euclidean algorithm",
+    "ru": "Euclidean algorithm - finding gcd"
+   },
+   {
+    "term": "GCD",
+    "full": "Greatest Common Divisor",
+    "ru": "greatest common divisor (GCD)"
+   }
+  ],
+  "solution": "Recursive function tracing problem. The pattern F(x, y) = F(y, x mod y) stopping at y = 0 is the **Euclidean algorithm**: the function returns the GCD (Greatest Common Divisor) of the numbers x and y.\n**Step 1.** F(231, 15): 231 mod 15 = 231 − 15×15 = 6 → F(15, 6).\n**Step 2.** 15 mod 6 = 15 − 6×2 = 3 → F(6, 3).\n**Step 3.** 6 mod 3 = 0 → F(3, 0).\n**Step 4.** y = 0 → result x = **3**.\nFactorization check: 231 = 3 × 7 × 11, 15 = 3 × 5 - common factor only 3 → b).",
+  "why": {
+   "a": "2 cannot be a common factor: 231 is odd. Two appears in the trace only as a quotient (15 = 6x2 + 3, 6 = 3x2), and the function returns the last non-zero remainder, not the quotient.",
+   "b": "**Correct.** F(231, 15) → F(15, 6) → F(6, 3) → F(3, 0) = 3 = gcd(231, 15).",
+   "c": "5 is a divisor of 15, but not 231 (231 = 3 × 7 × 11), so it is not a common divisor.",
+   "d": "7 is a divisor of 231, but not 15, so it is also not a common divisor."
+  },
+  "memo": "You see F(y, x mod y) and stopping at y = 0 - this is the Euclidean algorithm, answer = GCD. You can not trace, but factor the numbers: 231 = 3 7 11, 15 = 3 5 → GCD = 3. Options 5 and 7 are “foreign” factors of only one of the numbers."
+ },
+ "2018A-A-11": {
+  "answer": "c",
+  "question": "Which of the following addressing modes accesses data in main memory as shown in the figure below?\n[The figure shows a command consisting of two fields: the instruction part and the address part with the value 20. The arrow from the address part leads to the RAM cell with address 20, in which the number 25 is written. The second arrow leads from this number to the cell with address 25, which contains the data (Data).]",
+  "options": {
+   "a": "Direct addressing",
+   "b": "Indexed addressing",
+   "c": "Indirect addressing",
+   "d": "Relative addressing"
+  },
+  "terms": [
+   {
+    "term": "addressing mode",
+    "ru": "way to address an operand in an instruction"
+   },
+   {
+    "term": "effective address",
+    "ru": "executive (effective) address - where the data actually lies"
+   },
+   {
+    "term": "indirect addressing",
+    "ru": "indirect addressing: the data address is stored in memory"
+   },
+   {
+    "term": "direct addressing",
+    "ru": "direct addressing: address part = data address"
+   },
+   {
+    "term": "index register",
+    "ru": "index register - added to the address part"
+   },
+   {
+    "term": "program counter",
+    "ru": "program counter - relative addressing base"
+   }
+  ],
+  "solution": "Problem on addressing methods: we look at what lies at the address from the address part and whether any register is added to it.\n**Step 1.** Address part of the command = 20. Go to cell 20 - there is not data there, but the number 25.\n**Step 2.** The number 25 is used as an address: cell 25 contains the data. Effective address = contents of cell 20 = 25.\n**Step 3.** There are no registers in the figure; we access memory twice (“address address”) - this is indirect addressing → c).",
+  "why": {
+   "a": "Direct addressing: the address part is itself a data address, one memory access. Then the data would be the contents of cell 20, that is, 25 - and in the figure it is just a pointer to cell 25.",
+   "b": "Indexed addressing: executive address = address part + contents of the index register; convenient for iterating over array elements. There is no register in the figure.",
+   "c": "**Correct.** Cell 20 stores address 25, data is taken from this address - two memory accesses, this is indirect addressing.",
+   "d": "Relative addressing: executive address = program counter value + address part as offset. This is \"register + number\", not reading an address from memory."
+  },
+  "memo": "Indirect = “through an intermediary”: the address part points to the cell where the real address lies - like a pointer variable in C. Count memory accesses for the operand: immediate (immediate) - 0, data in the instruction itself; direct - 1; indirect - 2. Indexed, base, relative - this is always “register + address part”."
+ },
+ "2018A-A-15": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate explanation of a benchmark test?",
+  "options": {
+   "a": "Performance is assessed by theoretically analyzing the processing in the system: processing time is calculated by the number of occurrences and the predicted number of executions of individual commands, without actually running the program.",
+   "b": "System performance is assessed using a program in which a model is created for evaluation purposes and its simulation is performed taking into account future forecasts.",
+   "c": "A standard program selected according to the purpose of use is executed and the processing performance of the system is measured.",
+   "d": "The monitoring and measurement program measures the operating status of the system and the status of resources, and obtains information about the system configuration and response time."
+  },
+  "terms": [
+   {
+    "term": "benchmark test",
+    "ru": "benchmark test: running a standard program and measuring"
+   },
+   {
+    "term": "benchmark program",
+    "ru": "benchmark program for measuring performance"
+   },
+   {
+    "term": "instruction mix",
+    "ru": "command mix: weights of command types to calculate average time"
+   },
+   {
+    "term": "simulation",
+    "ru": "simulation"
+   },
+   {
+    "term": "monitoring",
+    "ru": "monitoring: measuring a running system using built-in tools"
+   },
+   {
+    "term": "response time",
+    "ru": "response time: from the request to the start of issuing the result"
+   }
+  ],
+  "solution": "Question on performance assessment methods. The key is benchmark = **real run of a standard program** and time measurement.\nFour options - four different methods, they can be easily distinguished by:\n• calculation “on paper”, the program does not start → analytical assessment (a);\n• a model is built and “played out” → simulation (b);\n• a **standard program for the purpose of use** is launched and measured → **benchmark** (c);\n• monitor the running system using a monitor program → monitoring (d).\nIn the exam, benchmark is recognized by the words “standard program” + “execute” + “measure” → c).",
+  "why": {
+   "a": "Analytical (calculated) assessment: time is calculated theoretically, as in the instruction mix method, - Σ (command time × number of its executions). The program does not launch, and the benchmark is just a real launch.",
+   "b": "Assessment by simulation: they build a model of the system, make a forecast of the future load and “play” it. Convenient at the design stage, when there is no real system yet, but this is not a run of a standard program.",
+   "c": "**Correct.** Benchmark test - launching a standard (reference) program, selected for the purpose of the system, and measuring its performance; This is how different systems are compared under the same conditions.",
+   "d": "Monitoring, here software - software monitor: a measurement program is built into a working system and data is collected on resource load and response time during real work, and not when running a reference program."
+  },
+  "memo": "Benchmark was originally a “mark on a stone” for surveyors, from which all heights are measured: a common reference point. So the test: all systems run **the same standard program** and compare the times. Pairs for discrimination: counting without starting - analytical; modeling the future - simulation; we drive the standard - benchmark; spying on a living system - monitoring."
+ },
+ "2018A-A-16": {
+  "answer": "d",
+  "question": "As shown in the figure below, one (1) server, three (3) clients and two (2) printers are connected via a LAN (Local Area Network). This system prints data located on the server based on client commands. If the availability of each device is as in the table below, which of the following expressions represents the availability of the system? Here, the system is considered operational when the server, one (1) of three (3) clients and one (1) of two (2) printers are working.\n[The figure shows a common LAN bus to which a server (Server), three clients (Client) and two printers (Printer) are connected.]\nDevice | Availability\nServer | a\nClient | b\nPrinter | c\nLAN | 1",
+  "options": {
+   "a": "ab³c²",
+   "b": "a(1 − b³)(1 − c²)",
+   "c": "a(1 − b)³(1 − c)²",
+   "d": "a(1 − (1 − b)³)(1 − (1 − c)²)"
+  },
+  "terms": [
+   {
+    "term": "availability",
+    "ru": "availability factor (availability)"
+   },
+   {
+    "term": "LAN",
+    "full": "Local Area Network",
+    "ru": "local area network"
+   },
+   {
+    "term": "series system",
+    "ru": "sequential system: all elements needed"
+   },
+   {
+    "term": "parallel system",
+    "ru": "parallel system: one element is enough"
+   }
+  ],
+  "solution": "System reliability task: the server is connected in series, clients and printers are connected in parallel (“one out of three”, “one out of two” = at least one is working).\n**Step 1.** There is only one server, the data is on it → it is connected in series, the multiplier is a.\n**Step 2.** Clients: the group does not work only if all three fail, - probability (1 − b)³ → readiness of group 1 − (1 − b)³.\n**Step 3.** Printers: same as 1 − (1 − c)².\n**Step 4.** LAN = 1 does not affect the result. The server and two groups are connected in series → multiply: a(1 − (1 − b)³)(1 − (1 − c)²) → d).",
+  "why": {
+   "a": "ab³c² - this is considered if **all** devices are needed for operation (everything is connected in series). But according to the conditions, one client and one printer are enough.",
+   "b": "1 − b³ — the probability that **not all** three clients are working (at least one is broken). “At least one works” and “all do not work” are confused.",
+   "c": "(1 − b)³ is the probability that **all** clients are broken, (1 − c)² — that both printers are broken. These are the groups' failure probabilities, not their readiness.",
+   "d": "**Correct.** Server in series (a), clients and printers in parallel groups: 1 − (1 − b)³ and 1 − (1 − c)²."
+  },
+  "memo": "Consistently - multiply readiness: A₁ × A₂. In parallel, multiply the downtime and subtract from 1: 1 − (1 − A₁)(1 − A₂). “1 − (1 − x)ⁿ” = “at least one of n is working.”"
+ },
+ "2018A-A-26": {
+  "answer": "c",
+  "question": "The audio signal is sampled 11,000 times per second, with each sample recorded as 8-bit data. If flash memory with a capacity of 512×10⁶ bytes is used, what is the maximum number of minutes of such data that can be recorded?",
+  "options": {
+   "a": "77",
+   "b": "96",
+   "c": "775",
+   "d": "969"
+  },
+  "terms": [
+   {
+    "term": "sampling",
+    "ru": "sampling - measuring a signal at regular intervals"
+   },
+   {
+    "term": "sampling rate",
+    "ru": "sampling rate - number of samples per second"
+   },
+   {
+    "term": "sample",
+    "ru": "count - one measured signal value"
+   },
+   {
+    "term": "quantization",
+    "ru": "quantization - recording a sample as an n-bit number"
+   },
+   {
+    "term": "PCM",
+    "full": "Pulse Code Modulation",
+    "ru": "pulse code modulation - digitization of sound by samples"
+   }
+  ],
+  "solution": "Problem on the volume of digitized sound: volume per second = sampling rate × sample size.\n**Step 1.** Data flow: 11,000 samples/s × 8 bits = 88,000 bps = 11,000 bytes/s (8 bits = 1 byte).\n**Step 2.** How many seconds will the memory last: 512 × 10⁶ bytes ÷ 11,000 bytes/s ≈ 46,545 s.\n**Step 3.** In minutes: 46.545 ÷ 60 ≈ 775.8. **775** minutes fit entirely (the 776th will no longer fit) → c).\nThe capacity is specified as 512 × 10⁶ bytes (decimal megabytes). If you mistakenly take 512 × 2²⁰, you will get ≈ 813 - there is no such option, which means you need to count in 10⁶.",
+  "why": {
+   "a": "77 is exactly 10 times less than the correct one (≈ 775.8 ÷ 10), i.e. one order of magnitude is lost (for example, divided by 600 instead of 60). There is no meaningful error in reasoning behind this number - it is a distracting option.",
+   "b": "96 is obtained if an 8-bit sample is taken as 8 **bytes** (confusion of bits and bytes): 11,000 × 8 = 88,000 bytes/s → 512 × 10⁶ ÷ 88,000 ÷ 60 ≈ 96.97 → 96. The result is 8 times less than the correct one.",
+   "c": "**Correct.** 512 × 10⁶ bytes ÷ 11,000 bytes/s ÷ 60 ≈ 775.8 → maximum 775 full minutes.",
+   "d": "969 ≈ 775.8 × 1.25: this works out if we assume that there are 10 bits in a byte (88,000 bps ÷ 10 = 8,800 bytes/s → 512 × 10⁶ ÷ 8,800 ÷ 60 ≈ 969.7). This is incorrect - there are 8 bits in a byte; essentially a red herring number."
+  },
+  "memo": "Audio volume = sampling rate × bit depth × number of channels × time. With 8-bit samples it is convenient: 1 sample = 1 byte, which means byte/s = sampling rate. Time = volume ÷ speed; “maximum minutes” round down."
+ },
+ "2018A-A-27": {
+  "answer": "b",
+  "question": "The notation \"a → b\" means that when the value of attribute a is determined, the value of attribute b is determined uniquely. For example, “Employee Personnel Number → Employee Name” means that when a personnel number is defined, the employee name is uniquely determined. Based on this notation, if the relationships between attributes a through j are set up as shown in the figure below, which of the following combinations of three (3) tables correctly defines these relationships in a relational database?\n[The figure shows functional dependencies: a → b, a → c, a → d, a → e; b → f, b → g, b → h; e → i, e → j.]",
+  "options": {
+   "a": "Table 1(a)\nTable 2 (b, c, d, e)\nTable 3 (f, g, h, i, j)",
+   "b": "Table 1 (a, b, c, d, e)\nTable 2 (b, f, g, h)\nTable 3 (e, i, j)",
+   "c": "Table 1 (a, b, f, g, h)\nTable 2 (c, d)\nTable 3 (e, i, j)",
+   "d": "Table 1 (a, c, d)\nTable 2 (b, f, g, h)\nTable 3 (e, i, j)"
+  },
+  "terms": [
+   {
+    "term": "functional dependency",
+    "ru": "functional dependence: a determines b uniquely"
+   },
+   {
+    "term": "determinant",
+    "ru": "determinant - attribute to the left of the arrow"
+   },
+   {
+    "term": "transitive functional dependency",
+    "ru": "transitive dependence: a → b → f"
+   },
+   {
+    "term": "third normal form (3NF)",
+    "ru": "third normal form: no transitive dependencies"
+   },
+   {
+    "term": "primary key / foreign key",
+    "ru": "primary key/foreign key (reference to another table)"
+   },
+   {
+    "term": "relational database",
+    "ru": "relational database"
+   }
+  ],
+  "solution": "Normalization task: using arrows we build tables of third normal form (3NF).\n**Step 1.** Let's find the determinants - the attributes from which the arrows come out: a, b, e. Each determinant gives its own table, where it is the primary key.\n**Step 2.** In the table we put the key and everything that it defines **directly**:\n• a → b, c, d, e → Table (a, b, c, d, e);\n• b → f, g, h → Table (b, f, g, h);\n• e → i, j → Table (e, i, j).\n**Step 3.** Check: f, g, h depend on a only transitively (a → b → f), therefore they are placed in a separate table; b and e remain in the first table as foreign keys, and through them all three tables are joined without losing connections.\nThis is exactly option b).",
+  "why": {
+   "a": "Table 1 from one a is not connected with anything - it is impossible to find out b…e from the value of a; there is neither b nor e in Table 3, so it is unknown what f, g, h, i, j refer to. Communications are completely lost.",
+   "b": "**Correct.** Three tables with keys a, b and e; each non-key attribute depends only on the key of its table, there are no transitive dependencies (3NF), and b and e as foreign keys preserve all relationships.",
+   "c": "In Table 1, the transitive dependence a → b → f, g, h remains (violation of 3NF: f, g, h are duplicated for each a with the same b). Tables (c, d) and (e, i, j) do not contain a, so the connections a → c, a → d, a → e are lost.",
+   "d": "There are no b and e in Table 1—the connections a → b and a → e are lost, and Tables 2 and 3 have nothing to attach to. Tables 2 and 3 themselves are compiled correctly."
+  },
+  "memo": "The rule “one fan arrow - one table”: each attribute from which the arrows come out becomes the key of its table, and everything it points to directly becomes its columns. A determinant that itself depends on another (b, e) appears twice: as a key in its own table and as a foreign key in the “parent” table. Check: each arrow in the figure must lie entirely within one table."
+ },
+ "2018A-A-28": {
+  "answer": "d",
+  "question": "The data model in the diagram below is implemented by three (3) tables. Which of the following combinations of A and B in the Transfer table is appropriate for the entry that reads, “The $500 sale to Company X was recorded in the cash account on April 4, 2017”? Here the data model is described in UML (Unified Modeling Language).\n[In the class diagram: Account(AccountCode, AccountTitle) is associated with AccountingTransaction(TransactionNumber, DateOfPosting, Description); the multiple for Account is 2..*, for AccountingTransaction - *. The association class Transfer (Amount) is attached to the connection with a dotted line; it has two subclasses - Debit (debit) and Credit (credit). Constraint to AccountingTransaction: the total “Debit” amount of one (1) accounting transaction must match the total “Credit” amount.]\nAccount table:\nAccountCode | AccountTitle\n208 | Sales (sales, revenue)\n510 | Cash (cash, cash)\n511 | Deposits\n812 | Travel expenses\nTransfer table:\nAccountCode | Debit/Credit | Amount | TransactionNumber\nA | B | 500 | 0122\n208 | Credit | 500 | 0122\n510 | Credit | 500 | 0124\n812 | Debit | 500 | 0124\nAccountingTransaction table:\nTransactionNumber | DateOfPosting | Description\n0122 | 2017-04-04 | Company X\n0124 | 2017-04-04 | Company X",
+  "options": {
+   "a": "A = 208, B = Credit",
+   "b": "A = 208, B = Debit",
+   "c": "A = 510, B = Credit",
+   "d": "A = 510, B = Debit"
+  },
+  "terms": [
+   {
+    "term": "debit / credit",
+    "ru": "debit / credit - two sides of the transaction"
+   },
+   {
+    "term": "double-entry bookkeeping",
+    "ru": "double entry: each operation is on two accounts"
+   },
+   {
+    "term": "association class",
+    "ru": "association class (attributes of the association itself)"
+   },
+   {
+    "term": "multiplicity",
+    "ru": "communication multiplicity (1, *, 2..*)"
+   },
+   {
+    "term": "account title",
+    "ru": "account name"
+   }
+  ],
+  "solution": "Data model reading + double write task.\n**Step 1.** Each accounting transaction (AccountingTransaction) affects at least two accounts (multiplicity of 2..*), and according to the limitation, the Debit amount must be equal to the Credit amount.\n**Step 2.** Operation 0122 - sale of Company X. In the Transfer table it already has the row “208 Sales - Credit 500”. This means that the second line must be **Debit 500**, otherwise debit ≠ credit → B = Debit.\n**Step 3.** According to the condition, the sale is “posted to the cash account” - reflected in the Cash account, its code **510** → A = 510.\nResult: Debit Cash 500 / Credit Sales 500 (money received, revenue recognized) → d).\nFor comparison, transaction 0124 - payment for a business trip from the cash register: Debit Travel expenses / Credit Cash.",
+  "why": {
+   "a": "208 Credit - Sales is on credit again: in operation 0122 there will be Credit 1000 and Debit 0, the “debit = credit” restriction is violated, and the Cash account is not involved at all.",
+   "b": "208 Debit - the amounts converge (500 = 500), but the debit and credit on the same Sales account cancel each other, and according to the condition, the sale must be reflected in the Cash account.",
+   "c": "510 Credit - the Cash account is selected correctly, but the side is incorrect: a credit to the cash account means an outflow of money (as in transaction 0124), and not an inflow; besides, Credit 1000 ≠ Debit 0.",
+   "d": "**Correct.** The debit Cash (510) 500 balances the credit Sales (208) 500 in transaction 0122 - money from the sale was credited to the cash account."
+  },
+  "memo": "Self-test without accounting: in one operation debit = credit. Since 0122 already has Credit, the missing Debit line; once “posted to cash” - Cash account. The accounting logic is the same: receipt of money - debit Cash, revenue - credit Sales."
+ },
+ "2018A-A-32": {
+  "answer": "a",
+  "question": "Which of the following is the most appropriate information that a router uses to determine the destination of an incoming packet?",
+  "options": {
+   "a": "Destination IP address",
+   "b": "Destination MAC address (Media Access Control)",
+   "c": "source IP address",
+   "d": "Source MAC address"
+  },
+  "terms": [
+   {
+    "term": "router",
+    "ru": "router - forwards packets between networks (layer 3)"
+   },
+   {
+    "term": "routing table",
+    "ru": "routing table: destination network → where to send"
+   },
+   {
+    "term": "IP address",
+    "full": "Internet Protocol address",
+    "ru": "logical address of a node in the network (level 3)"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface (layer 2)"
+   },
+   {
+    "term": "next hop",
+    "ru": "next node (router) on the path"
+   },
+   {
+    "term": "destination / source",
+    "ru": "destination (to) / source (from)"
+   }
+  ],
+  "solution": "A router operates at the network layer (layer 3) of the OSI model and forwards packets between different networks using IP addresses.\nHaving received the packet, it reads the **destination IP address** in the IP header, searches in the routing table for the network to which this address belongs (if there are several matches, with the longest prefix), and based on the line found, decides which interface and next hop to send the packet to.\nThe destination IP address remains the same throughout the path from the sender to the recipient, but the MAC addresses change at each hop. → a)",
+  "why": {
+   "a": "**Correct.** The path is selected based on the destination IP address: using it, the router finds the destination network and the next hop in the routing table.",
+   "b": "The destination MAC address is valid only within one segment: it is used by the switch (level 2) to decide which port to send the frame to. The incoming frame is addressed to the router itself (its MAC), and when forwarding it will substitute the MAC of the next node - this address does not say where the packet goes next.",
+   "c": "The source IP address tells where the packet came from; it is used by the recipient to address the response. Conventional routing does not use it to select a path to a recipient.",
+   "d": "Source MAC address is the interface address of the previous node in this section. Using it, the switch fills out its MAC address table (switch self-learning); it is not needed to select a route."
+  },
+  "memo": "The router looks at the “where” (destination), not “from where” (source), and at the network address (IP), and not at the network card (MAC) address. Switch (L2) - by destination MAC, router (L3) - by destination IP. Destination IP - the recipient’s address on the envelope, it does not change all the way; MAC - address of the next marshalling station, changes on each haul."
+ },
+ "2018A-A-43": {
+  "answer": "b",
+  "question": "Which of the following is a correct description of corporate security management when using SaaS (Software as a Service)?",
+  "options": {
+   "a": "There is no need to perform system access management, and there is no need to think through either a password initialization procedure or a password policy that satisfies complexity requirements.",
+   "b": "There is no system construction required, and there is no need to define security requirements for application software development or design storage capacity for system logs.",
+   "c": "There is no need to perform system operation, and there is no need to think through operating procedures in case of failure (failure) or for backup (backup).",
+   "d": "There is no need to perform system security management, and neither the development of information security management rules nor the appointment of an administrator is required."
+  },
+  "terms": [
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "ready-made application software as a cloud service"
+   },
+   {
+    "term": "PaaS",
+    "full": "Platform as a Service",
+    "ru": "platform (OS, DBMS, runtime) as a service"
+   },
+   {
+    "term": "IaaS",
+    "full": "Infrastructure as a Service",
+    "ru": "infrastructure (servers, network, storage) as a service"
+   },
+   {
+    "term": "system construction",
+    "ru": "building (development and deployment) of the system"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   }
+  ],
+  "solution": "The key is to understand **what exactly the SaaS provider is taking on**. SaaS is ready-made application software that a company uses via the Internet: the application, servers, storage, OS are built and maintained by the provider.\nThis means that the user company **does not need to build a system**: there is no need to develop the application (and therefore formulate security requirements for development) and design the storage capacity for logs - this is the concern of the provider → b).\nBut the company remains responsible for its data and its users: who logs in and with what rights (accounts, passwords), what to do if the service fails and how to save the data, what security rules apply and who is responsible for them. Therefore a), c), d) are incorrect: everyone says “nothing is needed” about what remains on the client side.",
+  "why": {
+   "a": "Access control remains with the company: it creates and deletes accounts for its employees, sets their rights, the procedure for issuing and resetting passwords, and requirements for their complexity (often through the settings of the SaaS itself). The provider provides the mechanism, and it is up to the client to decide who has what access.",
+   "b": "**Correct.** The system is built by the provider: application development (and security requirements for it), design of the log storage are on its side. The company just has to choose a service and make sure that its level of security suits it.",
+   "c": "The infrastructure is operated by the provider, but the company still needs its own procedures: what employees should do if the service is unavailable (contacting the provider, workaround), and how to save their data (backups, uploading).",
+   "d": "Responsibility for information security cannot be transferred to the provider: information security rules (within the ISMS - Information Security Management System, information security management system) and a responsible administrator are also needed in the cloud - at least to manage access and monitor the implementation of the SLA (Service Level Agreement)."
+  },
+  "memo": "SaaS = ready-made **Software**: the provider takes care of everything related to the **creation** of the system (construction, development, design). Everything related to **use** (your users and passwords, your data, your information security rules) remains with the client. Ladder IaaS → PaaS → SaaS: the higher, the less to build yourself, but user access and data are always on the client."
+ },
+ "2018A-A-48": {
+  "answer": "a",
+  "question": "Which of the following combinations of class and object descriptions in Object Oriented Programming is correct?\n[The options are given in a two-column table: Class | Object.]",
+  "options": {
+   "a": "Class: A class can be called a group of objects with similar behavior (behavior) and similar attributes (attributes).\nObject: An object is a specific instance of a class.",
+   "b": "Class: A class can be called a group of objects with similar behavior and similar attributes.\nObject: An object is a blueprint of a class.",
+   "c": "Class: A class contains the real values of its attributes.\nObject: An object contains the definition and behavior of a class.",
+   "d": "Class: A class is an instance of a specific object.\nObject: An object can be defined as a template that describes the behavior that a class of its type supports."
+  },
+  "terms": [
+   {
+    "term": "class",
+    "ru": "class - description (template) of attributes and methods"
+   },
+   {
+    "term": "object",
+    "ru": "object - a specific instance of a class"
+   },
+   {
+    "term": "instance",
+    "ru": "copy"
+   },
+   {
+    "term": "attribute",
+    "ru": "attribute - data (property) of an object"
+   },
+   {
+    "term": "behavior",
+    "ru": "behavior - methods (operations) of an object"
+   },
+   {
+    "term": "blueprint / template",
+    "ru": "drawing / template"
+   }
+  ],
+  "solution": "Problem for the class-object pair. Class - **description** (template, drawing): what attributes and methods objects have. An object is a **specific instance** (instance) created according to this template, with its own attribute values. Example: the Car class specifies the attributes “color, model” and the “drive” method, and the myCar object specifies a specific red Toyota.\nThe correct pair preserves the direction: class - general (a template for a group of similar objects), object - particular (instance). In other variants, at least one half reverses this direction. → a)",
+  "why": {
+   "a": "**Correct.** A class is an abstraction of a group of objects with common attributes and behavior, an object is a specific instance of a class.",
+   "b": "The description of the class is correct, but the object is called the blueprint of the class - the direction is inverted: the blueprint is the class, and the object is built according to it.",
+   "c": "Inverted: the specific values of the attributes are stored by the **object**, and the definition of attributes and behavior is specified by the **class**. An object uses the behavior of a class, but does not contain its definition.",
+   "d": "Both halves are reversed: an instance is an object, not a class, and a template that describes behavior is a class, not an object."
+  },
+  "memo": "Class - **blueprint**, object - **house**, built according to a blueprint: many houses are built using one blueprint, and each has its own wall color (its own attribute values). If in the variant the object is named blueprint/template and the class is called instance, it is an inverted trap."
+ },
+ "2018A-A-49": {
+  "answer": "a",
+  "question": "Which of the following statements about black box testing is correct?",
+  "options": {
+   "a": "Even if the program under test contains redundant code, such code cannot be detected.",
+   "b": "As the number of branch instructions and modules increases, the volume of test data increases sharply.",
+   "c": "Taking into account the internal structure of the program, it is checked whether the required part of the code is executed.",
+   "d": "The coverage rate of commands and branches is used as a criterion when creating test data."
+  },
+  "terms": [
+   {
+    "term": "black box test",
+    "ru": "“black box” testing - according to the specification, without knowledge of the code"
+   },
+   {
+    "term": "white box test",
+    "ru": "\"white box\" testing - based on the internal structure of the code"
+   },
+   {
+    "term": "redundant code",
+    "ru": "redundant (superfluous, unreachable) code"
+   },
+   {
+    "term": "branch instruction",
+    "ru": "branch command"
+   },
+   {
+    "term": "coverage rate",
+    "ru": "degree of code coverage by tests"
+   }
+  ],
+  "solution": "The key is the black box/white box distinction. When testing a “black box”, the tester **does not see the code**: the tests are built according to the specification (inputs → expected outputs).\nHence the consequence: if there is extra code in the program that does not affect the result in any way (unreachable branch, unused function), then all tests according to the specification will pass, and this code will go unnoticed. You can find it only by looking at the code - using the “white box” method.\nOptions b), c), d) mention branches, internal structure and coating - these are all signs of a white box. → a)",
+  "why": {
+   "a": "**Correct.** Black box only checks for compliance with the specification, so code that does not affect external behavior is not detected by this method.",
+   "b": "This is the property of white box testing: the number of execution paths grows with the number of branches and modules, and more and more test data is needed to cover them. For black box, the scope of tests is determined by the specification, not the number of branches.",
+   "c": "Taking into account the internal structure of a program and checking whether the necessary parts of it are executed is the definition of white box testing.",
+   "d": "Statement coverage and branch coverage are white box testing criteria: to measure them, you need to see the code."
+  },
+  "memo": "The words “branch, coverage, internal structure, statement” in the variant are white box markers. Black box sees only the input and output, so everything that is hidden inside and does not affect the output (extra code) is not visible to it."
+ },
+ "2018A-A-50": {
+  "answer": "b",
+  "question": "Which of the following types of testing is appropriate for ensuring that interfaces and linkages between different parts of programs work correctly?",
+  "options": {
+   "a": "Acceptance test",
+   "b": "Integration testing",
+   "c": "Qualification test",
+   "d": "Unit testing"
+  },
+  "terms": [
+   {
+    "term": "integration test",
+    "ru": "integration testing - checking the interaction of modules"
+   },
+   {
+    "term": "unit test",
+    "ru": "unit (block) testing of a separate module"
+   },
+   {
+    "term": "acceptance test",
+    "ru": "customer acceptance testing"
+   },
+   {
+    "term": "qualification test",
+    "ru": "qualification testing for compliance with requirements"
+   },
+   {
+    "term": "interface",
+    "ru": "interface - the point of interaction between parts of the system"
+   }
+  ],
+  "solution": "Question about testing levels. Key words - **interfaces and linkages between different parts**: it is not each part that is checked individually, but how the parts fit together.\nThe order of levels is: unit test (each module separately) → integration test (modules are assembled together, the interfaces between them are checked) → system / qualification test (the entire system against the requirements) → acceptance test (the customer accepts the system).\nIt is integration testing that checks the joints between parts → b).",
+  "why": {
+   "a": "Acceptance testing is carried out by the customer/user to decide whether to accept the finished system. This is the last level, compliance with business requirements is checked, not interfaces between modules.",
+   "b": "**Correct.** Integration testing combines modules and verifies that data and calls are passed correctly across the interfaces between them.",
+   "c": "Qualification testing (qualification test, according to ISO/IEC 12207) verifies that the software or system as a whole meets the requirements (qualification requirements). The object is the entire product, not the joints between parts.",
+   "d": "Unit testing tests each module in isolation, without interaction with others. The interfaces between the parts are not checked here."
+  },
+  "memo": "integrate = “combine”: integration test checks what appears only during integration - the interfaces between parts. Levels from bottom to top: unit → integration → system/qualification → acceptance."
+ },
+ "2018A-A-51": {
+  "answer": "b",
+  "question": "Which of the following is a description of reverse engineering software?",
+  "options": {
+   "a": "All software is rebuilt after analyzing and studying existing software.",
+   "b": "Existing software is analyzed and its specification and structure are clarified (reconstructed).",
+   "c": "The internal structure of the software changes without changing the behavior visible from the outside.",
+   "d": "Source code is generated automatically from design information using a development support tool."
+  },
+  "terms": [
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering - restoration of specifications and structure using finished software"
+   },
+   {
+    "term": "reengineering",
+    "ru": "reengineering - analysis of old software and its restructuring"
+   },
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving the internal structure without changing behavior"
+   },
+   {
+    "term": "forward engineering",
+    "ru": "direct development - from project to code"
+   },
+   {
+    "term": "specification",
+    "ru": "specification - a description of what the system does"
+   }
+  ],
+  "solution": "Question about the difference between similar software maintenance terms. Reverse engineering goes “backwards”: usually the path is this: requirements → project → code, and reverse engineering takes a ready-made program (code, binary) and **restores the specification and structure (project)** from it. New software is not created and the code is not changed - the result is only documents/models.\nSign in option: **existing software is analyzed + specification and structure are clarified** → b).",
+  "why": {
+   "a": "This is reengineering: after analyzing existing software, it is rebuilt from scratch. Reverse engineering is only the first step of reengineering; it itself does not rebuild anything.",
+   "b": "**Correct.** Analyzing existing software and restoring its specifications and structure is reverse engineering.",
+   "c": "This is refactoring: the internal structure of the code is improved, but the external behavior remains the same.",
+   "d": "This is forward engineering - automatic code generation from design models using a CASE tool. The direction is the opposite: from project to code, not from code to project."
+  },
+  "memo": "Three words starting with “re-” from one question: reverse engineering = code → specification (understand only); reengineering = understand + rebuild; refactoring = rewrite inside, everything is the same outside. Forward engineering is the usual direction: project → code."
+ },
+ "2018A-A-52": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of group decision-making techniques used in the Estimate Activity Durations process?",
+  "options": {
+   "a": "A team of experts, based on historical data, can provide information to estimate durations or recommended maximum activity durations for past similar projects.",
+   "b": "Estimates obtained by such methods may include contingency reserves, sometimes called time reserves, buffers, in the project schedule to account for timing uncertainty.",
+   "c": "These are team-based approaches, such as brainstorming, Delphi, or the nominal group technique, that are useful for engaging team members to increase the accuracy of estimates and commitment to the resulting estimates.",
+   "d": "These methods use statistical relationships between historical data and other variables to calculate estimates of operation parameters such as cost, budget, and duration."
+  },
+  "terms": [
+   {
+    "term": "group decision-making techniques",
+    "ru": "group decision making methods"
+   },
+   {
+    "term": "Delphi technique",
+    "ru": "Delphi method - anonymous multiple survey of experts"
+   },
+   {
+    "term": "nominal group technique",
+    "ru": "nominal group method - ideas + voting/ranking"
+   },
+   {
+    "term": "expert judgment",
+    "ru": "expert assessment"
+   },
+   {
+    "term": "reserve analysis",
+    "ru": "reserve analysis"
+   },
+   {
+    "term": "parametric estimating",
+    "ru": "parametric estimation"
+   }
+  ],
+  "solution": "Question on PMBOK process tools “Estimating the duration of operations.” All options are real tools of this process; it is group decision making that you need to learn.\nThe key is the word **group/team**: the team makes the decision together. Features in the text: **team-based approaches**, **brainstorming, Delphi, nominal group** - and the goal: to involve performers so that the assessments are more accurate and the team itself “signs up” for them (commitment).\n→ c).",
+  "why": {
+   "a": "This is an expert judgment: experts, based on historical data from past similar projects, give estimates. There is no team discussion here—reliance on the experience of individual specialists.",
+   "b": "This is reserve analysis: adding contingency reserves (buffers) to the schedule for uncertain timing.",
+   "c": "**Correct.** Group decision making - team approaches (brainstorming, Delphi, nominal groups) that increase the accuracy of estimates and team engagement.",
+   "d": "This is parametric estimating: a statistical relationship between historical data and variables (for example, hours per unit × number of units)."
+  },
+  "memo": "Recognize a tool by its “signature”: group/team, brainstorming, Delphi, nominal group → group decision-making; experts + historical information → expert judgment; contingency reserves, buffers → reserve analysis; statistical relationship → parametric estimating."
+ },
+ "2018A-A-53": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate description of the activities on the critical path of a project?",
+  "options": {
+   "a": "Any operation lying on the critical path is called a critical path activity.",
+   "b": "The critical path is a sequence of activities that represents the shortest path through the project.",
+   "c": "The critical path must contain the operation that has the longest duration compared to all other operations.",
+   "d": "The sum of activities on the critical path determines the longest possible duration of the project."
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path in the network diagram"
+   },
+   {
+    "term": "critical path activity",
+    "ru": "critical path operation"
+   },
+   {
+    "term": "total float",
+    "ru": "full slack time (critical operations usually have 0)"
+   },
+   {
+    "term": "CPM",
+    "full": "Critical Path Method",
+    "ru": "critical path method"
+   }
+  ],
+  "solution": "Question on determining the critical path according to PMBOK.\nThe critical path is the **longest** sequence of operations from the beginning to the end of the project; its length determines the **shortest possible** project duration: the project cannot be completed faster than the longest chain passes. Any delay on it moves the end of the project.\nOption a is almost a tautology, but this is the definition from the PMBOK glossary: ​​critical path activity - any operation on the critical path. The remaining options contain errors → a).",
+  "why": {
+   "a": "**Correct.** According to the PMBOK glossary, a critical path activity is any operation that lies on the critical path.",
+   "b": "One word wrong: the critical path is the longest path through the network, not the shortest.",
+   "c": "Incorrect: The critical path is determined by the sum of the durations of the entire chain, and not by one operation. The longest operation can be on a non-critical path if its chain is shorter in total.",
+   "d": "Pitfall: The length of the critical path determines the **shortest possible** duration of the project - the minimum duration, not the maximum."
+  },
+  "memo": "A paradox to remember: the critical path is the **longest** path, but it sets the **shortest** possible project duration. Longest path → shortest possible duration. If the option is “shortest path” or “longest possible duration”, this is a trap with an inverted word."
+ },
+ "2018A-A-54": {
+  "answer": "c",
+  "question": "Which of the following cost estimation techniques uses parametric models to provide an unbiased estimate based on the size of each element and the complexity of the system being built (for example, number of input files, screens, etc.)?",
+  "options": {
+   "a": "Analogous estimating",
+   "b": "Bottom-up estimating",
+   "c": "Function point method",
+   "d": "Three-point estimating"
+  },
+  "terms": [
+   {
+    "term": "parametric estimating",
+    "ru": "parametric assessment - calculation based on model and parameters"
+   },
+   {
+    "term": "function point method",
+    "ru": "function point method - size estimation based on the number of functions"
+   },
+   {
+    "term": "analogous estimating",
+    "ru": "assessment based on analogues (past similar projects)"
+   },
+   {
+    "term": "bottom-up estimating",
+    "ru": "Bottom-up estimating of WBS work packages"
+   },
+   {
+    "term": "three-point estimating",
+    "ru": "three-point assessment (O, M, P)"
+   }
+  ],
+  "solution": "Key - **parametric model** + listing of system elements: **number of input files, screens**. The function point method counts system functions (external inputs and outputs, requests, internal and external files), weighs them by complexity (simple/medium/complex) and gives the number of FPs (Function Points). From it, according to the model (FP × labor intensity per FP), volume and cost are obtained. This is an objective parametric assessment that is independent of the programming language.\nOnly for option c) the assessment is based on the counting of elements and their complexity → c).",
+  "why": {
+   "a": "Analogous estimating takes actual data from a similar past project and corrects it expertly. Fast, but subjective and without counting system elements.",
+   "b": "Bottom-up estimating: work is divided according to WBS (Work Breakdown Structure - hierarchical work structure) into small packages, each is evaluated separately, then summed up. Works are counted, not system functions.",
+   "c": "**Correct.** Function point method - parametric model: the size of the system is calculated by the number of inputs, outputs, files, screens, adjusted for complexity.",
+   "d": "Three-point estimating: for each job, take the optimistic, most likely and pessimistic estimates and average them according to PERT: (O + 4M + P) ÷ 6. Takes into account uncertainty, but not the size of the system elements."
+  },
+  "memo": "I saw in the question “number of input/output, files, screens” + “complexity” - this is a function point. Analogous = “like last time”, bottom-up = “sum of small pieces of WBS”, three-point = “O, M, P”, parametric/FP = “calculated functions × coefficients”."
+ },
+ "2018A-A-55": {
+  "answer": "d",
+  "question": "To determine the state of quality in the testing process, you need to analyze and evaluate the relationship between the number of completed test items and the cumulative number of bugs. Which of the following graphs shows that quality is stabilizing?\n[On all graphs, the horizontal line is the number of completed test items, the vertical line is the accumulated number of errors (Cumulative number of bugs).]",
+  "options": {
+   "a": "The curve starts at zero and grows steeper (accelerating growth): with each test more and more errors are found.",
+   "b": "The curve starts high on the Y axis and decreases, flattening out towards the X axis: the accumulated number of errors decreases as tests are performed.",
+   "c": "Straight line from the origin: errors are found at a constant speed.",
+   "d": "The curve from the origin of coordinates first rises steeply, then flattens out and reaches a horizontal plateau: new errors almost stop appearing."
+  },
+  "terms": [
+   {
+    "term": "bug curve / reliability growth curve",
+    "ru": "error curve / reliability growth curve"
+   },
+   {
+    "term": "cumulative number of bugs",
+    "ru": "accumulated (total) number of errors found"
+   },
+   {
+    "term": "completed test items",
+    "ru": "completed test items (scenarios)"
+   },
+   {
+    "term": "logistic curve",
+    "ru": "logistic S-curve with saturation"
+   },
+   {
+    "term": "inflection point",
+    "ru": "inflection point"
+   }
+  ],
+  "solution": "Problem on the **reliability growth curve** (bug curve, reliability growth curve). On the Y axis is the **accumulated** number of errors: it can only grow or stand still, but not decrease.\nWe read **slope**: it shows how many new errors are found for each subsequent test.\n• at the beginning there are a lot of errors, they are found more and more often - the curve accelerates;\n• after the inflection point, there are fewer and fewer new errors;\n• when new errors have almost ceased to be found, the curve reaches a horizontal plateau - **saturation**. This means “quality is stabilizing.”\nS-shaped (logistic) curve with plateau → d).",
+  "why": {
+   "a": "The curve is getting steeper: each subsequent test contains more errors than the previous one. Errors just started appearing - we are far from stable, testing must be continued.",
+   "b": "The accumulated value cannot decrease: errors found do not disappear from the count. Such a graph is impossible - a trap for those who confuse the accumulated number of errors with the number of new errors per period.",
+   "c": "Direct: errors are found at a constant rate, no matter how many tests are passed. There are no signs of saturation - there are still many errors in the program.",
+   "d": "**Correct.** The curve grows, passes the inflection point and reaches a plateau: new errors have almost ceased to be found. According to the textbook, a curve converging to a logistic curve means high reliability."
+  },
+  "memo": "Look at the **end** of the curve of accumulated errors: **plateau** - the errors end, the quality is stable. Whether it grows steeply or straight, mistakes still appear. Decreases - impossible for an accumulated value, discard it immediately.\nThe shape is the same as any saturation curve: slow start → surge → plateau."
+ },
+ "2018A-A-56": {
+  "answer": "d",
+  "question": "When the development and operations departments of a system are organized separately, which of the following methods is appropriate to smoothly and efficiently carry out the design and migration to a new service requiring system development?",
+  "options": {
+   "a": "After the operational test is completed, the development department explains to the operations department the specifications of the system and how to operate it.",
+   "b": "The development department conducts operational testing, creates operation manuals, and passes them on to the operations department.",
+   "c": "Operational testing is carried out only by the operations department without the support of the development department.",
+   "d": "The operations department is also actively involved in extracting requirements related to the operation of the system."
+  },
+  "terms": [
+   {
+    "term": "operations department",
+    "ru": "system operation (maintenance) department"
+   },
+   {
+    "term": "operational test",
+    "ru": "operational testing - testing under real operating conditions"
+   },
+   {
+    "term": "migration",
+    "ru": "transition (migration) to a new system/service"
+   },
+   {
+    "term": "operational requirements",
+    "ru": "operational requirements"
+   },
+   {
+    "term": "service transition",
+    "ru": "service transition to operation (ITIL)"
+   }
+  ],
+  "solution": "Service Management Common Sense Question: Go-to-production problems arise when development “throws the system over the wall” of production at the very end.\nFor the transition to go smoothly, operations must be involved **from the very beginning** - already at the stage of defining requirements: only it knows what is needed for operations (monitoring, backup, maintenance windows, recovery procedures). Then these requirements will be built into the project, and will not be discovered after launch.\nOptions a, b, c - transfer “at the end” or interruption of interaction → d).",
+  "why": {
+   "a": "It is too late to explain specifications and operating methods **after** the operational test: the operation did not affect either the requirements or the test itself, and its comments cannot be taken into account without modifications.",
+   "b": "Development alone tests and writes manuals, and operation only receives the finished product - the same transfer “through the wall”. Manuals written without operation often do not reflect actual work.",
+   "c": "Operation tests without development support - the gap is in the other direction: when problems are detected, there is no one to quickly explain and correct the behavior of the system.",
+   "d": "**Correct.** Involving operations in identifying operational requirements early on is the basis for smooth service design and transition."
+  },
+  "memo": "The ITPEC rule for questions like this is that the correct answer is one where users/operations are involved **as early as possible** (at the requirements stage). The options “after completion...”, “the development will be completed and transferred”, “without the support of the other party” are signs of an incorrect answer."
+ },
+ "2018A-A-57": {
+  "answer": "a",
+  "question": "Which of the following functional organizations in IT service management most closely matches the description: provides a single point of contact and strives to quickly restore normal service operation to users?",
+  "options": {
+   "a": "Service desk",
+   "b": "Service management",
+   "c": "Service provider",
+   "d": "Supplier / contractor (supplier)"
+  },
+  "terms": [
+   {
+    "term": "service desk",
+    "ru": "service desk, support service"
+   },
+   {
+    "term": "SPOC",
+    "full": "Single Point of Contact",
+    "ru": "single point of contact"
+   },
+   {
+    "term": "service provider",
+    "ru": "service provider"
+   },
+   {
+    "term": "supplier",
+    "ru": "external supplier, provider contractor"
+   },
+   {
+    "term": "service management",
+    "ru": "service management (set of capabilities and processes)"
+   }
+  ],
+  "solution": "ITIL definition question. The function that serves as a **single point of contact** (SPOC - Single Point of Contact) between users and IT and primarily tries to quickly restore work (receives requests, registers incidents, resolves or forwards them on) is a service desk.\nKeywords “single point of contact” + “functional organization” → a).",
+  "why": {
+   "a": "**Correct.** Service desk is a function (department) that is a single point of contact for users and is aimed at quickly restoring normal operation of services.",
+   "b": "Service management is a set of organizational capabilities (processes, functions) for creating value in the form of services. This is the entire discipline, not a specific department.",
+   "c": "Service provider is an organization as a whole that provides services to clients. The service desk is just one of its functions.",
+   "d": "Supplier/contractor (supplier) is a third party that supplies goods or services to the service provider itself (for example, an equipment manufacturer)."
+  },
+  "memo": "Desk = “stand” where people come with all questions → a single point of contact. Provider - for clients, supplier - for the provider."
+ },
+ "2018A-A-58": {
+  "answer": "a",
+  "question": "Which of the following is an effective means of protecting an information system from over-voltage damage caused by a lightning strike?",
+  "options": {
+   "a": "Connecting the communication cable to the computer through a surge protection device, SPD (Surge Protection Device)",
+   "b": "Conversion of control circuits of electrical power equipment to digital control",
+   "c": "Installation of your own (backup) electric generator",
+   "d": "Dividing the communication line into two (2) systems laid along different routes"
+  },
+  "terms": [
+   {
+    "term": "SPD",
+    "full": "Surge Protection Device",
+    "ru": "Surge protection device"
+   },
+   {
+    "term": "surge",
+    "ru": "surge voltage, power surge"
+   },
+   {
+    "term": "over-voltage",
+    "ru": "overvoltage"
+   },
+   {
+    "term": "lightning strike",
+    "ru": "lightning strike"
+   },
+   {
+    "term": "private power generator",
+    "ru": "own (backup) generator - from power outages"
+   },
+   {
+    "term": "UPS",
+    "full": "Uninterruptible Power Supply",
+    "ru": "uninterruptible power supply"
+   }
+  ],
+  "solution": "The key is to understand **what** threat each product protects against. A lightning strike creates a short-term high voltage pulse (surge) that travels through power and communications cables and burns out electronics.\n**SPD** (surge protector, lightning protection) protects against surge voltages: it is placed in the cable break and removes excess voltage to the ground, preventing it from passing to the computer.\nThe remaining means protect against other threats: the generator - from a power outage, two routes - from a line break → a).",
+  "why": {
+   "a": "**Correct.** An SPD (Surge Protective Device) between the communication cable and the computer conducts the lightning surge to ground and protects the equipment.",
+   "b": "Digitalization of power equipment control circuits is modernization of control, not overvoltage protection; Digital electronics are even more sensitive to impulses.",
+   "c": "Its own generator protects against power outages (power outage / blackout), providing power in the event of a network failure. It does not save you from an overvoltage impulse.",
+   "d": "Two communication lines along different routes—route diversity in case of a break or damage to one line. A lightning impulse can come through any of them."
+  },
+  "memo": "Compare the threat and the remedy: overvoltage/lightning → SPD (surge protector); short-term power failure → UPS (uninterruptible power supply); long shutdown → generator; line break → backup line on a different route. Surge = “wave, jump” - surge protector “quenches the wave.”"
+ },
+ "2018A-A-59": {
+  "answer": "a",
+  "question": "Which of the following conditions (situations) identified during an audit of system operation management must be reflected in the audit report as a finding?",
+  "options": {
+   "a": "The operator himself draws up a daily work plan and approves it himself.",
+   "b": "The operator records the handling of exceptions that occur during operation.",
+   "c": "The operator in charge checks the work logs compiled by the operator.",
+   "d": "The person responsible for operation keeps work logs for a specified period."
+  },
+  "terms": [
+   {
+    "term": "finding",
+    "ru": "audit note, identified deficiency"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "segregation of duties",
+    "ru": "separation of duties"
+   },
+   {
+    "term": "operation record",
+    "ru": "log (record) of operational work"
+   },
+   {
+    "term": "exception handling",
+    "ru": "handling exceptional (non-standard) situations"
+   }
+  ],
+  "solution": "We are looking for a **violation of internal control** - the auditor records it as a finding. The main principle is segregation of duties: the one who draws up the plan should not approve it himself; the manager must approve.\nThree options describe correct practices (registration, supervisor review, retention for a period of time). Violation - only in a): the operator plans and approves himself → a).",
+  "why": {
+   "a": "**Correct.** Self-affirmation of one's own plan is a violation of segregation of duties: there is no independent verification. This is a control deficiency that should be reported.",
+   "b": "Exception handling is good practice: it ensures traceability. This is not a remark.",
+   "c": "Checking the operator’s logs by the responsible person is precisely an element of control (supervision of the manager). This is good.",
+   "d": "Retaining logs for a specified retention period is good practice to allow problem investigation and auditing."
+  },
+  "memo": "In audit “what is a notice” questions, look for where the same person both does and approves (checks) their work—this is a violation of segregation of duties."
+ },
+ "2018A-A-60": {
+  "answer": "d",
+  "question": "Which of the following descriptions of an interview conducted by a system auditor is most appropriate?",
+  "options": {
+   "a": "The head (administrator) of the unit being audited, who has experience in performing audit tasks, is selected as the interviewee.",
+   "b": "All interviews will be conducted by one (1) systems auditor, as discrepancies in records may occur when multiple auditors are involved.",
+   "c": "The system auditor instructs the audited unit to take action to eliminate the deficiencies identified during the interview.",
+   "d": "The systems auditor tries to obtain documents and records that support the information obtained from the audited unit during the interview."
+  },
+  "terms": [
+   {
+    "term": "system auditor",
+    "ru": "system auditor"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "audited department",
+    "ru": "department being audited (audit object)"
+   },
+   {
+    "term": "interviewee",
+    "ru": "interviewee, respondent"
+   },
+   {
+    "term": "improvement recommendation",
+    "ru": "recommendation for improvement"
+   }
+  ],
+  "solution": "Question on system audit technique. Interviews are only oral statements from those being tested; in itself it is weak evidence. The auditor's conclusion must be based on sufficient and reliable audit evidence, so what is said during the interview must be **corroborated with documents and records**.\nThe remaining options violate the role of the auditor: he does not give instructions, is not required to work alone, and selects interlocutors based on audit objectives rather than on their audit experience.\nWe are looking for an option about **documents and records that support the information** → d).",
+  "why": {
+   "a": "Interviewees are selected based on the goals and scope of the audit—those who know the work being audited. The interlocutor’s audit experience has nothing to do with it, and the combination of audit functions within the audited unit rather casts doubt on the objectivity of his answers.",
+   "b": "There is no “only one auditor” requirement. On the contrary, they often work together (one asks, the other writes down), and discrepancies are resolved by checking with evidence.",
+   "c": "The auditor does not command those being audited: he makes recommendations for improvement (improvement recommendations) in the report, and instructions for improvement are given by the audit client (management). Otherwise, the auditor loses independence.",
+   "d": "**Correct.** The auditor supports the information from the interview with documents and records - this is how it becomes audit evidence."
+  },
+  "memo": "The auditor believes only evidence: “they said at the interview” → “show the document.” If in the option the auditor instructs / orders the auditees, this is incorrect: the auditor only recommends, the instructions are given by the audit customer."
+ },
+ "2018A-A-61": {
+  "answer": "d",
+  "question": "Which of the following explanations for audit work papers is correct?",
+  "options": {
+   "a": "This is a collection of information security promissory letters that are presented to the auditee when the auditor conducts an audit.",
+   "b": "It is a collection of standards and guidelines that the auditor uses when conducting an audit.",
+   "c": "This is a document that must be disclosed along with the audit report to prove that the auditor performed his duties with due care (proper attention).",
+   "d": "This is a record of the performance of audit procedures performed by the auditor and serves as the basis for the audit opinion."
+  },
+  "terms": [
+   {
+    "term": "audit work papers",
+    "ru": "auditor working papers"
+   },
+   {
+    "term": "audit procedure",
+    "ru": "audit procedure"
+   },
+   {
+    "term": "audit opinion",
+    "ru": "auditor's report (opinion)"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "due professional care",
+    "ru": "due professional care"
+   },
+   {
+    "term": "promissory letter",
+    "ru": "written commitment (confidentiality undertaking)"
+   }
+  ],
+  "solution": "Definition question. Audit work papers are the “workbook” of the audit: what procedures were performed, what evidence was collected, what conclusions were reached. It is on them that the audit report is based - from them it is possible to reconstruct how the auditor came to the conclusion. The documents are kept by the auditor himself, and they are not published along with the report.\nSigns in the option - **execution record of the auditing procedure + basis of the audit opinion** → d).",
+  "why": {
+   "a": "This is a pledge/non-disclosure agreement that the auditor may sign for the audited party. This is not a record of the progress of the audit.",
+   "b": "These are audit standards and guidelines - the criteria by which the audit is carried out. Working documents record what was done, not by what rules.",
+   "c": "Working papers do confirm that the auditor worked with due professional care, but they are not disclosed with the report: these are internal, confidential records of the auditor. Users are issued only an audit report.",
+   "d": "**Correct.** A record of audit procedures performed that serves as the basis for the auditor's report."
+  },
+  "memo": "Work papers = “working papers” of the auditor: what he did → what he found → why this conclusion. Report - for the customer, working documents - in the auditor’s archive as evidence of his work."
+ },
+ "2018A-A-62": {
+  "answer": "c",
+  "question": "The table below shows the result of an analysis of a sales representative's performance for one (1) specific day. Thanks to the implementation of SFA (Sales Force Automation - automation of the work of sales personnel), the time for preparing for visits to clients can be reduced by 0.1 hour for each visit. How many hours must be reduced from Other operation to increase the number of customer visits to six (6) per day without changing the total work hours and the time per customer visit?\nAnalysis of working time per day (hours):\nTotal working hours: 8.0\n• Hours of visits to clients: 5.0\n• Office hours: 3.0, including:\n  – hours of preparation for visits: 1.5\n  – hours of other operations: 1.5\nNumber of customer visits per day: 5",
+  "options": {
+   "a": "0.3",
+   "b": "0.5",
+   "c": "0.7",
+   "d": "1.0"
+  },
+  "terms": [
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the work of sales representatives"
+   },
+   {
+    "term": "customer visit hours",
+    "ru": "time spent with clients"
+   },
+   {
+    "term": "other operation",
+    "ru": "other (office) operations"
+   }
+  ],
+  "solution": "Task for distribution of working time: the total total is 8.0 hours fixed.\n**Step 1.** Now for one visit: 5.0 / 5 = 1.0 hours for the client and 1.5 / 5 = 0.3 hours for preparation.\n**Step 2.** After SFA, preparation for one visit: 0.3 − 0.1 = 0.2 hours.\n**Step 3.** For 6 visits: clients 6 × 1.0 = 6.0 hours, preparation 6 × 0.2 = 1.2 hours.\n**Step 4.** Remains for other operations: 8.0 − 6.0 − 1.2 = 0.8 hours. It was 1.5 → need to reduce 1.5 − 0.8 = **0.7** hours → c).",
+  "why": {
+   "a": "0.3 = 1.5 − 1.2 is how much the total preparation time for visits will decrease, not other operations. At the same time 0.3 - initial preparation for one visit.",
+   "b": "0.5 is obtained if we apply the new standard of preparation to only 5 visits and forget that the sixth visit also requires preparation: 8.0 − 6.0 − 5 × 0.2 = 1.0 → 1.5 − 1.0 = 0.5.",
+   "c": "**Correct.** 8.0 − 6 × 1.0 − 6 × 0.2 = 0.8; reduction of other operations 1.5 − 0.8 = 0.7.",
+   "d": "1.0 - only the additional hour for the sixth visit is taken into account, and the preparation time is left the same (1.5): the effect of SFA and preparation for the sixth visit are ignored."
+  },
+  "memo": "Template: first the norm **for one visit** (visit and preparation separately), then multiply by the new number of visits, the remainder of the total time is the new “other”. Answer = old other - new other."
+ },
+ "2018A-A-63": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of SOA (Service-Oriented Architecture)?",
+  "options": {
+   "a": "This is a business system for integrated (rather than separate by department) management of mission-critical tasks in order to increase management efficiency through the effective use of enterprise resources.",
+   "b": "This is a document agreed upon by the customer company and the IT outsourcing service provider regarding the quality of the service.",
+   "c": "This is a system architecture that provides the components of a business process and the IT infrastructure that supports it in the form of services.",
+   "d": "This is a technique for radically revising the existing organization and business rules and restructuring work processes (workflow), management mechanisms and information systems."
+  },
+  "terms": [
+   {
+    "term": "SOA",
+    "full": "Service-Oriented Architecture",
+    "ru": "service-oriented architecture"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering"
+   }
+  ],
+  "solution": "The clue is in the name itself: Service-Oriented **Architecture** - “service-oriented architecture.” We are looking for an option that has both architecture and service.\nThe essence of SOA: business functions (for example, “check credit”, “place an order”) are implemented as independent services with a standard interface, and systems are assembled from them, as from blocks, and can reuse them.\nThis is c).",
+  "why": {
+   "a": "This is ERP (Enterprise Resource Planning): a single system for end-to-end management of company resources instead of disparate systems across departments.",
+   "b": "This is an SLA (Service Level Agreement): an agreement between the customer and provider on the level of service quality.",
+   "c": "**Correct.** SOA is an architecture in which business process functions are provided as services that can be combined and reused.",
+   "d": "This is BPR (Business Process Reengineering): a radical restructuring of the organization and processes, rather than system architecture."
+  },
+  "memo": "This question is a classic set of “four acronyms”: **ERP** - integrated resource management, **SLA** - service quality agreement, **SOA** - service architecture, **BPR** - radical process restructuring (keyword radically)."
+ },
+ "2018A-A-64": {
+  "answer": "a",
+  "question": "Which of the following is an example of a company using big data?",
+  "options": {
+   "a": "A large volume of texts from various social networks (social media) is analyzed, and products are improved based on this.",
+   "b": "When compiling a list of employees for in-house training, employees who have been working in the company for 10 years are selected from personnel information.",
+   "c": "For calls to the customer center, the contact address is extracted from already registered customer information.",
+   "d": "The sales profit ratio is calculated from the financial statements disclosed by the most important business partner."
+  },
+  "terms": [
+   {
+    "term": "big data",
+    "ru": "big data"
+   },
+   {
+    "term": "3V (Volume, Variety, Velocity)",
+    "ru": "volume, variety, speed - signs of big data"
+   },
+   {
+    "term": "unstructured data",
+    "ru": "unstructured data (texts, images)"
+   },
+   {
+    "term": "social media",
+    "ru": "social networks and media"
+   },
+   {
+    "term": "sales profit ratio",
+    "ru": "return on sales (profit/revenue)"
+   }
+  ],
+  "solution": "Question on the definition of big data. Big data is classically described by three Vs: **Volume** (huge volume), **Variety** (variety, including unstructured data - texts, images), **Velocity** (high speed of emergence). The value is in analyzing such data to find patterns and make decisions.\nWe are looking for an option where there is a “large amount” + heterogeneous, unstructured data + analysis for the sake of improving business. Texts from many social networks, which are used to modify products, are a classic example.\n→ a)",
+  "why": {
+   "a": "**Correct.** A huge volume of unstructured text (variety) from different social networks is analyzed, and the result is used to improve products - a typical use of big data.",
+   "b": "A regular sample (query) from the personnel database based on the simple condition “experience = 10 years”. This is a small structured table and simple selection rather than big data analysis.",
+   "c": "Searching for a record in the client database (CRM data) for a specific client is a routine operation with a regular database, no analysis of patterns.",
+   "d": "Calculation of a financial indicator based on the reporting of one company is a classic financial analysis based on a small amount of structured data."
+  },
+  "memo": "Big data = 3V: Volume (a lot), Variety (miscellaneous - texts, photos, logs, social networks), Velocity (arrives quickly). In the option, look for “large amount”, “various”, social media, sensors, logs + analysis. A sample from one of your own tables is just a database, not big data."
+ },
+ "2018A-A-65": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of the concept of BI (Business Intelligence)?",
+  "options": {
+   "a": "It is a method of achieving continuous improvement of business operations by visualizing the flow of business operations and applying a business operations improvement cycle.",
+   "b": "This is a method of improving costs, quality, service, etc. through a radical restructuring of business processes without regard to the company’s existing practices.",
+   "c": "This is a method that helps speed up decision-making in a company by using accumulated internal and external data through their classification, processing and analysis.",
+   "d": "This is a method of effectively using the entire system as a whole by interconnecting various company systems and integrating data and processes."
+  },
+  "terms": [
+   {
+    "term": "BI",
+    "full": "Business Intelligence",
+    "ru": "business analytics - data analysis for decision making"
+   },
+   {
+    "term": "BPM",
+    "full": "Business Process Management",
+    "ru": "business process management (continuous improvement)"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering (radical restructuring)"
+   },
+   {
+    "term": "EAI",
+    "full": "Enterprise Application Integration",
+    "ru": "enterprise application integration"
+   },
+   {
+    "term": "decision-making",
+    "ru": "decision making"
+   }
+  ],
+  "solution": "Question to define BI. Business Intelligence is tools and methods that collect accumulated company data (sales, customers, warehouse) and external data, process and analyze them (reports, dashboards, OLAP, data mining) so that management can make decisions faster and more informed.\nSigns of BI in the option: **accumulated data + analysis + decision-making**.\n→ c)",
+  "why": {
+   "a": "BPM (Business Process Management): process visualization and improvement cycle (PDCA) for continuous improvement. About processes, not about data analysis.",
+   "b": "BPR (Business Process Reengineering - business process reengineering): a radical restructuring of processes “from scratch” for the sake of a dramatic improvement in costs, quality, and service. Key words - decisively, without regard to previous practice.",
+   "c": "**Correct.** Analyzing accumulated internal and external data to accelerate decision making - the definition of BI.",
+   "d": "EAI (Enterprise Application Integration - integration of enterprise applications): linking different company systems and combining their data and processes. About systems integration, not about analysis."
+  },
+  "memo": "Intelligence - as in “reconnaissance” (military intelligence): collect information → analyze → report to the commander for decision. BI = data → analysis → decision. Para-trap: BPM - continuously improving (continuously), BPR - breaking down and building again (drastically), EAI - connecting systems."
+ },
+ "2018A-A-66": {
+  "answer": "c",
+  "question": "Which of the following activities translates the information collected during analysis activities into a document in the form of a set of requirements?",
+  "options": {
+   "a": "Feasibility study",
+   "b": "requirement analysis",
+   "c": "Requirement definition",
+   "d": "Requirement specification"
+  },
+  "terms": [
+   {
+    "term": "feasibility study",
+    "ru": "feasibility study, feasibility assessment"
+   },
+   {
+    "term": "requirement analysis",
+    "ru": "requirements analysis: collecting and studying needs"
+   },
+   {
+    "term": "requirement definition",
+    "ru": "defining requirements: documenting them"
+   },
+   {
+    "term": "requirement specification",
+    "ru": "requirements specification: detailed technical description"
+   },
+   {
+    "term": "requirements validation",
+    "ru": "verification (validation) of requirements"
+   }
+  ],
+  "solution": "Question on the stages of requirements engineering. The chain is like this:\n• **feasibility study** — is it worth making the system at all;\n• **requirement analysis** — collect and analyze information: survey users, study current processes;\n• **requirement definition** - turn what has been collected into a document with a set of requirements agreed with the customer (as this step is called in IPA/ITPEC terminology);\n• then the requirements are checked (validation) and detailed for development.\nThe wording of the question - “analysis results → document” - according to the ITPEC key describes the definition of requirements → c).",
+  "why": {
+   "a": "A feasibility study is the earliest step: assessing whether the system is technically and economically justified. There is no document with requirements yet.",
+   "b": "Requirement analysis is the collection and study of information itself. The question is about the next step, which turns the analysis results into a document.",
+   "c": "**Correct** (by ITPEC key). Requirement definition - registration of information collected during analysis into a document - a set of requirements agreed with the customer.",
+   "d": "Requirement specification - a detailed, precise (often technical) description of the requirements for developers. The key is to relate it to a more detailed level, rather than to the primary documentation of the results of the analysis; but see note."
+  },
+  "memo": "The order of the word stages: feasibility (is it worth it?) → analysis (collect) → definition (write down a set of requirements) → validation (check). Analysis - “to collect”, definition - “to record”.",
+  "note": "The wording of the question coincides almost verbatim with the definition of requirements specification from the Sommerville textbook “Software Engineering” (“the activity of translating the information gathered during the analysis activity into a document that defines a set of requirements”), so option d) also looks reasonable. ITPEC key - c); in the exam choose c)."
+ },
+ "2018A-A-67": {
+  "answer": "a",
+  "question": "Which of the following statements is an explanation of green procurement?",
+  "options": {
+   "a": "This includes not only meeting quality and price requirements, but also prioritizing the purchase of products and services with less environmental burden from companies working to reduce their environmental impact.",
+   "b": "A certificate that allows commercial trading of “green” electricity generated from natural energy sources - sunlight, biomass, wind and geothermal heat.",
+   "c": "International standards on environmental labels, such as eco marks, which are certified by a third party based on certain criteria.",
+   "d": "Mass promotion (broad advertising) of the content of environmental protection activities and raising funds for environmental protection from investors."
+  },
+  "terms": [
+   {
+    "term": "green procurement",
+    "ru": "“green” (ecological) procurement"
+   },
+   {
+    "term": "environmental burden",
+    "ru": "environmental burden"
+   },
+   {
+    "term": "green power certificate",
+    "ru": "green electricity certificate"
+   },
+   {
+    "term": "environmental label",
+    "ru": "environmental labeling (ISO 14020)"
+   }
+  ],
+  "solution": "Definition question. Procurement - “purchases”. Green procurement is a policy in which an organization, in addition to quality and price requirements, **priority purchases** goods and services with less environmental impact from suppliers who themselves reduce their impact on the environment.\nWe are looking for an option about **purchase** (purchase) - this is a). The remaining options are about certificates, standards and advertising.",
+  "why": {
+   "a": "**Correct.** In addition to quality and price, environmental friendliness is taken into account: priority is given to goods with less impact on the environment from “green” suppliers - this is green procurement.",
+   "b": "Green power certificate: allows you to sell the environmental value of energy from renewable sources. This is about energy trading, not procurement.",
+   "c": "ISO 14020 series environmental labeling standards (environmental labels and declarations); eco-label certified by a third party - Type I label (ISO 14024). This is a labeling system, not a purchasing system.",
+   "d": "Environmental PR and attracting “green” investments (green finance): advertising environmental activities and collecting money from investors. There is no purchasing of goods here."
+  },
+  "memo": "Procurement = procurement. Green procurement = “buy green”: look for the word purchase in the option. Electricity certificates, labeling standards and advertising for investors are distracting options and do not buy anything."
+ },
+ "2018A-A-68": {
+  "answer": "a",
+  "question": "Which of the following in a SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats) is usually classified as a threat?",
+  "options": {
+   "a": "Entry of strong companies into the market",
+   "b": "High growth rate of the business sector",
+   "c": "High production efficiency compared to competitors",
+   "d": "Low market share"
+  },
+  "terms": [
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   },
+   {
+    "term": "threat",
+    "ru": "threat - external unfavorable factor"
+   },
+   {
+    "term": "new entrant",
+    "ru": "new market participant"
+   },
+   {
+    "term": "market share",
+    "ru": "market share"
+   }
+  ],
+  "solution": "Classification task in SWOT. Threat is a factor that is **external** (outside the company’s control) and **unfavorable**.\nWe check each option according to two criteria: “internal/external” and “plus/minus”:\n• arrival of strong competitors - external, minus → Threat;\n• market growth - external, plus → Opportunity;\n• high production efficiency - internal, plus → Strength;\n• low market share - domestic, minus → Weakness.\n→ a).",
+  "why": {
+   "a": "**Correct.** The arrival of strong players on the market is an external event that the company does not control and which harms it, that is, a threat.",
+   "b": "High market growth is an external favorable factor, that is, Opportunity.",
+   "c": "High production efficiency is the company’s own advantage, its strength (Strength).",
+   "d": "A low market share is a company’s own position, unfavorable for it, that is, a weakness (Weakness)."
+  },
+  "memo": "SW is about the company itself (internal), OT is about the environment (external). In each pair, the first letter is plus (S, O), the second is minus (W, T). Threat = external + bad: competitors, crisis, new laws, disaster."
+ },
+ "2018A-A-69": {
+  "answer": "c",
+  "question": "Which of the following is a leader strategy among the company's competitive strategies?",
+  "options": {
+   "a": "The concentration of limited management resources in a specialized market that other companies do not enter, despite the presence of potential demand.",
+   "b": "Applying differentiation strategies from multiple angles—products, services, sales promotions, and distribution channels—to capture market share.",
+   "c": "Implementing a comprehensive (all-area) strategy targeting all buyers in the market to maintain or increase profits and reputation and ensure optimal market share.",
+   "d": "Containing development and advertising costs and striving to stay in the market by observing the strategies of target companies and quickly copying them."
+  },
+  "terms": [
+   {
+    "term": "leader",
+    "ru": "market leader - largest share"
+   },
+   {
+    "term": "challenger",
+    "ru": "challenger to leader"
+   },
+   {
+    "term": "follower",
+    "ru": "follower, copies the leader"
+   },
+   {
+    "term": "nicher",
+    "ru": "niche, works in a narrow segment"
+   },
+   {
+    "term": "omnidirectional (full-line) strategy",
+    "ru": "comprehensive strategy, covering all segments"
+   },
+   {
+    "term": "differentiation strategy",
+    "ru": "differentiation strategy - to be different from competitors"
+   }
+  ],
+  "solution": "The task for competitive positions according to Kotler: leader, challenger, follower, nicher.\nThe leader has the most resources, so he can work **with all market segments at once** (omnidirectional, full-line strategy) and his goal is not to capture a share, but **to maintain the optimal share**, profit and reputation.\n• Seize share through differences - challenger.\n• Copy and save - follower.\n• A narrow market where others do not go - nicher.\nSigns of a leader: **all market customers** + **maintaining** + **optimum market share** → c).",
+  "why": {
+   "a": "Concentrating limited resources on a narrow market where others do not go is a niche strategy.",
+   "b": "Differentiation in all directions to capture market share is a challenger strategy: it attacks the leader to take away its share.",
+   "c": "**Correct.** Covering all customers and all directions, maintaining profits, reputation and optimal share is the leader’s strategy.",
+   "d": "Saving on development and advertising and quickly copying other people's strategies for the sake of survival is the follower strategy."
+  },
+  "memo": "One word per type: leader - covers everything and holds, challenger - attacks / differentiates, follower - copies, nicher - concentrates on a niche. The words all customers / omnidirectional / maintain are a leader."
+ },
+ "2018A-A-70": {
+  "answer": "d",
+  "question": "Which of the following is a description of SCM (Supply Chain Management)?",
+  "options": {
+   "a": "Customer information collected from various channels is combined and used to build stronger relationships with customers.",
+   "b": "The skills and behavioral characteristics of employees are identified, and management - such as placement and evaluation of personnel - is carried out that is appropriate to the personnel strategy.",
+   "c": "Individuals' intellectual assets, such as know-how and experience, become shared throughout the organization and serve as a source of ideas for creative work.",
+   "d": "The entire sequence of business operations - from purchasing and production to sales and distribution - is reviewed within and across companies from an overall optimization perspective to speed up deliveries and minimize inventory."
+  },
+  "terms": [
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "total optimization",
+    "ru": "general (end-to-end) optimization of the entire chain"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "talent management",
+    "ru": "talent management (personnel potential)"
+   },
+   {
+    "term": "knowledge management",
+    "ru": "knowledge management"
+   }
+  ],
+  "solution": "Definition question. Supply chain - supply chain: suppliers of raw materials → manufacturer → distributors → retail → buyer. SCM looks at this chain **entirely, across company boundaries**, and optimizes it as a whole, rather than each link separately. The goals are less inventory, shorter delivery times, lower overall costs.\nFeatures in the option: **from purchasing and production to sales and distribution**, **among companies**, **total optimization** → d).",
+  "why": {
+   "a": "This is CRM (Customer Relationship Management): a single customer base to strengthen relationships with them.",
+   "b": "This is talent management within the framework of HRM (Human Resource Management): taking into account employee skills for placement and assessment.",
+   "c": "This is knowledge management: personal knowledge and experience become common to the entire organization.",
+   "d": "**Correct.** End-to-end optimization of the purchasing → production → sales → delivery chain within and between companies for lower inventories and faster deliveries is SCM."
+  },
+  "memo": "Supply chain - “supply chain”: from raw materials to the buyer. SCM = optimize the entire chain at once, across company boundaries. Don’t confuse the exam: clients - CRM, employees - HRM / talent management, knowledge - KM, supply chain - SCM."
+ },
+ "2018A-A-71": {
+  "answer": "c",
+  "question": "Which of the following is a suitable example of a core technology?",
+  "options": {
+   "a": "This is a development technology based on the combination of universal (standard) components for the purpose of accelerated development and accelerated launch of products to market.",
+   "b": "This is a device technology that uses the same CPU (Central Processing Unit) core as its competitors and improves software portability.",
+   "c": "This is a technology that automatically stops the car engine when idling (idling stop), which competitors cannot copy (imitate).",
+   "d": "This is an interface technology whose goal is to create standard interfaces by forming an alliance and sharing them."
+  },
+  "terms": [
+   {
+    "term": "core technology",
+    "ru": "key (core) technology of the company"
+   },
+   {
+    "term": "competitive advantage",
+    "ru": "competitive advantage"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency"
+   },
+   {
+    "term": "idling stop",
+    "ru": "start-stop system (turns off the engine when idling)"
+   },
+   {
+    "term": "alliance",
+    "ru": "alliance, union of companies"
+   }
+  ],
+  "solution": "Core technology is the technology on which a company's **competitive advantage** rests: it is unique and **difficult or impossible to copy**. This is the technological part of the core competence.\nWe check the options for uniqueness: standard components, the same processor as competitors, a common alliance standard - all this is available to others. The only technology that competitors **cannot imitate** is in option c).",
+  "why": {
+   "a": "Assembling a product from publicly available standard components (modular development) speeds time to market, but such components are available to any competitor - there is no unique advantage.",
+   "b": "The same processor as the competitors is, by definition, no different from them. Software portability is convenient, but does not create a competitive advantage.",
+   "c": "**Correct.** Technology that competitors cannot replicate is a source of competitive advantage, that is, core technology.",
+   "d": "Standardization through an alliance (industry standard, consortium): interfaces are created so that **all** participants use them. This is a general, not unique, technology."
+  },
+  "memo": "core = “core”: the core of the company’s strength, what competitors do not have. Look for the option cannot be imitated by competitors (cannot be copied). The words same as competitors, general components, common/standard are signs of “not core”."
+ },
+ "2018A-A-72": {
+  "answer": "a",
+  "question": "In trial production of components installed in electrical appliances, which of the following development methods has the lowest overall cost? Here, the duration of each process is six (6) months for the creation process, three (3) months for the modification process and two (2) months for the evaluation process. Additionally, the cost per (1) person-month is $6,000 for the creation process and $10,000 for each of the revision and evaluation processes. However, costs other than three (3) types - cost of man-months, cost of procurement and cost of outsourcing - are not taken into account.\nDevelopment method | Purchase cost (USD) | Outsourcing Cost (USD) | Number of people per month: creation | revision | assessment\na) Purchasing samples and modifying them on your own | 200,000 | 0 | 0 | 4 | 1\nb) Outsourcing entirely | 0 | 350,000 | 0 | 0 | 0\nc) Refinement of own developments | 0 | 0 | 0 | 10 | 3\nd) Creating new products in-house | 0 | 0 | 10 | 0 | 2",
+  "options": {
+   "a": "Purchasing samples and modifying them in-house",
+   "b": "Outsourcing in its entirety, in one package (outsourcing in batch)",
+   "c": "Refinement of own developments (modifying in-house assets)",
+   "d": "Creating new products in-house"
+  },
+  "terms": [
+   {
+    "term": "person-month",
+    "ru": "man-month: work of one person for a month"
+   },
+   {
+    "term": "trial production",
+    "ru": "trial (pilot) production"
+   },
+   {
+    "term": "outsourcing",
+    "ru": "transfer of work to an external contractor"
+   },
+   {
+    "term": "in-house",
+    "ru": "on our own, within the company"
+   }
+  ],
+  "solution": "The task of calculating labor costs in man-months.\nProcess cost = number of people × duration (months) × rate per person-month.\n• Creation: 6 months. × 6,000 = 36,000 per person.\n• Revision: 3 months. × 10,000 = 30,000 per person.\n• Estimate: 2 months. × 10,000 = 20,000 per person.\n**Step 1.** a) 200,000 + 4 × 30,000 + 1 × 20,000 = 200,000 + 120,000 + 20,000 = **340,000**.\n**Step 2.** b) 350,000 (outsourcing only).\n**Step 3.** c) 10 × 30,000 + 3 × 20,000 = 300,000 + 60,000 = 360,000.\n**Step 4.** d) 10 × 36,000 + 2 × 20,000 = 360,000 + 40,000 = 400,000.\nMinimum - 340,000 → a).",
+  "why": {
+   "a": "**Correct.** 200,000 + 4 x 3 x 10,000 + 1 x 2 x 10,000 = 340,000 is the cheapest option.",
+   "b": "350,000 - only the cost of outsourcing, without internal costs. Close to a), but 10,000 more expensive: you need to compare the full amounts, and not the “presence/absence” of your labor costs.",
+   "c": "10 x 3 x 10,000 + 3 x 2 x 10,000 = 360,000. There is no procurement, but there are a lot of people on expensive processes.",
+   "d": "10 × 6 × 6,000 + 2 × 2 × 10,000 = 400,000 - the most expensive: the rate is lower, but the creation process lasts 6 months."
+  },
+  "memo": "Person-months = people × months; cost = man-months × rate. Don’t forget to multiply by **process duration** - the table only shows the number of people per month."
+ },
+ "2018A-A-73": {
+  "answer": "c",
+  "question": "Basic elements and examples of devices and services when using IoT (Internet of Things) in equipment maintenance tasks at a factory are summarized in the table below. Each of options a)–d) corresponds to one of A–D. Which of the following options corresponds to A?\nBasic element | Example of device and service\nData collection | A\nData transmission | B\nData analysis | C\ndata utilization | D",
+  "options": {
+   "a": "abnormal value judgment tool",
+   "b": "Display for work instructions",
+   "c": "Temperature sensor for equipment",
+   "d": "Wireless communication within factory"
+  },
+  "terms": [
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "sensor",
+    "ru": "sensor - a source of data about the physical world"
+   },
+   {
+    "term": "predictive maintenance",
+    "ru": "predictive maintenance (based on equipment condition)"
+   }
+  ],
+  "solution": "Task for the data processing chain in IoT: **collection → transmission → analysis → use**. Each stage has its own hardware or service:\n• collection (A) - a sensor that measures a physical quantity → c) a temperature sensor;\n• transmission (B) - network → d) wireless communication within the plant;\n• analysis (C) - a program that looks for deviations → a) a tool for identifying anomalous values;\n• use (D) - the result reaches the person and turns into action → b) display with operating instructions.\nThey ask about A - data collection → c).",
+  "why": {
+   "a": "Anomaly detection is a process of processing already collected data, that is, the **analysis** (C) stage, not the collection stage.",
+   "b": "Display with operating instructions - chain output: the analysis result is converted into personnel action. This is **use** of data (D).",
+   "c": "**Correct.** A sensor measures the temperature of the equipment and produces data - this is data collection (A).",
+   "d": "Wireless communication delivers data from sensors to the analysis system - this is **data transfer** (B)."
+  },
+  "memo": "The IoT chain follows the senses and the brain: sensor = “eyes” (collection), network = “nerves” (transmission), analytics = “brain” (analysis), display/actuator = “hands” (use). I saw a sensor - it’s always a data collection."
+ },
+ "2018A-A-74": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic feature of MRP (Material Requirements Planning)?",
+  "options": {
+   "a": "Development, design and preparation for production of a product are carried out simultaneously, in parallel.",
+   "b": "The required number of components is calculated based on the standard production plan of the product.",
+   "c": "Production of the product begins after receiving an order from the customer.",
+   "d": "Work instructions and transportation instructions are transmitted using worksheets."
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "product specification (composition of components)"
+   },
+   {
+    "term": "MPS",
+    "full": "Master Production Schedule",
+    "ru": "main (main) production plan"
+   },
+   {
+    "term": "concurrent engineering",
+    "ru": "parallel (combined) design"
+   },
+   {
+    "term": "kanban",
+    "ru": "Kanban - instruction cards in the just-in-time system"
+   }
+  ],
+  "solution": "Determination task. Decipher the abbreviation: **Material Requirements Planning** - “materials requirements planning.”\nMRP takes the production plan of finished products (how many and when to release), breaks down each product according to the bill of materials (BOM) into parts, subtracts inventory balances and gets **how many of which components** and by what time it needs to be ordered or manufactured.\nWe are looking for an option to calculate the number of components from the production plan → b).",
+  "why": {
+   "a": "Parallel (combined) design (concurrent engineering): the stages of development, design and pre-production occur simultaneously in order to reduce the product launch period. It has nothing to do with the calculation of materials.",
+   "b": "**Correct.** Calculating the need for components according to the production plan and specification is the essence of MRP.",
+   "c": "Production to order (build-to-order, make-to-order, BTO): production begins only after the customer’s order. This is a type of production organization and not a material planning method.",
+   "d": "Kanban system from TPS (Toyota Production System): Kanban cards convey instructions for production and movement of parts. This is the “pull” method, which is the opposite of the “push” planning MRP."
+  },
+  "memo": "Decoding is half the answer: Material Requirements → “how many materials are needed.” MRP “push” from the plan, kanban “pull” from consumption. Concurrent = “simultaneously” → parallel design."
+ },
+ "2018A-A-75": {
+  "answer": "c",
+  "question": "Which of the following corresponds to step (5) in the example below of an affiliate program model in online advertising? Here (1)–(5) denote the order of operations in the model, and each of steps (1), (2), (4) and (5) corresponds to one of options a)–d).\n[The figure shows three participants: “Web site operator” with the “Product advertising” block; “Web site viewer (product buyer)”; “Online mall EC site (advertiser)” with the “Product sales page” block.\nArrows:\n(1) - from the site operator to the EC site;\n(2) - from the visitor to the “Product Advertising” block;\n(3) - from “Product Advertising” to “Product Sales Page”, signature “Move to link destination”;\n(4) - from the visitor to the “Product Sales Page”;\n(5) - from the EC site (advertiser) to the site operator.]",
+  "options": {
+   "a": "Agree to the terms of the affiliate program and join it",
+   "b": "Click on the advertisement on the website",
+   "c": "Pay a contingent fee based on product sales",
+   "d": "Buy the product you need"
+  },
+  "terms": [
+   {
+    "term": "affiliate program",
+    "ru": "affiliate program (payment for results)"
+   },
+   {
+    "term": "advertiser",
+    "ru": "advertiser"
+   },
+   {
+    "term": "EC",
+    "full": "Electronic Commerce",
+    "ru": "e-commerce"
+   },
+   {
+    "term": "contingency fee",
+    "ru": "performance-based reward"
+   }
+  ],
+  "solution": "Task for an affiliate program scheme: the site owner places an advertisement for a product, and the advertiser pays him **only for the result** - for a purchase made through advertising.\nWe arrange the steps in the direction of the arrows:\n• (1) site operator → EC site: operator agrees and enters into the program → a);\n• (2) visitor → advertisement: visitor clicks on advertisement → b);\n• (3) following a link to a sales page;\n• (4) visitor → sales page: buys product → d);\n• (5) EC site (advertiser) → site operator: money goes back - reward based on sales volume → c).",
+  "why": {
+   "a": "Joining the program is the first step (1): an arrow from the site operator to the advertiser. Without it, there would be no advertising on the site.",
+   "b": "Click on the ad - step (2): an arrow from the visitor to the ad block. In the affiliate model, you usually don’t pay for the click itself—that would be a PPC (Pay Per Click) model.",
+   "c": "**Correct.** Step (5) is the only arrow from the advertiser to the site operator: after the sale, the advertiser pays a fee proportional to the sales.",
+   "d": "Purchase - step (4): arrow from the visitor to the sales page. Only after it does reward occur (5)."
+  },
+  "memo": "Affiliate = “affiliated partner” who receives a commission on sales - analogous to an agent “on a percentage basis”. The last step of any such scheme is that the money goes back to the person who brought the buyer."
+ },
+ "2018A-A-76": {
+  "answer": "a",
+  "question": "Which of the following is part of total quality management (TQM)?",
+  "options": {
+   "a": "Designing products and services that meet or exceed customer expectations.",
+   "b": "Focus on appointing employees with years of experience in a similar environment.",
+   "c": "Prioritize centralized decisions rather than delegation of authority (empowerment) to ensure the quality of products and services.",
+   "d": "Developing the ability of each department to work independently, in a competitive environment."
+  },
+  "terms": [
+   {
+    "term": "TQM",
+    "full": "Total Quality Management",
+    "ru": "total quality management"
+   },
+   {
+    "term": "customer focus",
+    "ru": "customer orientation"
+   },
+   {
+    "term": "empowerment",
+    "ru": "delegation of powers, empowerment of employees"
+   },
+   {
+    "term": "continuous improvement",
+    "ru": "continuous improvement (kaizen)"
+   },
+   {
+    "term": "total (company-wide) involvement",
+    "ru": "involvement of all employees and departments"
+   }
+  ],
+  "solution": "Question on TQM principles. TQM is an approach in which the entire organization is responsible for quality, and not just the control department. Basic principles: **customer focus** (customer focus), involvement of all employees (total involvement), delegation of authority (empowerment), continuous improvement (continuous improvement), process approach, cooperation between departments, decisions based on facts.\nWe are looking for an option that coincides with the principle, and does not contradict it: products that meet or exceed customer expectations are customer focus.\n→ a)",
+  "why": {
+   "a": "**Correct.** Customer focus is the first principle of TQM: quality is determined by the customer, the product must meet or exceed his expectations.",
+   "b": "Selection of experienced personnel is a normal personnel policy (staffing), not a TQM principle. TQM relies on training and involvement of all employees, rather than hiring \"off-the-shelf\" experienced people.",
+   "c": "It contradicts TQM: the approach precisely requires empowerment - the transfer of powers to employees, so that everyone can solve quality problems in their place. Centralized decision making is the opposite.",
+   "d": "Contradicts TQM: the total principle means teamwork and cooperation of departments for the sake of overall quality. Interdepartmental competition and silos disrupt end-to-end processes."
+  },
+  "memo": "Total = everything and everyone: all employees, all departments, together and with authority, for the sake of the client. The option with “central”, “independently”, “competitive” contradicts the word total. TQM starts with the customer (customer focus) and never ends (continuous improvement)."
+ },
+ "2018A-A-77": {
+  "answer": "a",
+  "question": "Tomorrow the weather will be sunny with a 30% probability, cloudy with a 50% probability and rainy with a 20% probability. Which of the following strategies gives the highest expected value?\n(Unit: value)\nStrategy | Sunny (sunny) | Cloudy | Rainy (rain)\nStrategy S1 | +80 | +20 | −40\nStrategy S2 | +60 | +10 | −10\nStrategy S3 | +40 | +30 | −20\nStrategy S4 | +50 | +15 | −15",
+  "options": {
+   "a": "S1",
+   "b": "S2",
+   "c": "S3",
+   "d": "S4"
+  },
+  "terms": [
+   {
+    "term": "expected value",
+    "ru": "expected value (mathematical expectation)"
+   },
+   {
+    "term": "probability",
+    "ru": "probability"
+   },
+   {
+    "term": "maximin",
+    "ru": "maximin criterion (best of worst outcomes)"
+   },
+   {
+    "term": "maximax",
+    "ru": "maximax criterion (best of the best outcomes)"
+   }
+  ],
+  "solution": "Expectancy value task (decision making under risk). For each strategy: EV = Σ (probability × outcome).\n**Step 1.** S1 = 0.3 × 80 + 0.5 × 20 + 0.2 × (−40) = 24 + 10 − 8 = **26**\n**Step 2.** S2 = 0.3 × 60 + 0.5 × 10 + 0.2 × (−10) = 18 + 5 − 2 = 21\n**Step 3.** S3 = 0.3 × 40 + 0.5 × 30 + 0.2 × (−20) = 12 + 15 − 4 = 23\n**Step 4.** S4 = 0.3 × 50 + 0.5 × 15 + 0.2 × (−15) = 15 + 7.5 − 3 = 19.5\nThe maximum is 26 for S1 → a).",
+  "why": {
+   "a": "**Correct.** The expected value of S1 = 26 is the largest of the four.",
+   "b": "S2 (expected value 21) - choice according to the maximin criterion: it has the “softest” worst outcome (−10). This is a cautious strategy, but the question is about the expected value.",
+   "c": "S3 (expected value 23) is the best only with the most likely outcome “cloudy” (+30). Choosing one most likely scenario ignores the other probabilities.",
+   "d": "S4 (expected value 19.5) is the smallest of all; This strategy is not a leader by any standard criterion."
+  },
+  "memo": "Expected value = Σ p × x: multiply each cell in the row by the probability of the column and add. Do not confuse the criteria: maximax is the best of the best (optimist), maximin is the best of the worst (pessimist), expected value is a weighted average."
+ },
+ "2018A-A-78": {
+  "answer": "d",
+  "question": "There are several quality control tools, which are used mainly in production departments and technical control departments. Which of the following tools defines two related types of data on the vertical and horizontal axes, and then plots the measured values ​​on it?",
+  "options": {
+   "a": "Control chart",
+   "b": "Histogram",
+   "c": "Pareto chart",
+   "d": "Scatter diagram"
+  },
+  "terms": [
+   {
+    "term": "QC seven tools",
+    "ru": "seven quality control tools"
+   },
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot (correlation of two quantities)"
+   },
+   {
+    "term": "control chart",
+    "ru": "control card (Shewhart)"
+   },
+   {
+    "term": "histogram",
+    "ru": "histogram - frequency distribution"
+   },
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart (80/20 rule)"
+   },
+   {
+    "term": "correlation",
+    "ru": "correlation, relationship between quantities"
+   }
+  ],
+  "solution": "Question on seven quality control tools (QC seven tools). The key is **two corresponding types of data on the vertical and horizontal axes**: two related quantities, one for each axis, and each dimension is a point (x, y).\nThis is a scatterplot: a cloud of points shows whether there is a correlation (for example, furnace temperature in X and number of defects in Y).\n→ d)",
+  "why": {
+   "a": "Control chart: one process characteristic over time (by X - sample number/time) with a center line and control limits UCL/LCL. It shows whether the process is stable, not the relationship between two quantities.",
+   "b": "Histogram: frequency bars - how many measurements fall in each interval of values of one value. Shows the shape of the distribution, there is no second variable.",
+   "c": "Pareto chart: columns of causes of defects in descending order plus a line of accumulated interest. Helps to find the “top few” causes (80/20 rule).",
+   "d": "**Correct.** Scatter diagram: two interrelated quantities along the X and Y axes, each dimension a point; The shape of the cloud is used to judge the correlation."
+  },
+  "memo": "Scatter - “scatter”: points are scattered across the plane of two variables → correlation. Quick distinction: 2 variables - scatter; 1 time variable with boundaries - control chart; 1 variable, frequencies - histogram; Descending reasons + % curve - Pareto."
+ },
+ "2018A-A-79": {
+  "answer": "b",
+  "question": "Company Z plans to launch a new project with an initial investment of $100 million. It is expected to generate cash flows as shown in the table below. What is the payback period for a new project?\nCash flow, million dollars:\nYear | Cash flow\n0 | (100)\n1 | 20\n2 | 30\n3 | 40\n4 | 50\n5 | 75",
+  "options": {
+   "a": "3.0",
+   "b": "3.2",
+   "c": "3.5",
+   "d": "4.0"
+  },
+  "terms": [
+   {
+    "term": "payback period",
+    "ru": "payback period"
+   },
+   {
+    "term": "cash flow",
+    "ru": "cash flow"
+   },
+   {
+    "term": "initial investment",
+    "ru": "initial investment"
+   },
+   {
+    "term": "(100)",
+    "ru": "number in brackets - negative value, outflow of money"
+   }
+  ],
+  "solution": "Payback period problem: in how many years will the accumulated cash flow cover an investment of 100. The brackets (100) in year 0 are the outflow, i.e., the investment.\n**Step 1.** Cumulative flow: year 1 - 20, year 2 - 20 + 30 = 50, year 3 - 50 + 40 = 90, year 4 - 90 + 50 = 140.\n**Step 2.** After 3 years, 100 − 90 = 10 is missing; payback occurs within a year 4.\n**Step 3.** Share of year 4: 10 / 50 = 0.2 (flow is considered uniform within the year).\n**Step 4.** Payback period = 3 + 0.2 = **3.2** years → b).",
+  "why": {
+   "a": "3.0 - by the end of year 3, only 90 out of 100 had been accumulated; another 10 have not been returned, the project has not yet paid off.",
+   "b": "**Correct.** 3 full years (90) + 10 / 50 = 0.2 years → 3.2.",
+   "c": "3.5 is the result if we simply take the middle of year 4 instead of the proportional calculation of 10/50.",
+   "d": "4.0 - rounded to the full year when the accumulated flow first exceeded 100 (140). Does not take into account that the required amount is collected already at the beginning of the year 4."
+  },
+  "memo": "Payback period = (last year, when it has not yet paid off) + (missing amount ÷ next year’s flow). Here 3 + 10/50."
+ },
+ "2018A-A-80": {
+  "answer": "c",
+  "question": "Which of the following options specifies the correct order of work from transaction records to closing accounts?",
+  "options": {
+   "a": "General Ledger → Journal Book → Trial Balance Sheet → Work Sheet → Financial Statements",
+   "b": "General Ledger → Journal Book → Work Sheet → Trial Balance Sheet → Financial Statements",
+   "c": "Journal Book → General Ledger → Trial Balance Sheet → Work Sheet → Financial Statements",
+   "d": "Journal Book → General Ledger → Work Sheet → Trial Balance Sheet → Financial Statements"
+  },
+  "terms": [
+   {
+    "term": "journal (journal book)",
+    "ru": "journal of business transactions (chronological entries)"
+   },
+   {
+    "term": "general ledger",
+    "ru": "general ledger (account entries)"
+   },
+   {
+    "term": "trial balance",
+    "ru": "trial balance, balance sheet"
+   },
+   {
+    "term": "work sheet",
+    "ru": "period closing worksheet"
+   },
+   {
+    "term": "financial statements",
+    "ru": "financial statements"
+   },
+   {
+    "term": "closing accounts",
+    "ru": "closing accounts (end of the accounting period)"
+   }
+  ],
+  "solution": "Accounting cycle question. The order is logical once you understand what each step does:\n**Step 1.** Journal - Each transaction is first recorded in the journal in chronological order as an entry (debit/credit).\n**Step 2.** General Ledger - entries from the journal are transferred (posting) to the corresponding general ledger accounts.\n**Step 3.** Trial Balance - turnover and balances for all accounts are written out from the general ledger; check: debit amount = credit amount.\n**Step 4.** Work Sheet - based on the trial balance, adjustments are made at the end of the period and the data is laid out in the reports.\n**Step 5.** Financial Statements - a balance sheet and income statement are prepared.\n→ c)",
+  "why": {
+   "a": "The general ledger is placed in front of the journal. But you can only transfer to the general ledger what has already been recorded in the journal: first posting, then posting to accounts.",
+   "b": "Two errors: general ledger before journal and worksheet before trial balance. The worksheet is based on the trial balance, so it comes after it.",
+   "c": "**Correct.** Journal → general ledger → trial balance (check) → worksheet (adjustments) → financial statements.",
+   "d": "The journal and general ledger are in place, but the worksheet is in front of the trial balance. The trial balance is the input to the worksheet, so it should come first."
+  },
+  "memo": "Chain from private to general: Journal (operations by date) → Ledger (account) → Trial balance (checking results) → Work sheet (adjustments) → Statements (report). Trial - “test”: first we check whether the debit matches the credit, and only then we make adjustments in the worksheet."
+ }
+}

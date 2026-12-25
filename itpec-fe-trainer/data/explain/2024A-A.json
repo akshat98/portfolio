@@ -1,0 +1,2452 @@
+{
+ "2024A-A-01": {
+  "answer": "d",
+  "question": "P, Q and R are propositions. It is known that the truth value of the statement P is “true”, and the values ​​of both statements “(not P) or Q” and “(not Q) or R” are also true. What is the combination of the truth values ​​of Q and R? Here X or Y denotes the logical sum (disjunction, “OR”) of X and Y, and not X denotes the negation of X.",
+  "options": {
+   "a": "Q - false (False), R - false (False)",
+   "b": "Q - false (False), R - true (True)",
+   "c": "Q - true (True), R - false (False)",
+   "d": "Q - true (True), R - true (True)"
+  },
+  "terms": [
+   {
+    "term": "proposition",
+    "ru": "statement (true/false statement)"
+   },
+   {
+    "term": "truth value",
+    "ru": "truth value: True or False"
+   },
+   {
+    "term": "logical sum (OR)",
+    "ru": "logical sum, disjunction, “OR”"
+   },
+   {
+    "term": "negation (NOT)",
+    "ru": "negation, \"NOT\""
+   },
+   {
+    "term": "implication",
+    "ru": "implication “if X then Y”; X → Y ≡ (not X) or Y"
+   }
+  ],
+  "solution": "The task is to substitute values into logical expressions. OR is true if at least one operand is true.\n**Step 1.** P = True → not P = False. For \"(not P) or Q\" = False or Q to be true, you need **Q = True**.\n**Step 2.** Q = True → not Q = False. For \"(not Q) or R\" = False or R to be true, you need **R = True**.\n**Step 3.** Check: (not P) or Q = False or True = True; (not Q) or R = False or True = True - both conditions are met.\nQ = True, R = True → d).",
+  "why": {
+   "a": "When Q = False, the first expression: (not P) or Q = False or False = False contradicts the condition.",
+   "b": "R = True makes the second expression true, but Q = False breaks the first again: False or False = False.",
+   "c": "The first expression is satisfied (Q = True), but the second: (not Q) or R = False or False = False is a contradiction.",
+   "d": "**Correct.** Q = True and R = True make both expressions true (False or True = True)."
+  },
+  "memo": "“(not X) or Y” is an implication X → Y (“if X then Y”): it is false only if X = True and Y = False. Here the conditions are a chain P → Q → R, and true P “drags” truth along the chain: Q = True, then R = True."
+ },
+ "2024A-A-02": {
+  "answer": "b",
+  "question": "What is the meaning of the following postfix expression? Here A, B, C and D are operands whose values ​​are 4, 3, 5 and 6 respectively. The symbols “+”, “−”, “×” and “÷” are the arithmetic operations of addition, subtraction, multiplication and division, respectively.\nA B 2 × + D B ÷ C × −",
+  "options": {
+   "a": "−3",
+   "b": "0",
+   "c": "3",
+   "d": "40/3"
+  },
+  "terms": [
+   {
+    "term": "postfix notation",
+    "ru": "postfix notation: operation after operands"
+   },
+   {
+    "term": "RPN",
+    "full": "Reverse Polish Notation",
+    "ru": "reverse Polish notation (same as postfix)"
+   },
+   {
+    "term": "infix notation",
+    "ru": "infix (regular) notation: A + B"
+   },
+   {
+    "term": "operand",
+    "ru": "operand is what the operation is performed on"
+   },
+   {
+    "term": "stack",
+    "ru": "stack: last in, first out (LIFO)"
+   }
+  ],
+  "solution": "Postfix notation problem (reverse Polish notation): the operation sign comes after its two operands. We read from left to right: put the operand on the stack, remove the top two numbers at the operation sign (the first removed is the right operand), count and put the result back.\nSubstitute A = 4, B = 3, C = 5, D = 6:\n**Step 1.** A, B, 2 → stack [4, 3, 2]; × → 3 × 2 = 6, stack [4, 6]; + → 4 + 6 = 10, stack [10].\n**Step 2.** D, B → stack [10, 6, 3]; ÷ → 6 ÷ 3 = 2, stack [10, 2].\n**Step 3.** C → stack [10, 2, 5]; × → 2 × 5 = 10, stack [10, 10].\n**Step 4.** − → 10 − 10 = **0**.\nIn regular (infix) notation: (A + B × 2) − D ÷ B × C = (4 + 6) − (6 ÷ 3) × 5 = 10 − 10 = 0 → b).",
+  "why": {
+   "a": "−3 does not produce any typical error in the order of calculations. Such a number will come out, for example, if we release “2 ×” and take A + B = 7: 7 − 10 = −3 - but this is a different expression.",
+   "b": "**Correct.** (4 + 3 × 2) − (6 ÷ 3) × 5 = 10 − 10 = 0.",
+   "c": "3 also does not correspond to a natural error: rearranging the operands for “÷” (B ÷ D) gives 10 − 2.5 = 7.5, and for “−” the result remains 0. This is just a distracting number (the mirror of −3).",
+   "d": "40/3 is not obtained with any arrangement of parentheses with the same order of operands and operations; the fraction only hints at division by B = 3. A distracting option."
+  },
+  "memo": "post = “after”: in postfix the sign is **after** two operands, in prefix - **before** them, in infix - **between**. Postfix calculation is always a stack: number → push, sign → pop two, count, push result. For − and ÷, the order is important: the left operand is the one that was lower on the stack."
+ },
+ "2024A-A-03": {
+  "answer": "d",
+  "question": "What is the computational complexity of the Heapsort algorithm? Here n is the number of elements being sorted, and all comparisons, exchanges and other necessary operations are performed in constant time.",
+  "options": {
+   "a": "O(log n)",
+   "b": "O(n)",
+   "c": "O(n²)",
+   "d": "O(n log n)"
+  },
+  "terms": [
+   {
+    "term": "Heapsort",
+    "ru": "heap sort (heap sort)"
+   },
+   {
+    "term": "heap",
+    "ru": "heap (pyramid): a binary tree where parent ≥ children"
+   },
+   {
+    "term": "computational complexity",
+    "ru": "computational complexity (increasing number of operations with n)"
+   },
+   {
+    "term": "Big O notation",
+    "ru": "O-notation - asymptotic estimate of the “order of growth”"
+   }
+  ],
+  "solution": "A task on knowing the complexity of standard sortings. Heapsort works in two stages:\n**Step 1.** A heap is built from n elements - a binary tree, where each parent is at least as many children; the maximum is at the root. This is O(n) (or O(n log n) for sequential insertions).\n**Step 2.** n times: the root (maximum) swaps places with the last element, the heap is shortened by 1, the new root is sifted down. The height of the heap is ≈ log₂ n, so one sift is O(log n), and all n are **O(n log n)**.\nTotal O(n) + O(n log n) = O(n log n) - both on average and in the worst case → d).",
+  "why": {
+   "a": "O(log n) - complexity of **one** heap operation (maximum insertion or extraction) or binary search. It is impossible to sort n elements faster than scanning each one at least once.",
+   "b": "O(n) - linear search or bottom-up heap building (heapify). Comparison sort cannot be faster than O(n log n) in the worst case.",
+   "c": "O(n²) - simple sorts with two nested loops: bubble, selection, insertion, and the worst case quick sort. Heapsort guarantees O(n log n) even in the worst case.",
+   "d": "**Correct.** n max extractions × O(log n) per heap height sifting = O(n log n)."
+  },
+  "memo": "Tree/bisection → log n per element → O(n log n): heap sort, merge sort, quick sort (on average). “Two nested loops” → O(n²): bubble, selection, insertion. Search: linear - O(n), binary - O(log n)."
+ },
+ "2024A-A-04": {
+  "answer": "c",
+  "question": "The presence of an edge between vertices is represented by an adjacency matrix; in the original, adjacent matrix. If the adjacency matrix of an undirected graph is as shown below, which of the following images is this graph? Here the vertices (nodes) correspond to the rows and columns of the adjacency matrix. If there is an edge between the vertices, this is denoted by 1, and if there is no edge, it is denoted by 0.\n  | a | b | c | d | e | f\na | 0 | 1 | 0 | 0 | 0 | 0\nb | 1 | 0 | 1 | 1 | 0 | 0\nc | 0 | 1 | 0 | 1 | 1 | 0\nd | 0 | 1 | 1 | 0 | 0 | 0\ne | 0 | 0 | 1 | 0 | 0 | 1\nf | 0 | 0 | 0 | 0 | 1 | 0",
+  "options": {
+   "a": "[Vertices a, b, c, d, e, f are in a row. Ribs: a–b, c–d, d–e, e–f; arc above c–e; arc below b–d. There is no line between b and c.]",
+   "b": "[Vertices a, b, c, d, e, f are in a row. Ribs: a–b, b–c, d–e, e–f; arc above c–e; arc below b–d. There is no line between c and d.]",
+   "c": "[Vertices a, b, c, d, e, f are in a row. Ribs: a–b, b–c, c–d, e–f; arc above c–e; arc below b–d. There is no line between d and e.]",
+   "d": "[Vertices a, b, c, d, e, f are in a row. Ribs: a–b, b–c, c–d, d–e, e–f; arc above c–e; arc below b–d.]"
+  },
+  "terms": [
+   {
+    "term": "adjacency matrix",
+    "ru": "adjacency matrix: 1 - vertices are connected by an edge"
+   },
+   {
+    "term": "undirected graph",
+    "ru": "undirected graph: edges without direction"
+   },
+   {
+    "term": "node (vertex)",
+    "ru": "vertex, graph node"
+   },
+   {
+    "term": "edge",
+    "ru": "edge - connection between two vertices"
+   },
+   {
+    "term": "degree",
+    "ru": "the degree of a vertex is the number of its edges"
+   }
+  ],
+  "solution": "Adjacency matrix reading task. The graph is undirected, so the matrix is ​​symmetrical - it is enough to read the ones to the right of the diagonal.\n**Step 1.** Row a: 1 in column b → a–b. Line b: c, d → b–c, b–d. Line c: d, e → c–d, c–e. Line d: there are no units to the right of the diagonal. Line e: f → e–f.\n**Step 2.** Total 6 edges (12 units ÷ 2): **a–b, b–c, b–d, c–d, c–e, e–f**. There is no edge d–e (line d, column e contains 0).\n**Step 3.** We check the drawings: in all variants there are a–b, e–f, arcs c–e and b–d. The differences are b–c, c–d, d–e. You need b–c and c–d, but not d–e—it's just c).\nA quick check using vertex degrees: e has two 1s in its line (c, f), and only in c) e has exactly two lines → c).",
+  "why": {
+   "a": "There is no edge b–c (and in the matrix b–c = 1) and there is an extra d–e (in the matrix 0).",
+   "b": "There is no edge c–d (in the matrix c–d = 1) and there is an extra d–e.",
+   "c": "**Correct.** Edges a–b, b–c, b–d, c–d, c–e, e–f are exactly six edges from the matrix, there are no extra ones.",
+   "d": "All six necessary edges are there, but an extra d–e has been added: there are 7 edges in the figure, and 12 ÷ 2 = 6 in the matrix."
+  },
+  "memo": "Undirected graph ↔ symmetric matrix. Number of edges = number of units ÷ 2; line sum = vertex degree (how many lines extend from it). Compare degrees - an extra or missing edge is immediately visible."
+ },
+ "2024A-A-05": {
+  "answer": "b",
+  "question": "What is the value of the arithmetic expression obtained by in-order traversal of the binary tree shown below?\n[The figure shows a binary tree: root “/” (division); its left child is “−”, its right child is 2. “−” has its left child “*” (multiplication), its right child is 10. “*” has its left child “+”, its right child is 10. “+” has its left child 2, its right child 3.]",
+  "options": {
+   "a": "11",
+   "b": "20",
+   "c": "27",
+   "d": "45"
+  },
+  "terms": [
+   {
+    "term": "binary tree",
+    "ru": "binary tree: a node has at most two children"
+   },
+   {
+    "term": "in-order traversal",
+    "ru": "symmetric traversal: left subtree → node → right"
+   },
+   {
+    "term": "pre-order traversal",
+    "ru": "forward traversal: node → left → right"
+   },
+   {
+    "term": "post-order traversal",
+    "ru": "reverse traversal: left → right → node"
+   }
+  ],
+  "solution": "Expression tree: leaves are numbers, internal nodes are operations. In-order traversal gives the usual infix notation, and **each subtree is an expression in brackets**: the order of calculations is determined by the shape of the tree, and not the usual priority of operations.\nExpression: ((2 + 3) * 10 − 10) / 2. We count from bottom to top:\n**Step 1.** “+” node: 2 + 3 = 5.\n**Step 2.** Knot “*”: 5 * 10 = 50.\n**Step 3.** Knot “−”: 50 − 10 = 40.\n**Step 4.** Root “/”: 40 / 2 = **20** → b).",
+  "why": {
+   "a": "11 will be obtained if you lose parentheses only from the bottom subtree: 2 + 3 * 10 = 32 (multiplication before addition), then (32 − 10) / 2 = 11.",
+   "b": "**Correct.** ((2 + 3) * 10 − 10) / 2 = (50 − 10) / 2 = 20.",
+   "c": "27 is the result if we write out the traversal without parentheses “2 + 3 * 10 − 10 / 2” and count according to the usual priorities: 2 + 30 − 5 = 27. The tree requires first calculating the subtrees.",
+   "d": "45 - parentheses are taken into account for (2 + 3) * 10 = 50, but the division is applied only to the last 10: 50 − 10 / 2 = 45. The root “/” divides the entire left subtree."
+  },
+  "memo": "Traversal name = root location: **pre**-order - root **before** subtrees (prefix notation), **in**-order - root **between** them (infix, regular), **post**-order - root **after** (postfix, reverse Polish). In an expression tree, each subtree is parentheses."
+ },
+ "2024A-A-06": {
+  "answer": "c",
+  "question": "The function f(n) is defined recursively for the natural number n, as shown below. What is f(5)?\nf(n): if n ≤ 1 then return 1 else return n + f(n−1)\n(if n ≤ 1, return 1, otherwise return n + f(n−1))",
+  "options": {
+   "a": "6",
+   "b": "9",
+   "c": "15",
+   "d": "25"
+  },
+  "terms": [
+   {
+    "term": "recursive function",
+    "ru": "recursive function - calls itself"
+   },
+   {
+    "term": "base case",
+    "ru": "the base case is the condition for exiting the recursion (here n ≤ 1)"
+   },
+   {
+    "term": "natural number",
+    "ru": "natural number: 1, 2, 3, …"
+   }
+  ],
+  "solution": "Recursion unwinding problem: replace each call to f by definition until we reach the base case n ≤ 1.\n**Step 1.** f(5) = 5 + f(4)\n**Step 2.** f(4) = 4 + f(3), f(3) = 3 + f(2), f(2) = 2 + f(1)\n**Step 3.** f(1): n ≤ 1 → return 1.\n**Step 4.** f(5) = 5 + 4 + 3 + 2 + 1 = **15**.\nChecking the formula for the sum 1 + 2 + … + n = n(n + 1) / 2 = 5 × 6 / 2 = 15 → c).",
+  "why": {
+   "a": "6 = 5 + 1: It is as if f(4) immediately returned the base value 1, that is, the recursion aborted after the first call.",
+   "b": "9 = 5 + 4: only the first two terms are taken into account, the recursion is not fully expanded.",
+   "c": "**Correct.** f(5) = 5 + 4 + 3 + 2 + 1 = 15.",
+   "d": "25 = 5² (or the sum of the first five odd numbers 1 + 3 + 5 + 7 + 9). The definition of f does not yield such a number - there is no typical spinning error behind it."
+  },
+  "memo": "Recursion patterns: f(n) = n + f(n−1), f(1) = 1 → sum 1 + … + n = n(n + 1) / 2; f(n) = n × f(n−1), f(1) = 1 → factorial n!. If you recognize the pattern, use the formula to calculate it."
+ },
+ "2024A-A-07": {
+  "answer": "c",
+  "question": "Which of the following descriptions fits the selection sort algorithm?",
+  "options": {
+   "a": "An intermediate reference value is determined, after which the elements are divided into two groups - “larger” and “smaller” values. This operation is repeated recursively.",
+   "b": "Each group of items selected at equal intervals is sorted, after which the interval is reduced. The operation is repeated until the interval becomes equal to 1.",
+   "c": "The element with the highest value is determined and swapped with the last element; then the largest value among the unsorted elements is determined and swapped with the second to last element. This operation is repeated in the same way.",
+   "d": "Two adjacent elements are repeatedly compared and swapped if the first is greater than the second. This is repeated until all elements are ordered."
+  },
+  "terms": [
+   {
+    "term": "selection sort",
+    "ru": "selection sort"
+   },
+   {
+    "term": "quick sort",
+    "ru": "quick sort (pivot + split)"
+   },
+   {
+    "term": "shell sort",
+    "ru": "Shell sort (insertions with decreasing step)"
+   },
+   {
+    "term": "bubble sort",
+    "ru": "bubble sort (exchange of neighbors)"
+   },
+   {
+    "term": "pivot",
+    "ru": "support element in quick sort"
+   }
+  ],
+  "solution": "The key is the word **selection** (“selection”): on each pass, the algorithm **selects** the extreme element (maximum or minimum) from the unsorted part and puts it in its final place with one exchange. Then the unsorted part is reduced by 1, and the whole process is repeated.\nWe are looking for the option “find the largest → exchange with the last → find the largest among the remaining → exchange with the penultimate” → c).",
+  "why": {
+   "a": "Quick sort: selects a pivot element, divides the array into “smaller” and “larger”, then recurses for each part.",
+   "b": "Shell sort: insertion sort of subsequences taken with step h; the step is reduced to 1.",
+   "c": "**Correct.** Select the maximum from the unsorted part and put it at the end of this part - this is selection sort.",
+   "d": "Bubble sort: only adjacent elements are compared and changed, large values “float” to the end like bubbles."
+  },
+  "memo": "Name = action: **selection** — select max/min and put it in place; **bubble** - neighbors change, a large “pops up”; **insertion** — insert another element into an already sorted part; **quick** — pivot and division into two groups; **shell** - the same with inserts, but with a decreasing step (gap)."
+ },
+ "2024A-A-08": {
+  "answer": "c",
+  "question": "What is the approximate performance of a CPU (Central Processing Unit) in MIPS (Million Instructions Per Second) if the instruction mix of this CPU is shown in the table below? Here the CPU does not use a pipeline architecture.\nCommand type | Command execution time, µs | Appearance ratio\nRegister to register operation | 0.3 | 30%\nRegister to memory operation | 0.6 | 50%\nConditional branch operation | 0.1 | 20%",
+  "options": {
+   "a": "0.03",
+   "b": "0.41",
+   "c": "2.44",
+   "d": "35.00"
+  },
+  "terms": [
+   {
+    "term": "MIPS",
+    "full": "Million Instructions Per Second",
+    "ru": "million commands per second"
+   },
+   {
+    "term": "CPU",
+    "full": "Central Processing Unit",
+    "ru": "central processing unit"
+   },
+   {
+    "term": "instruction mix",
+    "ru": "team mix: proportions of different types of teams"
+   },
+   {
+    "term": "pipeline",
+    "ru": "pipeline: command execution overlap"
+   },
+   {
+    "term": "conditional branch",
+    "ru": "conditional jump"
+   }
+  ],
+  "solution": "MIPS task using a mixture of commands. Without a pipeline, commands are executed strictly one after another, so the average time per command is sufficient.\n**Step 1.** Average time = Σ(time × fraction) = 0.3 × 0.3 + 0.6 × 0.5 + 0.1 × 0.2 = 0.09 + 0.30 + 0.02 = **0.41 µs**.\n**Step 2.** Commands per second = 1 s ÷ 0.41 µs = 1,000,000 ÷ 0.41 ≈ 2,439,000 ≈ 2.44 million\n**Step 3.** MIPS = 1 ÷ 0.41 ≈ **2.44** → c).",
+  "why": {
+   "a": "0.03 from the table does not turn out to be a natural error; this is approximately 1/35 - the “inverted” version d), a pair of distracting numbers similar to 0.41 and 2.44.",
+   "b": "0.41 is the average execution time of one command in microseconds (Step 1). This is not performance: they forgot to take the inverse value.",
+   "c": "**Correct.** 1 ÷ 0.41 µs ≈ 2.44 million commands per second.",
+   "d": "35.00 does not correspond to a typical error: even if you forget to convert percentages into fractions, the result is 0.3 × 30 + 0.6 × 50 + 0.1 × 20 = 41, not 35. A distracting number."
+  },
+  "memo": "MIPS = 1 ÷ (average command time in **μs**): “million” in MIPS and “micro” (10⁻⁶) in μs cancel each other out. If time is given in ns - MIPS = 1000 ÷ t. Average time is always weighted: Σ(time × fraction)."
+ },
+ "2024A-A-09": {
+  "answer": "b",
+  "question": "When the CPU (Central Processing Unit) needs data, it first accesses the cache memory. If there is no data in the cache, the CPU accesses main memory. If the miss ratio is 0.2 and the cache and main memory access times are given below, what is the approximate average memory access time for the CPU in ns (nanoseconds)? Here the CPU only has cache and main memory; Main memory access time includes the time to check whether data is in the cache, and the overhead time for the cache management can be neglected.\nPlace of appeal | Access time (ns)\nCache | 75\nMain memory | 1500",
+  "options": {
+   "a": "315",
+   "b": "360",
+   "c": "1,215",
+   "d": "1,260"
+  },
+  "terms": [
+   {
+    "term": "cache memory",
+    "ru": "cache memory - a fast buffer between the CPU and main memory"
+   },
+   {
+    "term": "main memory",
+    "ru": "main (RAM) memory"
+   },
+   {
+    "term": "hit ratio",
+    "ru": "hit ratio - the proportion of hits found in the cache"
+   },
+   {
+    "term": "miss ratio",
+    "ru": "miss ratio = 1 − hit ratio"
+   },
+   {
+    "term": "AMAT",
+    "full": "Average Memory Access Time",
+    "ru": "average (effective) memory access time"
+   }
+  ],
+  "solution": "Problem on the average (effective) memory access time with a cache. Key caveat: main memory access time **already includes** checking the cache, so if there is a miss, we just take 1500 ns, without adding anything.\n**Step 1.** Hit ratio = 1 − 0.2 = 0.8.\n**Step 2.** Average time = hit ratio × cache time + miss ratio × main memory time = 0.8 × 75 + 0.2 × 1500.\n**Step 3.** 0.8 × 75 = 60; 0.2 × 1500 = 300; 60 + 300 = **360 ns** → b).\nWithout this clause (the cache is always checked, and if there is a miss, the main memory is also checked) it would be 75 + 0.2 × 1500 = 375 - there is no such option.",
+  "why": {
+   "a": "315 = 0.2 × 75 + 0.2 × 1500 = 0.2 × 1575: The miss rate is incorrectly multiplied by both times. For a cache, the weight is the hit ratio of 0.8, not 0.2.",
+   "b": "**Correct.** 0.8 × 75 + 0.2 × 1500 = 60 + 300 = 360 ns.",
+   "c": "1.215 = 0.2 × 75 + 0.8 × 1500 = 15 + 1200: the coefficients are mixed up - 0.2 is taken as the proportion of hits, not misses. This would make the cache almost useless.",
+   "d": "1,260 = 0.8 × 75 + 0.8 × 1500 = 0.8 × 1575: 0.8 hit rate multiplied by both times. The weights should add up to 1 (0.8 + 0.2), but here it is 0.8 + 0.8."
+  },
+  "memo": "Average access time is a weighted average: hit × T(cache) + miss × T(main memory), where hit + miss = 1. Common sense test: with 80% hits, the answer should be closer to 75 than 1500 (360 yes, 1.215 and 1.260 no). If it is said that the main memory time “includes the time to confirm” cache, then if there is a miss, do not add 75."
+ },
+ "2024A-A-10": {
+  "answer": "a",
+  "question": "Which of the following is a proper purpose for defragmenting hard drives?",
+  "options": {
+   "a": "Access files on disk faster and more efficiently.",
+   "b": "Clear temporary and unnecessary (junk) files.",
+   "c": "Remove the IBG (interblock gap) and increase the capacity.",
+   "d": "Protect disk drives from physical failures."
+  },
+  "terms": [
+   {
+    "term": "fragmentation",
+    "ru": "fragmentation - the file is scattered across non-contiguous areas of the disk"
+   },
+   {
+    "term": "defragmentation",
+    "ru": "defragmentation - collecting file fragments into contiguous areas"
+   },
+   {
+    "term": "IBG",
+    "full": "Inter-Block Gap",
+    "ru": "interblock gap - service gap between physical blocks"
+   },
+   {
+    "term": "seek time",
+    "ru": "HDD head positioning time"
+   },
+   {
+    "term": "blocking factor",
+    "ru": "blocking ratio - the number of records in one block"
+   }
+  ],
+  "solution": "Determination task. Fragmentation: after repeated recording and deletion, the file ends up scattered across non-adjacent disk clusters, and when reading, the HDD head (Hard Disk Drive) has to move many times - positioning time (seek time) and rotation delay increase.\nDefragmentation rearranges the fragments so that each file lies continuously (contiguous): reading occurs in a row, access is accelerated. It does not delete files, it does not change the capacity and reliability of the disk.\n→ a).",
+  "why": {
+   "a": "**Correct.** Defragmentation makes files contiguous and reduces head movement - making access faster and more efficient.",
+   "b": "This is a disk cleanup - deleting temporary files, browser cache, and the contents of the recycle bin. A separate utility: defragmentation does not delete anything, but only rearranges blocks of files.",
+   "c": "IBG - gaps between physical blocks, primarily on magnetic tape; their number is reduced by blocking records (increasing the blocking factor), and not by defragmentation. Defragmentation does not change the physical format or capacity of the disk.",
+   "d": "Backup, RAID (Redundant Array of Independent Disks) and disk health monitoring (S.M.A.R.T.) protect against physical failures. Defragmentation does not affect reliability."
+  },
+  "memo": "de- + fragment = “gather the fragments” of the file back into one piece → less head hopping → faster access. The disk capacity and number of files do not change. For an SSD (Solid State Drive) defragmentation is not needed: there is no mechanical head."
+ },
+ "2024A-A-11": {
+  "answer": "c",
+  "question": "Which of the following is a fail-safe concept for increasing the security and reliability of an information system?",
+  "options": {
+   "a": "Even if the user performs an incorrect operation, there is no problem in the system.",
+   "b": "Even if the system is partially malfunctioning, the necessary functions of the system as a whole are preserved.",
+   "c": "When a device that is part of a system fails, the damage can be minimized by ensuring the system is safely shut down.",
+   "d": "If the system fails, processing continues by switching to a backup system."
+  },
+  "terms": [
+   {
+    "term": "fail-safe",
+    "ru": "safe failure - in case of failure, go to a safe state (stop)"
+   },
+   {
+    "term": "fail-soft",
+    "ru": "soft failure - working with reduced functionality"
+   },
+   {
+    "term": "fool-proof",
+    "ru": "protection against user errors (“fool proof”)"
+   },
+   {
+    "term": "fault tolerance",
+    "ru": "fault tolerance - operation without losses due to reserve"
+   },
+   {
+    "term": "failover",
+    "ru": "automatic switching to backup system"
+   }
+  ],
+  "solution": "The task of distinguishing “fail” concepts of reliability. Fail-safe - in case of failure, the system is transferred to a **safe** state, even at the cost of a complete stop: the main thing is to prevent damage to people, data, and equipment. Classic: when a cable breaks, a railway signal goes down to the “stop” position; when a traffic light fails, it goes into flashing mode.\nWe are looking for an option with the words **stop safely / damage minimized** → c).",
+  "why": {
+   "a": "This is fool-proof (protection against user errors, “fool-proof”): the system is designed so that incorrect actions do not lead to problems - input verification, confirmation before deletion, etc.",
+   "b": "This is fail-soft (soft failure, gradual degradation - graceful degradation): in the event of a partial failure, the system continues to perform the necessary functions, albeit with degraded characteristics.",
+   "c": "**Correct.** Fail-safe: When a component fails, the system safely stops (enters a safe state) to minimize damage.",
+   "d": "This failover is the main technique of fault tolerance, for example a duplex system with hot standby: processing is not interrupted. Fail-safe, on the contrary, does not seek to continue working - it safely stops the system."
+  },
+  "memo": "Fail-**safe** - the main thing is safety → stop safely. Fail-**soft** - “soften” the failure → continue to work, but in a reduced manner. **Fool**-proof - protection from “fool”, that is, from user errors. Fault **tolerance** - “tolerate” a refusal → continue to work without losses thanks to the reserve."
+ },
+ "2024A-A-12": {
+  "answer": "d",
+  "question": "What is the approximate availability of a system consisting of five devices - A, B, C, D and E - as shown in the figure below? The number in parentheses is the availability factor of each device. The system is operational if at least one of the parallel connected devices is available.\n[The figure shows three blocks connected in series: (A (0.8) in parallel with B (0.7)) → C (0.9) → (D (0.7) in parallel with E (0.8)).]",
+  "options": {
+   "a": "0.003",
+   "b": "0.031",
+   "c": "0.282",
+   "d": "0.795"
+  },
+  "terms": [
+   {
+    "term": "availability",
+    "ru": "availability factor (availability) - the proportion of time in working condition"
+   },
+   {
+    "term": "series connection",
+    "ru": "serial connection - works only if all are working"
+   },
+   {
+    "term": "parallel connection",
+    "ru": "parallel connection - works if at least one is working"
+   }
+  ],
+  "solution": "Availability problem for a series-parallel circuit.\nRules: sequentially - A = A1 × A2 (all must work); in parallel - A = 1 − (1 − A1) × (1 − A2) (the system fails only if both fail).\n**Step 1.** Pair A ∥ B: 1 − (1 − 0.8) × (1 − 0.7) = 1 − 0.2 × 0.3 = 1 − 0.06 = 0.94.\n**Step 2.** Pair D ∥ E: 1 − (1 − 0.7) × (1 − 0.8) = 1 − 0.3 × 0.2 = 0.94.\n**Step 3.** Three blocks in sequence: 0.94 × 0.9 × 0.94 = 0.8836 × 0.9 = 0.79524 ≈ **0.795** → d).",
+  "why": {
+   "a": "0.003 ≈ 0.06 × 0.9 × 0.06 = 0.00324: for parallel pairs, the product of **unavailability** was taken 0.2 × 0.3 = 0.06, but they forgot to subtract it from 1. 0.06 is the probability that the pair failed, and not that it works.",
+   "b": "0.031 is not obtained by any typical error; the closest is 0.56 × 0.1 × 0.56 ≈ 0.031 (the pairs are counted as consecutive, and the unavailability of 1 − 0.9 is taken for C), but this is a contrived combination - just a distracting number.",
+   "c": "0.282 = 0.8 × 0.7 × 0.9 × 0.7 × 0.8 = 0.28224: All five devices are incorrectly counted as connected in series. Parallel redundancy, on the contrary, increases availability.",
+   "d": "**Correct.** 0.94 × 0.9 × 0.94 = 0.79524 ≈ 0.795."
+  },
+  "memo": "Consistently - multiply readiness (the chain breaks at any link). In parallel, multiply **unavailability** (1 − A) and subtract the result from 1 (failure - only if everyone has refused). Check: a parallel pair is always more reliable than its best device (0.94 > 0.8), and a series chain is more unreliable than its worst link (0.795 < 0.9)."
+ },
+ "2024A-A-13": {
+  "answer": "c",
+  "question": "In the operating system (OS - Operating System) there are minor (minor) and major (major) page faults. Which of the following is the appropriate action for the OS to take when a major page fault occurs?",
+  "options": {
+   "a": "Ask the user to enter the instruction corresponding to the page.",
+   "b": "Look for the page in the CPU cache (Central Processing Unit).",
+   "c": "Search for a page in virtual memory on the hard drive.",
+   "d": "Search physical memory for a missing block corresponding to a page."
+  },
+  "terms": [
+   {
+    "term": "page fault",
+    "ru": "page fault - accessing a page without mapping it to physical memory"
+   },
+   {
+    "term": "major page fault",
+    "ru": "large (hard) - the page is not in RAM, it needs to be loaded from disk"
+   },
+   {
+    "term": "minor page fault",
+    "ru": "small (soft) - the page is already in RAM, only the page table is edited"
+   },
+   {
+    "term": "virtual memory",
+    "ru": "virtual memory - RAM augmented with disk space"
+   },
+   {
+    "term": "page table",
+    "ru": "page table - mapping virtual pages to physical frames"
+   },
+   {
+    "term": "swap / page file",
+    "ru": "swap area (file) on disk"
+   }
+  ],
+  "solution": "Virtual memory task. A page fault is an interrupt that occurs when a program accesses a page for which the page table does not have a valid mapping to physical memory.\n• **Minor (soft) page fault** — the page is already in physical memory (for example, it was loaded by another process or it remained in the page cache); The OS just registers it in the page table; the disk is not needed.\n• **Major (hard) page fault**—there is no page in RAM; The OS looks for it in the swap area (swap, page file) on the hard disk, loads it into a free (or freed by replacement) page frame and updates the page table. It's expensive - you need disk I/O.\nAction for a major page fault is to search for a page in virtual memory on disk → c).",
+  "why": {
+   "a": "The OS processes page errors automatically and transparently for the program and the user; no one asks the user to enter anything. Pointless option.",
+   "b": "CPU cache is the level between the processor and RAM; its cache misses are processed by the hardware, not the OS, and they have nothing to do with page faults.",
+   "c": "**Correct.** With a major page fault, the page is not in physical memory - the OS finds it in virtual memory on the disk (swap area) and loads it into RAM.",
+   "d": "This is the action for a **minor** page fault: the page is already in physical memory, it just needs to be found and displayed in the page table, without accessing the disk."
+  },
+  "memo": "Major = “big” = expensive: requires **disk** (slow I/O). Minor = “small” = cheap: the page is already in **RAM**, just correct the page table. Synonyms: major = hard page fault, minor = soft page fault."
+ },
+ "2024A-A-14": {
+  "answer": "a",
+  "question": "The real-time OS (OS - Operating System) performs preemptive priority scheduling for tasks A and B, with A having a higher priority than B. Which of the following actions does the OS perform?",
+  "options": {
+   "a": "When A runs while B is running, B is put in the ready state and A is executed.",
+   "b": "When A runs while B is running, B is put into a waiting state and A is executed.",
+   "c": "When B runs while A is running, A is put in the ready state and B is executed.",
+   "d": "When B starts while A is executing, A is put into the waiting state and B is executed."
+  },
+  "terms": [
+   {
+    "term": "RTOS",
+    "full": "Real-Time Operating System",
+    "ru": "real time operating system"
+   },
+   {
+    "term": "preemptive scheduling",
+    "ru": "preemptive scheduling - the OS can take away the CPU from a task"
+   },
+   {
+    "term": "running",
+    "ru": "execution - the task takes CPU"
+   },
+   {
+    "term": "ready",
+    "ru": "ready - the task is waiting only for the CPU to become free"
+   },
+   {
+    "term": "waiting (blocked)",
+    "ru": "waiting (blocking) - the task waits for an event or I/O"
+   }
+  ],
+  "solution": "Task state task and preemption. Three main states: **running** (running), **ready** (ready, waiting only for the CPU), **waiting / blocked** (waiting for an event - completion of I/O, signal, timer).\n**Step 1.** With preemptive scheduling by priority, the appearance of a ready task with a higher priority forces the OS to immediately take away the CPU from the lower priority one. Preemption is only possible when A runs during B; c) and d) are eliminated - B cannot displace higher priority A.\n**Step 2.** The preempted B is not waiting for anything except the processor - it is still ready for work, so it goes to **ready** rather than waiting.\n→ a).",
+  "why": {
+   "a": "**Correct.** Higher priority A preempts B; B returns to the queue of ready tasks (running → ready) and will continue working when A releases the CPU.",
+   "b": "Waiting (waiting, blocked) - the state of a task that itself is waiting for an event, for example, the completion of I/O. The preempted B is waiting only for the CPU, so its state is ready.",
+   "c": "The lower-priority B cannot preempt A: when it starts, B simply joins the ready queue, and A continues to execute.",
+   "d": "Double error: B does not preempt the higher-priority A, and also the preempted task moves to ready rather than waiting."
+  },
+  "memo": "State transitions: running → ready - preemption or time slice has expired; running → waiting - the task itself is waiting for I/O or an event; waiting → ready — the event has arrived; ready → running - the dispatcher has issued the CPU. Rule: **“repressed means ready”**."
+ },
+ "2024A-A-15": {
+  "answer": "b",
+  "question": "The operating system (OS) selects a process to execute on the CPU (Central Processing Unit) based on a scheduling algorithm. Consider four processes - P1, P2, P3 and P4 - and their corresponding arrival time and burst time, shown in the table below. Which of the following combinations of process waiting times is true when executed using the FCFS (First-Come-First-Serve) scheduling algorithm? Here, the arrival time is the moment when the process enters the ready queue; execution time - the time required to execute on the CPU; waiting time is the time a process spends in the queue of ready processes before starting execution on the CPU.\nUnit: millisecond\nProcess | Arrival time | Lead time\nP1 | 0 | 6\nP2 | 2 | 4\nP3 | 4 | 9\nP4 | 5 | 7",
+  "options": {
+   "a": "P1 = 0, P2 = 2, P3 = 4, P4 = 5",
+   "b": "P1 = 0, P2 = 4, P3 = 6, P4 = 14",
+   "c": "P1 = 6, P2 = 4, P3 = 9, P4 = 7",
+   "d": "P1 = 6, P2 = 6, P3 = 13, P4 = 12"
+  },
+  "terms": [
+   {
+    "term": "FCFS",
+    "full": "First-Come-First-Serve",
+    "ru": "“first come, first served”, without crowding out"
+   },
+   {
+    "term": "arrival time",
+    "ru": "time of arrival of ready processes to the queue"
+   },
+   {
+    "term": "burst time",
+    "ru": "execution time (CPU burst) - how much CPU a process needs"
+   },
+   {
+    "term": "waiting time",
+    "ru": "waiting time in the ready queue before execution starts"
+   },
+   {
+    "term": "turnaround time",
+    "ru": "turnaround time - from receipt to completion"
+   },
+   {
+    "term": "ready queue",
+    "ru": "queue of ready processes"
+   }
+  ],
+  "solution": "FCFS scheduling task: processes receive CPU strictly in the order they were received and are executed to completion, without being preempted. Waiting time = execution start time − arrival time.\n**Step 1.** Construct a Gantt chart: P1 0–6 → P2 6–10 → P3 10–19 → P4 19–26.\n**Step 2.** Waiting time:\n• P1: 0 − 0 = 0\n• P2: 6 − 2 = 4\n• P3: 10 − 4 = 6\n• P4: 19 − 5 = 14\n**Step 3.** We get 0, 4, 6, 14 → b). (Average latency = 24 / 4 = 6 ms.)",
+  "why": {
+   "a": "0, 2, 4, 5 are just the arrival time from the table, not the waiting time.",
+   "b": "**Correct.** Start times 0, 6, 10, 19 minus arrival times 0, 2, 4, 5 = 0, 4, 6, 14.",
+   "c": "6, 4, 9, 7 is the burst time from the table.",
+   "d": "6, 6, 13, 12 = arrival time + execution time (0 + 6, 2 + 4, 4 + 9, 5 + 7) - when the processes would finish if they did not wait at all. It's not an expectation; the real turnaround time would be 6, 8, 15, 21."
+  },
+  "memo": "Waiting time = start − arrival; turnaround time = finish − arrival = waiting + burst. First, draw a Gantt chart - according to it, any time is considered a subtraction. Options that match the columns of the source table (arrival, burst) are almost always traps."
+ },
+ "2024A-A-16": {
+  "answer": "d",
+  "question": "The figure below shows the graphical symbol of a 2-to-1 multiplexer (2-to-1 MUX - multiplexer, multiplexer) and its truth table. The MUX has two data inputs (I₀, I₁), one select-line (S) and one output (Z). If on the selection line S=0, output Z switches to input I₀, and if S=1 - to input I₁.\n[Figure 1 - MUX designation: trapezoid, inputs I₀ and I₁ on the left, output Z on the right, input S on the bottom.]\nTruth table:\nS | Z\n0 | I₀\n1 | I₁\nWhich of the following logic gates is equivalent to the 2-in-1 multiplexer circuit shown below?\n[Figure 2 - diagram: input X₂ is fed directly to the input I₀ of the multiplexer and through an inverter (NOT) to input I₁; X₁ is supplied to selection line S; multiplexer output - Y.]",
+  "options": {
+   "a": "[AND element: inputs X₁, X₂, output Y; \"D\" shaped body with a flat back.]",
+   "b": "[NAND element (NOT AND): inputs X₁, X₂, output Y; housing \"D\" with a circle (inversion) at the output.]",
+   "c": "[OR element: inputs X₁, X₂, output Y; concave back, pointed nose.]",
+   "d": "[XOR element (eXclusive OR): inputs X₁, X₂, output Y; OR shape with an additional curved line at the entrances.]"
+  },
+  "terms": [
+   {
+    "term": "MUX",
+    "full": "multiplexer",
+    "ru": "multiplexer - selects one of the inputs based on a selection signal"
+   },
+   {
+    "term": "select line",
+    "ru": "selection line (control input) of the multiplexer"
+   },
+   {
+    "term": "truth table",
+    "ru": "truth table"
+   },
+   {
+    "term": "logic gate",
+    "ru": "logical element (gate)"
+   },
+   {
+    "term": "XOR",
+    "full": "eXclusive OR",
+    "ru": "exclusive OR - 1 if inputs are different"
+   },
+   {
+    "term": "NAND",
+    "full": "NOT AND",
+    "ru": "AND-NOT - inversion of AND"
+   }
+  ],
+  "solution": "Schematic reading task: we go through all combinations of X₁, X₂ and build a truth table.\n**Step 1.** According to the scheme: I₀ = X₂, I₁ = NOT X₂, S = X₁. This means that Y = X₂ for X₁ = 0 and Y = NOT X₂ for X₁ = 1.\n**Step 2.** Truth table:\nX₁ | X₂ | Y\n0 | 0 | 0\n0 | 1 | 1\n1 | 0 | 1\n1 | 1 | 0\n**Step 3.** Y = 1 exactly when the inputs are different - this is exclusive OR: Y = ¬X₁·X₂ + X₁·¬X₂ = X₁ ⊕ X₂ → d).",
+  "why": {
+   "a": "AND (AND): output 1 only when X₁ = X₂ = 1, table 0, 0, 0, 1. For the circuit with inputs 1, 1, output 0 is not suitable.",
+   "b": "NAND (NAND; circle at the output - inversion): table 1, 1, 1, 0. The circuit with inputs 0, 0 has an output of 0, and for NAND - 1.",
+   "c": "OR (OR): table 0, 1, 1, 1. Coincides with the scheme everywhere except X₁ = X₂ = 1: there OR gives 1, and the scheme gives 0.",
+   "d": "**Correct.** XOR (exclusive OR; double line at inputs): table 0, 1, 1, 0 - exactly like the circuit."
+  },
+  "memo": "XOR - “controlled inverter”: if one input = 0, the output repeats the other input; if = 1 - inverts it. This is exactly what MUX does, which has X₂ applied to I₀, and NOT X₂ to I₁. Icons: AND - “letter D”; circle at the output - NOT (NAND, NOR); concave back - OR; double back - XOR."
+ },
+ "2024A-A-17": {
+  "answer": "c",
+  "question": "Audio signals are recorded in 8-bit samples with a sampling rate of 11,000 times per second. If a flash memory of 512 × 10⁶ bytes is used, what is the maximum write time in minutes for such data?",
+  "options": {
+   "a": "77",
+   "b": "96",
+   "c": "775",
+   "d": "969"
+  },
+  "terms": [
+   {
+    "term": "sampling",
+    "ru": "sampling - measuring a signal at regular intervals"
+   },
+   {
+    "term": "sampling rate",
+    "ru": "sampling rate - number of samples per second"
+   },
+   {
+    "term": "sample",
+    "ru": "count - one measured signal value"
+   },
+   {
+    "term": "quantization",
+    "ru": "quantization - recording a sample as an n-bit number"
+   },
+   {
+    "term": "PCM",
+    "full": "Pulse Code Modulation",
+    "ru": "pulse code modulation - digitization of sound by samples"
+   }
+  ],
+  "solution": "Problem on the volume of digitized sound: volume per second = sampling rate × sample size.\n**Step 1.** Data flow: 11,000 samples/s × 8 bits = 88,000 bps = 11,000 bytes/s (8 bits = 1 byte).\n**Step 2.** How many seconds will the memory last: 512 × 10⁶ bytes ÷ 11,000 bytes/s ≈ 46,545 s.\n**Step 3.** In minutes: 46.545 ÷ 60 ≈ 775.8. **775** minutes fit entirely (the 776th will no longer fit) → c).\nThe capacity is specified as 512 × 10⁶ bytes (decimal megabytes). If you mistakenly take 512 × 2²⁰, you will get ≈ 813 - there is no such option, which means you need to count in 10⁶.",
+  "why": {
+   "a": "77 is exactly 10 times less than the correct one (≈ 775.8 ÷ 10), i.e. one order of magnitude is lost (for example, divided by 600 instead of 60). There is no meaningful error in reasoning behind this number - it is a distracting option.",
+   "b": "96 is obtained if an 8-bit sample is taken as 8 **bytes** (confusion of bits and bytes): 11,000 × 8 = 88,000 bytes/s → 512 × 10⁶ ÷ 88,000 ÷ 60 ≈ 96.97 → 96. The result is 8 times less than the correct one.",
+   "c": "**Correct.** 512 × 10⁶ bytes ÷ 11,000 bytes/s ÷ 60 ≈ 775.8 → maximum 775 full minutes.",
+   "d": "969 ≈ 775.8 × 1.25: this works out if we assume that there are 10 bits in a byte (88,000 bps ÷ 10 = 8,800 bytes/s → 512 × 10⁶ ÷ 8,800 ÷ 60 ≈ 969.7). This is incorrect - there are 8 bits in a byte; essentially a red herring number."
+  },
+  "memo": "Audio volume = sampling rate × bit depth × number of channels × time. With 8-bit samples it is convenient: 1 sample = 1 byte, which means byte/s = sampling rate. Time = volume ÷ speed; “maximum minutes” round down."
+ },
+ "2024A-A-18": {
+  "answer": "d",
+  "question": "Which of the following is a database design that consists of several tables with rows and columns that are related to each other through matching data stored in each table?",
+  "options": {
+   "a": "Hierarchical database",
+   "b": "Network database",
+   "c": "Object-oriented database",
+   "d": "Relational database"
+  },
+  "terms": [
+   {
+    "term": "relational database",
+    "ru": "relational database - tables linked by key values"
+   },
+   {
+    "term": "foreign key",
+    "ru": "foreign key - a reference to the primary key of another table"
+   },
+   {
+    "term": "hierarchical database",
+    "ru": "hierarchical database - parent-child tree"
+   },
+   {
+    "term": "network database",
+    "ru": "network database - a graph of records linked by pointers"
+   },
+   {
+    "term": "object-oriented database",
+    "ru": "object-oriented database - stores objects with methods"
+   }
+  ],
+  "solution": "Question on defining data models. The keywords are **tables, rows and columns** and **linked together through matching data**. In the relational model, data is stored in tables (relations) of rows and columns, and the relationship between tables is specified not by physical pointers, but by matching values: the foreign key of one table is equal to the primary key of another. For example, the DNO column in the Employee table is the same as the DNO column in the Department table.\n→d).",
+  "why": {
+   "a": "Hierarchical database (eg IBM IMS): records are organized in a parent-child tree, each child has exactly one parent. Relationships are physical pointers, not matching values ​​in tables.",
+   "b": "Network database (network database, CODASYL model): records are linked by pointers into a graph; a record can have several “owners”. Relationships are defined by sets and pointers, not by matching data in tables.",
+   "c": "Object-oriented database: stores objects along with attributes and methods, supports inheritance and encapsulation; objects refer to each other by object identifiers (OIDs), rather than through tables with rows and columns.",
+   "d": "**Correct.** Tables (relationships) of rows and columns connected through matching key values are the relational model."
+  },
+  "memo": "Tables + relationship based on matching key values → relational. Tree (child has one parent) → hierarchical; graph with pointers (an entry can have several owners) → network; objects with methods and inheritance → object-oriented. The word relation itself in database theory means “relationship” = table."
+ },
+ "2024A-A-19": {
+  "answer": "b",
+  "question": "Which of the following ER (Entity-Relationship) diagrams meets the conditions below?\n• An employee is associated with 1 program, and a program is associated with at least one employee.\n• A program belongs to 1 college, and a college has one or more programs.\n[Each option is three rectangular entities in a row, connected by lines; Each end of the line is labeled with multiplicity.]",
+  "options": {
+   "a": "[Chart] College - Program - Employee. College–Program line: College has “1..1”, Program has “1.*”. Line Program–Employee: for Program “1.*”, for Employee “1.1”.",
+   "b": "[Chart] College - Program - Employee. College–Program line: College has “1..1”, Program has “1.*”. Program–Employee line: Program has “1.1”, Employee has “1.*”.",
+   "c": "[Chart] Employee - College - Program. Employee–College line: Employee has “1..*”, College has “1.1”. College–Program line: College has “1.*”, Program has “1.1”.",
+   "d": "[Chart] Program - College - Employee. Program–College line: Program has “1..*”, College has “1.1”. College–Employee line: College has “1.1”, Employee has “1.*”."
+  },
+  "terms": [
+   {
+    "term": "ER diagram",
+    "full": "Entity-Relationship diagram",
+    "ru": "entity-relationship diagram"
+   },
+   {
+    "term": "entity",
+    "ru": "entity - domain object"
+   },
+   {
+    "term": "multiplicity",
+    "ru": "multiplicity - how many copies are involved in the connection"
+   },
+   {
+    "term": "cardinality",
+    "ru": "communication power (1:1, 1:N, M:N)"
+   },
+   {
+    "term": "one-to-many",
+    "ru": "one-to-many relationship (1:N)"
+   }
+  ],
+  "solution": "The task of reading multiplicity in an ER/UML diagram. Rule: The number at the end of the line next to entity X is how many instances of X are there for **one** instance of the entity at the other end. “1..1” (in the figure also “1.1”) - exactly one, “1..*” (“1.*”) - one or many.\n**Step 1.** According to the condition, College–Program and Program–Employee connections are needed; There is no direct Employee–College connection. This immediately cuts off c) and d).\n**Step 2.** College–Program: the program belongs to 1 college → College has “1..1”; the college has one or many programs → Program “1..*”. In a) and b) this is true.\n**Step 3.** Program–Employee: employee is associated with 1 program → Program “1.1”; the program has at least one employee → Employee has “1.*”. This is b); in a) these multiplicities are rearranged.\n→ b).",
+  "why": {
+   "a": "The College–Program connection is correct, but for Program–Employee the multiplicities are inverted: “1.*” for Program and “1.1” for Employee mean that an employee can participate in several programs, but a program has exactly one employee - the opposite of the condition.",
+   "b": "**Correct.** College 1..1 - 1..* Program: a program has one college, a college has one or many programs. Program 1..1 — 1..* Employee: an employee has one program, a program has one or many employees.",
+   "c": "Incorrect structure: Employee is directly connected to College, but the Employee–Program connection is missing. In addition, the College–Program connection is inverted: “1.1” for Program means that the college has exactly one program, and “1.*” for College means that the program can belong to several colleges.",
+   "d": "The Program-College connection is written correctly here (a program has one college, a college has one or many programs), but Employee is associated with College, not with Program: from such a diagram it is impossible to find out in which program the employee participates."
+  },
+  "memo": "Multiplicity is read “across the line”: stand on one entity and look at the number at the opposite end - there are so many copies of that entity for one copy of this one. “Employee → 1 program” means that “1” is written in Program, not in Employee."
+ },
+ "2024A-A-20": {
+  "answer": "b",
+  "question": "An employee works in a department, which may be located in several regions. To store data about employees, departments and department locations, three tables are created - EMP, DEPT and DEPT_LOCS respectively - as shown below.\nEMP:\nEID | Ename | DNO | Salary\n11 | John Bate | 1 | 20000\n12 | Mohammed Karim | 2 | 40000\n13 | Sadat Hossain | 1 | 50000\n14 | Katherine Li | 3 | 20000\n15 | Shuvashish Bose | 3 | 40000\nDEPT:\nDNO | Dname | Manager ID\n1 | Admin | 11\n2 | Accounts | 13\n3 | Research | 15\nDEPT_LOCS:\nDNO | Region\n1 | L1\n1 | L3\n2 | L2\n3 | L3\n3 | L2\nWhat is the result of running the following SQL (Structured Query Language) query?\nSELECT EName, Salary\nFROM EMP\nWHERE DNO IN (( SELECT DNO\nFROM DEPT)\nMINUS\n(SELECT DNO\nFROM DEPT_LOCS\nWHERE Region='L2')\n))",
+  "options": {
+   "a": "Ename | Salary\nNULL | NULL",
+   "b": "Ename | Salary\nJohn Bate | 20000\nSadat Hossain | 50000",
+   "c": "Ename | Salary\nJohn Bate | 20000\nSadat Hossain | 50000\nKatherine Li | 20000\nShuvashish Bose | 40000",
+   "d": "Ename | Salary\nJohn Bate | 20000\nMohammed Karim | 40000\nSadat Hossain | 50000\nKatherine Li | 20000\nShuvashish Bose | 40000"
+  },
+  "terms": [
+   {
+    "term": "SQL",
+    "full": "Structured Query Language",
+    "ru": "structured query language"
+   },
+   {
+    "term": "MINUS",
+    "ru": "set difference (Oracle); in the SQL standard - EXCEPT"
+   },
+   {
+    "term": "IN",
+    "ru": "checking whether a value is included in a set"
+   },
+   {
+    "term": "subquery",
+    "ru": "subquery - SELECT inside another query"
+   },
+   {
+    "term": "NULL",
+    "ru": "missing (unknown) value"
+   }
+  ],
+  "solution": "A problem involving a subquery with IN and set difference MINUS (in standard SQL - EXCEPT). We count from the inside out.\n**Step 1.** SELECT DNO FROM DEPT → {1, 2, 3}.\n**Step 2.** SELECT DNO FROM DEPT_LOCS WHERE Region='L2' → rows (2, L2) and (3, L2) → {2, 3}.\n**Step 3.** {1, 2, 3} MINUS {2, 3} = {1} - departments that do not have any locations in the L2 region.\n**Step 4.** From EMP we take employees with DNO = 1: John Bate (20000) and Sadat Hossain (50000) → b).",
+  "why": {
+   "a": "A NULL string is a misrepresentation of an \"empty\" result. Even if no row satisfied the condition, the query would return zero rows, not a row of NULL. Moreover, here the set {1} is not empty.",
+   "b": "**Correct.** {1, 2, 3} MINUS {2, 3} = {1}; Department 1 is staffed by John Bate and Sadat Hossain.",
+   "c": "These are employees of departments 1 and 3, i.e. only department 2 is excluded. This happens if you skip the last line of DEPT_LOCS (3, L2) and decide that department 3 is only in L3. But department 3 has a location in L2, so MINUS excludes that too.",
+   "d": "All five employees are the result if you ignore MINUS and leave only DNO IN (SELECT DNO FROM DEPT): each employee is in an existing department."
+  },
+  "memo": "MINUS is the “minus” of sets: from the first set, discard everything that is in the second (A − B). Relatives: UNION - union (A ∪ B), INTERSECT - intersection (A ∩ B). The empty result of a SELECT is zero rows, not a row of NULL."
+ },
+ "2024A-A-21": {
+  "answer": "b",
+  "question": "If the transaction processing program crashes during a database update, the database is restored by a rollback process. What information is used?",
+  "options": {
+   "a": "Post-update information from log files",
+   "b": "Pre-update information from log files",
+   "c": "Information from the latest backup file",
+   "d": "Last snapshot information"
+  },
+  "terms": [
+   {
+    "term": "rollback",
+    "ru": "rollback - undoing changes to an unfinished transaction"
+   },
+   {
+    "term": "roll forward",
+    "ru": "roll forward - re-applying committed changes"
+   },
+   {
+    "term": "before image",
+    "ru": "image before update (pre-update information)"
+   },
+   {
+    "term": "after image",
+    "ru": "image after update (post-update information)"
+   },
+   {
+    "term": "log file",
+    "ru": "transaction log"
+   },
+   {
+    "term": "backup",
+    "ru": "backup"
+   }
+  ],
+  "solution": "Question about database recovery. Distinguish between two mechanisms:\n• **rollback**—cancel changes to a transaction that has not completed (program failure, abnormal termination). The data needs to be returned to the “as it was” state → **images before update** are taken from the log (before image, pre-update information).\n• **roll forward** - after a media failure (for example, a disk failure), the database is restored from a backup copy and the recorded changes are reapplied → **images after update** (after image, post-update information) are taken from the log.\nIn the question, the program crashed in the middle of an update, a rollback is required → b).",
+  "why": {
+   "a": "Images after the update (after image) are used during roll forward: after restoring from a backup, committed transactions are reused on them. They are useless for undoing changes - they just contain new values.",
+   "b": "**Correct.** Rollback returns changed records to the values before the update, and these values are taken from the log (before image).",
+   "c": "A backup copy is needed in case of media failure: the database is restored from it, and then the log is rolled up. It is not suitable for canceling one failed transaction - if you returned to the copy, you would lose all other people’s changes made after its creation.",
+   "d": "A snapshot is a copy of the data state at a certain moment (for backup, reporting, consistent reading). Reverting to a snapshot would also undo all changes after it, so a log is used to roll back a single transaction."
+  },
+  "memo": "ROLL BACK - “back” → the old value is needed → **before** image. ROLL FORWARD - “forward” → a new value is needed → **after** image (rolled over the backup copy)."
+ },
+ "2024A-A-22": {
+  "answer": "a",
+  "question": "Which of the following database properties guarantees a result in which the transaction either completes update processing entirely or is aborted as if no processing had occurred at all?",
+  "options": {
+   "a": "Atomicity",
+   "b": "Consistency",
+   "c": "Durability",
+   "d": "Isolation"
+  },
+  "terms": [
+   {
+    "term": "ACID",
+    "full": "Atomicity, Consistency, Isolation, Durability",
+    "ru": "four properties of a reliable transaction"
+   },
+   {
+    "term": "atomicity",
+    "ru": "atomicity - “all or nothing”"
+   },
+   {
+    "term": "consistency",
+    "ru": "consistency—integrity constraints are met"
+   },
+   {
+    "term": "isolation",
+    "ru": "isolation - parallel transactions do not interfere with each other"
+   },
+   {
+    "term": "durability",
+    "ru": "durability - what is fixed is not lost in case of failure"
+   },
+   {
+    "term": "commit",
+    "ru": "transaction commit"
+   }
+  ],
+  "solution": "Question about ACID transaction properties. The key is **either fully completes … or … as if no processing took place at all**, i.e. “all-or-nothing”. A transaction is indivisible, like an atom: it cannot be completed halfway. Either all its changes are committed (commit), or if a failure occurs they are all rolled back (rollback). This is atomicity → a).",
+  "why": {
+   "a": "**Correct.** Atomicity is “all or nothing”: the transaction is either committed entirely (commit) or completely rolled back (rollback).",
+   "b": "Consistency: a transaction moves the database from one consistent state to another and does not violate integrity constraints (keys, CHECK, business rules - for example, when transferring money, the total amount in the accounts is preserved).",
+   "c": "Durability: after committing, the transaction results are preserved and are not lost even if the system crashes; provided by the magazine.",
+   "d": "Isolation: transactions running simultaneously do not affect each other - the result is the same as when they are executed sequentially."
+  },
+  "memo": "ACID spelled out: **A**tomicity - all or nothing; **C**onsistency - integrity rules are observed; **I**solation - parallel transactions do not interfere with each other; **D**urability - what is recorded will not be lost. Atom = indivisible → transaction cannot be completed halfway."
+ },
+ "2024A-A-23": {
+  "answer": "c",
+  "question": "Which of the following is a correct description of a device connecting a LAN (Local Area Network)?",
+  "options": {
+   "a": "A bridge forwards frames based on IP (Internet Protocol) addresses.",
+   "b": "The gateway converts protocols only from the first to the third level of the basic OSI reference model (Open Systems Interconnection).",
+   "c": "A repeater increases transmission range by amplifying signals between segments of the same type.",
+   "d": "The router forwards frames based on MAC (Media Access Control) addresses."
+  },
+  "terms": [
+   {
+    "term": "repeater",
+    "ru": "repeater - level 1, amplifies the signal"
+   },
+   {
+    "term": "bridge",
+    "ru": "bridge - layer 2, forwarding frames to MAC addresses"
+   },
+   {
+    "term": "router",
+    "ru": "router - layer 3, forwarding packets to IP addresses"
+   },
+   {
+    "term": "gateway",
+    "ru": "gateway - layers 4–7, protocol conversion"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface"
+   },
+   {
+    "term": "OSI",
+    "full": "Open Systems Interconnection",
+    "ru": "seven-layer open systems interconnection reference model"
+   }
+  ],
+  "solution": "A question about the compliance of a network device with the OSI model level. Staircase from bottom to top:\n• level 1 (physical) - repeater, hub: only amplifies and restores the signal, does not look at addresses;\n• level 2 (channel) - bridge, switch (L2 switch): forwards frames to **MAC addresses**;\n• layer 3 (network) – router: forwards packets to **IP addresses**;\n• layers 4–7—gateway: converts upper-layer protocols between heterogeneous networks.\nOnly the repeater is described correctly: it connects segments of the same type and amplifies the fading signal, increasing the transmission range → c).",
+  "why": {
+   "a": "A bridge operates at the data link layer (layer 2) and forwards frames to **MAC addresses** rather than IP. Forwarding IP addresses is the job of a router.",
+   "b": "Gateway is a device of layers 4–7: it converts protocols of transport and higher layers, connecting networks of different architectures. Layers 1–3 cover the repeater, bridge, and router.",
+   "c": "**Correct.** Repeater - Physical layer device (layer 1): amplifies and restores the signal to increase the length of the line; The connected segments must be of the same type.",
+   "d": "A router operates at the network layer (layer 3) and selects the route of packets based on **IP addresses**. Forwarding frames to MAC addresses is the work of a bridge or switch. In a) and d) the addresses are deliberately rearranged."
+  },
+  "memo": "From bottom to top: Repeater (1, signal) → Bridge (2, MAC) → Router (3, IP) → Gateway (4–7, protocols). I saw “bridge + IP” or “router + MAC” - the addresses were rearranged, the option was incorrect."
+ },
+ "2024A-A-24": {
+  "answer": "c",
+  "question": "What is the broadcast address of network 192.168.128.0/22?",
+  "options": {
+   "a": "192.168.128.127",
+   "b": "192.168.128.255",
+   "c": "192.168.131.255",
+   "d": "192.168.255.255"
+  },
+  "terms": [
+   {
+    "term": "broadcast address",
+    "ru": "broadcast address - all host bits are 1"
+   },
+   {
+    "term": "network address",
+    "ru": "network address - all host bits are 0"
+   },
+   {
+    "term": "CIDR",
+    "full": "Classless Inter-Domain Routing",
+    "ru": "classless addressing, /n entry"
+   },
+   {
+    "term": "subnet mask",
+    "ru": "subnet mask (/22 = 255.255.252.0)"
+   },
+   {
+    "term": "prefix length",
+    "ru": "prefix length - number of network bits"
+   }
+  ],
+  "solution": "CIDR recording task. /22 - the first 22 bits of the address specify the network, the remaining 32 - 22 = 10 bits - the node number. Broadcast address - all host bits are 1.\n**Step 1.** 22 = 8 + 8 + 6: octets 192 and 168 are entirely network related; the third octet contains 6 network bits and 2 host bits; the fourth octet (8 bits) is the entire node. Mask: 255.255.252.0.\n**Step 2.** Third octet: 128 = 100000**00**. Two low-order bits of the node → ones: 100000**11** = 131. (Otherwise: the network pitch in the third octet is 256 − 252 = 4, the network occupies 128–131.)\n**Step 3.** Fourth octet - all ones: 255.\nBroadcast address: 192.168.131.255 → c). Node range: 192.168.128.1–192.168.131.254.",
+  "why": {
+   "a": "192.168.128.127 is the /25 network broadcast address (192.168.128.0/25: host bit 7 → 0–127). Error - the wrong mask length was taken.",
+   "b": "192.168.128.255 — broadcast address of the /24 network (mask 255.255.255.0). Error - they forgot that with /22 the two least significant bits of the third octet also refer to the node.",
+   "c": "**Correct.** Mask /22 = 255.255.252.0, network spans 192.168.128.0–192.168.131.255; the last address is the broadcast address.",
+   "d": "192.168.255.255 — broadcast address of the network /16 (192.168.0.0/16) or /17 (192.168.128.0/17): those bits of the third octet, which at /22 belong to the network number, are also filled with ones."
+  },
+  "memo": "Network pitch = 256 – mask value in an “incomplete” octet (here 256 − 252 = 4). Network: 128 … 128 + 4 − 1 = 131. Broadcast address = next network address minus 1: 192.168.132.0 − 1 = 192.168.131.255."
+ },
+ "2024A-A-25": {
+  "answer": "c",
+  "question": "Which of the following is a protocol for collecting information about network components for network management and troubleshooting?",
+  "options": {
+   "a": "NTP",
+   "b": "SMTP",
+   "c": "SNMP",
+   "d": "TELNET"
+  },
+  "terms": [
+   {
+    "term": "SNMP",
+    "full": "Simple Network Management Protocol",
+    "ru": "simple network management protocol"
+   },
+   {
+    "term": "MIB",
+    "full": "Management Information Base",
+    "ru": "database of control information on the device"
+   },
+   {
+    "term": "NTP",
+    "full": "Network Time Protocol",
+    "ru": "time synchronization protocol"
+   },
+   {
+    "term": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "ru": "mail sending and forwarding protocol"
+   },
+   {
+    "term": "TELNET",
+    "full": "Teletype Network",
+    "ru": "remote terminal protocol (no encryption)"
+   }
+  ],
+  "solution": "Protocol assignment task: we are looking for a **manage the network** protocol. Decoding the abbreviations immediately gives the answer (therefore it is not disclosed in the translation of the options):\n• NTP — Network **Time** Protocol (time);\n• SMTP - Simple **Mail** Transfer Protocol (mail);\n• SNMP - Simple **Network Management** Protocol (network management);\n• TELNET – Teletype Network (remote terminal).\nSNMP works according to the manager-agent scheme: the management station polls agents on routers, switches and servers (Get/Set requests, UDP port 161) and reads their MIB (Management Information Base - load, traffic, interface errors), and the agents themselves report failures with trap messages (UDP port 162). → c)",
+  "why": {
+   "a": "NTP (Network Time Protocol): Synchronizes the clocks of computers and network devices with a reference time server (UDP port 123). The exact time is important for logs, but NTP does not collect information about devices.",
+   "b": "SMTP (Simple Mail Transfer Protocol): Send and forward email between mail servers (TCP port 25). Has nothing to do with network management.",
+   "c": "**Correct.** SNMP (Simple Network Management Protocol) collects status information from network devices and delivers notifications of failures—the basis of network monitoring systems.",
+   "d": "TELNET (Teletype Network - remote terminal protocol): remote entry into the command line of the device (TCP port 23), and without encryption - it has now been replaced by SSH (Secure Shell - secure shell). The device is manually configured via Telnet, but this is not a protocol for collecting information for monitoring."
+  },
+  "memo": "Decryption solves the problem: SN**M**P - Network **Management**, SM**T**P - Mail **Transfer**, N**T**P - **Time**. In order not to confuse two similar abbreviations: SMTP - “Send Mail To People”, SNMP - “Network Management”. SNMP ports: 161 - requests to the agent, 162 - trap from the agent."
+ },
+ "2024A-A-26": {
+  "answer": "c",
+  "question": "Which of the following is a way to use your phone to provide Internet connectivity to other devices, such as a tablet or laptop, via Wi-Fi or Bluetooth?",
+  "options": {
+   "a": "Dedicated mobile hotspots",
+   "b": "PPPoE (Point-to-Point Protocol over Ethernet - point-to-point protocol over Ethernet)",
+   "c": "Tethering",
+   "d": "UPnP (Universal Plug and Play)"
+  },
+  "terms": [
+   {
+    "term": "tethering",
+    "ru": "tethering - distributing the Internet from a phone (“modem mode”)"
+   },
+   {
+    "term": "hotspot",
+    "ru": "Internet access point via Wi-Fi"
+   },
+   {
+    "term": "PPPoE",
+    "full": "Point-to-Point Protocol over Ethernet",
+    "ru": "PPP over Ethernet - login to the provider by login"
+   },
+   {
+    "term": "UPnP",
+    "full": "Universal Plug and Play",
+    "ru": "auto-detection and configuration of devices on the local network"
+   }
+  ],
+  "solution": "Definition question. Keywords - **using a phone** (distributes the phone) and **to other devices** (to other devices).\nTethering - a smartphone works as a modem/router: it is connected to a mobile network (4G/5G) and distributes this Internet to a laptop or tablet via Wi-Fi (access point function, personal hotspot), via Bluetooth or via a USB cable. In the phone settings this is usually called “modem mode”.\nOption a) is similar in result, but the word **dedicated** means a separate dedicated device rather than a telephone. → c)",
+  "why": {
+   "a": "A dedicated mobile hotspot (pocket router, MiFi) is a separate device with its own SIM card, the only task of which is to distribute mobile Internet via Wi-Fi. The result is the same, but in the question the phone is distributing, not a special device.",
+   "b": "PPPoE (Point-to-Point Protocol over Ethernet): PPP frames are transmitted within Ethernet so that the DSL or fiber provider can verify the subscriber's login and password and issue him an address. This is a way to connect the router to the provider, and not to distribute the Internet from the phone.",
+   "c": "**Correct.** Tethering is the use of a phone as a modem that distributes its mobile Internet to other devices via Wi-Fi, Bluetooth or USB.",
+   "d": "UPnP (Universal Plug and Play): a set of protocols that allow devices on a local network to find each other and configure themselves—for example, an application automatically opens a port on a router. UPnP does not provide Internet connection."
+  },
+  "memo": "tether - “tether”: a laptop and tablet are “tethered” to the phone and access the Internet through it. phone + share Internet → tethering; dedicated device → mobile hotspot (pocket router)."
+ },
+ "2024A-A-27": {
+  "answer": "d",
+  "question": "Which of the following is an example of a phishing email?",
+  "options": {
+   "a": "An email containing pop-up ads for products unrelated to the content of the email",
+   "b": "An email that was intercepted, modified and successfully sent",
+   "c": "An email with a link that automatically installs an application that collects data and sends it to a remote server",
+   "d": "An email with a link that redirects to a fake bank website"
+  },
+  "terms": [
+   {
+    "term": "phishing",
+    "ru": "phishing - luring out data through fake emails and websites"
+   },
+   {
+    "term": "MITM",
+    "full": "Man-in-the-Middle",
+    "ru": "man-in-the-middle attack - interception and substitution"
+   },
+   {
+    "term": "spyware",
+    "ru": "spyware - secretly collects and sends data"
+   },
+   {
+    "term": "drive-by download",
+    "ru": "hidden download of malware when clicking on a link"
+   },
+   {
+    "term": "adware",
+    "ru": "adware - intrusive advertising"
+   }
+  ],
+  "solution": "Definition question. Phishing (phishing, from fishing - “fishing”) is a type of social engineering: a letter is disguised as a message from a trusted organization (bank, store, postal service) and lures the victim to a **fake site** (fake site), which copies the real one. There the user **himself** enters the login, password, card number - and they go to the attacker.\nSigns of phishing: deception on behalf of a well-known organization + link to a fake website + the victim himself gives up the data. This is exactly what is described in d). → d)",
+  "why": {
+   "a": "Intrusive advertising - spam or adware: displaying advertisements that are not related to the content. It's annoying, but it doesn't impersonate a trusted organization or steal credentials.",
+   "b": "This is a “man-in-the-middle” (MITM) attack: the letter is intercepted in transit, modified and forwarded to the recipient - integrity is violated. The user is not lured to a fake site, so it is not phishing.",
+   "c": "This is a hidden drive-by download of spyware: the program is installed automatically and secretly sends data to a remote server. The data is stolen by malware, and in phishing, the victim enters it himself on a fake website.",
+   "d": "**Correct.** A link to a fake bank website where the victim enters their details is a classic example of a phishing email."
+  },
+  "memo": "phishing ← fishing: letter - bait, link - hook, fake site - network, password - catch. You see a fake site / fake login page / letter “from the bank” → phishing. Relatives: spear phishing - targeted phishing at a specific person, smishing - via SMS, vishing - by voice over the phone."
+ },
+ "2024A-A-28": {
+  "answer": "d",
+  "question": "Which of the following bitwise logical operations can be applied in a stream cipher to the plaintext and keystream to obtain the ciphertext, and to the ciphertext and keystream to recover the plaintext?",
+  "options": {
+   "a": "AND (logical AND)",
+   "b": "NAND (NOT AND)",
+   "c": "OR (logical OR)",
+   "d": "XOR (eXclusive OR - exclusive OR)"
+  },
+  "terms": [
+   {
+    "term": "stream cipher",
+    "ru": "stream cipher - encrypts data bit by bit"
+   },
+   {
+    "term": "keystream",
+    "ru": "key stream - pseudo-random sequence of bits"
+   },
+   {
+    "term": "XOR",
+    "full": "eXclusive OR",
+    "ru": "exclusive OR, addition modulo 2"
+   },
+   {
+    "term": "plaintext / ciphertext",
+    "ru": "plaintext/ciphertext"
+   },
+   {
+    "term": "one-time pad",
+    "ru": "one-time pad - XOR with message-length key"
+   }
+  ],
+  "solution": "Problem on the properties of logical operations. We need an operation that, with the same action and the same key, both encrypts and decrypts: (P op K) op K = P.\n**Step 1.** XOR table (⊕): 0 ⊕ 0 = 0, 0 ⊕ 1 = 1, 1 ⊕ 0 = 1, 1 ⊕ 1 = 0. Key bit 1 inverts the bit, bit 0 leaves as is.\n**Step 2.** Example: P = 1010, K = 0110. Encryption: C = P ⊕ K = 1010 ⊕ 0110 = 1100.\n**Step 3.** Decoding: C ⊕ K = 1100 ⊕ 0110 = 1010 = P ✓. In general: (P ⊕ K) ⊕ K = P ⊕ (K ⊕ K) = P ⊕ 0 = P.\n**Step 4.** The rest using the same example: AND - 1010 AND 0110 = 0010, again 0010 AND 0110 = 0010 ≠ 1010; OR - 1110, again 1110 ≠ 1010; NAND - 1101, again 1011 ≠ 1010. Plaintext is restored only with XOR. → d)",
+  "why": {
+   "a": "AND (logical AND): where the key bit is 0, the result is always 0 - the original bit is lost forever (1010 AND 0110 = 0010, 1010 cannot be returned). AND is used for masking - resetting bits to 0, and not for encryption.",
+   "b": "NAND (NAND) is the inverse of AND: where the key bit is 0, the result is always 1, and information is also lost (1010 NAND 0110 = 1101, repeated operation gives 1011, not 1010). NAND is universal for constructing logic circuits, but does not provide reversibility.",
+   "c": "OR (logical OR): where the key bit is 1, the result is always 1 - the original bit is lost (1010 OR 0110 = 1110, re-1110 again). OR is used to set bits to 1.",
+   "d": "**Correct.** XOR is invertible: (P ⊕ K) ⊕ K = P, so encryption and decryption are the same operation with the same key stream."
+  },
+  "memo": "XOR is a “switch”: 1 in the key flips the bit, 0 does not touch it. Flip twice = return as it was: X ⊕ X = 0, X ⊕ 0 = X. Mask cheat sheet: AND - reset bits to 0, OR - set bits to 1, XOR - invert bits and encrypt."
+ },
+ "2024A-A-29": {
+  "answer": "c",
+  "question": "Which of the following descriptions is a correct use of asymmetric encryption to ensure the confidentiality of a message that a sender is about to send to a recipient?",
+  "options": {
+   "a": "The message is encrypted with a pre-shared secret key.",
+   "b": "The message is encrypted with the sender's private key.",
+   "c": "The message is encrypted with the recipient's public key.",
+   "d": "The message is encrypted with the sender's public key."
+  },
+  "terms": [
+   {
+    "term": "asymmetric encryption",
+    "ru": "asymmetric encryption, public key encryption"
+   },
+   {
+    "term": "public key",
+    "ru": "public key - known to everyone"
+   },
+   {
+    "term": "private key",
+    "ru": "private key - only the owner has it"
+   },
+   {
+    "term": "pre-shared key",
+    "ru": "pre-agreed shared (symmetric) key"
+   },
+   {
+    "term": "digital signature",
+    "ru": "digital signature - sender's private key"
+   },
+   {
+    "term": "confidentiality",
+    "ru": "confidentiality - can only be read by the recipient"
+   }
+  ],
+  "solution": "Asymmetric encryption problem (public-key cryptography). Each participant has a pair of keys: **open** (public key) is known to everyone, **closed** (private key) only the owner has. What is encrypted with one key of a pair can only be decrypted with the other key of the same pair.\n**Step 1.** Confidentiality: Only the recipient should be able to read the message.\n**Step 2.** This means that only the recipient has a key to decrypt - his private key.\n**Step 3.** Paired with it is the recipient’s public key: the sender encrypts it with it. → c)\nIf you encrypt with the sender's private key, you get a digital signature: it confirms the author, but does not provide secrecy.",
+  "why": {
+   "a": "A pre-shared secret key is symmetric encryption (for example, AES - Advanced Encryption Standard): both parties have the same key. It provides confidentiality, but the question is about asymmetric encryption.",
+   "b": "Encryption with the sender's private key is the principle of a digital signature: anyone who has the sender's public key, that is, anyone, can decrypt it. Confirms authorship and integrity, but not confidentiality.",
+   "c": "**Correct.** Anyone can encrypt with the recipient's public key, but only the recipient can decrypt with his or her private key.",
+   "d": "What is encrypted with the sender's public key is decrypted only with the sender's private key - the recipient does not have it, and only the sender himself can read the message. Pointless option."
+  },
+  "memo": "You encrypt **for someone** - you take **his** public key: the recipient distributes open locks to everyone, and only keeps the key to them. **You sign** - with your private key. Briefly: secrecy - the recipient's keys, signature - the sender's keys."
+ },
+ "2024A-A-30": {
+  "answer": "b",
+  "question": "What type of attack involves intercepting communications between the sender and the recipient?",
+  "options": {
+   "a": "Brute force attack",
+   "b": "Man-in-the-middle attack",
+   "c": "Phishing attack",
+   "d": "Ransomware attack"
+  },
+  "terms": [
+   {
+    "term": "MITM",
+    "full": "Man-in-the-Middle",
+    "ru": "man-in-the-middle attack"
+   },
+   {
+    "term": "intercept",
+    "ru": "intercept data in a communication channel"
+   },
+   {
+    "term": "brute force attack",
+    "ru": "exhaustive search of passwords or keys"
+   },
+   {
+    "term": "phishing",
+    "ru": "phishing - luring out data through fake emails and websites"
+   },
+   {
+    "term": "ransomware",
+    "ru": "Ransomware: encrypts files, demands ransom"
+   }
+  ],
+  "solution": "The key is **intercepting communication between sender and receiver**.\nIn a man-in-the-middle (MITM) attack, an attacker quietly inserts himself into a channel between two parties: each thinks that it is communicating directly with the other, but in reality all messages go through the attacker, and he can read, change and replace them. Typical methods: fake Wi-Fi access point, ARP spoofing - substitution of ARP (Address Resolution Protocol) responses, substitution of DNS responses. Security - encryption with authentication of parties, for example TLS (Transport Layer Security) with server certificate verification. → b)",
+  "why": {
+   "a": "Brute force attack: trying all possible passwords or keys until a suitable one is found. Attacks authentication or cipher rather than hijacking the channel.",
+   "b": "**Correct.** Man-in-the-middle - an attacker inserts himself between the sender and recipient and intercepts (and, if desired, spoofs) their messages.",
+   "c": "Phishing attack: a fake email or website on behalf of a trusted organization so that the user enters their data. This is social engineering, not channel interception.",
+   "d": "Ransomware attack: The malware encrypts the victim's files and demands a ransom for the decryption key. It disrupts data availability, there is no communication interception."
+  },
+  "memo": "man-in-the-middle - literally “man in the middle”: he stands between the sender and the recipient and passes traffic through himself. The words intercept, eavesdrop, relay, between two parties → MITM. A relative is man-in-the-browser (MITB): interception inside the victim's browser using a Trojan."
+ },
+ "2024A-A-31": {
+  "answer": "b",
+  "question": "Which of the following is a technique used in a credential stuffing attack?",
+  "options": {
+   "a": "Calculation of the fact that there are users who set a dictionary word as a password: one (1) user ID is selected as the target of the attack, and login attempts are made with passwords from dictionary words and their combinations",
+   "b": "Relying on the fact that there are users using the same user ID and password on multiple websites: login attempts are made using a list of IDs and passwords improperly obtained from other websites",
+   "c": "One (1) commonly used password is selected and login attempts are made with user IDs from all possible character combinations",
+   "d": "On a website with a small maximum password length, one (1) user ID is selected as the attack target and login attempts are made with that ID and passwords from all possible character combinations"
+  },
+  "terms": [
+   {
+    "term": "credential stuffing",
+    "ru": "substitution of stolen login/password pairs on other sites"
+   },
+   {
+    "term": "password reuse",
+    "ru": "same password on different sites"
+   },
+   {
+    "term": "dictionary attack",
+    "ru": "dictionary attack - passwords from a dictionary"
+   },
+   {
+    "term": "brute force attack",
+    "ru": "full search of all symbol combinations"
+   },
+   {
+    "term": "reverse brute force attack",
+    "ru": "reverse search: one password - many IDs"
+   }
+  ],
+  "solution": "Question about types of attacks on passwords. Credential stuffing (substitution of credentials; in IPA materials - password list attack): an attacker takes a database of ID + password pairs, stolen or leaked from one site, and automatically tries them to log into other sites. The attack works because many people use the same ID and password everywhere (password reuse).\nSign: **list of user IDs and passwords fraudulently acquired from other websites**. → b)\nProtection: unique password for each site, multi-factor authentication (MFA, Multi-Factor Authentication), limiting the frequency of login attempts.",
+  "why": {
+   "a": "Dictionary attack: the target is one ID, words from the dictionary and their combinations are used as passwords. Relying on weak password words, and not on other people's leaked databases.",
+   "b": "**Correct.** A ready-made list of ID and password pairs stolen from other sites, plus the expectation of reusing passwords - this is credential stuffing.",
+   "c": "Reverse brute force attack: the password is fixed (popular, like 123456), and the ID is searched. This is how they bypass blocking an account after several unsuccessful attempts - there is one attempt for each ID. A close technique is password spraying.",
+   "d": "Brute force attack: one ID and all possible combinations of password characters. The small maximum password length makes the number of combinations manageable, so the attack is real."
+  },
+  "memo": "stuffing - “stuffing, stuffing”: ready-made login + password pairs from someone else’s leak are stuffed into the login form. Cheat sheet: one ID + dictionary words → dictionary attack; one ID + all combinations → brute force; one password + brute force ID → reverse brute force; ready-made list of pairs from another site → credential stuffing."
+ },
+ "2024A-A-32": {
+  "answer": "c",
+  "question": "Which of the following is the name of an attack that manipulates a malicious website to appear at the top of results on a search website?",
+  "options": {
+   "a": "Cross-site scripting",
+   "b": "DNS cache poisoning",
+   "c": "SEO poisoning",
+   "d": "Social engineering"
+  },
+  "terms": [
+   {
+    "term": "SEO",
+    "full": "Search Engine Optimization",
+    "ru": "search engine optimization - website promotion in search results"
+   },
+   {
+    "term": "SEO poisoning",
+    "ru": "SEO poisoning - promotion of a malicious site in search results"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting - embedding a script into a page"
+   },
+   {
+    "term": "DNS cache poisoning",
+    "ru": "DNS cache poisoning - substitution of the “name → IP address” record"
+   },
+   {
+    "term": "social engineering",
+    "ru": "social engineering - deceiving people"
+   }
+  ],
+  "solution": "The key is **near the top of the search results** (at the top of the search results). SEO (Search Engine Optimization) is responsible for promoting a website in search results; the decryption immediately gives the answer, so it is not revealed in the translation of the options.\nSEO poisoning (SEO poisoning, poisoning of search results) - the same techniques, only for evil: attackers saturate pages with popular and “hot” keywords, build links, show one content to a search robot, and another to a human (cloaking). As a result, a malicious site appears in the first search results for a popular query; the user trusts the search engine, goes through, and receives malware or a phishing page. → c)",
+  "why": {
+   "a": "Cross-site scripting (XSS): an attacker injects a malicious script into a vulnerable web page (via an unescaped input field) and the script is executed in other visitors' browsers—for example, stealing a session cookie. Not related to search results.",
+   "b": "DNS cache poisoning (DNS cache poisoning; DNS - Domain Name System): a false match “domain name → IP address” is inserted into the DNS server cache, and the user who types the correct address ends up on the attacker’s website. Name resolution is changed, not position in search results.",
+   "c": "**Correct.** SEO poisoning (SEO - Search Engine Optimization, search engine optimization) is malicious search engine optimization that raises a malicious site to the top of search results.",
+   "d": "Social engineering: obtaining passwords and other information through deception and psychological influence on people - a call from the “support service”, peeking over the shoulder (shoulder surfing), searching in the trash (trashing). They manipulate a person, not a search engine."
+  },
+  "memo": "poisoning - “poison” a trusted source. SEO poisoning poisons search results (top of search results), DNS cache poisoning poisons the DNS cache (correspondence between name and IP address). You see search results / search engine → SEO; you see domain name / IP address / DNS server → DNS."
+ },
+ "2024A-A-33": {
+  "answer": "c",
+  "question": "Which of the following is a SIEM (security information and event management) function?",
+  "options": {
+   "a": "Centrally manage multiple communications devices on a network and change network configuration and security settings",
+   "b": "Execute a file in an isolated virtual environment and observe its communication with the C&C server (Command and Control server) and other behavior",
+   "c": "Comprehensive analysis of logs collected from multiple devices and support for administrator analysis and response",
+   "d": "Checking packet header information, determining which applications receive data, and controlling data transfer"
+  },
+  "terms": [
+   {
+    "term": "SIEM",
+    "full": "Security Information and Event Management",
+    "ru": "collection and correlation analysis of security logs"
+   },
+   {
+    "term": "log",
+    "ru": "event log (log)"
+   },
+   {
+    "term": "sandbox",
+    "ru": "sandbox - an isolated environment for running suspicious files"
+   },
+   {
+    "term": "C&C server",
+    "full": "Command and Control server",
+    "ru": "a server that issues commands to infected machines"
+   },
+   {
+    "term": "SDN",
+    "full": "Software-Defined Networking",
+    "ru": "software defined network - centralized management"
+   },
+   {
+    "term": "NGFW",
+    "full": "Next-Generation Firewall",
+    "ru": "next generation firewall, recognizes applications"
+   }
+  ],
+  "solution": "Question to determine the means of protection. SIEM collects logs and events from many sources - firewalls, IDS/IPS (intrusion detection and prevention systems), servers, proxies, workstations - brings them to a single format, stores and performs **correlation analysis** (correlation analysis): connects disparate events into the overall picture of the attack, issues alerts in real time and helps the administrator or SOC (Security Operation Center) investigate the incident and react to it.\nSymptom: **logs collected from a range of devices + analysis + support of an administrator**. → c)",
+  "why": {
+   "a": "Centralized software management of network devices and changing the network configuration is SDN (Software-Defined Networking): the controller centrally sets the behavior of switches and routers. SIEM analyzes logs and does not reconfigure the network.",
+   "b": "This is a sandbox: a suspicious file is launched in an isolated virtual environment and they look at what it does - for example, whether it tries to contact the C&C server (Command and Control - bot management server). This is dynamic malware analysis, not log analysis.",
+   "c": "**Correct.** Collecting logs from multiple devices, analyzing them comprehensively (correlation), and helping the administrator analyze and respond is the main function of a SIEM.",
+   "d": "This is a new generation firewall (NGFW, Next-Generation Firewall): in addition to checking packet headers, like a regular packet filter, it recognizes specific applications and allows or blocks traffic through them. This is traffic management on the fly, not log analysis."
+  },
+  "memo": "SIEM = SIM + SEM: SIM (Security Information Management) - collection and storage of logs, SEM (Security Event Management) - monitoring of events and their correlation in real time. logs from various devices + analysis → SIEM; isolated virtual environment → sandbox; identify applications → NGFW; centralized control of network devices → SDN."
+ },
+ "2024A-A-34": {
+  "answer": "c",
+  "question": "Which of the following UML (Unified Modeling Language) behavior diagrams shows the behavior of a single object in response to triggers?",
+  "options": {
+   "a": "Activity diagram",
+   "b": "Sequence diagram",
+   "c": "State machine diagram",
+   "d": "Use case diagram"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "behavioral diagram",
+    "ru": "UML behavior diagram"
+   },
+   {
+    "term": "state machine diagram",
+    "ru": "state diagram: object states and event transitions"
+   },
+   {
+    "term": "trigger",
+    "ru": "trigger - an event that causes a transition"
+   },
+   {
+    "term": "use case diagram",
+    "ru": "use case diagram: actors and system functions"
+   }
+  ],
+  "solution": "Two signs: **single object** (one object) and **in response to triggers** (reaction to events). This is exactly how a **state machine diagram** works: it shows in what states one object can be (for example, an order: “created → paid → shipped”) and what events (triggers) transfer it from one state to another.\n→ c).",
+  "why": {
+   "a": "**An activity diagram** describes the flow of activities of a process (sequence of steps, branches, parallelism), usually involving many objects. This is not the reaction of one object to events.",
+   "b": "A **sequence diagram** shows the interaction of **several** objects - the exchange of messages over time.",
+   "c": "**Correct.** A state diagram describes the life cycle of a single object: its states and transitions caused by triggers (events).",
+   "d": "**A use case diagram** shows what functions the system provides to actors (users, external systems) - a view from the outside, without the internal behavior of the object."
+  },
+  "memo": "One object + events/triggers → state machine diagram. Many objects + time → sequence diagram. Flow of process steps → activity diagram. Actor + system functions → use case diagram."
+ },
+ "2024A-A-35": {
+  "answer": "a",
+  "question": "Which of the following is an abstraction in object-oriented programming?",
+  "options": {
+   "a": "Hiding implementation details and providing only a simplified interface for interacting with objects",
+   "b": "Creating an instance of a subclass that inherits the attributes and behavior of its superclass",
+   "c": "Defining multiple methods with the same name but different parameters",
+   "d": "Overriding in a child class a method that already exists in the superclass - with the same name and parameters, but with a different implementation"
+  },
+  "terms": [
+   {
+    "term": "abstraction",
+    "ru": "abstraction - show “what”, hide “how”"
+   },
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - data and methods together, access is limited"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance - the subclass receives the properties of the superclass"
+   },
+   {
+    "term": "overloading",
+    "ru": "overload - same name, different parameters"
+   },
+   {
+    "term": "overriding",
+    "ru": "redefinition - same signature, new implementation in descendant"
+   },
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism - same name, different behavior"
+   }
+  ],
+  "solution": "Question on the principles of OOP (object-oriented programming). **Abstraction** (abstraction) - highlighting the essential and hiding the unimportant: the object shows the user a simple interface - **what** it can do, and **how** it is done inside, hidden. Example: you call car.start() without knowing the engine design; In languages, abstraction is expressed by abstract classes and interfaces.\nSymptom: **concealing implementation details + simplified interface**. → a)\nImplementation hiding is closely related to encapsulation, but it is not among the options, and the idea of a “simplified interface” is precisely an abstraction. The remaining options are inheritance and two types of polymorphism.",
+  "why": {
+   "a": "**Correct.** Hide implementation details and leave only a simplified interface for working with an object - the definition of abstraction.",
+   "b": "Inheritance: The subclass receives the attributes and behavior of the superclass—the “is-a” relationship. This is code reuse, not implementation hiding.",
+   "c": "Method overloading: several methods with the same name but different parameters; the desired one is selected during compilation based on a set of arguments. This is static polymorphism (compile-time polymorphism).",
+   "d": "Method overriding: a descendant replaces the implementation of an inherited method, preserving the name and parameters; the desired version is selected at runtime. This is the basis of runtime polymorphism."
+  },
+  "memo": "Four pillars of OOP: abstraction - “what, not how” (simple interface); encapsulation - “data under lock and key” (private fields and access methods); inheritance - “from parent to descendant”; polymorphism - “one name - different behavior.” Overloading vs overriding: over**load** - “load” one name with different parameters; over**ride** - “override” the parent implementation with its own (in the child, the parameters are the same)."
+ },
+ "2024A-A-36": {
+  "answer": "d",
+  "question": "Which of the following is a correct description of \"delegation\" in an object orientation?",
+  "options": {
+   "a": "A mechanism that creates one (1) new object using multiple objects as its parts",
+   "b": "A mechanism in which a lower-level class inherits an attribute or operation of a top-level class",
+   "c": "A mechanism whereby applying an operation to some object automatically causes that operation to be applied to related objects",
+   "d": "A mechanism in which the execution of an operation addressed to a certain object is entrusted to another object within it."
+  },
+  "terms": [
+   {
+    "term": "delegation",
+    "ru": "delegation - an object delegates work to another object"
+   },
+   {
+    "term": "aggregation",
+    "ru": "aggregation - a whole made of parts (part-of)"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance – “is” (is-a) relation"
+   },
+   {
+    "term": "propagation",
+    "ru": "propagating an operation to related objects"
+   }
+  ],
+  "solution": "Definition question. **Delegation** (delegation): an object receives a request (operation call), but does not execute it itself, but passes it to another object, the link to which it stores; the client doesn't see this. Example: the Document object has a print() method, inside of which printer.print() is called - the Printer object does the work.\nDelegation is a way to use someone else’s functionality without inheritance (the “composition over inheritance” principle).\nSign: **requested to be performed by another object**. → d)",
+  "why": {
+   "a": "Aggregation / composition (aggregation / composition) - the relationship “whole - part” (part-of): a new object is assembled from part objects, like a car from an engine, wheels and body.",
+   "b": "Inheritance is an “is-a” relationship: a subclass (lower level) receives the attributes and operations of the superclass (upper level). Delegation is often used instead of inheritance.",
+   "c": "Propagation operation: An operation on one object is automatically applied to related objects - for example, when deleting or copying a whole, the same action is performed on all its parts.",
+   "d": "**Correct.** An object internally delegates the execution of the operation requested from it to another object - this is delegation."
+  },
+  "memo": "delegate - “instruct”: like a boss who has received a task and transferred it to a subordinate, the client addresses one object, while another works. Pairs for this question: from parts → aggregation (part-of); from parent → inheritance (is-a); the operation diverges into related objects → propagation; entrusted to another → delegation."
+ },
+ "2024A-A-37": {
+  "answer": "b",
+  "question": "Which of the following unit testing activities is considered white box testing?",
+  "options": {
+   "a": "Boundary value analysis",
+   "b": "Condition testing",
+   "c": "Equivalence partitioning",
+   "d": "Testing with orthogonal arrays"
+  },
+  "terms": [
+   {
+    "term": "white box testing",
+    "ru": "\"white box\" testing - based on the internal structure of the code"
+   },
+   {
+    "term": "black box testing",
+    "ru": "“black box” testing - according to the specification of inputs and outputs"
+   },
+   {
+    "term": "condition testing",
+    "ru": "testing conditions (logical conditions in branches)"
+   },
+   {
+    "term": "boundary value analysis",
+    "ru": "boundary value analysis"
+   },
+   {
+    "term": "equivalence partitioning",
+    "ru": "partitioning into equivalence classes"
+   },
+   {
+    "term": "orthogonal array testing",
+    "ru": "testing with orthogonal arrays (parameter combinations)"
+   }
+  ],
+  "solution": "The key is the white box/black box distinction.\n• **White box** - the tester sees the code and builds tests according to its structure: operators, branches, conditions, loops.\n• **Black box** - the code is not visible, the tests are built according to the specification: what inputs to submit and what outputs to expect.\nOf the four techniques, only condition testing looks inside the code: tests are selected so that each logical condition in the branches (for example, A > 0 and B = 1 in if) takes both true and false values. The other three are input data selection techniques, i.e. black box. → b)",
+  "why": {
+   "a": "Boundary value analysis is a “black box” technique: values at the boundaries of acceptable input ranges are tested (for example, 0, 1, 99, 100). No code is needed.",
+   "b": "**Correct.** Condition testing tests each logical condition in the code for true and false - this is a code coverage criterion, i.e. a “white box”.",
+   "c": "Equivalence partitioning is a black box technique: inputs are divided into groups that the program must treat equally, and one representative is taken from each group.",
+   "d": "Orthogonal array testing is a “black box” technique for reducing the number of combinations of input parameters (similar to pairwise testing)."
+  },
+  "memo": "If the name of a technique contains “statement, branch, condition, path”, this is a white box: they live in the code. If “values ​​/ classes / combinations of inputs” (boundary, equivalence, decision table, orthogonal array) are black box: they live in the specification."
+ },
+ "2024A-A-38": {
+  "answer": "b",
+  "question": "Which of the following is the correct explanation for the stub or driver used in testing?",
+  "options": {
+   "a": "A driver is a module that is called from the module under test.",
+   "b": "The driver passes arguments and calls the module under test.",
+   "c": "A stub is a module used to call the module under test.",
+   "d": "The stub is used to display or print the values returned by the module under test."
+  },
+  "terms": [
+   {
+    "term": "stub",
+    "ru": "stub - replaces the called (lower) module"
+   },
+   {
+    "term": "driver",
+    "ru": "driver - replaces the calling (upper) module"
+   },
+   {
+    "term": "top-down / bottom-up testing",
+    "ru": "top-down/bottom-up testing"
+   }
+  ],
+  "solution": "Question on unit and integration testing. When neighboring modules are not yet ready, they are temporarily replaced:\n• **The driver** stands **above** the module under test: it prepares arguments, calls the module and receives the result (needed for bottom-up testing).\n• **Stub** is **lower**: it is called by the module under test, and it returns a dummy response (needed for top-down testing).\nDriver description is in option b).",
+  "why": {
+   "a": "The module that is called from the module under test is a stub, not a driver.",
+   "b": "**Correct.** The driver passes arguments and calls the module under test, replacing the not-yet-ready calling module.",
+   "c": "The module that calls the module under test is a driver, not a stub.",
+   "d": "It is the driver's job to receive and display the values returned by the module under test: the return goes to the caller. The stub itself returns dummy values ​​to the module under test."
+  },
+  "memo": "Driver “drives” the module - calls it from above. Stub - “stub, spine” instead of a real lower module: it is called, and it responds fictitiously. Top-down → stubs needed; bottom-up → drivers are needed."
+ },
+ "2024A-A-39": {
+  "answer": "a",
+  "question": "Scrum is a flexible development method. Which of the following Scrum events is a meeting in which each development team member takes turns talking about topics such as “what I did yesterday,” “what will I do today,” and “obstacles,” and all participants share information about the status of the project?",
+  "options": {
+   "a": "Daily Scrum",
+   "b": "Retrospective",
+   "c": "Sprint planning",
+   "d": "Sprint review"
+  },
+  "terms": [
+   {
+    "term": "Scrum",
+    "ru": "Agile development framework in short iterations (sprints)"
+   },
+   {
+    "term": "Daily Scrum",
+    "ru": "daily scrum (stand-up), up to 15 minutes"
+   },
+   {
+    "term": "Sprint",
+    "ru": "sprint - iteration of a fixed length, up to 1 month"
+   },
+   {
+    "term": "Sprint review",
+    "ru": "sprint review - showing the result to stakeholders"
+   },
+   {
+    "term": "Sprint retrospective",
+    "ru": "retrospective - improving the work of the team itself"
+   },
+   {
+    "term": "impediment",
+    "ru": "obstacle hindering the team"
+   }
+  ],
+  "solution": "The key is three questions **\"yesterday/today/obstacles\"** and daily status exchange. This is the **Daily Scrum** (daily scrum, often called a stand-up): a short, no more than 15 minutes, meeting of the development team every day at the same time to synchronize and identify obstacles.\n→ a).",
+  "why": {
+   "a": "**Correct.** Daily Scrum is a daily 15-minute meeting where everyone briefly answers what they did yesterday, what they will do today, and what is getting in the way.",
+   "b": "**A Sprint retrospective** is held at the end of the sprint: the team discusses how it worked (people, processes, tools) and decides what to improve in the next sprint.",
+   "c": "**Sprint planning** - at the beginning of the sprint: select items from the Product Backlog, formulate the sprint goal and plan the work.",
+   "d": "**Sprint review** - at the end of the sprint: the team shows the finished product increment to stakeholders and collects feedback."
+  },
+  "memo": "Daily = “daily” → yesterday / today / obstacles. The order of sprint events: planning (beginning) → daily (every day) → review (what they did - product) → retrospective (how they worked - process)."
+ },
+ "2024A-A-40": {
+  "answer": "b",
+  "question": "Which of the following XP (eXtreme Programming) practices is used to improve the quality of programs during development through smooth communication between programmers who switch roles and review each other's work?",
+  "options": {
+   "a": "Coding standard",
+   "b": "Pair programming",
+   "c": "Planning game",
+   "d": "Test-driven development"
+  },
+  "terms": [
+   {
+    "term": "XP",
+    "full": "eXtreme Programming",
+    "ru": "Extreme Programming - Agile Methodology"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming - two people at one computer"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development - first test, then code"
+   },
+   {
+    "term": "planning game",
+    "ru": "planning game - collaborative planning of releases and iterations"
+   },
+   {
+    "term": "coding standard",
+    "ru": "coding standard - uniform rules for writing code"
+   }
+  ],
+  "solution": "XP practice question. The key words are **exchanging their roles** and **reviewing each other’s work**. In pair programming, two people work at one computer: the “driver” writes the code, the “navigator” immediately looks at it and thinks about the direction; roles change regularly. This results in continuous code review and constant communication → higher quality.\nOnly in b) two programmers work together and switch roles → b).",
+  "why": {
+   "a": "Coding standard: The entire team writes code according to the same rules so that anyone can read and change any code. There are no roles or mutual verification in real time.",
+   "b": "**Correct.** Pair programming: two people at one workstation, the roles of the driver and co-driver change, the code is reviewed immediately as it is written.",
+   "c": "Planning game: the customer and developers together determine the composition and priorities of the release/iteration based on user stories. This is about planning, not about writing code as a couple.",
+   "d": "Test-driven development TDD (Test-Driven Development - test-driven development): first, a failing autotest is written, then the minimum code to make it pass, then refactoring. Increases quality, but without exchanging roles between programmers."
+  },
+  "memo": "pair = “pair”: two people, one keyboard, driver ↔ navigator roles change. I saw “exchange roles / review each other” - this is pair programming."
+ },
+ "2024A-A-41": {
+  "answer": "b",
+  "question": "What is the appropriate purpose of using a WBS (Work Breakdown Structure) in a software development project?",
+  "options": {
+   "a": "Clarify the relationships between activities and understand the critical path, which needs to be managed especially carefully.",
+   "b": "Hierarchically detail work and break it down to a manageable scale.",
+   "c": "Optimize total cost when there is a trade-off between development time and cost.",
+   "d": "Present the work schedule with a horizontal strip and show the start and end times of the work, as well as the progress of the work to date."
+  },
+  "terms": [
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work structure"
+   },
+   {
+    "term": "work package",
+    "ru": "work package - lower level WBS"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path"
+   },
+   {
+    "term": "Gantt chart",
+    "ru": "Gantt chart"
+   },
+   {
+    "term": "crashing",
+    "ru": "compressing deadlines by adding resources"
+   }
+  ],
+  "solution": "Question on the purpose of project planning tools. The decoding suggests the answer: Work **Breakdown** Structure - “structure of **breakdown** of work.” The entire scope of the project is laid out from top to bottom by levels (product → subsystems → tasks) to work packages, which can already be assessed, assigned to the performer and controlled.\nWe look for the word option **hierarchically + segment + manageable** → b).",
+  "why": {
+   "a": "This is the purpose of the arrow diagram / PERT and CPM (Critical Path Method) methods: work order and critical path. A WBS answers the question “what to do,” not “in what order.”",
+   "b": "**Correct.** The hierarchical breakdown of work into manageable packages is a WBS.",
+   "c": "This is a time-cost trade-off analysis, for example, time compression (crashing) with a search for the cheapest way to shorten the project. Has nothing to do with WBS.",
+   "d": "This is a Gantt chart: horizontal bars show the start, end, and current progress of each job."
+  },
+  "memo": "Breakdown = “break into parts” → WBS - work tree. Pair to remember: WBS - WHAT to do (tree), arrow chart - IN WHAT ORDER (network), Gantt chart - WHEN (bars on the time scale)."
+ },
+ "2024A-A-42": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate explanation for the concept of scope creep in project scope management?",
+  "options": {
+   "a": "Hierarchical decomposition of the entire volume of work that the project team must perform to achieve the project goals and create the required deliverables",
+   "b": "Any change in project scope that almost always requires an adjustment to the project cost or schedule",
+   "c": "The set of products, services and results that must be provided as part of a project",
+   "d": "Uncontrolled expansion of product or project scope without adjusting timelines, costs and resources"
+  },
+  "terms": [
+   {
+    "term": "scope creep",
+    "ru": "sprawl (uncontrolled growth) of content"
+   },
+   {
+    "term": "project scope management",
+    "ru": "project scope management"
+   },
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work breakdown structure (WBS)"
+   },
+   {
+    "term": "scope change",
+    "ru": "change in project content"
+   },
+   {
+    "term": "deliverable",
+    "ru": "result (delivered result) of the project"
+   }
+  ],
+  "solution": "The key is the word *creep* (“crawl, creep”): the content of the project is slowly growing - “let’s add this button” - and no one is revising the deadlines, budget and resources for this. It is the lack of control and adjustments that distinguishes scope creep from ordinary scope change (content changes), which goes through change control.\nWe are looking for the option **uncontrolled expansion** + **without adjustments** → d).",
+  "why": {
+   "a": "This is the definition of a WBS (Work Breakdown Structure): a hierarchical breakdown of the entire scope of work for a project.",
+   "b": "This is the PMBOK definition of scope change: any change in scope, usually requiring an adjustment to cost or schedule. It is precisely accompanied by adjustments - unlike scope creep.",
+   "c": "This is the PMBOK definition of the scope itself: the sum of the products, services and results of the project. Not about its growth.",
+   "d": "**Correct.** Scope creep is an uncontrolled expansion of the scope of a product or project without adjusting timing, cost, or resources."
+  },
+  "memo": "creep = “crawl, sneak” (cf. creepy): the content “spreads” unnoticed. Pair for distinction: scope change - change with cost/time adjustment (controlled); scope creep - expansion without adjustments (uncontrolled). You see “uncontrolled” or “without adjustments” - this is scope creep."
+ },
+ "2024A-A-43": {
+  "answer": "b",
+  "question": "Which of the following is a requirement for service level management?",
+  "options": {
+   "a": "A capacity plan is created, implemented and maintained taking into account human, technical, information and financial resources.",
+   "b": "For the service provided, a service catalog and SLA (Service Level Agreement) are created, and they are agreed upon with the client.",
+   "c": "Costs are tracked and compared with budget in reports; financial forecasts are revised and costs are controlled.",
+   "d": "Risks to continuity and availability of services are assessed and documented."
+  },
+  "terms": [
+   {
+    "term": "SLM",
+    "full": "Service Level Management",
+    "ru": "service level management"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "service catalog",
+    "ru": "service catalog - list of services provided"
+   },
+   {
+    "term": "capacity management",
+    "ru": "power (capacity) management"
+   },
+   {
+    "term": "budgeting and accounting for services",
+    "ru": "budgeting and cost accounting for services"
+   },
+   {
+    "term": "service continuity and availability management",
+    "ru": "service continuity and availability management"
+   }
+  ],
+  "solution": "The task of distributing requirements across ISO/IEC 20000 / ITIL processes. Service level management is responsible for **what services and with what quality** are promised to the client: it defines services in the service catalog, agrees with the client on SLA (target indicators), then monitors their implementation and reports.\nRecognized by the words **SLA, agreed with the customer**.\n→ b)",
+  "why": {
+   "a": "Capacity plan taking into account resources - capacity management: ensure sufficient resources for current and future demand.",
+   "b": "**Correct.** The service catalog and SLAs agreed upon with the client are the core of service level management.",
+   "c": "Cost control against the budget and financial forecasts - budgeting and accounting for services (in ITIL - financial management for IT services).",
+   "d": "Risk assessment for continuity and availability - service continuity and availability management."
+  },
+  "memo": "Service **Level** Management ↔ **SLA** (Service **Level** Agreement) - one word “Level” in both. I saw the SLA and “agreed with the client” - this is SLM."
+ },
+ "2024A-A-44": {
+  "answer": "b",
+  "question": "A device operating 24 hours a day, 360 days a year has an MTBF (Mean Time Between Failures) value of 1,440 hours. Which of the following values ​​is the average number of failures of this device over 360 days? Here the result is rounded to the nearest whole number, and the MTTR (Mean Time To Repair) of the device is not taken into account.",
+  "options": {
+   "a": "3",
+   "b": "6",
+   "c": "9",
+   "d": "12"
+  },
+  "terms": [
+   {
+    "term": "MTBF",
+    "full": "Mean Time Between Failures",
+    "ru": "average time between failures (hours per failure)"
+   },
+   {
+    "term": "MTTR",
+    "full": "Mean Time To Repair",
+    "ru": "average recovery time after failure"
+   },
+   {
+    "term": "failure rate",
+    "ru": "failure rate: λ = 1 ÷ MTBF"
+   },
+   {
+    "term": "availability",
+    "ru": "availability factor: MTBF ÷ (MTBF + MTTR)"
+   }
+  ],
+  "solution": "MTBF task. MTBF is the average operating time between two failures, that is, “how many hours of operation are there per failure.” So number of failures = operating time ÷ MTBF.\n**Step 1.** Operating time for 360 days: 24 × 360 = 8,640 hours.\n**Step 2.** Number of failures: 8,640 ÷ 1,440 = **6** (divided by a whole, no need to round).\nCheck in days: 1,440 hours ÷ 24 = 60 days - failure on average once every 60 days, for 360 days: 360 ÷ 60 = 6. We do not take into account MTTR, therefore all 8,640 hours are considered working hours. → b)",
+  "why": {
+   "a": "3 = 4.320 ÷ 1.440 - this would happen if we count work only 12 hours a day (12 × 360 = 4.320 hours), or with twice the MTBF (2.880 hours). But under the condition the device works 24 hours a day.",
+   "b": "**Correct.** 24 × 360 = 8.640 hours; 8,640 ÷ 1,440 = 6 failures - on average once every 60 days.",
+   "c": "9 = 8.640 ÷ 960 - corresponds to MTBF 960 hours. No typical error with the data from condition leads to 9 - it’s just a distracting value.",
+   "d": "12 = 8,640 ÷ 720 - this would be the case with half the MTBF (720 hours = 30 days, failure once a month). This number does not follow from the given conditions - it is a distracting value (perhaps based on the association “12 months a year”)."
+  },
+  "memo": "MTBF is “hours per failure”, so the number of failures = operating time ÷ MTBF, and the failure rate λ = 1 ÷ MTBF. It is convenient to convert MTBF into days: 1,440 hours ÷ 24 = 60 days → 360 ÷ 60 = 6. Do not confuse with MTTR - this is the repair time; together they give the availability factor A = MTBF ÷ (MTBF + MTTR)."
+ },
+ "2024A-A-45": {
+  "answer": "c",
+  "question": "Which of the following descriptions of a system auditor is most appropriate?",
+  "options": {
+   "a": "The entire audit interview should be conducted by one (1) system auditor, as discrepancies in records may occur when multiple auditors are involved.",
+   "b": "The systems auditor should instruct the audited unit to implement corrective measures to correct deficiencies identified during the audit interview.",
+   "c": "The systems auditor should endeavor to obtain documents and records that support the information obtained from the auditee during the audit interview.",
+   "d": "The systems auditor should select audit interviewees from among administrators who have served as auditors within the unit being audited."
+  },
+  "terms": [
+   {
+    "term": "system auditor",
+    "ru": "system auditor"
+   },
+   {
+    "term": "audit interview",
+    "ru": "audit interview (survey)"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "audited department",
+    "ru": "department being audited (audit object)"
+   },
+   {
+    "term": "improvement recommendation",
+    "ru": "recommendation for improvement"
+   }
+  ],
+  "solution": "Question on system audit technique (all options are about interviews). Interviews are only oral statements from those being tested; in itself it is weak evidence. The auditor's conclusion must be based on sufficient and reliable audit evidence, so what is said during the interview must be **corroborated with documents and records**.\nThe remaining options violate the role of the auditor: he does not give instructions, is not required to work alone, and selects interlocutors based on audit objectives rather than on their audit background.\nWe are looking for an option about **documents and records that support the information** → c).",
+  "why": {
+   "a": "There is no “only one auditor” requirement. On the contrary, they often work together (one asks, the other writes down), and discrepancies are resolved by checking with evidence.",
+   "b": "The auditor does not command those being audited: he makes recommendations for improvement (improvement recommendations) in the report, and instructions for improvement are given by the audit client (management). Otherwise, the auditor loses independence.",
+   "c": "**Correct.** The auditor supports the information from the interview with documents and records - this is how it becomes audit evidence.",
+   "d": "Interviewees are selected based on the goals and scope of the audit—those who know the work being audited. There is no reason to limit the circle to former auditors: the audit experience of the interlocutor is not relevant."
+  },
+  "memo": "The auditor believes only evidence: “they said at the interview” → “show the document.” If in the option the auditor instructs / orders the auditees, this is incorrect: the auditor only recommends, the instructions are given by the audit customer."
+ },
+ "2024A-A-46": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of application architecture, which (among others) comprises enterprise architecture?",
+  "options": {
+   "a": "It systematically describes the business processes or information flows required for a business strategy.",
+   "b": "It systematically describes the content of data required for business operations, the relationships or structures between data, etc.",
+   "c": "It systematically describes the functions or configurations of systems that support business processes.",
+   "d": "It systematically describes the technical components necessary for the development and operation of information systems."
+  },
+  "terms": [
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "BA",
+    "full": "Business Architecture",
+    "ru": "business architecture: processes and information flows"
+   },
+   {
+    "term": "DA",
+    "full": "Data Architecture",
+    "ru": "data architecture: content, connections, data structure"
+   },
+   {
+    "term": "AA",
+    "full": "Application Architecture",
+    "ru": "application architecture: functions and composition of systems"
+   },
+   {
+    "term": "TA",
+    "full": "Technology Architecture",
+    "ru": "technological architecture: hardware and software components"
+   }
+  ],
+  "solution": "EA (Enterprise Architecture) describes a company in four layers, from top to bottom:\n• **BA** (Business) – business processes and information flows;\n• **DA** (Data) - what data is needed, their connections and structure;\n• **AA** (Application) - which systems/functions support business processes;\n• **TA** (Technology) - technical components (hardware, OS, network, middleware).\nThey ask about application - we are looking for “functions or configurations of systems that support business processes.” → c)",
+  "why": {
+   "a": "This is business architecture (BA, Business Architecture): business processes and information flows under the business strategy. The top layer of EA, there is no talk about systems yet.",
+   "b": "This is a data architecture (DA, Data Architecture): data content, connections and structure - data models, ER diagrams.",
+   "c": "**Correct.** Application architecture (AA) describes the functions and configuration of information systems that support business processes.",
+   "d": "This is a technology architecture (TA, Technology Architecture): technical components (hardware, software, networks) for the development and operation of systems. Bottom layer EA."
+  },
+  "memo": "Four layers of EA from top to bottom - B-D-A-T: **B**usiness (processes) → **D**ata (data) → **A**pplication (system functions) → **T**echnology (hardware and platforms). Key words: process/information flow → BA; data relations/structure → DA; functions/system configuration → AA; technical components → TA."
+ },
+ "2024A-A-47": {
+  "answer": "a",
+  "question": "Which of the following is a description of SOA (Service Oriented Architecture)?",
+  "options": {
+   "a": "A system design concept in which software functions are viewed as components, called services, and combined.",
+   "b": "The concept of increasing sales efficiency and quality through the use of IT in sales activities to increase sales and profits and improve customer satisfaction.",
+   "c": "The concept of redesigning business processes to innovatively (radically) improve cost, quality, service and speed.",
+   "d": "Outsourcing internal operations that are not part of the core business to focus management resources on the core business."
+  },
+  "terms": [
+   {
+    "term": "SOA",
+    "full": "Service Oriented Architecture",
+    "ru": "service-oriented architecture"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Re-engineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "BPO",
+    "full": "Business Process Outsourcing",
+    "ru": "business process outsourcing"
+   },
+   {
+    "term": "core business",
+    "ru": "main (core) business"
+   }
+  ],
+  "solution": "The key is the word **Service** in the SOA name. Service-oriented architecture: software functions are designed as independent loosely coupled “building blocks” - services (for example, “check credit”, “calculate delivery”) with a clear interface, and the system is assembled from a combination of them. Services can be reused in different systems.\nThe option where there is **functions as services + combining** is a). → a)",
+  "why": {
+   "a": "**Correct.** Software functions are component services, and a system is built by combining them. Exactly the definition of SOA.",
+   "b": "This is SFA (Sales Force Automation - automation of the sales department): IT to improve sales efficiency and customer satisfaction.",
+   "c": "This is BPR (Business Process Re-engineering): redesigning processes for the sake of dramatically improving cost, quality, service, speed (formulation by Hammer and Champy).",
+   "d": "This is outsourcing of non-core functions / BPO (Business Process Outsourcing) in order to focus on core competence."
+  },
+  "memo": "SOA = Service + Architecture: “assemble a system from services, like from LEGO bricks.” In the options, look for the words services + combining. Distracting options - a classic set: SFA (sales), BPR (re-designing, cost/quality/service/speed), BPO (outsourcing, core business)."
+ },
+ "2024A-A-48": {
+  "answer": "c",
+  "question": "Which of the following activities is performed when defining non-functional requirements?",
+  "options": {
+   "a": "Clarifying the flow of information (i.e. data) between the functions that make up business operations",
+   "b": "Clarifying the interface for exchanging information with other systems",
+   "c": "Creation of technical requirements for development criteria and standards in accordance with the programming language used to develop the system",
+   "d": "Defining the scope of what will be implemented as system functions"
+  },
+  "terms": [
+   {
+    "term": "non-functional requirements",
+    "ru": "non-functional requirements: quality, limitations, technologies"
+   },
+   {
+    "term": "functional requirements",
+    "ru": "functional requirements: what the system does"
+   },
+   {
+    "term": "technical requirements",
+    "ru": "technical requirements (platform, language, standards)"
+   },
+   {
+    "term": "development standards",
+    "ru": "development standards (coding rules, naming rules, etc.)"
+   },
+   {
+    "term": "interface",
+    "ru": "interface: composition and format of data exchange between systems"
+   },
+   {
+    "term": "scope",
+    "ru": "boundaries (scope) of implemented functions"
+   }
+  ],
+  "solution": "A question about the difference between functional and non-functional requirements.\n• **Functional** - **what** the system does: what business functions are automated, what data is transferred between them, what data and in what form goes to other systems, where is the system boundary.\n• **Non-functional** - **how** (how well and within what framework) it does it: performance, reliability, security, maintainability, as well as technical requirements (platform, programming language, development standards, operation and migration requirements).\nThe Common Frame (SLCP-JCF is the Japanese life cycle process model on which the ITPEC syllabus is based) lists data flows between functions, interfaces with other systems, and boundaries of system functions as **functional** requirements work, and the creation of technical requirements for development criteria and standards as **non-functional** work. Standards for the chosen programming language do not add a single function to the system - they set the technical framework. → c)",
+  "why": {
+   "a": "Analysis of data flows between business functions (for example, using a DFD - Data Flow Diagram, data flow diagram) is part of the definition of **functional** requirements: describes what is transferred and where within the business.",
+   "b": "Interface with other systems (what data is transferred, in what format and when) is classified in Common Frame and ITPEC as a **functional** requirement: it describes what the system does when interacting with the environment.",
+   "c": "**Correct.** Development criteria and standards for the programming language used are a technical requirement: it does not change the functions of the system, but sets the framework for its creation, and therefore refers to non-functional requirements.",
+   "d": "Defining the scope of system functions is a decision about what functions the system will perform, that is, the basis of **functional** requirements."
+  },
+  "memo": "Functional = **what** the system does (functions, data flows, interfaces, scope). Non-functional = **how and on what** (performance, reliability, security, programming language, development standards, operation, migration). You see in the variant functions, data flow, scope, interface - these are functional requirements; programming language, standards, performance, security - non-functional."
+ },
+ "2024A-A-49": {
+  "answer": "d",
+  "question": "Which of the following is an explanation for diversity management?",
+  "options": {
+   "a": "Labor and management reach agreement on working conditions and work together to increase profits.",
+   "b": "Employees balance work and personal life, approach work with a sense of purpose, and enhance the vitality of the organization.",
+   "c": "Employees independently approach their work in order to achieve the goals they set themselves and are assessed according to the degree to which they are achieved.",
+   "d": "Increasing the vitality of an organization by respecting diversity among its employees in aspects such as gender, age and nationality."
+  },
+  "terms": [
+   {
+    "term": "diversity management",
+    "ru": "workforce diversity management"
+   },
+   {
+    "term": "work-life balance",
+    "ru": "work-life balance"
+   },
+   {
+    "term": "MBO",
+    "full": "Management by Objectives",
+    "ru": "management by objectives"
+   },
+   {
+    "term": "labor-management cooperation",
+    "ru": "cooperation between employees and employer"
+   }
+  ],
+  "solution": "The clue is in the name itself: diversity. Diversity management is an approach in which a company accepts the differences of employees (gender, age, nationality, culture, disability, values) and uses them as a source of ideas and competitiveness.\nWe are looking for an option with the word **diversity** and a list of differences (gender, age, nationality) → d).",
+  "why": {
+   "a": "Labor-management cooperation: the union and the employer agree on working conditions and together increase profits. This is labor relations, not workforce diversity.",
+   "b": "Work-life balance: Harmony between work and private life for the sake of motivation and vitality of the organization.",
+   "c": "Management by Objectives (MBO - Management by Objectives): the employee sets his own goals and is assessed according to the degree of their achievement.",
+   "d": "**Correct.** Respecting the diversity of employees (gender, age, nationality) to increase the viability of the organization is diversity management."
+  },
+  "memo": "diversity = \"diversity\". You see gender, age, nationality - this is diversity. Work + personal life - work-life balance; your goals + assessment on achievement - MBO."
+ },
+ "2024A-A-50": {
+  "answer": "a",
+  "question": "In innovation theory, consumers are divided into five (5) groups based on the time they purchase a new product: innovators, early adopters, early majority, late majority, and laggards. Which of the following explanations for early adopters is appropriate?",
+  "options": {
+   "a": "A group that adopts a new product, service, or other similar offering early on strongly influences other consumers, is sensitive to trends, and makes decisions after first gathering information.",
+   "b": "A group that accepts a new product, service, or other similar proposal at its earliest stage without worrying about the risks.",
+   "c": "A group that is skeptical about introducing a new product or new technology and only accepts it after they see that the majority of those around them have accepted it.",
+   "d": "The group that is the most conservative has little interest in what is happening in society and tends to accept new trends only after they have become generally accepted, and in some cases firmly rejects them."
+  },
+  "terms": [
+   {
+    "term": "diffusion of innovations",
+    "ru": "diffusion of innovations (Rogers theory)"
+   },
+   {
+    "term": "innovators",
+    "ru": "innovators - the first 2.5% of buyers"
+   },
+   {
+    "term": "early adopters",
+    "ru": "early followers - opinion leaders, 13.5%"
+   },
+   {
+    "term": "early majority",
+    "ru": "early majority, 34%"
+   },
+   {
+    "term": "late majority",
+    "ru": "later majority are skeptics, 34%"
+   },
+   {
+    "term": "laggards",
+    "ru": "laggards - the most conservative, 16%"
+   }
+  ],
+  "solution": "Question on Rogers' diffusion of innovations curve. Five groups by time of purchase:\n• innovators - the very first, love risk and novelty for the sake of novelty;\n• **early adopters** - buy early, but deliberately: they themselves collect information, follow trends and become **opinion leaders**, influencing others;\n• early majority - cautious, buy a little earlier than average;\n• late majority - skeptics, waiting for the majority to buy;\n• laggards - conservatives, accept last or never.\nThe key feature of early adopters is “large impact on consumers” (influence on others) → a).",
+  "why": {
+   "a": "**Correct.** Early stage + strong influence on other consumers + sensitivity to trends + independent collection of information - these are early adopters, opinion leaders.",
+   "b": "These are innovators: they accept a new product before anyone else (“at the soonest phase”) and are not afraid of risks. Early adopters make smart decisions rather than risky ones.",
+   "c": "This is the late majority: skeptics who buy only after the new product has been accepted by the majority around it.",
+   "d": "These are laggards: the most conservative, accepting new things when they have already become commonplace, or not accepting them at all."
+  },
+  "memo": "Distinguish by keywords: soonest / without worrying about risks → innovators; impact on consumers / opinion leader → early adopters; skeptical, after most people → late majority; most conservative / refuse → laggards. Proportions 2.5 / 13.5 / 34 / 34 / 16% - Rogers’ “bell”."
+ },
+ "2024A-A-51": {
+  "answer": "b",
+  "question": "Which of the following is the definition of CRM (Customer Relationship Management)?",
+  "options": {
+   "a": "An infrastructure used to support and integrate processes, people, and information across an organization to provide a unified gateway to information and a knowledge base for employees, partners, and customers.",
+   "b": "Technology for managing all of a company's relationships and interactions with clients and potential clients in order to improve business relationships.",
+   "c": "A type of software that organizations use to manage day-to-day business activities: accounting, purchasing, project management, risk and compliance management, and supply chain operations.",
+   "d": "A wide range of activities necessary to plan, control and implement the movement of a product - from the purchase of raw materials and production to delivery to the final consumer - as rationally and economically as possible."
+  },
+  "terms": [
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "EIP",
+    "full": "Enterprise Information Portal",
+    "ru": "corporate information portal"
+   }
+  ],
+  "solution": "The task is to distinguish between classes of corporate systems. Explanation in the question itself: Customer Relationship Management - management of **customer relationships**.\nWe are looking for an option where there are **customers / potential customers** and **relationships**: CRM stores the entire history of contacts with the client (calls, purchases, requests) and helps sales, marketing and support retain customers and build relationships with them → b).",
+  "why": {
+   "a": "Corporate portal (EIP, Enterprise Information Portal) / knowledge management system: a single “entrance door” to information and a knowledge base for employees, partners and clients. The key is a unified gateway and knowledge base, not customer relationships.",
+   "b": "**Correct.** Managing all relationships and interactions with current and potential customers to improve business relationships is the definition of CRM.",
+   "c": "ERP (Enterprise Resource Planning): a unified system for everyday operations - accounting, procurement, projects, risks, supply chain. Covers the entire enterprise, not just customers.",
+   "d": "SCM (Supply Chain Management): flow of product from raw materials through production and distribution to the final consumer at minimal cost."
+  },
+  "memo": "Look at the management object in decoding: Customer Relationship → clients (CRM); Enterprise Resource → all enterprise resources, accounting and purchasing (ERP); Supply Chain → flow “raw materials → plant → customer” (SCM); gateway + knowledge base → portal."
+ },
+ "2024A-A-52": {
+  "answer": "c",
+  "question": "Which of the following descriptions of concurrent engineering is correct?",
+  "options": {
+   "a": "A method of product development in which processes such as design, production and sales are carried out sequentially",
+   "b": "A method in which the target system is analyzed and its specifications clarified",
+   "c": "A method in which processes such as design and production planning are carried out in parallel with product development",
+   "d": "A method in which the optimal combination of functions and costs is determined and value is added through systematic procedures."
+  },
+  "terms": [
+   {
+    "term": "concurrent engineering",
+    "ru": "parallel design: development stages occur simultaneously"
+   },
+   {
+    "term": "sequential engineering",
+    "ru": "consistent development: stage by stage"
+   },
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering: restoring specifications from a finished system"
+   },
+   {
+    "term": "VE",
+    "full": "Value Engineering",
+    "ru": "value engineering (functional cost analysis)"
+   }
+  ],
+  "solution": "The key is the word **concurrent** (“simultaneous”, as in concurrency - parallel execution). Concurrent engineering is an approach to the development of a new product in which design, preparation and production planning, procurement and other work are carried out not strictly one after another, but simultaneously, with overlap, by a common team of different departments. The goal is to reduce the time to market for a product and identify production problems at the design stage.\nWe are looking for an option with the words **in parallel** - this is c).",
+  "why": {
+   "a": "Sequential engineering is a classic “relay race” approach: the next stage begins only after the completion of the previous one (as in the cascade model, waterfall). This is the exact opposite of concurrent engineering.",
+   "b": "Reverse engineering: Analyzing an existing system or product to reconstruct its design and specifications. It has nothing to do with the parallel execution of stages.",
+   "c": "**Correct.** Design and production planning are carried out in parallel during product development - this is concurrent engineering.",
+   "d": "Value engineering, or functional-cost analysis (VE - Value Engineering): systematically searches for the best combination of functions and costs, increasing value V = F ÷ C (Value = Function ÷ Cost)."
+  },
+  "memo": "concurrent = “simultaneously” → stages run in parallel. The four “-engineering” from this question differ in the keyword: concurrent - in parallel, sequential - in turn, reverse - “backwards”, from the finished product to the specification, value - functions ÷ cost."
+ },
+ "2024A-A-53": {
+  "answer": "c",
+  "question": "Which of the following is one of the main characteristics of blockchain?",
+  "options": {
+   "a": "Centralized ledger on the server",
+   "b": "Client-server network",
+   "c": "Distributed ledger in a peer-to-peer network",
+   "d": "Type of cryptocurrency (cryptocurrency)"
+  },
+  "terms": [
+   {
+    "term": "blockchain",
+    "ru": "blockchain - a chain of blocks connected by hashes"
+   },
+   {
+    "term": "distributed ledger",
+    "ru": "distributed ledger (DLT)"
+   },
+   {
+    "term": "P2P",
+    "full": "peer-to-peer",
+    "ru": "peer-to-peer network (all nodes are equal)"
+   },
+   {
+    "term": "ledger",
+    "ru": "register, ledger"
+   },
+   {
+    "term": "cryptocurrency",
+    "ru": "cryptocurrency"
+   }
+  ],
+  "solution": "A blockchain is a ledger of records, divided into blocks, each of which contains a hash of the previous one. Its key property is **decentralization**: a complete copy of the registry is stored among many peer participants in a peer-to-peer (P2P) network; there is no central server. It is impossible to falsify a record unnoticed: it would be necessary to recalculate all subsequent blocks for most nodes.\nWe are looking for **distributed** + **peer-to-peer** → c).",
+  "why": {
+   "a": "A centralized ledger on a single server is the exact opposite of a blockchain: a single point of failure and a single owner to trust.",
+   "b": "The client-server model is a classic centralized architecture. The blockchain is built on a peer-to-peer network, where nodes have equal rights.",
+   "c": "**Correct.** A distributed ledger in a P2P network is the essence of a blockchain.",
+   "d": "Cryptocurrency (eg Bitcoin) is an **application** of blockchain, not a feature of it. Blockchain is also used without currencies: supply chains, smart contracts, rights accounting."
+  },
+  "memo": "Blockchain = distributed ledger + P2P + hash chain. If in the centralized or server version, this is not a blockchain. Bitcoin runs on a blockchain, but blockchain ≠ Bitcoin."
+ },
+ "2024A-A-54": {
+  "answer": "c",
+  "question": "In which of the following situations can you expect improvement from implementing an MRP (Material Requirements Planning) system?",
+  "options": {
+   "a": "Drawing information is maintained simultaneously in electronic files and on paper, so the history of design changes cannot be accurately tracked.",
+   "b": "Multi-product, small-scale production is used (high-mix, low-volume production), so the costs of installing production equipment are growing.",
+   "c": "Information about materials and quantities required for production is complex, so errors in order quantity calculations or production stoppages often occur.",
+   "d": "There are too many design changes, so production efficiency is not improved."
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "product specification (composition of materials and parts)"
+   },
+   {
+    "term": "PDM",
+    "full": "Product Data Management",
+    "ru": "product data management (drawings, versions)"
+   },
+   {
+    "term": "high-mix, low-volume production",
+    "ru": "multi-item small-scale production"
+   }
+  ],
+  "solution": "MRP assignment task. MRP takes the finished product production plan, expands it according to the product specification (BOM - Bill of Materials), subtracts available inventories and calculates **what materials, in what quantity and by what date** need to be ordered or manufactured.\nThis means that MRP helps where the problem is - in the complex calculation of material requirements: errors in order volume and downtime due to a lack of parts. This is exactly option c).\n→ c)",
+  "why": {
+   "a": "The problem of managing drawings and the history of design changes is solved by PDM (Product Data Management) or a document management system, not MRP.",
+   "b": "The increase in equipment costs in small-scale production is a matter of production flexibility (FMS - Flexible Manufacturing System, flexible manufacturing system), and not of calculating the need for materials.",
+   "c": "**Correct.** Complex material and quantity information → order quantity errors and production stoppages: MRP automatically calculates requirements from BOM and inventory.",
+   "d": "Frequent design changes and low efficiency are a problem of design and standardization (for example, CAD - Computer-Aided Design, computer-aided design, PDM, unification of parts); MRP will not reduce the number of design changes."
+  },
+  "memo": "MRP = Material Requirements: “what, how much and when to order.” You see in the option materials + quantity + order volume - this is MRP. Drawings and history of changes are already PDM/CAD."
+ },
+ "2024A-A-55": {
+  "answer": "a",
+  "question": "Which of the following is an entity that can benefit from the cell production method?",
+  "options": {
+   "a": "Products requiring high variety and flexible production",
+   "b": "Products requiring division of labor based on standardization, simplification and specialization",
+   "c": "Products requiring mass production to improve productivity",
+   "d": "Products whose specifications have not changed for a long time"
+  },
+  "terms": [
+   {
+    "term": "cell production",
+    "ru": "cell production: a small team assembles the entire product"
+   },
+   {
+    "term": "line production",
+    "ru": "continuous (conveyor) production"
+   },
+   {
+    "term": "high-mix low-volume",
+    "ru": "multi-item small-scale production"
+   },
+   {
+    "term": "division of labor",
+    "ru": "division of labor"
+   }
+  ],
+  "solution": "Contrasting two methods of organizing production.\n• **Conveyor** (line production): each worker performs one narrow operation, the line is configured for one product - beneficial for mass production of unchanged products.\n• **Cell** (cell production): one worker or a small team in a compact (often U-shaped) area assembles the product from start to finish. The cell is easy to reconfigure, so it is beneficial when there are many models and small batches.\nThree options describe the conditions for the pipeline, and only one describes diversity and flexibility. In this version he comes first. → a)",
+  "why": {
+   "a": "**Correct.** High variety and flexible output (high-volume, low-volume production) is exactly what manufacturing cells are designed for.",
+   "b": "Division of labor based on standardization, simplification and specialization (the “3S” principle - standardization, simplification, specialization) is the basis of conveyor production, where everyone performs one operation. In a cell, on the contrary, a worker performs many operations.",
+   "c": "Mass production for the sake of productivity is the strength of the line production, not the cell.",
+   "d": "Unchangeable specifications allow you to set up a specialized line once and work on it for a long time - this is a condition for a conveyor; Cell flexibility is not needed here."
+  },
+  "memo": "The conveyor is “a lot of the same thing,” the cell is “a little bit of different things.” If in the option mass, standardization, specialization, unchanged - this is a conveyor; variety, flexible is cell."
+ },
+ "2024A-A-56": {
+  "answer": "c",
+  "question": "Which of the following methods can be used to discover useful information and relationships in the large volumes of customer and market data that a company has accumulated?",
+  "options": {
+   "a": "Data dictionary",
+   "b": "Data flow diagram",
+   "c": "Data mining",
+   "d": "Data warehouse"
+  },
+  "terms": [
+   {
+    "term": "data mining",
+    "ru": "Data Mining: Finding Hidden Patterns"
+   },
+   {
+    "term": "data warehouse",
+    "ru": "data warehouse for analysis and decision making"
+   },
+   {
+    "term": "data dictionary",
+    "ru": "data dictionary: description of data elements (metadata)"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "association rule",
+    "ru": "associative rule: “if A buys, B will also buy”"
+   }
+  ],
+  "solution": "Definition question. Keywords - **discover useful information and relationships** in **large amounts of data**. This is how data mining is described: statistical methods and machine learning methods look for hidden patterns in the accumulated data - associative rules (“buyers of product A often buy product B”), groups of similar customers (clusters), trends.\nNot to be confused with a data warehouse: a warehouse is **where** the collected and integrated data is stored, and data mining is a **technique** that finds patterns in them. → c)",
+  "why": {
+   "a": "Data dictionary is a reference book of metadata: names, types, lengths, meaning and acceptable values of data elements. It describes the data, but does not look for anything in it.",
+   "b": "Data Flow Diagram (DFD) - modeling notation: processes, data flows, stores and external entities. It is used in the analysis and design of the system, and not for the analysis of accumulated data.",
+   "c": "**Correct.** Data mining is a technique for discovering useful patterns and relationships in large amounts of data.",
+   "d": "Data warehouse is a domain-specific, integrated, immutable and historical database for decision support. This is a source of data for data mining, but it is not the technique of finding patterns itself that is the main pitfall of the question."
+  },
+  "memo": "mining - “mining”: they dig into the “mountain” of data to find “nuggets” - patterns. Warehouse - “warehouse”: data is only stored there. First we collected it for a warehouse (warehouse), then we dig (mining)."
+ },
+ "2024A-A-57": {
+  "answer": "b",
+  "question": "The relationship between the “x” value of some factor in the production of a product and the “y” value of the quality characteristic of this product is plotted in the figure below. Which of the following interpretations of this figure is correct?\n[The figure shows a scatter diagram: horizontal axis x, vertical axis y, origin 0. About 30 points form a cloud, stretched from the upper left corner to the lower right: the larger x, the smaller y on average. The scatter is noticeable, there is no bend (arc) - the cloud stretches along an inclined straight line.]",
+  "options": {
+   "a": "To estimate y from x, you need to calculate the quadratic regression coefficient.",
+   "b": "The correlation coefficient between x and y is negative.",
+   "c": "The correlation coefficient between x and y is positive.",
+   "d": "The regression expression for estimating y from x is the same as the equation for estimating x from y."
+  },
+  "terms": [
+   {
+    "term": "scatter diagram",
+    "ru": "scatterplot (one of the 7 quality tools)"
+   },
+   {
+    "term": "correlation coefficient",
+    "ru": "correlation coefficient r, from −1 to +1"
+   },
+   {
+    "term": "regression",
+    "ru": "regression: an equation for estimating one quantity from another"
+   },
+   {
+    "term": "quadratic regression",
+    "ru": "quadratic regression: y = a + bx + cx²"
+   },
+   {
+    "term": "negative correlation",
+    "ru": "negative (inverse) correlation"
+   }
+  ],
+  "solution": "Scatter diagram reading task: look at where the cloud of points is tilted.\n**Step 1.** The cloud goes from the upper left corner to the lower right: as x increases, the y value on average decreases → the correlation is **negative**, the correlation coefficient r < 0. The points are noticeably scattered, so r is somewhere between −1 and 0, but the sign is definitely negative.\n**Step 2.** We check the remaining statements: the cloud is elongated along a straight line, there is no bend - quadratic regression is not needed; the regression of y on x and x on y with such a spread are different straight lines.\n→ b)",
+  "why": {
+   "a": "Quadratic (nonlinear) regression is needed when points fall on an arc - for example, y first grows and then falls. Here the cloud is elongated along an inclined line, so the usual linear regression y = a + bx is sufficient.",
+   "b": "**Correct.** As x increases, the value of y decreases—this is a negative correlation, r < 0.",
+   "c": "There would be a positive correlation (r > 0) if the cloud moved from bottom-left to top-right: the larger x, the larger y. In the picture it’s the other way around.",
+   "d": "In general, these are different straight lines. A regression of y on x minimizes the vertical deviations of the points and has a slope of r × σy ÷ σx, while a regression of x on y minimizes the horizontal deviations and in the x-y axes its slope is σy ÷ (r × σx) (σ are the standard deviations). The slopes coincide only when r² = 1, that is, when all the points lie strictly on the same straight line - there is clearly a scatter here."
+  },
+  "memo": "Cloud tilt = correlation sign: “/” (up-right) → r > 0, “\\” (down-right) → r < 0, shapeless round cloud → r ≈ 0. The “thinner” the cloud, the closer |r| to 1; only for |r| = 1 regressions of y on x and x on y are the same."
+ },
+ "2024A-A-58": {
+  "answer": "c",
+  "question": "To produce products X and Y, two (2) raw materials A and B are required. The quantity of each raw material required per unit of product and the procurable quantity are shown in the table below. If profit per unit is $1 for product X and $1.5 for product Y, what is the maximum dollar profit?\nRaw materials | Required per unit X | Required per unit Y | Available for purchase\nA | 2 | 1 | 100\nB | 1 | 2 | 80",
+  "options": {
+   "a": "50",
+   "b": "60",
+   "c": "70",
+   "d": "80"
+  },
+  "terms": [
+   {
+    "term": "linear programming",
+    "ru": "linear programming"
+   },
+   {
+    "term": "constraint",
+    "ru": "limitation"
+   },
+   {
+    "term": "objective function",
+    "ru": "objective function"
+   },
+   {
+    "term": "procurable quantity",
+    "ru": "quantity available for purchase"
+   }
+  ],
+  "solution": "Linear programming problem: the maximum of the objective function under constraints is achieved at one of the **vertices** of the region of feasible solutions.\n**Step 1.** Let's denote x, y - volumes X and Y. Profit: Z = 1x + 1.5y.\nConstraints: A: 2x + y ≤ 100; B: x + 2y ≤ 80; x ≥ 0, y ≥ 0.\n**Step 2.** Intersection of constraints: 2x + y = 100 and x + 2y = 80. Multiply the second by 2: 2x + 4y = 160; subtract the first: 3y = 60 → y = 20, x = 40.\n**Step 3.** Checking the vertices:\n• (50, 0) – X only, A limit: Z = 50\n• (0, 40) - Y only, B limit: Z = 1.5 × 40 = 60\n• (40, 20): Z = 40 + 1.5 × 20 = **70**\n**Step 4.** Maximum 70 → c).",
+  "why": {
+   "a": "50 - output only X: raw materials A limits x ≤ 50, profit 50 × $1. Not optimal: unused raw materials remain B.",
+   "b": "60 - output only Y: raw materials B limits y ≤ 40, profit 40 × $1.5. Not optimal: raw material A remains.",
+   "c": "**Correct.** Optimum at the intersection point of the constraints: x = 40, y = 20, profit 40 + 30 = 70; both types of raw materials are fully used.",
+   "d": "80 - it will work out if we take into account only constraint B and produce 80 units of X. But then raw materials A need 2 × 80 = 160 > 100 - the solution is unacceptable."
+  },
+  "memo": "LP template: write down the constraints → find the vertices (points on the axes + intersection of lines) → substitute into the objective function → take the maximum. Most often the answer is an intersection where all the raw materials are used up."
+ },
+ "2024A-A-59": {
+  "answer": "b",
+  "question": "If the selling price of a product is $50 and the fixed costs of production and selling are $100,000, which of the following is the number of units that must be sold to achieve the desired profit of $50,000? Here the variable cost ratio is 60%.",
+  "options": {
+   "a": "5,000",
+   "b": "7,500",
+   "c": "10,000",
+   "d": "12,500"
+  },
+  "terms": [
+   {
+    "term": "fixed costs",
+    "ru": "fixed costs"
+   },
+   {
+    "term": "variable cost ratio",
+    "ru": "share of variable costs in revenue"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "marginal income (covering contribution)"
+   },
+   {
+    "term": "break-even point",
+    "ru": "break-even point"
+   },
+   {
+    "term": "target profit",
+    "ru": "target (desired) profit"
+   }
+  ],
+  "solution": "Sales volume task for target profit (break-even analysis option).\n**Formula:** quantity = (fixed costs + target profit) ÷ contribution margin per unit.\n**Step 1.** Variable costs per unit: 50 × 60% = 30. Contribution margin per unit: 50 − 30 = 20 (or 50 × (1 − 0.6) = 20).\n**Step 2.** Need to cover: 100,000 + 50,000 = 150,000.\n**Step 3.** Quantity: 150,000 ÷ 20 = **7,500** → b).\nCheck: revenue 7,500 × 50 = 375,000; variable costs 225,000; 375,000 − 225,000 − 100,000 = 50,000 ✓.",
+  "why": {
+   "a": "5,000 = 100,000 ÷ 20 is the break-even point: profit 0, forgot to add the desired 50,000. The same number gives an error of 150,000 ÷ 30 - dividing by variable costs instead of marginal income.",
+   "b": "**Correct.** (100,000 + 50,000) ÷ (50 × 0.4) = 150,000 ÷ 20 = 7,500.",
+   "c": "At 10,000 units, contribution margin is 10,000 × 20 = 200,000, profit is 200,000 − 100,000 = 100,000—twice what is desired.",
+   "d": "At 12,500 units, the contribution margin is 12,500 × 20 = 250,000, a profit of 150,000 - three times the desired amount."
+  },
+  "memo": "Q = (F + target profit) ÷ (P − V). Given a variable cost ratio r: margin per unit = P × (1 − r). Without target profit, the same formula gives the break-even point."
+ },
+ "2024A-A-60": {
+  "answer": "b",
+  "question": "Which of the following is an explanation for a volume license agreement?",
+  "options": {
+   "a": "A contract that establishes standard license terms and deems that a license agreement between the copyright holder and the buyer is automatically concluded when the package is unwrapped to a certain extent within the scope of the standard license terms.",
+   "b": "A contract that specifies in advance the number of installations and permits use of the software by companies or other similar purchasers that purchase the software in large quantities.",
+   "c": "A contract that limits the location of use and permits use by an unlimited number of devices or people within a specified facility.",
+   "d": "A contract in which use is permitted by choosing to agree to the terms of the contract on the screen displayed when downloading software from the Internet."
+  },
+  "terms": [
+   {
+    "term": "volume license",
+    "ru": "corporate (wholesale) license for many installations"
+   },
+   {
+    "term": "shrink-wrap license",
+    "ru": "license accepted upon opening the package"
+   },
+   {
+    "term": "site license",
+    "ru": "license for an object (site) without limit on the number"
+   },
+   {
+    "term": "click-wrap license",
+    "ru": "license accepted by clicking “Agree” on the screen"
+   },
+   {
+    "term": "rightsholder",
+    "ru": "copyright holder"
+   }
+  ],
+  "solution": "All four options are different forms of software licensing. The key is the word **volume**: a license for buyers who need many copies. The contract fixes the **number of installations** in advance (for example, 500 PCs), and the company receives them in one agreement, usually at a discount, instead of purchasing 500 boxes → b).",
+  "why": {
+   "a": "Shrink-wrap license: the contract is considered concluded at the moment the packaging with the media is opened.",
+   "b": "**Correct.** Volume license: a pre-agreed number of installations for companies purchasing software in large volumes.",
+   "c": "Site license: the location is limited (building, campus), and the number of computers or users inside is unlimited. The difference from a volume license is that they limit space, not quantity.",
+   "d": "Click-wrap / click-on license: the agreement is accepted by clicking the “I agree” button when downloading or installing."
+  },
+  "memo": "Four licenses - four keywords: volume - number of installations, site - location (facility), shrink-wrap - opening the package (unwrapped), click-wrap - button on the screen (agree on screen)."
+ }
+}

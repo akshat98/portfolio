@@ -1,0 +1,1569 @@
+{
+ "2018S-A-18": {
+  "answer": "b",
+  "question": "Which of the following is a function of a static test tool?",
+  "options": {
+   "a": "Calculation of coverage based on paths taken during the test",
+   "b": "Detecting errors in a program by analyzing the source code",
+   "c": "Generating a driver or stub required for the module under test",
+   "d": "Generating data to test a specific path in a program"
+  },
+  "terms": [
+   {
+    "term": "static test",
+    "ru": "static testing - testing without running the program"
+   },
+   {
+    "term": "dynamic test",
+    "ru": "dynamic testing - testing with program execution"
+   },
+   {
+    "term": "coverage",
+    "ru": "coverage - the proportion of commands/branches/paths executed during the test"
+   },
+   {
+    "term": "driver",
+    "ru": "driver - calling test program instead of upper module"
+   },
+   {
+    "term": "stub",
+    "ru": "stub - a dummy called module instead of the lower one"
+   },
+   {
+    "term": "test data generator",
+    "ru": "test data generator"
+   }
+  ],
+  "solution": "The key is the word **static**: static testing checks the program **without executing it** - reads and analyzes the source code (syntax, violations of coding standards, unused variables, suspicious constructs). Dynamic - runs the program and looks at the behavior.\nWe check the options: coverage is calculated based on actually executed paths, drivers and stubs are needed to launch the module, test data is supplied to the input at startup - all this is related to the execution of the program. Without launching, only source code analysis works → b).",
+  "why": {
+   "a": "Coverage measurement is a function of the **dynamic** testing tool: coverage is calculated along the paths that the program actually took during test execution.",
+   "b": "**Correct.** Analyzing source code without running the program (static analysis) is static testing.",
+   "c": "Generating drivers and stubs is a function of the test harness for unit and integration testing: they are needed to **execute** a module separately from the rest of the system, i.e. for a dynamic test.",
+   "d": "Test data generation to follow the desired path - preparation for **dynamic** testing: this data is fed into the running program."
+  },
+  "memo": "**Static** - the program stands still (does not start), it is only read: code review, inspection, static analyzer. **Dynamic** - the program “moves” (is executed): coverage, tracing, drivers, stubs, test data. I saw in the option “executed”, “during execution”, “data to test” - this is dynamic."
+ },
+ "2018S-A-24": {
+  "answer": "d",
+  "question": "When entering order data in the format shown below, which of the following checks is appropriate to determine whether the Order date field value falls on a business day on or before the entry date?\nOrdering data:\nForm number - form number (symbols) | Order date — order date (symbols) | Product code - product code (symbols) | Quantity - quantity (numbers) | Customer code - customer code (symbols)",
+  "options": {
+   "a": "Sequence check",
+   "b": "Duplication check",
+   "c": "Format check",
+   "d": "Logical check"
+  },
+  "terms": [
+   {
+    "term": "logical check",
+    "ru": "logical check (validity check): whether the value is meaningful"
+   },
+   {
+    "term": "format check",
+    "ru": "checking data recording format"
+   },
+   {
+    "term": "duplication check",
+    "ru": "check for repeated input (duplicates)"
+   },
+   {
+    "term": "sequence check",
+    "ru": "sequence check: in order, without gaps"
+   },
+   {
+    "term": "business day",
+    "ru": "working day"
+   }
+  ],
+  "solution": "A task on methods for checking input data (input check). Let's look at **what exactly** is checked: not how the date is written, but its **meaning** - whether the order date is a working day and whether it is not later than the date of entry. To do this, the value is checked against reality (working day calendar, current date of entry) - this is a check for logical correctness, **logical check, validity check**.\nA format check will only confirm that the field contains the date of the desired type (for example, YYYYMMDD), and will skip a future date or Sunday. → d).",
+  "why": {
+   "a": "Sequence check: data (for example, form numbers) is in order and without gaps. It says nothing about the admissibility of a specific date.",
+   "b": "Duplication check: the same data (for example, the same form number) is not entered twice. The date itself does not evaluate.",
+   "c": "Format check: data is written in the specified form - number of digits, delimiters, valid characters. Correctly recorded, but a future date or weekend will pass.",
+   "d": "**Correct.** A logical check evaluates whether the value could actually be like this: whether it is a working day and whether it is not later than the input date."
+  },
+  "memo": "Format - “is it written correctly”, logical - “could this actually happen.” Sequence - “in order, without gaps”, duplication - “without repetitions”."
+ },
+ "2018S-A-38": {
+  "answer": "c",
+  "question": "Which of the following is the name of an attack that uses manipulation to place a malicious website at the top of a search website's results?",
+  "options": {
+   "a": "Cross-site scripting",
+   "b": "DNS cache poisoning",
+   "c": "SEO poisoning",
+   "d": "Social engineering"
+  },
+  "terms": [
+   {
+    "term": "SEO",
+    "full": "Search Engine Optimization",
+    "ru": "search engine optimization - website promotion in search results"
+   },
+   {
+    "term": "SEO poisoning",
+    "ru": "SEO poisoning - promotion of a malicious site in search results"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting - embedding a script into a page"
+   },
+   {
+    "term": "DNS cache poisoning",
+    "ru": "DNS cache poisoning - substitution of the “name → IP address” record"
+   },
+   {
+    "term": "social engineering",
+    "ru": "social engineering - deceiving people"
+   }
+  ],
+  "solution": "The key is **near the top of the search results** (at the top of the search results). SEO (Search Engine Optimization) is responsible for promoting a website in search results; the decryption immediately gives the answer, so it is not revealed in the translation of the options.\nSEO poisoning (SEO poisoning, poisoning of search results) - the same techniques, only for evil: attackers saturate pages with popular and “hot” keywords, build links, show one content to a search robot, and another to a human (cloaking). As a result, a malicious site appears in the first search results for a popular query; the user trusts the search engine, goes through, and receives malware or a phishing page. → c)",
+  "why": {
+   "a": "Cross-site scripting (XSS): an attacker injects a malicious script into a vulnerable web page (via an unescaped input field) and the script is executed in other visitors' browsers—for example, stealing a session cookie. Not related to search results.",
+   "b": "DNS cache poisoning (DNS cache poisoning; DNS - Domain Name System): a false match “domain name → IP address” is inserted into the DNS server cache, and the user who types the correct address ends up on the attacker’s website. Name resolution is changed, not position in search results.",
+   "c": "**Correct.** SEO poisoning (SEO - Search Engine Optimization, search engine optimization) is malicious search engine optimization that raises a malicious site to the top of search results.",
+   "d": "Social engineering: obtaining passwords and other information through deception and psychological influence on people - a call from the “support service”, peeking over the shoulder (shoulder surfing), searching in the trash (trashing). They manipulate a person, not a search engine."
+  },
+  "memo": "poisoning - “poison” a trusted source. SEO poisoning poisons search results (top of search results), DNS cache poisoning poisons the DNS cache (correspondence between name and IP address). You see search results / search engine → SEO; you see domain name / IP address / DNS server → DNS."
+ },
+ "2018S-A-42": {
+  "answer": "d",
+  "question": "Which of the following is the correct operation when authenticating users using an IC card (Integrated Circuit card) and a PIN (Personal Identification Number)?",
+  "options": {
+   "a": "Since each user can be identified by IC card, a common PIN is set for all users to reduce administration burden.",
+   "b": "If the IC card is lost, a new IC card is issued and after resetting the PIN, the lost IC card is deactivated (blocked).",
+   "c": "The PIN is made up of a combination of numbers printed on the surface of the IC card.",
+   "d": "When an IC card is issued, the PIN is not included with it, but is communicated to the user via another channel."
+  },
+  "terms": [
+   {
+    "term": "IC card",
+    "full": "Integrated Circuit card",
+    "ru": "chip card, smart card"
+   },
+   {
+    "term": "PIN",
+    "full": "Personal Identification Number",
+    "ru": "personal identification number"
+   },
+   {
+    "term": "two-factor authentication",
+    "ru": "two-factor authentication"
+   },
+   {
+    "term": "possession / knowledge factor",
+    "ru": "factor of possession (what you have) / knowledge (what you know)"
+   },
+   {
+    "term": "deactivate",
+    "ru": "deactivate, block (card)"
+   }
+  ],
+  "solution": "The key is the meaning of **two-factor authentication**: IC card is what the user **has** (possession factor), PIN is what he **knows** (knowledge factor). The protection lasts until both factors **fall into the wrong hands together**: someone who finds a card without a PIN will not enter, and someone who knows the PIN without a card will not either.\nWe check the options with this criterion: good practice keeps the factors separate. If the card and PIN are sent in the same envelope, intercepting one shipment gives the attacker both factors. Therefore, the PIN is reported separately - by a different letter, in a different way, at a different time → d).",
+  "why": {
+   "a": "A common PIN for everyone turns the second factor into a fiction: any employee knows it, and a colleague who finds someone else’s card will immediately use it. In fact, one-factor authentication remains - only by card.",
+   "b": "Error in procedure: a lost card must be **blocked immediately** as soon as the loss is reported - before a new one is issued. While the PIN is being reissued and reset, the found card remains working and can be used if the PIN is spotted or guessed.",
+   "c": "The numbers on the surface of the card are visible to anyone who holds it, and whoever finds the card will immediately receive a PIN. The knowledge factor ceases to be a secret.",
+   "d": "**Correct.** The PIN is transmitted separately from the card, via a different channel, so intercepting one shipment does not give both factors at once."
+  },
+  "memo": "Two factors - two locks: keep the “keys” to them in different places. Anything that conflates the card and PIN together (PIN in the envelope with the card, PIN on the card itself, a common PIN for all, a lost card that still works) is incorrect."
+ },
+ "2018S-A-43": {
+  "answer": "a",
+  "question": "When malware successfully infiltrates a PC and communicates with a command-and-control server on the Internet, which of the following is the reason why TCP port number 80 is used as the destination port in most cases?",
+  "options": {
+   "a": "Since this port is used for browsing websites, there is a good chance that the firewall will allow this connection.",
+   "b": "Since this port is used to view websites using HTTPS (HyperText Transfer Protocol Secure), it is unlikely to be detected by an intrusion detection system.",
+   "c": "Since this port is used for name resolution, it is unlikely to be detected by an intrusion detection system.",
+   "d": "Since this port is used for DNS (Domain Name System) zone transfers, there is a high probability that the firewall will allow such a connection."
+  },
+  "terms": [
+   {
+    "term": "C&C server",
+    "full": "Command-and-Control server",
+    "ru": "attacker's control server for infected PCs"
+   },
+   {
+    "term": "TCP port 80",
+    "ru": "standard HTTP port - normal web browsing"
+   },
+   {
+    "term": "HTTPS",
+    "full": "HyperText Transfer Protocol Secure",
+    "ru": "HTTP over TLS, port 443"
+   },
+   {
+    "term": "IDS",
+    "full": "Intrusion Detection System",
+    "ru": "intrusion detection system"
+   },
+   {
+    "term": "zone transfer",
+    "ru": "DNS zone transfer between servers, TCP port 53"
+   }
+  ],
+  "solution": "Question about well-known ports and firewall logic.\nPort 80 is **HTTP**, normal web browsing. In almost any organization, outgoing traffic to port 80 is allowed, otherwise employees will not be able to work with the Internet. An infected PC accesses the C&C server “from the inside out” as if it were a regular website, and the firewall will most likely allow such a connection. This is exactly what is written in a).\nThe remaining options assign a foreign service to port 80: HTTPS - 443, name resolution and DNS zone transfer - 53. → a)",
+  "why": {
+   "a": "**Correct.** Port 80 is HTTP for browsing websites; outgoing connections to it are almost always allowed by the firewall, so malicious traffic to the C&C server passes outside, masquerading as a normal web.",
+   "b": "HTTPS runs on TCP port **443**, not 80. In addition, the reason for choosing the port here is to allow it to pass through the firewall, and not to be “invisible” to the IDS.",
+   "c": "Domain name resolution is DNS, port **53** (usually UDP). It has nothing to do with port 80.",
+   "d": "DNS zone transfer (zone transfer) - copying zone data from the primary DNS server to the secondary one via TCP port **53**. It is usually limited by the firewall, and does not apply to port 80."
+  },
+  "memo": "Reference port numbers: 20/21 - FTP, 22 - SSH, 23 - Telnet, 25 - SMTP, 53 - DNS, 80 - HTTP, 110 - POP3, 143 - IMAP, 443 - HTTPS. The malware hides in 80 (and 443) because web traffic is allowed out almost everywhere: “hide in the crowd.”"
+ },
+ "2018S-A-47": {
+  "answer": "a",
+  "question": "Which of the following is the correct combination of the basic concepts of object orientation?",
+  "options": {
+   "a": "Abstraction, encapsulation, inheritance, class",
+   "b": "Embodiment, structuring, continuation, class",
+   "c": "Normalization, encapsulation, division, class",
+   "d": "Virtualization, structuring, projection, class"
+  },
+  "terms": [
+   {
+    "term": "abstraction",
+    "ru": "abstraction: highlight the essential, hide the details"
+   },
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation: data and methods together, accessed via interface"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance of properties of a superclass by a subclass"
+   },
+   {
+    "term": "class",
+    "ru": "class - template of objects (instances)"
+   },
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism: one message - different behavior"
+   }
+  ],
+  "solution": "A task on basic OOP concepts. Object orientation is based on: **abstraction** (we model only essential properties), **encapsulation** (data and operations on them are combined into an object and hidden behind the interface), **inheritance** (the subclass receives the attributes and methods of the superclass), **class** (the template from which instances are created); This also includes polymorphism.\nAll four concepts are found only in a). In other options there are words from relational databases, structural approach and infrastructure → a).",
+  "why": {
+   "a": "**Correct.** Abstraction, encapsulation, inheritance, and class are key concepts in object orientation.",
+   "b": "Embodiment (concretization) is rather the opposite of abstraction; structuring (structuring) - the concept of structured programming and design; continuation has nothing to do with OOP. From OOP there is only class.",
+   "c": "Encapsulation and class are correct, but normalization is the normalization of tables in relational databases (eliminating redundancy), and division is division, which is also an operation of relational algebra, and not an OOP concept.",
+   "d": "Virtualization - virtualization of resources (servers, memory, storage); projection - relational algebra operation (selecting table columns); structuring - from the structural approach. Only class is related to object orientation."
+  },
+  "memo": "Pillars of OOP: encapsulation, inheritance, polymorphism (+ abstraction). You see in the variant normalization, projection, division - these are relational databases; structuring - structural approach; virtualization - infrastructure: cross out this option."
+ },
+ "2018S-A-48": {
+  "answer": "b",
+  "question": "To increase module independence, the degree of module coupling should be low. Which of the following methods of exchanging information between modules gives the lowest degree of coupling?",
+  "options": {
+   "a": "Control parameters are passed as arguments to control the order in which modules are executed.",
+   "b": "Only those data elements that are needed for input and output are passed between modules as arguments.",
+   "c": "The corresponding modules access data defined in the common area.",
+   "d": "The required data is declared externally and is shared."
+  },
+  "terms": [
+   {
+    "term": "module coupling",
+    "ru": "connectivity (coupling) of modules - the degree of dependence between modules"
+   },
+   {
+    "term": "data coupling",
+    "ru": "data connectivity - only the necessary data is transferred"
+   },
+   {
+    "term": "control coupling",
+    "ru": "control connectivity - control flags are transmitted"
+   },
+   {
+    "term": "common coupling",
+    "ru": "connectivity over a common data area"
+   },
+   {
+    "term": "external coupling",
+    "ru": "connectivity based on external (global) data"
+   },
+   {
+    "term": "cohesion",
+    "ru": "strength (connectivity) of the module - must be high"
+   }
+  ],
+  "solution": "Question on types of connectedness of modules (according to Myers). From weakest (best) to strongest (worst):\ndata coupling (by data) → stamp coupling (by data structure) → control coupling (by management) → external coupling (by external data) → common coupling (by common area) → content coupling (by content).\nLet's compare the options: a) - control, b) - data, c) - common, d) - external. The lowest coupling is when passing only the necessary data through arguments - data coupling → b).",
+  "why": {
+   "a": "Control coupling: the calling module passes a flag that defines the logic of another module, which means it “knows” about its internal structure. Stronger than data coupling.",
+   "b": "**Correct.** Data coupling: modules exchange only the necessary data elements through arguments - the weakest and best coupling.",
+   "c": "Common coupling: several modules read and write data in a common (global) area, changing the structure of the area affects them all. One of the strongest connections.",
+   "d": "External coupling: modules share data declared external (extern, global variables). Stronger than data and control coupling."
+  },
+  "memo": "A good module is “low coupling, high cohesion”. Coupling order from best to worst: Data → Stamp → Control → External → Common → Content (the more the module “crashes” into someone else’s stuff, the worse). Passing only data arguments is always the best option."
+ },
+ "2018S-A-49": {
+  "answer": "d",
+  "question": "Integration testing of software consisting of modules organized in a hierarchical structure is performed starting with the top-level module. Which of the following test modules is used as a substitute for the lower-level module in this case?",
+  "options": {
+   "a": "Driver",
+   "b": "Emulator",
+   "c": "Simulator",
+   "d": "Stub"
+  },
+  "terms": [
+   {
+    "term": "stub",
+    "ru": "stub - replaces the called lower-level module"
+   },
+   {
+    "term": "driver",
+    "ru": "driver - replaces the top-level calling module"
+   },
+   {
+    "term": "top-down test",
+    "ru": "top-down testing - from upper modules to lower ones"
+   },
+   {
+    "term": "bottom-up test",
+    "ru": "upward testing - from lower modules to upper ones"
+   },
+   {
+    "term": "emulator",
+    "ru": "emulator - imitation of other equipment/system"
+   }
+  ],
+  "solution": "Top-down integration testing task. If testing comes from above, the top module already exists, but the lower ones that it calls are not ready yet. Instead, they install a **stub** - a simple module that accepts a call and returns a fixed result.\nWith bottom-up testing, it’s the other way around: the lower modules are ready, but the calling upper module is not there; it is replaced by a **driver**, which calls the module under test and passes data to it.\nA substitute for the lower module when testing from above is stub → d).",
+  "why": {
+   "a": "Driver is a test module that replaces the **top (calling)** module during bottom-up testing: it calls the module under test and supplies it with data. Here you need a replacement for the lower module.",
+   "b": "An emulator is a program or device that simulates other equipment or a system (for example, a processor of a different architecture) so that its programs can be executed on it. This is not an integration testing unit test.",
+   "c": "A simulator is a model that reproduces the behavior of a real system or environment (for example, for calculations or training). Also not a substitute for a module in the hierarchy.",
+   "d": "**Correct.** A stub replaces a lower-level called module that is not yet ready during top-down testing."
+  },
+  "memo": "Driver “steers” from above - he calls; stub - “stump” (stub = stump) below, it is called. Top-down → stubs needed; bottom-up → drivers are needed."
+ },
+ "2018S-A-51": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of the Responsibility Assignment Matrix used in project human resource management?",
+  "options": {
+   "a": "Distribution of the current level of involvement of stakeholders.",
+   "b": "Distribution of work packages among those responsible for the project work.",
+   "c": "Determining the boundaries of responsibility of the project sponsor.",
+   "d": "Determining the terms of reference of the project manager."
+  },
+  "terms": [
+   {
+    "term": "RAM",
+    "full": "Responsibility Assignment Matrix",
+    "ru": "responsibility distribution matrix"
+   },
+   {
+    "term": "RACI",
+    "full": "Responsible, Accountable, Consulted, Informed",
+    "ru": "executes, responds, advises, is informed - type of RAM"
+   },
+   {
+    "term": "work package",
+    "ru": "work package - lower level WBS"
+   },
+   {
+    "term": "stakeholder engagement assessment matrix",
+    "ru": "stakeholder engagement assessment matrix"
+   },
+   {
+    "term": "terms of reference",
+    "ru": "terms of reference, terms of reference (ToR)"
+   }
+  ],
+  "solution": "A question to determine the RAM (Responsibility Assignment Matrix) according to PMBOK: this is a table where on one axis there are works (WBS work packages or operations), on the other there are people/roles, and in the cells there is who is responsible for what. The most famous type is the RACI matrix.\nWe are looking for an option where **work packages are contacted by those responsible** → b).",
+  "why": {
+   "a": "This is about the stakeholder engagement assessment matrix from stakeholder management: the current and desired level of engagement. Has nothing to do with the distribution of work.",
+   "b": "**Correct.** RAM links work packages to the people responsible for them - shows who is responsible for what.",
+   "c": "The role and powers of the project sponsor are specified at the initiation of the project and in the charter, and not by the responsibility matrix; RAM distributes work among executors.",
+   "d": "The powers of the project manager (his appointment and level of authority) are recorded in the project charter, and not in the RAM."
+  },
+  "memo": "The name speaks for itself: Responsibility Assignment = “assignment of responsibility.” Matrix = jobs × people. Remember RACI: in each cell - R (does), A (answers), C (consults), I (informed)."
+ },
+ "2018S-A-52": {
+  "answer": "a",
+  "question": "Which of the following is a structure that shows the relationship between project activities and the project units that will perform those activities?",
+  "options": {
+   "a": "Organizational Breakdown Structure",
+   "b": "Product Breakdown Structure",
+   "c": "Responsibility Assignment Matrix",
+   "d": "Work Breakdown Structure"
+  },
+  "terms": [
+   {
+    "term": "OBS",
+    "full": "Organizational Breakdown Structure",
+    "ru": "organizational structure of project breakdown"
+   },
+   {
+    "term": "PBS",
+    "full": "Product Breakdown Structure",
+    "ru": "product breakdown structure"
+   },
+   {
+    "term": "RAM",
+    "full": "Responsibility Assignment Matrix",
+    "ru": "responsibility distribution matrix"
+   },
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work breakdown structure (WBS)"
+   }
+  ],
+  "solution": "Question on distinguishing between “breakdown structures”. The key is what is laid out in hierarchy:\n• WBS - work (what to do);\n• PBS - products/results (what to get);\n• OBS - project organization: divisions and their connection with the work (who does it);\n• RAM is not a hierarchy, but a “jobs × people” table.\nDefinition from the PMBOK Glossary (5th ed.): OBS is a hierarchical representation of a project organization, showing the relationship between project activities and the **organizational units** that will perform them. The question says “units of project that will perform”, and the option is called “structure” → a).",
+  "why": {
+   "a": "**Correct.** OBS (Organizational Breakdown Structure) is a hierarchy of organizational units of a project, showing which unit performs which activities.",
+   "b": "PBS (Product Breakdown Structure) categorizes the products and results of a project (a term from PRINCE2). There are no implementing divisions in it.",
+   "c": "RAM (Responsibility Assignment Matrix) is a “work packages × people/roles” table showing the responsibilities of specific resources. This is a matrix (grid), and not a hierarchical structure of divisions - according to PMBOK, the connection between operations and divisions is described by OBS.",
+   "d": "WBS (Work Breakdown Structure) is a hierarchical decomposition of the entire scope of work for a project. It answers the question “what to do”, not “what department is doing.”"
+  },
+  "memo": "The first word tells us what we are laying out: Work → work, Product → products, Organizational → divisions (who does). If the question is organizational units / units that perform activities - this is OBS. If resources assigned to each work package (grid) is RAM."
+ },
+ "2018S-A-53": {
+  "answer": "b",
+  "question": "According to the Project Management Body of Knowledge (PMBOK) Guide, Fifth Edition, which of the following is an appropriate definition of a project stakeholder?",
+  "options": {
+   "a": "The person or group who provides resources and support to a project, program, or portfolio and is responsible for ensuring its success.",
+   "b": "A person, group, or organization that can influence a decision, operation, or outcome of a project may be influenced by it or perceive itself to be influenced by it.",
+   "c": "An organizational structure that standardizes project governance processes and promotes the sharing of resources, methodologies, tools and techniques.",
+   "d": "A person appointed by the performing organization to lead the team responsible for achieving the project's objectives."
+  },
+  "terms": [
+   {
+    "term": "stakeholder",
+    "ru": "interested party"
+   },
+   {
+    "term": "sponsor",
+    "ru": "sponsor - provides resources and support to the project"
+   },
+   {
+    "term": "PMO",
+    "full": "Project Management Office",
+    "ru": "project management office"
+   },
+   {
+    "term": "project manager",
+    "ru": "project manager"
+   },
+   {
+    "term": "performing organization",
+    "ru": "implementing organization"
+   }
+  ],
+  "solution": "Question on definitions of roles according to the PMBOK glossary. All four options are real definitions; you need to find out exactly stakeholder.\nThe key is the word *stake*: a stakeholder is **anyone** who influences the project, who is affected by the project, or who **believes** to be affected. The sign in the option is the triple **affect / be affected by / perceive itself to be affected** → b).",
+  "why": {
+   "a": "This is the PMBOK definition of a sponsor: provides resources and support and is responsible for ensuring the success of the project. The sponsor is just one of the stakeholders.",
+   "b": "**Correct.** Stakeholder is a person, group, or organization that can influence, be affected by, or perceive itself to be affected by a decision, transaction, or outcome of a project.",
+   "c": "This is the definition of a PMO (Project Management Office): a structure that standardizes project management processes and ensures the sharing of resources, methodologies and tools.",
+   "d": "This is the definition of a project manager: appointed by the performing organization to lead a team responsible for achieving the project's objectives."
+  },
+  "memo": "stake = \"stake, share\"; stakeholder - “the one who has a stake” in the project. Find out by the formula “may affect, be affected by, or perceive itself to be affected” - the broadest definition of all roles. provides resources and support → sponsor; standardizes governance processes → PMO; assigned to lead the team → project manager."
+ },
+ "2018S-A-54": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of the Function Point method used to evaluate system design?",
+  "options": {
+   "a": "This is a method of estimating total effort in which development work is broken down into unit work tasks, and then the effort for each task is summed based on a predetermined standard value for the unit of effort.",
+   "b": "It is a method of estimating the effort (man-hours) and time required to complete a development, given that the scope of the development is known. It is applicable in all areas, not just business applications.",
+   "c": "This is a method of estimating the scope and effort of development based on past experience of creating a similar system: past data is used for similar parts, and past experience for divergent parts.",
+   "d": "This is a method of assessing the scale of a system in which the system's functionality is quantified using elements such as the number of input/output (I/O) data elements (Input/Output) and the number of files, and then adjusts for the complexity and characteristics of the application."
+  },
+  "terms": [
+   {
+    "term": "FP",
+    "full": "Function Point",
+    "ru": "function point - a unit of software functional size"
+   },
+   {
+    "term": "COCOMO",
+    "full": "Constructive Cost Model",
+    "ru": "constructive cost model (by code size)"
+   },
+   {
+    "term": "analogous estimating",
+    "ru": "assessment based on analogues (past similar projects)"
+   },
+   {
+    "term": "standard task method",
+    "ru": "method of standard tasks - the sum of standards for tasks"
+   },
+   {
+    "term": "person-hour",
+    "ru": "man-hour - unit of labor costs"
+   }
+  ],
+  "solution": "Question on development assessment methods. The function point method measures the **functional size** of a system \"through the eyes of the user\": it counts external inputs, outputs, queries, internal logic files, and external interface files, weights each by complexity, and then makes a value adjustment factor. The result is the number of FP, which is then converted into labor costs.\nSigns in the option: **number of I/O data items + number of files + adjustment based on complexity** → d).",
+  "why": {
+   "a": "The standard task method, close to the bottom-up assessment according to WBS (Work Breakdown Structure - hierarchical structure of work): work is divided into tasks, standards are applied to each, everything is summed up. Works are counted, not system functions.",
+   "b": "COCOMO model (Constructive Cost Model): based on an already known size (thousands of lines of code), it calculates man-months and time. The size itself does not measure - on the contrary, it requires it at the input.",
+   "c": "Analogous estimating (method of analogies): they take a similar previous system, use its actual data for matching parts, and use expert experience for differences.",
+   "d": "**Correct.** Quantitative counting of functions (input-output, files) adjusted for complexity is the function point method."
+  },
+  "memo": "Function Point = “we count functions, not lines of code”: inputs, outputs, queries, files × complexity. If the option says “size is known → calculate labor costs” - this is COCOMO; “similar past system” - analogy; “broken down into tasks and put together standards” - standard tasks / bottom-up."
+ },
+ "2018S-A-55": {
+  "answer": "d",
+  "question": "According to the 2011 ITIL (Information Technology Infrastructure Library) edition, in which of the following stages of the service life cycle does a service provider builds and deploys new or changed services?",
+  "options": {
+   "a": "Service design",
+   "b": "Service operation",
+   "c": "Service strategy",
+   "d": "Transformation (implementation) of services (Service transition)"
+  },
+  "terms": [
+   {
+    "term": "service strategy",
+    "ru": "service strategy - what services and for whom"
+   },
+   {
+    "term": "service design",
+    "ru": "service design"
+   },
+   {
+    "term": "service transition",
+    "ru": "transformation (implementation) of services - assembly, testing, deployment"
+   },
+   {
+    "term": "service operation",
+    "ru": "operation of services - daily work"
+   },
+   {
+    "term": "CSI",
+    "full": "Continual Service Improvement",
+    "ru": "continuous improvement of services"
+   }
+  ],
+  "solution": "Question on 5 stages of the ITIL 2011 (v3) life cycle: Strategy → Design → Transition → Operation, plus CSI (Continuous Service Improvement) around the entire cycle.\n“Build and deploy” (assemble, test and deploy into production environment) is the transition of a service from project to operation, i.e. **transition** (“transition”). The processes of change management, release and deployment management, service validation and testing → d) live here.",
+  "why": {
+   "a": "Service design: development of a project for a new or changed service (architecture, processes, SLA). They build and deploy in the next stage.",
+   "b": "Service operation: daily provision and support of already deployed services (incidents, requests, service desk).",
+   "c": "Service strategy: deciding what services to offer to which clients, how to manage the portfolio and finances.",
+   "d": "**Correct.** Service transition is the stage in which new or changed services are assembled, tested and deployed to production."
+  },
+  "memo": "The order is like in life: decided (strategy) → designed (design) → transferred to work (transition = “transition”, build & deploy) → operate (operation) → improve (CSI)."
+ },
+ "2018S-A-56": {
+  "answer": "b",
+  "question": "ISO/IEC 20000-1:2011 requires the application of a methodology known as PDCA (Plan-Do-Check-Act) to all parts of the SMS (Service Management System) and services. Which of the following activities is included in the Plan phase of SMS?",
+  "options": {
+   "a": "Conducting management reviews at planned intervals and maintaining records of them",
+   "b": "Creating a structure of powers, responsibilities and roles in processes",
+   "c": "Drawing up a plan for approved improvements, implementing and reporting them",
+   "d": "Implementation and operation of SMS through the distribution and management of funds and budgets"
+  },
+  "terms": [
+   {
+    "term": "PDCA",
+    "full": "Plan-Do-Check-Act",
+    "ru": "cycle “Plan - Do - Check - Act”"
+   },
+   {
+    "term": "SMS",
+    "full": "Service Management System",
+    "ru": "service management system"
+   },
+   {
+    "term": "ISO/IEC 20000-1",
+    "ru": "standard requirements for an IT service management system"
+   },
+   {
+    "term": "management review",
+    "ru": "management review"
+   }
+  ],
+  "solution": "The task of distributing actions across PDCA stages:\n• **Plan**—define goals, requirements, resources, **authorities, responsibilities and roles** in advance (in ISO/IEC 20000-1:2011 this is part of the service management plan);\n• **Do** — implement and operate SMS (allocate budget, resources, work on processes);\n• **Check** - monitoring, internal audits, management analysis;\n• **Act** - improvements.\nCreating a structure of authority and roles - preparatory work before launch → b).",
+  "why": {
+   "a": "Analysis by management (management review) at planned intervals is the **Check** stage (checking the results of SMS work).",
+   "b": "**Correct.** Defining the structure of authorities, responsibilities and roles in the processes - content of the service management plan, stage **Plan**.",
+   "c": "Planning, implementing and reporting approved improvements is the **Act** phase (continuous improvement). The word plan in the variant is a trap.",
+   "d": "Implementation and operation of SMS, distribution of funds and budgets - stage **Do** (implement and operate)."
+  },
+  "memo": "Focus on the verb: create framework / define / establish - Plan; implement and operate - Do; monitor, review, audit - Check; improve - Act. The word plan within an option does not mean the Plan stage (option c is Act)."
+ },
+ "2018S-A-57": {
+  "answer": "c",
+  "question": "According to ISO/IEC 20000-1:2011, which of the following processes is a control process that includes the identification, control, recording, tracking, reporting and verification of a CI (Configuration Item) and the management of CI information in a CMDB (Configuration Management Database)?",
+  "options": {
+   "a": "Capacity management",
+   "b": "Change management",
+   "c": "Configuration management",
+   "d": "Release and Deployment management"
+  },
+  "terms": [
+   {
+    "term": "CI",
+    "full": "Configuration Item",
+    "ru": "configuration item (configuration item)"
+   },
+   {
+    "term": "CMDB",
+    "full": "Configuration Management Database",
+    "ru": "configuration management database"
+   },
+   {
+    "term": "configuration management",
+    "ru": "configuration management"
+   },
+   {
+    "term": "change management",
+    "ru": "change management"
+   },
+   {
+    "term": "release and deployment management",
+    "ru": "release and deployment management"
+   },
+   {
+    "term": "capacity management",
+    "ru": "capacity management (performance)"
+   }
+  ],
+  "solution": "Hint - in abbreviations: CI = **Configuration** Item, CMDB = **Configuration** Management Database. The process that identifies CIs, records them, tracks their status, checks the validity of records and stores all this in the CMDB is configuration management.\nIn ISO/IEC 20000-1:2011 it is included in the control processes group together with change and release and deployment management → c).",
+  "why": {
+   "a": "Capacity management: ensuring sufficient productivity and resources for current and future needs. Refers to service delivery processes rather than control processes.",
+   "b": "Change management: assessment, approval and controlled implementation of changes. This is also a control process, but he is not the one who runs CI and CMDB—he only uses them to assess the impact.",
+   "c": "**Correct.** Configuration management identifies, controls, records, monitors, verifies, and manages information about CIs in the CMDB.",
+   "d": "Release and deployment management: planning, building, testing and deploying releases to production. Also a control process, but not about CI accounting."
+  },
+  "memo": "CI and CMDB contain the word Configuration → configuration management. The control processes group in ISO/IEC 20000-1:2011 is the triple configuration, change, release and deployment."
+ },
+ "2018S-A-58": {
+  "answer": "a",
+  "question": "Which of the following is the most appropriate purpose for which a system auditor communicates with the audited department on a draft version of an audit report?",
+  "options": {
+   "a": "To ensure that there are no errors of fact in the findings and recommendations that will be stated in the audit report.",
+   "b": "To issue an audit report to the unit being audited before it is presented to the person ordering the audit.",
+   "c": "To obtain the approval of the auditee's responsible person regarding the recommendations made in the audit report.",
+   "d": "To replace additional examination of that part of the audit report where the examination is insufficient, with verbal confirmation from the audited unit."
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit - independent verification of IT systems and their management"
+   },
+   {
+    "term": "audited department",
+    "ru": "inspected (audited) division"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report (auditor's conclusion)"
+   },
+   {
+    "term": "findings",
+    "ru": "conclusions, identified audit facts"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   }
+  ],
+  "solution": "Question about the procedure for preparing an audit report. Before issuing the report, the auditor discusses the draft with the audited unit with exactly one goal - **to exclude factual errors** (misunderstood circumstances, outdated data). The auditor formulates the conclusions and recommendations themselves **independently**: the approval of those being audited is not required, the report is addressed to the audit client (usually management), and the lack of evidence is eliminated by additional verification, and not by verbal assurances.\n→ a)",
+  "why": {
+   "a": "**Correct.** Exchange of views on the draft is necessary to verify the factual accuracy of the findings and recommendations before the report is released.",
+   "b": "The report is addressed to the audit customer (management), and is not issued to the audited unit in advance. Review of the draft is not the release of the report.",
+   "c": "Recommendations are the independent opinion of the auditor; they do not need to be approved by those being audited. Requiring their approval would undermine the independence of the auditor.",
+   "d": "If the evidence is insufficient, additional verification is required to obtain sufficient and appropriate audit evidence. Verbal confirmation does not replace them."
+  },
+  "memo": "The draft report is shown to those being audited to verify **facts**, and not to agree on **opinions**. The facts are general, the opinion is only of the auditor."
+ },
+ "2018S-A-59": {
+  "answer": "c",
+  "question": "Which of the following is a checkpoint when auditing controls over the risk of information leakage, falsification and unauthorized use of documents related to the system?",
+  "options": {
+   "a": "Creation of necessary documents even during development using the prototype development method",
+   "b": "Standardization of documents",
+   "c": "Taking measures to ensure confidentiality of documents",
+   "d": "Update documents without delay as changes are made to the system"
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "information systems audit"
+   },
+   {
+    "term": "checkpoint",
+    "ru": "control point, auditor check point"
+   },
+   {
+    "term": "control",
+    "ru": "control (measure that reduces risk)"
+   },
+   {
+    "term": "information leakage",
+    "ru": "information leak"
+   },
+   {
+    "term": "falsification",
+    "ru": "falsification, forgery (change without right)"
+   },
+   {
+    "term": "confidentiality",
+    "ru": "Confidentiality - only authorized persons have access"
+   }
+  ],
+  "solution": "System audit task according to the “risk → control” scheme: the auditor checks whether there is a measure that covers the **exactly named risk**.\nThe named risks - leakage, falsification and unauthorized use of documents - are all about **security**: the document got to the wrong people or was changed by the wrong person. They are protected by security measures: differentiation of access rights, storage under lock and key, accounting for issuance and return, classification of secrecy, encryption.\nAmong the options are only c) about document protection; a), b), d) - controls for completely different risks (completeness, uniformity, relevance of documentation) → c).\nStrictly speaking, falsification is a threat to integrity, but the access control measures in option c) cover all three risks at once.",
+  "why": {
+   "a": "Controlling the risk of “no documentation”: when prototyping, documents are often not written, and the system is then difficult to maintain. This is about the completeness of the documentation, not about a leak.",
+   "b": "Standardization (uniform templates, formats, design rules) - control of the quality and uniformity of documents, making them easier to understand and maintain. Does not protect against leakage and counterfeiting.",
+   "c": "**Correct.** Confidentiality measures (restricted access, storage, records of issuance) directly cover the risks of leakage, falsification and unauthorized use.",
+   "d": "Controlling the risk of “documents being outdated and not consistent with the system” is part of change management. Document security has nothing to do with it."
+  },
+  "memo": "Compare risk ↔ control: leakage / counterfeiting / someone else’s use → protection (confidentiality, access); “no documents” → create; “everyone writes in their own way” → standardize; “documents are out of date” → update when changes occur."
+ },
+ "2018S-A-60": {
+  "answer": "b",
+  "question": "Which of the following descriptions of the implementation of a system audit is correct?",
+  "options": {
+   "a": "When auditing the status of development in an information systems division, the audit team consists of employees from that division who are intimately familiar with the details of the development.",
+   "b": "To enable the person requesting the audit to provide direction for improvements based on the audit report, the system auditor reports the audit results to the audit requester.",
+   "c": "If a systems audit is conducted as part of an operations audit, the audit team consists of members of the user department.",
+   "d": "If the systems auditor accepts assistance from other experts, those experts become responsible for decisions about the amount and methods of assistance, as well as for the outcome of the audit."
+  },
+  "terms": [
+   {
+    "term": "system audit",
+    "ru": "system audit (information systems audit)"
+   },
+   {
+    "term": "person requesting the audit",
+    "ru": "audit client (usually senior management)"
+   },
+   {
+    "term": "audit report",
+    "ru": "audit report"
+   },
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited entity"
+   },
+   {
+    "term": "operations audit",
+    "ru": "operational audit (audit of business operations)"
+   },
+   {
+    "term": "user department",
+    "ru": "system user department"
+   }
+  ],
+  "solution": "Question on two principles of system audit:\n• **Independence:** the auditor cannot audit himself—neither the developers nor the users of the system being audited are included in the audit team.\n• **Distribution of roles:** the auditor evaluates and reports the results to the **audit client** (usually senior management); It is the customer who gives instructions for improvements to those being inspected. And the auditor himself is responsible for the conclusion of the audit, even if he was assisted by experts.\nOption with the correct chain “auditor → report → customer → instructions” → b).",
+  "why": {
+   "a": "This is a self-review: developers evaluating their own development are not independent of the auditee. Knowledge of details is no substitute for independence.",
+   "b": "**Correct.** The auditor reports to the audit client, and he, having the authority, gives instructions to the auditees about improvements.",
+   "c": "Independence is violated: system users are an interested party (they work with the system being audited and are themselves part of the audited object). The group is formed from independent auditors, for example from the internal audit service.",
+   "d": "Expert assistance does not relieve the responsibility of the auditor: the amount and methods of use of assistance, as well as judgment on the audit results remain the responsibility of the system auditor himself."
+  },
+  "memo": "Auditor: independent (does not check his own), reports to the customer (does not command himself), is responsible for the conclusion himself (even with experts). The option where the team is formed from “insiders” or the responsibility goes to an expert is always wrong."
+ },
+ "2018S-A-61": {
+  "answer": "d",
+  "question": "Which of the following is a method used to optimally allocate resources for a computerization investment in each category based on similarity of risk and investment value?",
+  "options": {
+   "a": "3C analysis (3C analysis: Customer, Competitor, Company - client, competitor, company)",
+   "b": "Benchmarking",
+   "c": "enterprise architecture",
+   "d": "IT portfolio"
+  },
+  "terms": [
+   {
+    "term": "IT portfolio",
+    "ru": "IT portfolio: managing IT investments as a set of assets"
+   },
+   {
+    "term": "3C analysis",
+    "full": "Customer, Competitor, Company",
+    "ru": "analysis of the client, competitors and your company"
+   },
+   {
+    "term": "benchmarking",
+    "ru": "comparison with best practices of other companies"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "resource allocation",
+    "ru": "resource allocation"
+   }
+  ],
+  "solution": "The key is the idea of a **portfolio**, like an investor: dividing investments into groups based on similar risk levels and expected returns, and then deciding how much money to allocate to each group so that the overall outcome is optimal.\nIT portfolio (IT portfolio management) transfers this to IT projects and systems: for example, “strategic” (high risk, high value), “infrastructure”, “information”, “transactional” - and each category has its own share of the budget.\nThe features in the question are **categories + risks + investment value + resource allocation** → d).",
+  "why": {
+   "a": "3C analysis (3C analysis) - analysis of the market environment according to three “Cs”: Customer (clients), Competitor (competitors), Company (own company). Used for marketing and strategy purposes, not for allocating IT investments to risk categories.",
+   "b": "Benchmarking - comparing your processes and indicators with the best companies (best practice) in order to find what to improve. There is no classification of investments by risk here.",
+   "c": "Enterprise Architecture (EA - Enterprise Architecture) - a description of the company's business, data, applications and technologies to optimize the entire organization. This is a “how it works” model, not a method of allocating budgets to risk groups.",
+   "d": "**Correct.** IT portfolio - classification of IT investments according to similarity of risks and value and optimal allocation of resources between categories."
+  },
+  "memo": "Investor's portfolio: don't put all your eggs in one basket - distribute your money between assets with different risks and returns. IT portfolio is the same for IT projects. You see in the question risk + investment value + allocation - this is a portfolio."
+ },
+ "2018S-A-62": {
+  "answer": "b",
+  "question": "Which of the following is part of the Total Cost of Ownership (TCO) for SaaS (Software as a Service)?",
+  "options": {
+   "a": "Cost of upgraded installation",
+   "b": "Data migration cost",
+   "c": "New software development cost",
+   "d": "Investments in server equipment for hosting software"
+  },
+  "terms": [
+   {
+    "term": "TCO",
+    "full": "Total Cost of Ownership",
+    "ru": "total cost of ownership"
+   },
+   {
+    "term": "SaaS",
+    "full": "Software as a Service",
+    "ru": "software as a service"
+   },
+   {
+    "term": "data migration",
+    "ru": "data migration (transfer)"
+   },
+   {
+    "term": "hosting",
+    "ru": "hosting software on a server"
+   }
+  ],
+  "solution": "First, let’s remember what SaaS is: a ready-made application runs on the provider’s servers, and the client uses it via the Internet through a subscription. The provider owns the servers, develops and updates the software itself.\nTCO is all the customer's costs during use. This means we are looking for a cost that **remains with the client** even with SaaS.\nThe provider will not transfer your data from the old system to the cloud service for the client - this is his expense → b).",
+  "why": {
+   "a": "The installation of updates (upgrade) with SaaS is carried out by the provider on its side - all clients immediately have a new version. This is an on-premises (own installation) cost, not SaaS.",
+   "b": "**Correct.** Data migration from the current system to SaaS is a one-time cost for the client, included in TCO.",
+   "c": "With SaaS, the client uses the provider’s ready-made software; developing new software is a cost with in-house development, not with SaaS.",
+   "d": "Servers for hosting software are purchased and maintained by the provider (this is its infrastructure). Costs for own equipment are typical for on-premises or, partially, for IaaS (Infrastructure as a Service)."
+  },
+  "memo": "SaaS = “everything from the provider”: servers, development, updates. The client still has to complete the subscription, data migration, user training, and integration setup."
+ },
+ "2018S-A-63": {
+  "answer": "d",
+  "question": "Which of the following is a measure against the risk of reducing the quality of system maintenance and operation when outsourcing an IT service?",
+  "options": {
+   "a": "The company ensures the presence of specialists capable of assessing the service cost of maintaining and operating the system.",
+   "b": "In order to be able to check the cost of services, the contract or other documents clearly indicate the detailed payment structure for each service.",
+   "c": "At the stage of selecting a contractor (subcontractor), they request a proposal for a human resource development plan for the company after the transition to outsourcing and also explicitly record it in the contract or other documents.",
+   "d": "Work to improve the quality of services (service quality improvement) is carried out after agreeing with the contractor on the desired level of quality using indicators reflecting the quality of the service."
+  },
+  "terms": [
+   {
+    "term": "outsourcing",
+    "ru": "transfer of work to an external contractor"
+   },
+   {
+    "term": "subcontractor",
+    "ru": "contractor, contractor"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "KPI",
+    "full": "Key Performance Indicator",
+    "ru": "key performance indicator"
+   }
+  ],
+  "solution": "“Risk → measure” problem. There are three typical risks associated with outsourcing IT services, and each has its own mitigation:\n• **cost risk** (overpayment, non-transparent prices) → own experts to assess the price, detailed payment structure in the contract;\n• **risk of loss of competencies** within the company (their employees will forget how to learn) → personnel development plan;\n• **risk of quality degradation** → agree on a target quality level in measurable indicators (SLA, KPI) and make improvements based on them.\nThey ask about **quality** → only d) talks about quality and indicators.",
+  "why": {
+   "a": "Having your own specialists who know how to estimate the cost of services is a measure against the **price** risk (inflated or unreasonable cost), and not against a drop in quality.",
+   "b": "A detailed payment structure in the contract helps to check the **cost** - again a measure against price risk.",
+   "c": "The personnel development plan after outsourcing is a measure against the **loss of competencies and knowledge** within the company (its employees cease to understand the system), and not against a decline in the quality of service.",
+   "d": "**Correct.** Agreeing with the contractor on a target level of quality in measurable terms (essentially an SLA - Service Level Agreement) and making improvements according to them is a direct measure against a decrease in quality."
+  },
+  "memo": "Match the risk keyword with the option keyword: cost → fee structure / cost assessment; skills → human resource development; **quality** → quality level + indexes (SLA)."
+ },
+ "2018S-A-64": {
+  "answer": "c",
+  "question": "Which of the following is a characteristic of a hosting service?",
+  "options": {
+   "a": "A use case such as exclusive use of a service provider's high-performance server by one user is not supported.",
+   "b": "From an operations management perspective, all work, including monitoring servers, handling incidents, etc., is performed by users.",
+   "c": "Users are granted the right to use (utilization right) the server prepared by the service provider.",
+   "d": "Users freely select and combine servers by hosting their own servers on the service provider's site."
+  },
+  "terms": [
+   {
+    "term": "hosting service",
+    "ru": "hosting - rent a server from a supplier"
+   },
+   {
+    "term": "housing service (colocation)",
+    "ru": "housing, colocation - placement of your server with a supplier"
+   },
+   {
+    "term": "dedicated server",
+    "ru": "dedicated server (for one client)"
+   },
+   {
+    "term": "shared server",
+    "ru": "shared server (virtual hosting)"
+   },
+   {
+    "term": "operations management",
+    "ru": "operations management"
+   }
+  ],
+  "solution": "Question about the difference between hosting and housing. The main question is **whose server**.\n• Hosting: the server belongs to the supplier, the client leases the right to use it; The operation of the equipment is usually undertaken by the supplier.\n• Housing / colocation: the client brings his server to the supplier's data center and receives rack space, power, cooling and network.\nIn option c, the server is prepared by the supplier and rented out for use - this is hosting.\n→ c)",
+  "why": {
+   "a": "Incorrect: hosting supports dedicated server hosting, when the entire provider's server is used by one client. Along with it there is shared hosting.",
+   "b": "Incorrect: with hosting, the operation of the equipment - monitoring, responding to failures - mainly lies with the supplier. “The user does everything” rather describes his own servers (on-premises) or housing.",
+   "c": "**Correct.** The server belongs to the supplier, the client is given the right to use it - the definition of hosting.",
+   "d": "This is housing/colocation (housing service, colocation): the client places its servers on the supplier’s site. With hosting, the server belongs to the provider."
+  },
+  "memo": "Hosting - host (“host”) accepts you on his server: the server is his. Housing - “housing” for your server: the server is yours, the supplier only has space, power and network."
+ },
+ "2018S-A-65": {
+  "answer": "c",
+  "question": "Which of the following is an explanation for BYOD (Bring Your Own Device)?",
+  "options": {
+   "a": "Carry company-issued information devices with you at all times for work use.",
+   "b": "Setting up a use environment for personal use of information devices belonging to the person himself.",
+   "c": "Use of personal information devices of employees for work.",
+   "d": "Use of laptops or other information devices issued by the company for personal purposes outside the company."
+  },
+  "terms": [
+   {
+    "term": "BYOD",
+    "full": "Bring Your Own Device",
+    "ru": "use of employees' personal devices for work"
+   },
+   {
+    "term": "MDM",
+    "full": "Mobile Device Management",
+    "ru": "mobile device management"
+   },
+   {
+    "term": "COPE",
+    "full": "Corporate-Owned, Personally Enabled",
+    "ru": "corporate device authorized for personal use"
+   },
+   {
+    "term": "personally-owned device",
+    "ru": "personal device (employee property)"
+   }
+  ],
+  "solution": "Question to define BYOD. The transcript suggests the answer: Bring Your Own Device - “bring your device” to work. The employee works on **his personal** smartphone, tablet or laptop, and the company allows him to access corporate resources (usually under MDM control).\nWe check two signs: the device is personal (personally-owned) and used for work (for work). Both are only in c).\n→ c)",
+  "why": {
+   "a": "The device is corporate and is used for work - normal mobile work with company-issued equipment. In BYOD, the device belongs to the employee.",
+   "b": "The device is personal, but the use is also personal - it has nothing to do with work. It's just setting up your own gadget.",
+   "c": "**Correct.** Employees' personal devices are used for work purposes - definition of BYOD.",
+   "d": "The opposite situation: a corporate device is used for personal purposes. Close to the COPE (Corporate-Owned, Personally Enabled) model rather than BYOD."
+  },
+  "memo": "BYOD = Bring Your Own Device: Own → your device, Bring → you bring it to work. Matrix “whose device × for what”: personal + work = BYOD; corporate + personal use = COPE."
+ },
+ "2018S-A-66": {
+  "answer": "c",
+  "question": "Which of the following activities is performed when defining non-functional requirements?",
+  "options": {
+   "a": "Clarifying the flow of information (i.e. data) between the functions that make up business operations",
+   "b": "Clarifying the interface for exchanging information with other systems",
+   "c": "Creation of technical requirements for development criteria and standards in accordance with the programming language used to develop the system",
+   "d": "Defining the scope of what will be implemented as system functions"
+  },
+  "terms": [
+   {
+    "term": "non-functional requirements",
+    "ru": "non-functional requirements: quality, limitations, technologies"
+   },
+   {
+    "term": "functional requirements",
+    "ru": "functional requirements: what the system does"
+   },
+   {
+    "term": "technical requirements",
+    "ru": "technical requirements (platform, language, standards)"
+   },
+   {
+    "term": "development standards",
+    "ru": "development standards (coding rules, naming rules, etc.)"
+   },
+   {
+    "term": "interface",
+    "ru": "interface: composition and format of data exchange between systems"
+   },
+   {
+    "term": "scope",
+    "ru": "boundaries (scope) of implemented functions"
+   }
+  ],
+  "solution": "A question about the difference between functional and non-functional requirements.\n• **Functional** - **what** the system does: what business functions are automated, what data is transferred between them, what data and in what form goes to other systems, where is the system boundary.\n• **Non-functional** - **how** (how well and within what framework) it does it: performance, reliability, security, maintainability, as well as technical requirements (platform, programming language, development standards, operation and migration requirements).\nThe Common Frame (SLCP-JCF is the Japanese life cycle process model on which the ITPEC syllabus is based) lists data flows between functions, interfaces with other systems, and boundaries of system functions as **functional** requirements work, and the creation of technical requirements for development criteria and standards as **non-functional** work. Standards for the chosen programming language do not add a single function to the system - they set the technical framework. → c)",
+  "why": {
+   "a": "Analysis of data flows between business functions (for example, using a DFD - Data Flow Diagram, data flow diagram) is part of the definition of **functional** requirements: describes what is transferred and where within the business.",
+   "b": "Interface with other systems (what data is transferred, in what format and when) is classified in Common Frame and ITPEC as a **functional** requirement: it describes what the system does when interacting with the environment.",
+   "c": "**Correct.** Development criteria and standards for the programming language used are a technical requirement: it does not change the functions of the system, but sets the framework for its creation, and therefore refers to non-functional requirements.",
+   "d": "Defining the scope of system functions is a decision about what functions the system will perform, that is, the basis of **functional** requirements."
+  },
+  "memo": "Functional = **what** the system does (functions, data flows, interfaces, scope). Non-functional = **how and on what** (performance, reliability, security, programming language, development standards, operation, migration). You see in the variant functions, data flow, scope, interface - these are functional requirements; programming language, standards, performance, security - non-functional."
+ },
+ "2018S-A-67": {
+  "answer": "a",
+  "question": "Which of the following is an explanation for the concept of “digital divide”?",
+  "options": {
+   "a": "This is an economic or social gap that arises due to differences in skills and abilities to use computers and communication networks.",
+   "b": "These are communication and broadcasting services that any citizen can use on equal terms at a reasonable price, without any differences between regions.",
+   "c": "This is the direct participation of citizens in the politics of the state and local governments (autonomous bodies) using the Internet.",
+   "d": "This is the provision of all services in one place for every event in the daily life of citizens or for every field of activity of companies."
+  },
+  "terms": [
+   {
+    "term": "digital divide",
+    "ru": "digital inequality, digital divide"
+   },
+   {
+    "term": "universal service",
+    "ru": "universal service (communication for everyone at an affordable price)"
+   },
+   {
+    "term": "e-democracy",
+    "ru": "e-democracy, citizen participation via the Internet"
+   },
+   {
+    "term": "one-stop service",
+    "ru": "services based on the “one window” principle"
+   },
+   {
+    "term": "ICT literacy",
+    "ru": "ICT literacy, ability to use IT"
+   }
+  ],
+  "solution": "Definition question. The clue is in the word **divide** - “division, split.” Digital divide - the gap between those who have access to computers and the Internet and know how to use them, and those who do not (by age, income, region, country). This gap in access translates into economic and social inequality: work, education, public services.\nWe are looking for an option with the word **gap** (gap) due to differences in skills and capabilities in using IT.\n→ a)",
+  "why": {
+   "a": "**Correct.** An economic or social gap due to differences in access to IT and skills in working with it is the digital divide.",
+   "b": "Universal service: communications and broadcasting for all citizens at a reasonable price, the same in all regions. It is a means to reduce the digital divide rather than inequality itself.",
+   "c": "Electronic democracy / electronic participation (e-democracy, e-participation): citizens directly participate in politics and local government affairs via the Internet.",
+   "d": "The “one-stop service” principle: all services for one life situation (birth of a child, moving, company registration) in one place."
+  },
+  "memo": "Divide = “to divide, split” (as in “divide and conquer”). Digital divide is a society split into “connected” and “unconnected”. Look for gap or difference in access to IT."
+ },
+ "2018S-A-68": {
+  "answer": "d",
+  "question": "What is the purpose of analyzing business plans and competitive advantages using portfolio management using the matrix shown in the figure?\n[The figure shows a 2×2 matrix. Horizontally: “Strength of business (market share)”, on the left “Strong”, on the right “Weak”. Vertical: “Attractiveness of business (market growth rate)”, top “High”, bottom “Low”.]",
+  "options": {
+   "a": "Evaluate tactics for maintaining a competitive advantage in the market by improving product quality.",
+   "b": "Assess market changes, taking into account seasonal factors and geographic distribution, to set a goal.",
+   "c": "Evaluate the actions of competitors in the market so that the promotion effect set as a goal can be measured.",
+   "d": "Assess the position of the company's businesses as a basis for setting goals and determining priorities when allocating resources."
+  },
+  "terms": [
+   {
+    "term": "PPM",
+    "full": "Product Portfolio Management",
+    "ru": "product portfolio management (BCG matrix)"
+   },
+   {
+    "term": "BCG matrix",
+    "ru": "Boston Consulting Group Matrix"
+   },
+   {
+    "term": "market share",
+    "ru": "market share"
+   },
+   {
+    "term": "market growth rate",
+    "ru": "market growth rate"
+   },
+   {
+    "term": "resource allocation",
+    "ru": "resource allocation"
+   }
+  ],
+  "solution": "The “market share × market growth rate” axis is the PPM (Product Portfolio Management) matrix, also known as the BCG matrix.\nEach business of the company falls into one of the quadrants: “star”, “cash cow”, “question mark / problem child”, “dog”. According to the situation, they decide where to **invest** money, where to **take it** from, what to develop and where to get out of it. That is, the goal is to assess the position of businesses and prioritize resource allocation → d).",
+  "why": {
+   "a": "Improving product quality to maintain an advantage is a tactic at the single product level (quality management, differentiation). PPM looks at the entire portfolio of businesses, not quality.",
+   "b": "Taking into account seasonality and geography is the analysis of demand and sales forecasting (for example, time series analysis). There is no seasonality or geography in PPM.",
+   "c": "Tracking the actions of competitors and assessing the effect of promotion is a competitive analysis and assessment of the effectiveness of marketing activities, and not portfolio analysis.",
+   "d": "**Correct.** PPM shows the position of each business and serves as the basis for setting goals and prioritizing the allocation of resources (where to invest, and what to milk or close)."
+  },
+  "memo": "I saw the axis “market share × market growth” - this is PPM/BCG, and its goal is always the same: **resource allocation** (distribution of money between businesses). Quadrants: high growth + high share = star, low growth + high share = cash cow, high growth + low share = question mark, low growth + low share = dog."
+ },
+ "2018S-A-69": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of core competence?",
+  "options": {
+   "a": "Corporate activities that follow laws, various regulations and social norms as part of performance management.",
+   "b": "Methods for optimizing the system and operations as a whole to achieve the goals of the organization.",
+   "c": "A company's superior capabilities in its field of activity that cannot be copied by competitors.",
+   "d": "An area of business development (field of activity) defined in terms of market, technology and products (or services)."
+  },
+  "terms": [
+   {
+    "term": "core competence",
+    "ru": "core competency is the company’s unique advantage"
+   },
+   {
+    "term": "business domain",
+    "ru": "area (domain) of the company's activity"
+   },
+   {
+    "term": "compliance",
+    "ru": "compliance with laws and regulations"
+   },
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture - overall business and IP optimization"
+   }
+  ],
+  "solution": "Core competence (Prahalad and Hamel) is the core of a company's capabilities (technology, know-how), which gives it superiority over its competitors and which is **difficult to copy** (cannot be imitated). Strategy and new products are built on it.\nWe are looking for an option with the words **predominant abilities + cannot be imitated by competitors** - this is c).",
+  "why": {
+   "a": "This is the definition of compliance: compliance with laws, regulations and social norms. Has nothing to do with competitive advantage.",
+   "b": "This is a description of enterprise architecture (EA, Enterprise Architecture): a method of overall optimization of business processes and information systems of an entire organization for the sake of its goals.",
+   "c": "**Correct.** Superior capabilities that competitors cannot copy are core competence.",
+   "d": "This is the definition of a business domain: in which field the company operates and develops, it is defined through the market/customers, technologies and products. It’s “where we work,” not “what we’re uniquely strong at.”"
+  },
+  "memo": "core = “core”: core competence is the core of the company’s strength, which competitors **cannot repeat**. In the options, look for the words cannot be imitated / unique / superior abilities."
+ },
+ "2018S-A-70": {
+  "answer": "d",
+  "question": "What is the basic strategy of a nicher in terms of competitive position?",
+  "options": {
+   "a": "A differentiation strategy necessary to attack the leader, for example in the pursuit of market share.",
+   "b": "An imitation strategy that allows you to quickly respond to market opportunities.",
+   "c": "An omni-directional strategy that covers the entire market and ensures the largest share.",
+   "d": "Specialization strategy, aimed at specialization by product and market."
+  },
+  "terms": [
+   {
+    "term": "competitive position",
+    "ru": "competitive position (according to Kotler)"
+   },
+   {
+    "term": "leader",
+    "ru": "market leader"
+   },
+   {
+    "term": "challenger",
+    "ru": "challenger to leader"
+   },
+   {
+    "term": "follower",
+    "ru": "follower"
+   },
+   {
+    "term": "nicher",
+    "ru": "niche specialist - a specialist in a narrow segment"
+   }
+  ],
+  "solution": "The task for F. Kotler’s four competitive positions and their basic strategies:\n• **leader** – coverage of the entire market, maximum share (omni-directional, full coverage);\n• **challenger** - differentiation to attack the leader and take away the share;\n• **follower** - imitation of successful solutions, quick response with minimal costs;\n• **nicher** - specialization in a narrow segment (a specific product, a specific market), where large players do not go.\nNiche = specialization → d).",
+  "why": {
+   "a": "Differentiation for the sake of attacking the leader and increasing share is the basic strategy of the **challenger**.",
+   "b": "Imitation and quickly following the market is the basic strategy of a **follower**.",
+   "c": "Covering the entire market and maximizing share is the basic strategy of the **leader**.",
+   "d": "**Correct.** A niche marketer (nicher) specializes in a specific product and market, where it can be a “leader in small things.”"
+  },
+  "memo": "Four positions - four verbs: leader - **covers everything**, challenger - **distinguishes and attacks**, follower - **copies**, nicher - **specialises**. Niche = \"niche\", bottleneck → narrow specialization."
+ },
+ "2018S-A-71": {
+  "answer": "b",
+  "question": "The figure below shows the sequence of work of MRP (Material Requirements Planning) - a method of a production management system. Which of the following information, inserted at A in the figure, is needed to calculate net requirements?\n[The figure shows a chain of blocks: “Master schedule” → “Calculation of gross requirements” → “Calculation of net requirements (Calculation of the shortage)” → “Calculation of the order quantity” → “Arrangement plan” → \"Arrangement instructions.\" Block A is directed by the arrow to “Calculation of net requirements.”]",
+  "options": {
+   "a": "Product specification (bill of materials) - the composition and required quantity of each component in the final product",
+   "b": "Inventory status - quantity in stock, unclosed orders (residual orders), quantity in work in progress (in-process quantity)",
+   "c": "Ordering policy - batch formation method, ordering method, safety stock",
+   "d": "Standard schedule - completion date, duration of the delivery cycle in days (lead time)"
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "gross requirements",
+    "ru": "total (gross) need"
+   },
+   {
+    "term": "net requirements",
+    "ru": "net requirement = total − available supplies"
+   },
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "product specification"
+   },
+   {
+    "term": "lead time",
+    "ru": "lead time, delivery time"
+   },
+   {
+    "term": "safety stock",
+    "ru": "safety stock"
+   }
+  ],
+  "solution": "MRP steps task. Each step needs its own input information:\n• **total need** = production plan × product composition → specification (BOM) required;\n• **net need (shortage)** = total need - what is already there or will soon be: stock balances, orders on the way, work in progress → you need **inventory status**;\n• **order size** - rounding of shortages to lots, taking into account safety stock → an order policy is needed;\n• **supply plan** - when to order, counting lead time back from the deadline → a regulatory schedule is needed.\nA is included in the calculation of net requirement → b).",
+  "why": {
+   "a": "A product specification (BOM) is needed at the previous step - calculating the **total** needs: it “unfolds” the product into components.",
+   "b": "**Correct.** Net demand = total demand - available inventory (in warehouse, in orders, in work in progress). To subtract, you need the stock status.",
+   "c": "The order policy (batch size, order method, safety stock) is used in the next step - **calculating the order size**.",
+   "d": "A standard schedule with lead time is needed for the **supply plan**: to determine when to start the order so that the components arrive on time."
+  },
+  "memo": "Gross → Net : “Gross minus what you already have = net .” The word net (net) always means “after deduction” - and it is inventory that is deducted. The order of MRP inputs is: BOM → inventory → order policy → lead time."
+ },
+ "2018S-A-72": {
+  "answer": "b",
+  "question": "Which of the following describes the RFID (Radio Frequency IDentification) system?",
+  "options": {
+   "a": "Several RF tags within range communicate with each other and form a mesh network.",
+   "b": "RF readers/writers create an electromagnetic field that charges RF tags in range and allows information to be transmitted.",
+   "c": "RF tags process unique location information through multiple satellites, allowing an item to be tracked using longitude and latitude coordinates.",
+   "d": "RF tag data transmission does not use error correcting codes, but still achieves high reliability due to a wired connection."
+  },
+  "terms": [
+   {
+    "term": "RFID",
+    "full": "Radio Frequency IDentification",
+    "ru": "RFID: contactless tag reading"
+   },
+   {
+    "term": "RF tag",
+    "ru": "radio tag: microcircuit with antenna (in the textbook - IC tag)"
+   },
+   {
+    "term": "reader/writer",
+    "ru": "reader/writer"
+   },
+   {
+    "term": "passive tag",
+    "ru": "passive tag: no battery, powered by the reader field"
+   },
+   {
+    "term": "mesh network",
+    "ru": "mesh network: nodes are connected to each other directly"
+   },
+   {
+    "term": "error correcting code",
+    "ru": "error correction code"
+   }
+  ],
+  "solution": "Question about how RFID works. The system consists of two parts:\n• **tag** (RF tag, in the textbook - IC tag): a microcircuit with an antenna on a product, pass, card;\n• **reader/writer** (reader/writer).\nA typical tag is **passive** - no battery. The reader emits an electromagnetic field, the tag antenna receives energy from it, the microcircuit “wakes up” and sends its data back via radio. Therefore, the tag is tiny, cheap, works for years and is readable without contact - even through the packaging.\nWe are looking for an option where the reader with its field **gives energy** to the tag (“charges”) → b).",
+  "why": {
+   "a": "The tags do not communicate with each other: each one responds only to the reader. A mesh network, where nodes transmit data to neighbors, is a wireless sensor network, such as ZigBee.",
+   "b": "**Correct.** The reader/writer creates an electromagnetic field, it powers the passive tag in range, and the tag transmits its data. \"Charges\" here means \"supplies energy.\"",
+   "c": "This is GPS (Global Positioning System): the receiver calculates latitude and longitude from signals from several satellites. The RFID tag does not know its coordinates - it is only known which reader read it and where.",
+   "d": "Error twice. RFID is a wireless technology (Radio), there is no wire to the tag. And the radio channel is susceptible to interference, so in RFID protocols the data is checked for errors (for example, CRC - Cyclic Redundancy Check, cyclic redundancy code)."
+  },
+  "memo": "RFID is like a contactless pass: **the reader “feeds” the tag a field - the tag responds with its ID.** Passive tag - without a battery (metro card, pass, tag on a product), active - with its own battery and a longer range.\nDistracting options - other technologies: satellites and latitude/longitude - GPS; tags build a network between themselves - a sensor mesh network; wire is definitely not RFID, because R = Radio."
+ },
+ "2018S-A-73": {
+  "answer": "c",
+  "question": "Which of the following organizational management structures creates a cross-functional team at the intersection of project and functional organizations to respond flexibly to changes in the business environment?",
+  "options": {
+   "a": "Divisional organization",
+   "b": "Line and staff organization",
+   "c": "Matrix organization",
+   "d": "Project organization"
+  },
+  "terms": [
+   {
+    "term": "matrix organization",
+    "ru": "matrix organizational structure"
+   },
+   {
+    "term": "cross-functional team",
+    "ru": "cross-functional team (from different departments)"
+   },
+   {
+    "term": "project organization",
+    "ru": "project structure (teams for projects)"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional structure (divisions by product/region)"
+   },
+   {
+    "term": "line and staff organization",
+    "ru": "line-staff structure"
+   }
+  ],
+  "solution": "Question on types of organizational structures. Key words - **between project and functional organizations**: a team that lives in two dimensions at once.\nIn a matrix structure, an employee remains in his functional department (development, sales, accounting) and at the same time is included in a project team of people from different departments, that is, he reports to two managers - functional and project. Teams are assembled for new tasks without restructuring the entire company, hence the flexibility.\n→ c)",
+  "why": {
+   "a": "Divisional structure (divisional organization): the company is divided into independent divisions (divisions) by product, region or customer, each with its own functions. It does not create teams “between” the project and the function.",
+   "b": "Line and staff organization: linear chain of command plus staff advisory units - lawyers, planning department. The staff advises, but does not command; This does not create project teams.",
+   "c": "**Correct.** The matrix structure superimposes the project axis on the functional axis: a cross-functional team, each member has two managers.",
+   "d": "Project structure (project organization): people completely move into the project under the authority of the project manager, functional subordination virtually disappears for the duration of the project. This is only one side, not a \"bridge\" between the project and the feature."
+  },
+  "memo": "Matrix = table with two axes: rows - functions, columns - projects. An employee stands at the intersection → two bosses (two-boss system). I saw in the question between project and functional or cross-functional team - this is a matrix organization. Pure project organization - one boss, project manager."
+ },
+ "2018S-A-74": {
+  "answer": "b",
+  "question": "What is the proper role of the facilitator in a meeting?",
+  "options": {
+   "a": "Serve as chairperson and guide the discussion to reach a conclusion consistent with management's intentions.",
+   "b": "Encourage meeting participants to speak up and shape the discussion by taking a neutral and impartial position.",
+   "c": "Only give advice in discussions related to specific areas in which the facilitator is an expert, such as technical or legal.",
+   "d": "Provide specialized support in organizing the meeting: coordinating the schedule, preparing materials, drawing up minutes."
+  },
+  "terms": [
+   {
+    "term": "facilitator",
+    "ru": "facilitator - neutral leader of the discussion"
+   },
+   {
+    "term": "facilitation",
+    "ru": "facilitation - helping a group come up with a solution"
+   },
+   {
+    "term": "chairperson",
+    "ru": "chairman"
+   },
+   {
+    "term": "neutral and impartial",
+    "ru": "neutral and impartial"
+   },
+   {
+    "term": "minutes",
+    "ru": "minutes of the meeting"
+   }
+  ],
+  "solution": "Question to determine the role. Facilitate - “to facilitate, facilitate.” The facilitator does not decide for the group and does not push his position: he is **neutral**, involves all participants, makes sure that everyone speaks, structures the discussion and helps the group itself come to an agreement.\nSigns in the option: **encourage participants + organize discussion + neutral, impartial**.\n→ b)",
+  "why": {
+   "a": "Leading the group to a conclusion desired by the leadership in advance is the exact opposite of the neutrality of the facilitator. This is the role of the chairperson, promoting the management position, or manipulating the discussion.",
+   "b": "**Correct.** Encourages participants to speak and shapes the flow of discussion in a neutral and impartial manner—the classic role of a facilitator.",
+   "c": "This is the role of an expert or consultant (subject matter expert, advisor): advice on their specialty. The facilitator is responsible for the discussion process, not the content.",
+   "d": "This is the role of the secretary/meeting coordinator: schedule, materials, minutes. Administrative support, not discussion."
+  },
+  "memo": "Facilitate = “to make easy” (from Latin facilis - “easy”, as in facile). The facilitator makes it easier for the group to reach a decision: he is responsible for the process, not the content, and does not have his own position. I saw neutral / impartial + encourage participation - this is a facilitator."
+ },
+ "2018S-A-75": {
+  "answer": "c",
+  "question": "Which of the following is a description of an affinity diagram?",
+  "options": {
+   "a": "A method in which, as a situation develops for problems that may have multiple outcomes, measures are considered and a process leading to the desired outcome is determined.",
+   "b": "A method in which cause-and-effect relationships are clarified for events in which complex factors are intertwined.",
+   "c": "A method in which collected information is classified based on mutual relationships and the problems that need to be solved are clarified.",
+   "d": "A method in which means and measures to achieve goals and objectives are sequentially deployed and the most suitable means or measures are sought."
+  },
+  "terms": [
+   {
+    "term": "affinity diagram",
+    "ru": "affinity diagram (KJ method)"
+   },
+   {
+    "term": "New 7 QC tools",
+    "ru": "seven new quality management tools"
+   },
+   {
+    "term": "relations diagram (association diagram)",
+    "ru": "connection diagram - cause and effect with arrows"
+   },
+   {
+    "term": "tree diagram",
+    "ru": "tree diagram: goal → means → measures"
+   },
+   {
+    "term": "PDPC",
+    "full": "Process Decision Program Chart",
+    "ru": "program process diagram"
+   },
+   {
+    "term": "KJ method",
+    "ru": "KJ method (Kawakita Jiro) - grouping cards"
+   }
+  ],
+  "solution": "Question from the “New 7 QC tools” family: each option is a definition of one of them.\nThe clue in the word affinity is “affinity, closeness.” An affinity diagram collects disparate facts, opinions and ideas (usually on cards), puts them into groups based on proximity to each other, and gives the groups names - this makes it clear what the problem is. This is the same technique as the KJ method.\nSigns in the option: **collected information + categorized + mutual relationship + problems clarified** → c).",
+  "why": {
+   "a": "PDPC (Process Decision Program Chart): works out possible outcomes and measures in advance to guide the process towards the desired result as events unfold.",
+   "b": "Relationship diagram (in the FE textbook - association diagram): arrows show cause-and-effect relationships between intertwined complex factors.",
+   "c": "**Correct.** Collecting information, grouping by mutual proximity and identifying the problem - affinity diagram, also known as the KJ method.",
+   "d": "Tree diagram (tree diagram, systematic diagram; in the FE textbook - also logic tree): the goal is sequentially developed into means, the means into more specific measures, and the most suitable ones are selected."
+  },
+  "memo": "affinity = “affinity, closeness”: arrange cards with facts according to similarity. How to distinguish neighbors: cause → effect with arrows - relations (association) diagram; goal → means by levels - tree diagram; “what if it goes wrong” in the course of events - PDPC."
+ },
+ "2018S-A-76": {
+  "answer": "d",
+  "question": "Which of the following is an example of the Green by IT concept?",
+  "options": {
+   "a": "Development of effective in-house software",
+   "b": "Creating a powerful in-house data center",
+   "c": "Using a desktop PC instead of a laptop - a thin client",
+   "d": "Using web conferencing instead of traveling to meetings"
+  },
+  "terms": [
+   {
+    "term": "Green IT",
+    "ru": "\"green\" IT - environmental friendliness in the IT sector"
+   },
+   {
+    "term": "Green by IT",
+    "ru": "reducing the load on nature with the help of IT"
+   },
+   {
+    "term": "Green of IT",
+    "ru": "reduction of energy consumption of IT itself"
+   },
+   {
+    "term": "thin client",
+    "ru": "thin client (minimal terminal)"
+   },
+   {
+    "term": "web conferencing",
+    "ru": "web conferences"
+   }
+  ],
+  "solution": "Question on two directions Green IT:\n• **Green of IT** - make IT itself “green”: energy-efficient servers and PCs, virtualization, cost-effective data centers.\n• **Green by IT** - use IT to reduce the load on nature in other activities: web conferences instead of business trips, remote work, electronic document management instead of paper.\nWeb conferencing replaces travel (less fuel and CO₂ emissions) - classic Green by IT.\n→ d)",
+  "why": {
+   "a": "Effective software saves the resources of the computers themselves - this is more of a Green of IT (reducing the consumption of IT itself), rather than reducing the load on nature in other areas.",
+   "b": "A powerful in-house data center increases energy consumption. This is not a “green” measure in any sense; more environmentally friendly - consolidation, virtualization, cloud.",
+   "c": "A desktop PC uses more power than a laptop or thin client, so replacement is against even the Green of IT.",
+   "d": "**Correct.** Web conferencing instead of travel: IT reduces transportation and CO₂ emissions from business-to-business activities - Green by IT."
+  },
+  "memo": "The preposition decides: Green **of** IT - the “greenness” of IT itself (IT - object: saving computer energy). Green **by** IT - “greening” through IT (IT is a tool: we replace travel, paper, office)."
+ },
+ "2018S-A-77": {
+  "answer": "a",
+  "question": "The plant kept records of the number of cases of defective products produced due to the reasons for the defect. Which of the following charts based on this data is a Pareto chart showing the main causes of defective products and the cumulative total as a percentage?\n[Options a–d are four pictures: columns with a line overlaid on them.]",
+  "options": {
+   "a": "Columns descend from left to right (first is highest); the line starts from zero, rises steeply above the first column, then grows more and more gradually and goes above all the columns.",
+   "b": "The columns are descending from left to right; the line runs along the tops of the columns and goes down from top left to zero on the right.",
+   "c": "The columns grow from left to right (the last one is the tallest); the line rises steeper and steeper.",
+   "d": "The columns form a “slide”: the highest in the middle, low at the edges; a line connects the tops of the columns (up, then down)."
+  },
+  "terms": [
+   {
+    "term": "Pareto chart",
+    "ru": "Pareto chart"
+   },
+   {
+    "term": "cumulative total",
+    "ru": "accumulated (cumulative) total"
+   },
+   {
+    "term": "histogram",
+    "ru": "histogram - frequency distribution"
+   },
+   {
+    "term": "Pareto principle",
+    "ru": "Pareto principle, 80/20 rule"
+   }
+  ],
+  "solution": "The task is to recognize the Pareto chart based on two mandatory characteristics:\n• **columns in descending order** - the most common reason on the left, then increasingly rare ones;\n• **accumulated percentage line** – starts from 0, never decreases and ends at 100%. Since the first columns are the largest, at first the line grows steeply, and then everything becomes flatter (the curve is curved upward).\nBoth signs are present only in figure a). → a)",
+  "why": {
+   "a": "**Correct.** The columns are ordered in descending order, the cumulative total line increases from zero and flattens to 100% - a classic Pareto chart.",
+   "b": "The order of the columns is correct, but the line is descending - it simply connects the tops of the columns. The cumulative total cannot decrease, so it is not a cumulative curve.",
+   "c": "The columns are in ascending order, but in the Pareto chart they are in descending order: the main reasons should be on the left. Because of this, the accumulated line is curved in the wrong direction.",
+   "d": "This is a histogram with a frequency polygon: the “bell” shows the distribution of values of one value, and not the ranking of causes with accumulated percentages."
+  },
+  "memo": "Pareto = 80/20 rule: the first few causes account for the majority of defects. Therefore, the columns “fall” from left to right, and the accumulated line takes off sharply and quickly hits the 100% ceiling. A line that goes down or curves down is not Pareto."
+ },
+ "2018S-A-78": {
+  "answer": "d",
+  "question": "Company A sets a profit goal of $36,000 under the conditions shown in the table below. What is the minimum sales revenue at which the company will achieve its goal?\nSelling price: $40 per unit\nVariable cost: $28 per unit\nFixed costs: $42,000 per period",
+  "options": {
+   "a": "3,500",
+   "b": "6,500",
+   "c": "140,000",
+   "d": "260,000"
+  },
+  "terms": [
+   {
+    "term": "break-even point",
+    "ru": "break-even point"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "contribution margin: revenue minus variable costs"
+   },
+   {
+    "term": "fixed cost",
+    "ru": "fixed costs (do not depend on volume)"
+   },
+   {
+    "term": "variable cost",
+    "ru": "variable costs (per unit of production)"
+   },
+   {
+    "term": "sales revenue",
+    "ru": "sales revenue"
+   }
+  ],
+  "solution": "The target profit problem is a break-even analysis, in which the desired profit is added to fixed costs. Attention: they ask for **sales revenue** in dollars, not the number of pieces.\n**Step 1.** Marginal profit per unit: 40 − 28 = $12.\n**Step 2.** Contribution Margin Ratio: 12 / 40 = 0.3 - Every dollar of revenue brings 30 cents towards fixed costs and profit.\n**Step 3.** Revenue = (fixed costs + target profit) / 0.3 = (42,000 + 36,000) / 0.3 = 78,000 / 0.3 = **260,000** → d).\nCheck: 260,000 / 40 = 6,500 pcs.; 6,500 × 12 = 78,000; 78,000 − 42,000 = 36,000 ✓.",
+  "why": {
+   "a": "3,500 = 42,000 / 12 - break-even point in units. Error twice: the target profit of 36,000 is not taken into account, and this is the number of units, not revenue.",
+   "b": "6,500 = 78,000 / 12 is the correct **number** of units for target profit. But they ask for revenue: it must be multiplied by the price, 6,500 × 40 = 260,000.",
+   "c": "140,000 = 42,000 / 0.3 - revenue at the break-even point (break-even sales): at this point the profit is zero, not 36,000.",
+   "d": "**Correct.** (42,000 + 36,000) / (1 − 28/40) = 78,000 / 0.3 = $260,000."
+  },
+  "memo": "Pattern: quantity = (FC + target profit) / (P − VC); revenue = (FC + target profit) / (1 − VC/P). ITPEC options usually have all four numbers - breakeven and target, in pieces and in money. First, determine whether they are asking for units or revenue, and whether the target profit is taken into account."
+ },
+ "2018S-A-79": {
+  "answer": "b",
+  "question": "If the inventory unit price is determined by dividing the total amount purchased by the total number of units purchased, which of the following inventory methods should be used?",
+  "options": {
+   "a": "First-in first-out method",
+   "b": "Periodic average method - periodic average method",
+   "c": "Moving average method",
+   "d": "Final acquisition cost method / final purchase cost method"
+  },
+  "terms": [
+   {
+    "term": "inventory valuation",
+    "ru": "inventory valuation (value of warehouse balances)"
+   },
+   {
+    "term": "periodic average method",
+    "ru": "weighted average for the period, calculated once at the end of the period"
+   },
+   {
+    "term": "moving average method",
+    "ru": "moving average, recalculation after each purchase"
+   },
+   {
+    "term": "FIFO",
+    "full": "First-In, First-Out",
+    "ru": "first to come, first to leave"
+   }
+  ],
+  "solution": "Problem on inventory valuation methods. The key is the words **total** purchase amount ÷ **total** quantity: all purchases are taken as one total. This is how the average for the entire period is calculated (periodic average, also known as total average): unit price = the sum of all purchases for the period (usually together with the initial balance) ÷ the entire quantity purchased, once at the end of the period.\nThe moving average also divides the amount by quantity, but is recalculated after **each** purchase, and not at the end of the period. → b)",
+  "why": {
+   "a": "FIFO (first-in first-out): the earliest quantities are considered to be consumed first, so the balance is valued at the prices of the last purchases. There is no averaging.",
+   "b": "**Correct.** Periodic average: total amount purchased for the period ÷ total quantity purchased - one average price for the entire period.",
+   "c": "Moving average: for each receipt (cost of balance + cost of new batch) ÷ (amount of balance + quantity of batch). This is a recalculation for each batch, and not a division of the totals for the period.",
+   "d": "Final purchase cost method: the entire balance is valued at the price of the most recent purchase - the totals are not divided by anything."
+  },
+  "memo": "periodic = “by period”: everything was added up and divided once at the end. moving = “moves”: the average is recalculated after each delivery. You see total ÷ total - this is periodic (total) average."
+ },
+ "2018S-A-80": {
+  "answer": "c",
+  "question": "Which of the following correctly describes the scope of software protection under the WTO (World Trade Organization) Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)?",
+  "options": {
+   "a": "Algorithms and programming languages are protected.",
+   "b": "Application programs are protected, but basic programs such as the OS (Operating System) are not protected, since the cost of the right is included in the cost of the equipment.",
+   "c": "Both source programs and object programs are protected.",
+   "d": "Documents describing algorithms are protected, but programs created using these algorithms are not protected."
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "TRIPS Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization"
+   },
+   {
+    "term": "source program (source code)",
+    "ru": "source program - text in a programming language"
+   },
+   {
+    "term": "object program (object code)",
+    "ru": "object program - machine code after compilation"
+   },
+   {
+    "term": "literary work",
+    "ru": "literary work - status of programs in copyright law"
+   },
+   {
+    "term": "Berne Convention",
+    "ru": "Berne Convention for the Protection of Literary and Artistic Works"
+   }
+  ],
+  "solution": "Question about copyright protection of software according to TRIPS. The main principle of copyright is that **the form of expression is protected, not the idea** (idea/expression dichotomy).\n• Article 9(2) TRIPS: Protection does not extend to ideas, procedures, methods of work and mathematical concepts as such.\n• Article 10(1) TRIPS: Computer programs - whether in source or object code - are protected as literary works under the Berne Convention.\nThis means that the program itself is protected in any form of recording - both text in a programming language and compiled machine code → c).",
+  "why": {
+   "a": "An algorithm is a method for solving a problem, a programming language is a set of recording rules; they are ideas and methods, and copyright under TRIPS (Article 9(2)) only protects specific expression. The algorithm is sometimes protected in a different way (by a patent as part of an invention), but not as a TRIPS program.",
+   "b": "There is no division into application and system programs in TRIPS: all computer programs, including OS, are protected as literary works. The argument about “the cost of the right in the price of the equipment” has nothing to do with the scope of protection.",
+   "c": "**Correct.** Article 10(1) TRIPS: Programs in both source code and object code are protected as literary works.",
+   "d": "Inverted logic: an algorithm as an idea is not protected, but a program written according to this algorithm is a specific expression, and it is protected. The text of a document about an algorithm may be protected as a work, but this does not deprive the program itself of protection."
+  },
+  "memo": "Copyright protects “as it is written”, not “what is invented”: code (source and object) - yes; algorithm, programming language, formula, idea - no. Key phrase of Art. 10 TRIPS: “whether in source or object code” is the answer."
+ }
+}

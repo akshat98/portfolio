@@ -1,0 +1,6012 @@
+{
+ "version": 1,
+ "topics": [
+  [
+   "hw",
+   "Computer and hardware"
+  ],
+  [
+   "algo",
+   "OS and algorithms"
+  ],
+  [
+   "db",
+   "Databases"
+  ],
+  [
+   "net",
+   "Network and web"
+  ],
+  [
+   "sec",
+   "Security"
+  ],
+  [
+   "dev",
+   "Development and standards"
+  ],
+  [
+   "mgmt",
+   "Projects and service"
+  ],
+  [
+   "strat",
+   "Strategy and business"
+  ]
+ ],
+ "items": [
+  {
+   "id": "IP",
+   "abbr": "IP",
+   "topic": "net",
+   "full": "Internet Protocol",
+   "ru": "Internet Protocol - packet addressing and routing",
+   "note": "Network layer (L3): delivers packets to IP addresses without guarantee of delivery, TCP adds reliability. IPv4 - 32 bits, IPv6 - 128 bits; private addresses access the Internet via NAT/NAPT.",
+   "decoys": [
+    "Interface Protocol",
+    "Internetwork Packet",
+    "Integrated Packet"
+   ],
+   "qids": [
+    "2015A-A-31",
+    "2015A-A-33",
+    "2015S-A-47",
+    "2016A-A-32",
+    "2016A-A-33",
+    "2016A-A-35",
+    "2016S-A-35",
+    "2016S-A-36",
+    "2016S-A-38",
+    "2017A-A-31",
+    "2017A-A-32",
+    "2017A-A-33",
+    "2017S-A-32",
+    "2017S-A-34",
+    "2017S-A-35",
+    "2017S-A-36",
+    "2018A-A-32",
+    "2018A-A-34",
+    "2018A-A-36",
+    "2018S-A-31",
+    "2018S-A-32",
+    "2018S-A-33",
+    "2018S-A-45",
+    "2019S-A-31",
+    "2019S-A-32",
+    "2019S-A-36",
+    "2019S-A-45",
+    "2020A-A-32",
+    "2020A-A-33",
+    "2020A-A-41",
+    "2020S-A-34",
+    "2020S-A-38",
+    "2020S-A-39",
+    "2021A-A-31",
+    "2021A-A-33",
+    "2021S-A-32",
+    "2021S-A-33",
+    "2021S-A-43",
+    "2022A-A-30",
+    "2022A-A-31",
+    "2022A-A-32",
+    "2022S-A-30",
+    "2022S-A-33",
+    "2022S-A-35",
+    "2022S-A-36",
+    "2023A-A-30",
+    "2023A-A-31",
+    "2023A-A-32",
+    "2023A-A-41",
+    "2023S-A-31",
+    "2023S-A-34",
+    "2024A-A-23",
+    "2025A-A-24",
+    "2025A-A-29",
+    "2025S-A-23",
+    "2025S-A-24",
+    "2025S-A-25",
+    "2025S-A-33",
+    "2025S-B-17",
+    "2026S-A-24",
+    "2026S-A-26",
+    "2026S-A-33",
+    "2026S-B-17",
+    "2015S-A-34",
+    "2019S-A-33",
+    "2019S-A-34",
+    "2020S-A-33",
+    "2022A-A-34",
+    "2023A-A-34"
+   ],
+   "spellings": [
+    "IPv4",
+    "IPv6",
+    "TCP/IP"
+   ]
+  },
+  {
+   "id": "CPU",
+   "abbr": "CPU",
+   "topic": "hw",
+   "full": "Central Processing Unit",
+   "ru": "central processing unit - executes program instructions",
+   "note": "Consists of a control device, ALU and registers. CPU time = number of instructions × CPI / clock speed. DMA and interrupts relieve the CPU: it is busy with other work while I/O is in progress.",
+   "decoys": [
+    "Core Processing Unit",
+    "Central Program Unit",
+    "Computer Peripheral Unit"
+   ],
+   "qids": [
+    "2015A-A-12",
+    "2015A-A-19",
+    "2015S-A-11",
+    "2015S-A-18",
+    "2016A-A-15",
+    "2016S-A-11",
+    "2016S-A-14",
+    "2016S-A-17",
+    "2016S-A-22",
+    "2017A-A-09",
+    "2017A-A-16",
+    "2017A-A-37",
+    "2017A-A-58",
+    "2017S-A-12",
+    "2018A-A-14",
+    "2018A-A-17",
+    "2018A-A-71",
+    "2019A-A-10",
+    "2019A-A-18",
+    "2019A-A-23",
+    "2020A-A-10",
+    "2020A-A-18",
+    "2020S-A-20",
+    "2020S-A-21",
+    "2021A-A-17",
+    "2021S-A-12",
+    "2021S-A-13",
+    "2022A-A-15",
+    "2022A-A-18",
+    "2022S-A-17",
+    "2022S-A-57",
+    "2023A-A-11",
+    "2023A-A-12",
+    "2023A-A-18",
+    "2023S-A-11",
+    "2023S-A-17",
+    "2023S-A-18",
+    "2023S-A-69",
+    "2024A-A-08",
+    "2024A-A-09",
+    "2024A-A-13",
+    "2024A-A-15",
+    "2024S-A-08",
+    "2025A-A-08",
+    "2025S-A-08",
+    "2025S-A-09",
+    "2025S-A-14",
+    "2026S-A-10",
+    "2026S-A-14",
+    "2026S-A-15"
+   ]
+  },
+  {
+   "id": "SQL",
+   "abbr": "SQL",
+   "topic": "db",
+   "full": "Structured Query Language",
+   "ru": "structured query language - a standard language for relational databases",
+   "note": "Divided into DDL (CREATE, ALTER, DROP), DML (SELECT, INSERT, UPDATE, DELETE) and DCL (GRANT, REVOKE). The exam covers reading queries with JOIN, GROUP BY/HAVING, subqueries, and SQL injection.",
+   "decoys": [
+    "Standard Query Logic",
+    "Sequential Query Language",
+    "Simple Query Layer"
+   ],
+   "qids": [
+    "2015A-A-30",
+    "2015A-A-39",
+    "2015S-A-32",
+    "2016A-A-28",
+    "2016S-A-29",
+    "2016S-A-48",
+    "2017S-A-31",
+    "2018A-A-40",
+    "2018A-A-45",
+    "2018S-A-29",
+    "2018S-A-39",
+    "2019A-A-29",
+    "2019A-A-40",
+    "2019A-A-46",
+    "2019S-A-26",
+    "2019S-A-27",
+    "2019S-A-37",
+    "2020A-A-26",
+    "2020A-A-38",
+    "2020S-A-29",
+    "2020S-A-43",
+    "2021A-A-26",
+    "2021A-A-43",
+    "2021S-A-27",
+    "2021S-A-41",
+    "2022A-A-19",
+    "2022A-A-27",
+    "2022S-A-26",
+    "2022S-A-27",
+    "2022S-A-36",
+    "2023A-A-27",
+    "2023A-A-28",
+    "2023A-A-35",
+    "2024A-A-20",
+    "2024S-A-21",
+    "2024S-B-17",
+    "2024S-B-19",
+    "2025A-A-21",
+    "2025S-A-21",
+    "2026S-A-22",
+    "2026S-A-34",
+    "2026S-B-19"
+   ]
+  },
+  {
+   "id": "TCP",
+   "abbr": "TCP",
+   "topic": "net",
+   "full": "Transmission Control Protocol",
+   "ru": "Transmission Control Protocol—Reliable connection-oriented delivery",
+   "note": "Transport layer: connection (triple handshake), acknowledgments, retransmission, segment order. The opposite is connectionless UDP. The connection is determined by the IP address and port number.",
+   "decoys": [
+    "Transport Connection Protocol",
+    "Traffic Control Protocol",
+    "Terminal Communication Protocol"
+   ],
+   "qids": [
+    "2015A-A-31",
+    "2015A-A-33",
+    "2015S-A-47",
+    "2016A-A-33",
+    "2016A-A-34",
+    "2016S-A-35",
+    "2016S-A-37",
+    "2016S-A-38",
+    "2016S-A-40",
+    "2016S-A-48",
+    "2017A-A-33",
+    "2017A-A-44",
+    "2017S-A-35",
+    "2017S-A-36",
+    "2018A-A-34",
+    "2018A-A-40",
+    "2018S-A-31",
+    "2018S-A-32",
+    "2018S-A-43",
+    "2019S-A-35",
+    "2020A-A-32",
+    "2021A-A-33",
+    "2021S-A-32",
+    "2022A-A-31",
+    "2022A-A-33",
+    "2023S-A-31",
+    "2023S-A-34",
+    "2023S-A-40",
+    "2024S-A-26",
+    "2024S-B-20",
+    "2026S-A-26"
+   ],
+   "spellings": [
+    "TCP/IP"
+   ]
+  },
+  {
+   "id": "DNS",
+   "abbr": "DNS",
+   "topic": "net",
+   "full": "Domain Name System",
+   "ru": "Domain Name System - converts a domain name to an IP address",
+   "note": "Distributed database that translates a domain name (FQDN) into an IP address; requests usually go over UDP, port 53. The DNS cache poisoning attack replaces the entry in the cache server. Not to be confused with DHCP (provides IP) and ARP (IP → MAC).",
+   "decoys": [
+    "Dynamic Network Service",
+    "Distributed Node System",
+    "Data Network Switching"
+   ],
+   "qids": [
+    "2015A-A-31",
+    "2015A-A-34",
+    "2016S-A-36",
+    "2016S-A-40",
+    "2017A-A-31",
+    "2017S-A-35",
+    "2017S-A-36",
+    "2018A-A-34",
+    "2018S-A-38",
+    "2018S-A-43",
+    "2019S-A-36",
+    "2020A-A-32",
+    "2020A-A-35",
+    "2020A-A-41",
+    "2020S-A-39",
+    "2021A-A-31",
+    "2021A-A-33",
+    "2022A-A-37",
+    "2023A-A-32",
+    "2023S-A-31",
+    "2023S-A-32",
+    "2024A-A-32",
+    "2024S-A-30",
+    "2024S-B-20",
+    "2025A-A-29",
+    "2025S-A-27",
+    "2026S-A-26",
+    "2026S-A-33"
+   ]
+  },
+  {
+   "id": "OS",
+   "abbr": "OS",
+   "topic": "algo",
+   "full": "Operating System",
+   "ru": "operating system - manages computer resources and tasks",
+   "note": "Distributes processor, memory, files, and I/O between programs. In the exam: task scheduling (RTOS with preemptive priority scheduling), file access rights, virtual memory.",
+   "decoys": [
+    "Online Scheduler",
+    "Object Supervisor",
+    "Operation Sequencer"
+   ],
+   "qids": [
+    "2015A-A-18",
+    "2015A-A-45",
+    "2015A-A-80",
+    "2015S-A-47",
+    "2016A-A-16",
+    "2016A-A-43",
+    "2016S-A-46",
+    "2018S-A-19",
+    "2018S-A-80",
+    "2019A-A-17",
+    "2019A-A-18",
+    "2019A-A-80",
+    "2019S-A-20",
+    "2020A-A-18",
+    "2021A-A-80",
+    "2021S-A-17",
+    "2022A-A-18",
+    "2022A-A-80",
+    "2022S-A-17",
+    "2022S-A-18",
+    "2023A-A-17",
+    "2024A-A-13",
+    "2024A-A-14",
+    "2024A-A-15",
+    "2024A-B-17",
+    "2024S-A-33",
+    "2025A-B-18",
+    "2025S-A-11"
+   ]
+  },
+  {
+   "id": "UML",
+   "abbr": "UML",
+   "topic": "dev",
+   "full": "Unified Modeling Language",
+   "ru": "unified modeling language - standard diagrams for OOP",
+   "note": "UML 2.x: 14 diagrams - structural (classes, components, deployment) and behavioral (use cases, activities, sequences, states). People often ask about class relationships: aggregation, composition, generalization.",
+   "decoys": [
+    "Unified Markup Language",
+    "Universal Modular Language",
+    "Uniform Model Library"
+   ],
+   "qids": [
+    "2015A-A-47",
+    "2015A-A-48",
+    "2015S-A-48",
+    "2016A-A-27",
+    "2016A-A-46",
+    "2016S-A-54",
+    "2017S-A-63",
+    "2018A-A-28",
+    "2019S-A-46",
+    "2019S-A-62",
+    "2020A-A-27",
+    "2020A-A-45",
+    "2020S-A-46",
+    "2021A-A-45",
+    "2021S-A-45",
+    "2022A-A-45",
+    "2022A-A-46",
+    "2022A-A-63",
+    "2022S-A-46",
+    "2023S-A-28",
+    "2023S-A-50",
+    "2024A-A-34",
+    "2025A-A-34",
+    "2025S-A-20",
+    "2025S-A-35",
+    "2025S-A-39",
+    "2025S-A-47",
+    "2026S-A-35"
+   ]
+  },
+  {
+   "id": "ISO/IEC",
+   "abbr": "ISO/IEC",
+   "topic": "dev",
+   "full": "International Organization for Standardization / International Electrotechnical Commission",
+   "ru": "ISO and IEC (IEC) are international standardization organizations",
+   "note": "The Joint Committee JTC 1 issues IT standards: 12207 (software life cycle processes), 20000 (IT services), 25010 (quality), 27001 (ISMS). \"ISO\" is not an abbreviation, but from the Greek isos - \"equal.\"",
+   "decoys": [
+    "International Organization for Systematization / International Electronics Committee",
+    "International Organization for Security / International Engineering Council",
+    "International Organization for Specifications / International Energy Commission"
+   ],
+   "qids": [
+    "2015A-A-58",
+    "2015A-A-59",
+    "2015A-A-65",
+    "2015S-A-38",
+    "2016S-A-49",
+    "2016S-A-59",
+    "2017A-A-50",
+    "2017S-A-56",
+    "2018S-A-56",
+    "2018S-A-57",
+    "2019A-A-41",
+    "2020S-A-58",
+    "2021A-A-36",
+    "2021A-A-40",
+    "2022S-A-42",
+    "2026S-A-29",
+    "2021A-A-23",
+    "2021S-A-51",
+    "2023S-A-80",
+    "2026S-A-60"
+   ],
+   "spellings": [
+    "ISO"
+   ]
+  },
+  {
+   "id": "MAC#media",
+   "abbr": "MAC",
+   "topic": "net",
+   "full": "Media Access Control",
+   "ru": "medium access control - L2 sublayer; physical address of the network card",
+   "note": "MAC address - 48-bit hardware address of the network card; the switch and bridge forward frames over it, ARP finds it via IP. MAC security - Message Authentication Code or Mandatory Access Control.",
+   "decoys": [
+    "Managed Adapter Configuration",
+    "Media Allocation Channel",
+    "Main Addressing Component"
+   ],
+   "qids": [
+    "2016A-A-32",
+    "2017A-A-33",
+    "2017S-A-36",
+    "2018A-A-32",
+    "2019S-A-32",
+    "2020S-A-38",
+    "2021A-A-37",
+    "2022A-A-30",
+    "2022A-A-31",
+    "2022S-A-35",
+    "2023A-A-30",
+    "2023A-A-31",
+    "2024A-A-23",
+    "2024S-A-23",
+    "2025A-A-24",
+    "2025S-A-23",
+    "2025S-A-25",
+    "2026S-A-31"
+   ]
+  },
+  {
+   "id": "NAND",
+   "abbr": "NAND",
+   "topic": "hw",
+   "full": "Not AND",
+   "ru": "AND-NOT - inversion of AND: 0 only when all inputs are 1",
+   "note": "Output is 0 only when all inputs are 1. Universal element: any logic circuit can be assembled from NAND alone. In IPA texts - negative logical product; NAND-flash is named after the cell connection scheme.",
+   "decoys": [
+    "Nested AND",
+    "Normal AND",
+    "Null AND"
+   ],
+   "qids": [
+    "2015A-A-21",
+    "2016A-A-01",
+    "2016S-A-25",
+    "2017A-A-22",
+    "2017S-A-01",
+    "2017S-A-25",
+    "2018S-A-03",
+    "2018S-A-22",
+    "2019A-A-22",
+    "2019A-A-24",
+    "2020A-A-20",
+    "2020A-A-22",
+    "2021S-A-21",
+    "2022A-A-01",
+    "2023A-A-20",
+    "2024A-A-28",
+    "2025S-A-01",
+    "2026S-A-17"
+   ]
+  },
+  {
+   "id": "OSI",
+   "abbr": "OSI",
+   "topic": "net",
+   "full": "Open Systems Interconnection",
+   "ru": "Open Systems Interconnection - ISO 7-Level Reference Model",
+   "note": "ISO reference model of 7 layers: physical, link, network, transport, session, presentation, application. Repeater - L1, bridge and switch - L2, router - L3, gateway - L4-L7.",
+   "decoys": [
+    "Open Standards Integration",
+    "Operational Systems Interface",
+    "Optical Signal Interconnection"
+   ],
+   "qids": [
+    "2015A-A-32",
+    "2015S-A-33",
+    "2015S-A-35",
+    "2016A-A-32",
+    "2016S-A-23",
+    "2017A-A-30",
+    "2017S-A-33",
+    "2018A-A-33",
+    "2019A-A-32",
+    "2019A-A-74",
+    "2020A-A-19",
+    "2020A-A-31",
+    "2020S-A-31",
+    "2021A-A-30",
+    "2024A-A-23",
+    "2025A-A-25",
+    "2025S-A-24"
+   ]
+  },
+  {
+   "id": "HTML",
+   "abbr": "HTML",
+   "topic": "net",
+   "full": "HyperText Markup Language",
+   "ru": "hypertext markup language - structure of web pages through tags",
+   "note": "Describes the structure of a web page with tags; the design is set by CSS, the behavior by JavaScript. Based on SGML; XHTML is its strict XML version. HTML is rendered by the browser on the client, it is not executed on the server.",
+   "decoys": [
+    "HyperText Modeling Language",
+    "HyperTable Markup Layer",
+    "HyperText Media Layout"
+   ],
+   "qids": [
+    "2015A-A-24",
+    "2016A-A-08",
+    "2017A-A-15",
+    "2017A-A-24",
+    "2018A-A-40",
+    "2019A-A-40",
+    "2019A-A-46",
+    "2019S-A-37",
+    "2020A-A-34",
+    "2020S-A-35",
+    "2020S-A-43",
+    "2021A-A-10",
+    "2022A-A-19",
+    "2023A-A-10",
+    "2023S-A-35",
+    "2025A-A-26"
+   ]
+  },
+  {
+   "id": "LAN",
+   "abbr": "LAN",
+   "topic": "net",
+   "full": "Local Area Network",
+   "ru": "local area network - a network within a building or campus",
+   "note": "A network within an office, building or campus, usually Ethernet or Wi-Fi. The opposite is WAN (wide area network between remote sites); logical division of one LAN into segments - VLAN.",
+   "decoys": [
+    "Limited Access Network",
+    "Logical Addressing Network",
+    "Line Aggregation Network"
+   ],
+   "qids": [
+    "2016A-A-31",
+    "2017A-A-31",
+    "2017A-A-42",
+    "2018A-A-16",
+    "2018A-A-36",
+    "2018S-A-32",
+    "2019S-A-32",
+    "2021S-A-31",
+    "2022A-A-44",
+    "2022S-A-43",
+    "2023A-A-31",
+    "2023A-A-32",
+    "2023S-A-40",
+    "2024A-B-17",
+    "2025A-A-12",
+    "2025A-A-25"
+   ]
+  },
+  {
+   "id": "DBMS",
+   "abbr": "DBMS",
+   "topic": "db",
+   "full": "Database Management System",
+   "ru": "database management system (DBMS) - data storage and access",
+   "note": "Software that stores data and gives access to it: processes SQL, transactions with ACID properties, locks, recovery from failures using the log (rollback, roll-forward).",
+   "decoys": [
+    "Database Mirroring Service",
+    "Database Migration Suite",
+    "Database Modeling Standard"
+   ],
+   "qids": [
+    "2015A-A-39",
+    "2015S-A-30",
+    "2016A-A-49",
+    "2016S-A-29",
+    "2017A-A-25",
+    "2018A-A-30",
+    "2019A-A-27",
+    "2019S-A-28",
+    "2020A-A-38",
+    "2023A-A-25",
+    "2025S-A-18",
+    "2026S-A-23",
+    "2026S-A-38",
+    "2016S-A-45",
+    "2021S-A-28"
+   ],
+   "spellings": [
+    "DB"
+   ]
+  },
+  {
+   "id": "HTTPS",
+   "abbr": "HTTPS",
+   "topic": "net",
+   "full": "HyperText Transfer Protocol Secure",
+   "ru": "secure HTTP - HTTP over SSL/TLS with encryption (port 443)",
+   "note": "HTTP wrapped in SSL/TLS: encrypts traffic and uses a certificate to confirm the authenticity of the server, port 443. In questions it is written as “HTTP over SSL/TLS”; to the question “what is used together with HTTP in HTTPS” the answer is TLS.",
+   "decoys": [
+    "HyperText Transaction Protocol Secure",
+    "HyperText Tunneling Protocol Service",
+    "HyperTerminal Transport Protocol Secure"
+   ],
+   "qids": [
+    "2016A-A-42",
+    "2016S-A-40",
+    "2016S-A-48",
+    "2018S-A-43",
+    "2020S-A-42",
+    "2021S-A-42",
+    "2022A-A-39",
+    "2024A-B-20",
+    "2024S-B-18",
+    "2024S-B-19",
+    "2024S-B-20",
+    "2025A-A-33",
+    "2025S-A-31",
+    "2025S-B-17",
+    "2026S-B-20"
+   ]
+  },
+  {
+   "id": "HTTP",
+   "abbr": "HTTP",
+   "topic": "net",
+   "full": "HyperText Transfer Protocol",
+   "ru": "Hypertext Transfer Protocol - Web Page Exchange (port 80)",
+   "note": "Application protocol over TCP, port 80; It itself does not store state between requests, so cookies are used for sessions. The secure option is HTTPS (HTTP over SSL/TLS, port 443).",
+   "decoys": [
+    "HyperText Transaction Protocol",
+    "HyperText Tunneling Protocol",
+    "HyperTerminal Transport Protocol"
+   ],
+   "qids": [
+    "2015A-A-34",
+    "2015S-A-37",
+    "2016A-A-42",
+    "2016S-A-35",
+    "2016S-A-48",
+    "2017A-A-15",
+    "2018S-A-35",
+    "2020S-A-42",
+    "2022A-A-39",
+    "2024S-B-17",
+    "2024S-B-20",
+    "2025A-A-33",
+    "2025S-A-31",
+    "2025S-A-32"
+   ]
+  },
+  {
+   "id": "DHCP",
+   "abbr": "DHCP",
+   "topic": "net",
+   "full": "Dynamic Host Configuration Protocol",
+   "ru": "Dynamic Host Configuration Protocol - automatic IP address issuance",
+   "note": "When a PC is connected, the DHCP server automatically provides it with an IP address, subnet mask, default gateway and DNS server address; works over UDP. Not to be confused with DNS (name → IP) and NAPT (shared global IP).",
+   "decoys": [
+    "Distributed Host Control Protocol",
+    "Dynamic Hardware Connection Protocol",
+    "Domain Host Configuration Protocol"
+   ],
+   "qids": [
+    "2016S-A-35",
+    "2016S-A-36",
+    "2017A-A-31",
+    "2018A-A-34",
+    "2018A-A-36",
+    "2018S-A-31",
+    "2019S-A-35",
+    "2020S-A-38",
+    "2021A-A-31",
+    "2021A-A-33",
+    "2021S-A-33",
+    "2022S-A-30",
+    "2023A-A-32"
+   ]
+  },
+  {
+   "id": "SLA",
+   "abbr": "SLA",
+   "topic": "mgmt",
+   "full": "Service Level Agreement",
+   "ru": "service level agreement - agreement on the quality of IT services",
+   "note": "Fixes measurable goals: availability, response and recovery time. Allowable downtime = service hours × (1 − availability): 14 hours × 30 days. × 0.5% = 2.1 hours. Internal agreement - OLA.",
+   "decoys": [
+    "Service Level Assessment",
+    "System Load Analysis",
+    "Support Line Allocation"
+   ],
+   "qids": [
+    "2015A-A-57",
+    "2015A-A-58",
+    "2017A-A-60",
+    "2019A-A-56",
+    "2019A-A-61",
+    "2020S-A-56",
+    "2021S-A-55",
+    "2022S-A-56",
+    "2023A-A-55",
+    "2024A-A-43",
+    "2025A-A-43",
+    "2025S-A-43",
+    "2026S-A-45"
+   ]
+  },
+  {
+   "id": "XOR",
+   "abbr": "XOR",
+   "topic": "hw",
+   "full": "Exclusive OR",
+   "ru": "exclusive OR (addition modulo 2) - 1 if the inputs are different",
+   "note": "0⊕0=0, 0⊕1=1, 1⊕1=0. XOR with a mask inverts the bits, where in the mask is 1; A XOR A = 0. In IPA texts - exclusive logical sum.",
+   "decoys": [
+    "Extended OR",
+    "Exact OR",
+    "Exchange OR"
+   ],
+   "qids": [
+    "2016A-A-01",
+    "2017A-A-22",
+    "2017S-A-01",
+    "2017S-A-25",
+    "2018S-A-22",
+    "2020A-A-04",
+    "2020S-A-23",
+    "2021S-A-21",
+    "2022A-A-01",
+    "2024A-A-28",
+    "2025S-A-01",
+    "2025S-B-06",
+    "2026S-A-17"
+   ]
+  },
+  {
+   "id": "RFID",
+   "abbr": "RFID",
+   "topic": "hw",
+   "full": "Radio Frequency Identification",
+   "ru": "RFID - contactless reading of IC tags",
+   "note": "The tag is a tiny chip (IC) with an antenna; read over the radio without contact or line of sight, even through the packaging. Passive tags are powered by the reader field; GPS is not used.",
+   "decoys": [
+    "Remote Field Identity",
+    "Radio Frame Identifier",
+    "Reader Feedback Identification"
+   ],
+   "qids": [
+    "2015S-A-73",
+    "2016A-A-70",
+    "2018A-A-35",
+    "2018S-A-72",
+    "2019S-A-22",
+    "2020A-A-72",
+    "2020S-A-41",
+    "2021A-A-34",
+    "2022S-A-72",
+    "2023A-A-74",
+    "2024S-A-28",
+    "2025A-A-54"
+   ]
+  },
+  {
+   "id": "ARP",
+   "abbr": "ARP",
+   "topic": "net",
+   "full": "Address Resolution Protocol",
+   "ru": "Address Resolution Protocol - finds the MAC address from the IP address",
+   "note": "Using a known IP address, a broadcast request finds out the MAC address of a node on the same network; The arp -a command shows the match cache. The inverse problem is RARP (MAC → IP). Not to be confused with DNS (name → IP).",
+   "decoys": [
+    "Address Routing Protocol",
+    "Automatic Registration Protocol",
+    "Access Request Protocol"
+   ],
+   "qids": [
+    "2017S-A-35",
+    "2018A-A-34",
+    "2018S-A-31",
+    "2018S-A-34",
+    "2021A-A-33",
+    "2022A-A-31",
+    "2022A-A-33",
+    "2022S-A-35",
+    "2023S-A-34",
+    "2025A-A-24",
+    "2025S-A-25"
+   ]
+  },
+  {
+   "id": "DMZ",
+   "abbr": "DMZ",
+   "topic": "sec",
+   "full": "Demilitarized Zone",
+   "ru": "demilitarized zone - a segment between the Internet and the internal network",
+   "note": "A segment for public servers (Web, mail, DNS), separated by a firewall from both the Internet and the internal LAN: having hacked such a server, the attacker does not immediately get into the internal network.",
+   "decoys": [
+    "Demarcated Zone",
+    "Domain Monitoring Zone",
+    "Data-Mirroring Zone"
+   ],
+   "qids": [
+    "2015A-A-43",
+    "2016S-A-45",
+    "2017S-A-46",
+    "2020A-A-42",
+    "2021A-A-42",
+    "2022S-A-44",
+    "2022S-A-45",
+    "2023A-A-42",
+    "2024S-B-19",
+    "2024S-B-20",
+    "2025A-B-18"
+   ]
+  },
+  {
+   "id": "DRAM",
+   "abbr": "DRAM",
+   "topic": "hw",
+   "full": "Dynamic Random Access Memory",
+   "ru": "dynamic memory - capacitors, need regeneration (refresh)",
+   "note": "Cell - capacitor and transistor; The charge leaks, so periodic refresh is needed. Cheap and capacious, goes to the main memory of the PC. The opposite is SRAM (flip-flop, without refresh, faster, for cache).",
+   "decoys": [
+    "Direct Read Access Memory",
+    "Distributed Random Access Memory",
+    "Dynamic Register Address Memory"
+   ],
+   "qids": [
+    "2015A-A-21",
+    "2015S-A-25",
+    "2016A-A-21",
+    "2017A-A-11",
+    "2017A-A-23",
+    "2017S-A-23",
+    "2019S-A-10",
+    "2020A-A-20",
+    "2020S-A-11",
+    "2022A-A-14",
+    "2022A-A-22"
+   ]
+  },
+  {
+   "id": "IC",
+   "abbr": "IC",
+   "topic": "hw",
+   "full": "Integrated Circuit",
+   "ru": "integrated circuit (chip) - the basis of chip cards and tags",
+   "note": "Microcircuit on a chip. The IC card (smart card) stores data and keys on a chip and is used in conjunction with a PIN; IC tag (RFID) is a chip with an antenna that can be read by radio without contact.",
+   "decoys": [
+    "Intelligent Chip",
+    "Information Carrier",
+    "Internal Circuit"
+   ],
+   "qids": [
+    "2015A-A-40",
+    "2015S-A-66",
+    "2015S-A-73",
+    "2016A-A-70",
+    "2018S-A-42",
+    "2019A-A-66",
+    "2020A-A-72",
+    "2023A-A-74",
+    "2023S-A-61",
+    "2025A-A-54",
+    "2025S-A-30"
+   ]
+  },
+  {
+   "id": "IoT",
+   "abbr": "IoT",
+   "topic": "strat",
+   "full": "Internet of Things",
+   "ru": "Internet of things - devices with sensors connected to the network",
+   "note": "Sensors, machinery and equipment are connected to the network: they collect data, transmit it for analysis and are controlled remotely. Chain in tasks: collection (sensor) → transmission (network) → analysis → use.",
+   "decoys": [
+    "Intranet of Terminals",
+    "Integration of Telemetry",
+    "Interconnection of Transmitters"
+   ],
+   "qids": [
+    "2017S-A-71",
+    "2018A-A-35",
+    "2018A-A-73",
+    "2019S-A-42",
+    "2019S-A-71",
+    "2021A-A-34",
+    "2022S-A-70",
+    "2022S-A-73",
+    "2023A-A-70",
+    "2023S-A-74",
+    "2025A-A-53"
+   ]
+  },
+  {
+   "id": "SCM",
+   "abbr": "SCM",
+   "topic": "strat",
+   "full": "Supply Chain Management",
+   "ru": "supply chain management - from component procurement to sales",
+   "note": "Chain participants (suppliers, manufacturers, distributors, stores) exchange data in real time to reduce inventories and reduce lead time. In software development SCM - Software Configuration Management.",
+   "decoys": [
+    "Sales Channel Management",
+    "Stock Control Method",
+    "Supplier Cost Monitoring"
+   ],
+   "qids": [
+    "2015S-A-71",
+    "2018A-A-70",
+    "2019A-A-62",
+    "2019S-A-64",
+    "2020A-A-71",
+    "2022A-A-74",
+    "2023A-A-63",
+    "2023A-A-69",
+    "2023S-A-72",
+    "2025A-A-55",
+    "2025S-A-52"
+   ]
+  },
+  {
+   "id": "SMTP",
+   "abbr": "SMTP",
+   "topic": "net",
+   "full": "Simple Mail Transfer Protocol",
+   "ru": "simple mail transfer protocol - sending and forwarding letters",
+   "note": "Sends letters from the client to the server and forwards them between servers (port 25; for clients 587 with SMTP-AUTH). Receiving from the server - POP3 or IMAP, attachments are encoded by MIME.",
+   "decoys": [
+    "Secure Mail Transport Protocol",
+    "Standard Message Transfer Protocol",
+    "Simple Mailbox Tracking Protocol"
+   ],
+   "qids": [
+    "2016A-A-33",
+    "2016S-A-36",
+    "2018S-A-31",
+    "2019A-A-36",
+    "2020A-A-34",
+    "2020S-A-35",
+    "2021S-A-44",
+    "2023S-A-35",
+    "2023S-A-45",
+    "2024A-A-25",
+    "2025A-A-26"
+   ]
+  },
+  {
+   "id": "MTBF",
+   "abbr": "MTBF",
+   "topic": "mgmt",
+   "full": "Mean Time Between Failures",
+   "ru": "mean time between failures - the average operating time between failures",
+   "note": "Availability = MTBF / (MTBF + MTTR). Series: A1 × A2, parallel: 1 − (1 − A1)(1 − A2). Example: 45 / (45 + 5) = 0.9; two such devices in series - 0.81.",
+   "decoys": [
+    "Maximum Time Before Failover",
+    "Minimum Tolerance Before Fault",
+    "Mean Throughput Between Faults"
+   ],
+   "qids": [
+    "2015A-A-15",
+    "2015S-A-17",
+    "2016A-A-13",
+    "2016S-A-18",
+    "2017S-A-17",
+    "2018S-A-15",
+    "2019A-A-16",
+    "2021S-A-16",
+    "2022A-A-57",
+    "2024A-A-44"
+   ]
+  },
+  {
+   "id": "NOR",
+   "abbr": "NOR",
+   "topic": "hw",
+   "full": "Not OR",
+   "ru": "NOR - inversion of OR: 1 only when all inputs are 0",
+   "note": "Also a universal element. Output 1 with both inputs 0 gives NOR and XNOR - a common question. In IPA texts - negative logical sum; NOR-flash is a type of flash memory.",
+   "decoys": [
+    "Nested OR",
+    "Numeric OR",
+    "Neutral OR"
+   ],
+   "qids": [
+    "2015A-A-21",
+    "2016S-A-25",
+    "2017A-A-22",
+    "2017S-A-25",
+    "2018S-A-22",
+    "2020A-A-20",
+    "2020A-A-22",
+    "2021S-A-21",
+    "2022S-A-01",
+    "2022S-A-21"
+   ]
+  },
+  {
+   "id": "SWOT",
+   "abbr": "SWOT",
+   "topic": "strat",
+   "full": "Strengths, Weaknesses, Opportunities and Threats",
+   "ru": "analysis of strengths and weaknesses, opportunities and threats",
+   "note": "S and W are internal factors of the company, O and T are external. Answer the question about factors that help or hinder the goals of the organization. Not to be confused with PEST (external environment only), 3C and five forces.",
+   "decoys": [
+    "Strategies, Workflows, Objectives and Targets",
+    "Sales, Workforce, Operations and Technology",
+    "Stakeholders, Workforce, Outcomes and Trends"
+   ],
+   "qids": [
+    "2015A-A-67",
+    "2015A-A-68",
+    "2015S-A-69",
+    "2016A-A-67",
+    "2018A-A-68",
+    "2019A-A-68",
+    "2019A-A-70",
+    "2020S-A-68",
+    "2021A-A-66",
+    "2023A-A-68"
+   ]
+  },
+  {
+   "id": "VPN",
+   "abbr": "VPN",
+   "topic": "net",
+   "full": "Virtual Private Network",
+   "ru": "virtual private network - a secure tunnel through a public network",
+   "note": "Creates an encrypted tunnel over the Internet, so that remote employees work as if they were on the company's private network (IPsec, SSL-VPN). To divide the network into departments, the answer is VLAN, for public servers - DMZ.",
+   "decoys": [
+    "Virtual Proxy Network",
+    "Verified Packet Network",
+    "Variable Path Network"
+   ],
+   "qids": [
+    "2015A-A-43",
+    "2017S-A-46",
+    "2018A-A-45",
+    "2021A-A-42",
+    "2021A-A-44",
+    "2021S-A-41",
+    "2022A-A-39",
+    "2023A-A-42",
+    "2024A-B-20",
+    "2026S-B-20"
+   ]
+  },
+  {
+   "id": "LRU",
+   "abbr": "LRU",
+   "topic": "algo",
+   "full": "Least Recently Used",
+   "ru": "“not used for a long time” - the page without hits for the longest time is displaced",
+   "note": "Page and cache replacement algorithm: the page that has not been accessed for the longest time is unloaded. Not to be confused with LFU (least hits) and FIFO (first loaded).",
+   "decoys": [
+    "Least Referenced Unit",
+    "Last Replaced Unit",
+    "Lowest Retention Usage"
+   ],
+   "qids": [
+    "2015A-A-17",
+    "2016A-A-18",
+    "2017S-A-19",
+    "2018A-A-21",
+    "2019S-A-19",
+    "2020S-A-17",
+    "2020S-A-18",
+    "2021S-A-18",
+    "2025A-A-15"
+   ]
+  },
+  {
+   "id": "MRP",
+   "abbr": "MRP",
+   "topic": "strat",
+   "full": "Material Requirements Planning",
+   "ru": "material requirements planning - what, how much and when to order",
+   "note": "Based on the production schedule, BOM specifications and inventories, calculates the volumes and timing of ordering materials, taking into account lead time: net demand = gross - stock - already ordered. MRP II - Manufacturing Resource Planning.",
+   "decoys": [
+    "Material Replenishment Process",
+    "Machine Routing Plan",
+    "Manufacturing Requisition Procedure"
+   ],
+   "qids": [
+    "2017S-A-74",
+    "2018A-A-74",
+    "2018S-A-71",
+    "2019A-A-73",
+    "2021A-A-72",
+    "2022A-A-70",
+    "2022S-A-71",
+    "2024A-A-54",
+    "2025S-A-54"
+   ]
+  },
+  {
+   "id": "PMBOK",
+   "abbr": "PMBOK",
+   "topic": "mgmt",
+   "full": "Project Management Body of Knowledge",
+   "ru": "Project Management Body of Knowledge - PMI Guide",
+   "note": "The 6th edition has 10 knowledge areas (integration, content, timing, cost, quality, resources, communications, risk, procurement, stakeholders) and 5 process groups; The exam questions are based on them.",
+   "decoys": [
+    "Project Monitoring Book of Knowledge",
+    "Program Management Basis of Knowledge",
+    "Portfolio Methods Book of Knowledge"
+   ],
+   "qids": [
+    "2015S-A-56",
+    "2016A-A-51",
+    "2016A-A-54",
+    "2017A-A-51",
+    "2017S-A-52",
+    "2017S-A-53",
+    "2018S-A-53",
+    "2020A-A-51",
+    "2020S-A-51"
+   ]
+  },
+  {
+   "id": "RAID",
+   "abbr": "RAID",
+   "topic": "hw",
+   "full": "Redundant Array of Independent Disks",
+   "ru": "redundant array of independent disks - reliability and speed",
+   "note": "RAID 0 - striping without redundancy, RAID 1 - mirroring (from 2 disks), RAID 5 - distributed parity (from 3), RAID 6 - double parity. Initially, “Inexpensive Disks” is also correct.",
+   "decoys": [
+    "Replicated Array of Integrated Drives",
+    "Reliable Allocation of Indexed Disks",
+    "Rapid Access to Interleaved Data"
+   ],
+   "qids": [
+    "2017A-A-13",
+    "2017S-A-16",
+    "2020A-A-15",
+    "2020S-A-14",
+    "2021A-A-15",
+    "2021S-A-15",
+    "2023A-A-16",
+    "2023S-A-15",
+    "2026S-A-12"
+   ]
+  },
+  {
+   "id": "USB",
+   "abbr": "USB",
+   "topic": "hw",
+   "full": "Universal Serial Bus",
+   "ru": "universal serial bus - connecting peripherals",
+   "note": "Serial interface: up to 127 devices via hubs, hot pluggable, bus powered; USB 3.0 added SuperSpeed ​​5 Gbps. In safety, USB flash drives are a route for infection and data leakage.",
+   "decoys": [
+    "Unified Storage Bus",
+    "Universal Signal Bridge",
+    "Uniform Serial Buffer"
+   ],
+   "qids": [
+    "2015A-A-36",
+    "2017A-A-38",
+    "2018A-A-13",
+    "2020S-A-58",
+    "2021A-A-14",
+    "2021A-A-38",
+    "2021S-A-14",
+    "2024S-A-10",
+    "2025A-A-27"
+   ]
+  },
+  {
+   "id": "WTO",
+   "abbr": "WTO",
+   "topic": "strat",
+   "full": "World Trade Organization",
+   "ru": "World Trade Organization (WTO) - rules for global trade",
+   "note": "An international organization that sets trade rules; its TRIPS agreement governs the protection of intellectual property, including software. Not to be confused with WIPO - World Intellectual Property Organization.",
+   "decoys": [
+    "Worldwide Trademark Office",
+    "World Tariff Observatory",
+    "World Technology Organization"
+   ],
+   "qids": [
+    "2015A-A-80",
+    "2015S-A-80",
+    "2018S-A-80",
+    "2021A-A-80",
+    "2021S-A-80",
+    "2022A-A-80",
+    "2023A-A-80",
+    "2023S-A-80",
+    "2026S-A-60"
+   ]
+  },
+  {
+   "id": "AES",
+   "abbr": "AES",
+   "topic": "sec",
+   "full": "Advanced Encryption Standard",
+   "ru": "symmetric block cipher standard, successor to DES",
+   "note": "Symmetric block cipher: 128-bit block, 128/192/256-bit key, one key for encryption and decryption. Replaced DES. Not to be confused with RSA (public key) and SHA-256 (hash function).",
+   "decoys": [
+    "Asymmetric Encryption Scheme",
+    "Authenticated Exchange Standard",
+    "Applied Encryption System"
+   ],
+   "qids": [
+    "2016A-A-36",
+    "2017S-A-41",
+    "2019S-A-40",
+    "2020A-A-36",
+    "2021S-A-38",
+    "2022A-A-36",
+    "2022A-A-44",
+    "2024S-A-29"
+   ]
+  },
+  {
+   "id": "E-R",
+   "abbr": "E-R",
+   "topic": "db",
+   "full": "Entity-Relationship",
+   "ru": "“entity-relationship” - a data model of entities, attributes and relationships",
+   "note": "E-R diagram (ERD) shows entities, their attributes and relationships with cardinality 1:1, 1:N, M:N; basis for conceptual database design. Building an ERD using a ready-made database - reverse engineering.",
+   "decoys": [
+    "Event-Response",
+    "Element-Reference",
+    "Entity-Record"
+   ],
+   "qids": [
+    "2018S-A-50",
+    "2021A-A-27",
+    "2023A-A-50",
+    "2024S-A-19",
+    "2017S-A-30",
+    "2022S-A-25",
+    "2024A-A-19",
+    "2025A-A-48"
+   ],
+   "spellings": [
+    "ER",
+    "ERD"
+   ]
+  },
+  {
+   "id": "ICMP",
+   "abbr": "ICMP",
+   "topic": "net",
+   "full": "Internet Control Message Protocol",
+   "ru": "Control Message Protocol - Delivery Errors and Diagnostics (ping)",
+   "note": "Works together with IP at the network level: reports errors (Destination Unreachable, Time Exceeded) and serves for diagnostics - ping (Echo/Echo Reply), traceroute. An avalanche of ICMP packets during quiet times is a sign of DoS.",
+   "decoys": [
+    "Internet Connection Management Protocol",
+    "Interface Control Monitoring Protocol",
+    "Internal Channel Message Protocol"
+   ],
+   "qids": [
+    "2015A-A-33",
+    "2015S-A-35",
+    "2018A-A-39",
+    "2022A-A-31",
+    "2022A-A-33",
+    "2022S-A-35",
+    "2023S-A-34",
+    "2024S-B-20"
+   ]
+  },
+  {
+   "id": "ITIL",
+   "abbr": "ITIL",
+   "topic": "mgmt",
+   "full": "Information Technology Infrastructure Library",
+   "ru": "IT Infrastructure Library - IT Service Management Best Practices",
+   "note": "Set of ITSM practices: service desk, incident management, problems, changes, configuration (CI, CMDB), service level (SLA). The certified standard based on it is ISO/IEC 20000.",
+   "decoys": [
+    "Information Technology Integration Lifecycle",
+    "Integrated Technology Infrastructure Licensing",
+    "Information Technology Incident Log"
+   ],
+   "qids": [
+    "2015S-A-55",
+    "2016S-A-61",
+    "2017A-A-59",
+    "2017S-A-57",
+    "2018S-A-55",
+    "2019S-A-57",
+    "2020S-A-55",
+    "2024S-A-43"
+   ]
+  },
+  {
+   "id": "MTTR",
+   "abbr": "MTTR",
+   "topic": "mgmt",
+   "full": "Mean Time to Repair",
+   "ru": "average recovery time - how long does a repair last on average?",
+   "note": "Availability = MTBF / (MTBF + MTTR): the lower the MTTR (remote service, spare parts), the higher the availability; prevention increases MTBF. Also deciphers Mean Time to Recovery / Restore.",
+   "decoys": [
+    "Maximum Time to Reboot",
+    "Minimum Time to Replicate",
+    "Mean Timeout to Reconnect"
+   ],
+   "qids": [
+    "2015A-A-15",
+    "2015S-A-17",
+    "2016A-A-13",
+    "2017S-A-17",
+    "2018S-A-15",
+    "2019A-A-16",
+    "2021S-A-16",
+    "2024A-A-44"
+   ]
+  },
+  {
+   "id": "SRAM",
+   "abbr": "SRAM",
+   "topic": "hw",
+   "full": "Static Random Access Memory",
+   "ru": "static memory - on flip-flops, without regeneration",
+   "note": "Cell - flip-flop, no refresh needed; fast, but expensive and of low capacity, so it is used as cache memory. A common question is “what kind of flip-flop memory?” the answer is SRAM, not DRAM and not SDRAM.",
+   "decoys": [
+    "Sequential Read Access Memory",
+    "Shared Random Access Memory",
+    "Secure Register Array Memory"
+   ],
+   "qids": [
+    "2015S-A-25",
+    "2016A-A-21",
+    "2017A-A-11",
+    "2017A-A-23",
+    "2019S-A-10",
+    "2020S-A-11",
+    "2022A-A-14",
+    "2022A-A-22"
+   ]
+  },
+  {
+   "id": "SaaS",
+   "abbr": "SaaS",
+   "topic": "dev",
+   "full": "Software as a Service",
+   "ru": "Software as a service - ready-made application via the Internet",
+   "note": "The provider manages everything, including the application; the client only uses and configures (mail, CRM). PaaS is a platform for your applications, IaaS is virtual servers, the OS is installed by the client.",
+   "decoys": [
+    "Server as a Service",
+    "Support as a Service",
+    "System as a Service"
+   ],
+   "qids": [
+    "2015A-A-64",
+    "2018A-A-43",
+    "2018S-A-62",
+    "2019A-A-65",
+    "2019S-A-64",
+    "2023A-A-63",
+    "2025S-A-11",
+    "2025S-A-29"
+   ]
+  },
+  {
+   "id": "TRIPS",
+   "abbr": "TRIPS",
+   "topic": "strat",
+   "full": "Trade-Related Aspects of Intellectual Property Rights",
+   "ru": "TRIPS Agreement (WTO) - Trade Aspects of Intellectual Property Rights",
+   "note": "Programs are protected by copyright as literary works, databases as compilations. Algorithms, programming languages ​​and ideas are not protected by copyright.",
+   "decoys": [
+    "Technology-Related Aspects of Intellectual Property Rights",
+    "Trade-Regulated Aspects of Industrial Property Rights",
+    "Treaty-Related Aspects of International Patent Rights"
+   ],
+   "qids": [
+    "2015A-A-80",
+    "2015S-A-80",
+    "2017S-A-80",
+    "2018S-A-80",
+    "2019A-A-80",
+    "2021A-A-80",
+    "2022A-A-80",
+    "2023A-A-80"
+   ]
+  },
+  {
+   "id": "WAF",
+   "abbr": "WAF",
+   "topic": "sec",
+   "full": "Web Application Firewall",
+   "ru": "web application firewall - filters HTTP requests to a web application",
+   "note": "Analyzes the contents of HTTP requests and blocks attacks on web application vulnerabilities: SQL injection, XSS, etc. A regular firewall looks at IP addresses and ports and does not see such attacks.",
+   "decoys": [
+    "Web Access Filter",
+    "Wireless Authentication Framework",
+    "Web Audit Facility"
+   ],
+   "qids": [
+    "2016A-A-36",
+    "2016S-A-46",
+    "2018A-A-45",
+    "2021S-A-41",
+    "2022A-A-44",
+    "2025A-A-33",
+    "2025A-B-18",
+    "2025S-A-32"
+   ]
+  },
+  {
+   "id": "WBS",
+   "abbr": "WBS",
+   "topic": "mgmt",
+   "full": "Work Breakdown Structure",
+   "ru": "hierarchical work structure - decomposition of the project into work packages",
+   "note": "Hierarchical decomposition of the project scope based on results to work packages; created in content management (scope). The order and timing of work is shown not by the WBS, but by the PERT/CPM and Gantt chart.",
+   "decoys": [
+    "Workload Balancing Schedule",
+    "Work Budget Summary",
+    "Weighted Baseline Schedule"
+   ],
+   "qids": [
+    "2015A-A-53",
+    "2016S-A-55",
+    "2017A-A-56",
+    "2020S-A-51",
+    "2020S-A-54",
+    "2022A-A-53",
+    "2022S-A-52",
+    "2024A-A-41"
+   ]
+  },
+  {
+   "id": "CIO",
+   "abbr": "CIO",
+   "topic": "strat",
+   "full": "Chief Information Officer",
+   "ru": "Director of Information Technology - responsible for IT strategy",
+   "note": "A top manager who plans information strategy in conjunction with business strategy and optimizes the effect of IT investments throughout the company. Not to be confused with CTO (technology and R&D) and CISO (security).",
+   "decoys": [
+    "Chief Inspection Officer",
+    "Chief Interface Officer",
+    "Central Infrastructure Office"
+   ],
+   "qids": [
+    "2016A-A-74",
+    "2017A-A-79",
+    "2019S-A-75",
+    "2020A-A-76",
+    "2021A-A-77",
+    "2023A-A-75",
+    "2025A-A-57"
+   ]
+  },
+  {
+   "id": "FIFO",
+   "abbr": "FIFO",
+   "topic": "algo",
+   "full": "First In, First Out",
+   "ru": "“first to come, first to leave” - the principle of queue; reserve valuation method",
+   "note": "The element that was added first is retrieved first. In the exam: queue, replacement of pages (the oldest downloaded is unloaded), inventory assessment (early batches are written off). The opposite is LIFO.",
+   "decoys": [
+    "Fast Input, Fast Output",
+    "Fixed Index, Floating Order",
+    "First Indexed, First Ordered"
+   ],
+   "qids": [
+    "2015S-A-07",
+    "2016S-A-78",
+    "2017S-A-19",
+    "2017S-A-78",
+    "2019S-A-19",
+    "2022A-A-17",
+    "2023A-A-78"
+   ]
+  },
+  {
+   "id": "IEEE",
+   "abbr": "IEEE",
+   "topic": "dev",
+   "full": "Institute of Electrical and Electronics Engineers",
+   "ru": "Institute of Electrical and Electronics Engineers - 802.x Standards",
+   "note": "Issues standards IEEE 802.3 (Ethernet), 802.11 (Wi-Fi; 802.11n - up to 600 Mbit/s), 754 (floating point). Not to be confused with IETF (Internet protocols, RFC) and ANSI (US national body).",
+   "decoys": [
+    "Institute of Electronic and Embedded Engineers",
+    "International Electrical and Electronics Exchange",
+    "Institute of Energy and Electrical Equipment"
+   ],
+   "qids": [
+    "2019A-A-33",
+    "2019A-A-35",
+    "2020A-A-80",
+    "2023A-A-33",
+    "2023S-A-80",
+    "2025A-A-01",
+    "2026S-A-27"
+   ]
+  },
+  {
+   "id": "MIME",
+   "abbr": "MIME",
+   "topic": "net",
+   "full": "Multipurpose Internet Mail Extensions",
+   "ru": "multi-purpose mail extensions - attachments and non-ASCII text in letters",
+   "note": "Expands the format of letter headers (Content-Type, Base64 encoding) to transmit not only ASCII text, but also images, audio, video. S/MIME adds encryption and signing. Distractors: SMTP, MHS, HTML.",
+   "decoys": [
+    "Multimedia Internet Message Encoding",
+    "Mixed Information Mail Exchange",
+    "Multipart Internet Message Encapsulation"
+   ],
+   "qids": [
+    "2016A-A-33",
+    "2020A-A-34",
+    "2020S-A-35",
+    "2021A-A-44",
+    "2023S-A-35",
+    "2023S-A-45",
+    "2025A-A-26"
+   ]
+  },
+  {
+   "id": "MIPS",
+   "abbr": "MIPS",
+   "topic": "hw",
+   "full": "Million Instructions Per Second",
+   "ru": "million instructions per second - processor performance",
+   "note": "MIPS = frequency (MHz) / CPI; average instruction time = 1 / (MIPS × 10^6), at 50 MIPS - 20 ns. Transactions per second = MIPS × 10^6 × load / instructions per transaction.",
+   "decoys": [
+    "Million Interrupts Per Second",
+    "Memory Instructions Per Second",
+    "Mean Instruction Processing Speed"
+   ],
+   "qids": [
+    "2015S-A-12",
+    "2019A-A-10",
+    "2019S-A-09",
+    "2021S-A-12",
+    "2022A-A-12",
+    "2024A-A-08",
+    "2025S-A-08"
+   ]
+  },
+  {
+   "id": "PKI",
+   "abbr": "PKI",
+   "topic": "sec",
+   "full": "Public Key Infrastructure",
+   "ru": "public key infrastructure - CA, certificates, their revocation",
+   "note": "Associates a public key with its owner through a digital certificate signed by a certificate authority (CA); includes the issuance, verification, and revocation of certificates (CRLs). PKI is not an encryption algorithm.",
+   "decoys": [
+    "Private Key Integration",
+    "Protected Key Interchange",
+    "Public Key Identification"
+   ],
+   "qids": [
+    "2018A-A-42",
+    "2019A-A-39",
+    "2021S-A-38",
+    "2022S-A-38",
+    "2023A-A-40",
+    "2024A-B-20",
+    "2024S-B-18"
+   ]
+  },
+  {
+   "id": "RFI",
+   "abbr": "RFI",
+   "topic": "strat",
+   "full": "Request for Information",
+   "ru": "request for information - collecting information about vendor solutions before RFP",
+   "note": "The customer asks potential suppliers for information about technologies, products, and experience to prepare the RFP. RFI comes before RFP; RFPs ask for specific proposals.",
+   "decoys": [
+    "Report for Investment",
+    "Review for Integration",
+    "Requirement for Installation"
+   ],
+   "qids": [
+    "2017A-A-68",
+    "2017S-A-67",
+    "2020S-A-66",
+    "2022A-A-65",
+    "2023A-A-65",
+    "2024S-A-48",
+    "2026S-A-48"
+   ]
+  },
+  {
+   "id": "RFP",
+   "abbr": "RFP",
+   "topic": "strat",
+   "full": "Request for Proposal",
+   "ru": "request for proposals - system requirements sent to vendors",
+   "note": "The customer sends a document with requirements and conditions to the vendors and asks for specific proposals. Order: RFI → RFP → proposals → selection; Evaluation criteria and weights are set before the RFP is sent out.",
+   "decoys": [
+    "Requirement for Procurement",
+    "Review for Purchase",
+    "Registration for Participation"
+   ],
+   "qids": [
+    "2017A-A-68",
+    "2017S-A-67",
+    "2020S-A-66",
+    "2022A-A-65",
+    "2023A-A-65",
+    "2024S-A-48",
+    "2026S-A-48"
+   ]
+  },
+  {
+   "id": "RSA",
+   "abbr": "RSA",
+   "topic": "sec",
+   "full": "Rivest-Shamir-Adleman",
+   "ru": "public key algorithm (based on the names of the authors); basis - factorization",
+   "note": "Asymmetric cipher and signature: encrypt with a public key, decrypt with a private key. Persistence - the difficulty of factoring a large number into prime factors; This is how it is distinguished from AES, DH and DSA.",
+   "decoys": [
+    "Rabin-Schnorr-Agrawal",
+    "Rogaway-Shamir-Anderson",
+    "Rijmen-Schneier-Adleman"
+   ],
+   "qids": [
+    "2016A-A-36",
+    "2019S-A-40",
+    "2020A-A-36",
+    "2021S-A-38",
+    "2022A-A-36",
+    "2024A-B-19",
+    "2024S-A-29"
+   ]
+  },
+  {
+   "id": "SOA",
+   "abbr": "SOA",
+   "topic": "dev",
+   "full": "Service-Oriented Architecture",
+   "ru": "service-oriented architecture - a system of loosely coupled services",
+   "note": "Software functions are packaged as reusable services with standard interfaces (web services, SOAP, ESB) and combined into applications. Typical distractors are ERP, CRM, BPR, outsourcing.",
+   "decoys": [
+    "System-Oriented Analysis",
+    "Software Object Architecture",
+    "Service Operation Agreement"
+   ],
+   "qids": [
+    "2015S-A-63",
+    "2016A-A-64",
+    "2018A-A-63",
+    "2019S-A-63",
+    "2022A-A-61",
+    "2024A-A-47",
+    "2025S-A-34"
+   ]
+  },
+  {
+   "id": "SSL",
+   "abbr": "SSL",
+   "topic": "sec",
+   "full": "Secure Sockets Layer",
+   "ru": "connection encryption protocol, predecessor of TLS",
+   "note": "Encrypts and authenticates the connection (HTTPS = HTTP over SSL/TLS): the session key is transmitted using a public key, the data is encrypted symmetrically. SSL is deprecated, now TLS; Secure Socket Layer is also written in the exam.",
+   "decoys": [
+    "Secure Session Link",
+    "Server Security Layer",
+    "Signed Session Login"
+   ],
+   "qids": [
+    "2016A-A-36",
+    "2016S-A-48",
+    "2018A-A-45",
+    "2020S-A-45",
+    "2021S-A-41",
+    "2023A-A-44",
+    "2025A-A-33"
+   ],
+   "spellings": [
+    "SSL/TLS"
+   ],
+   "twins": [
+    "TLS"
+   ]
+  },
+  {
+   "id": "CAD",
+   "abbr": "CAD",
+   "topic": "strat",
+   "full": "Computer Aided Design",
+   "ru": "computer-aided design - drawings and 3D models on a computer",
+   "note": "Creation of drawings and models of products on a computer based on data on shape and composition. CAM converts drawings into data for machines, CAE evaluates characteristics without a real sample, MRP calculates materials.",
+   "decoys": [
+    "Component Assembly Drawing",
+    "Capacity Allocation Diagram",
+    "Cost Analysis Database"
+   ],
+   "qids": [
+    "2015A-A-74",
+    "2017S-A-74",
+    "2019A-A-72",
+    "2019A-A-73",
+    "2021A-A-72",
+    "2023A-A-72"
+   ]
+  },
+  {
+   "id": "FCFS",
+   "abbr": "FCFS",
+   "topic": "algo",
+   "full": "First-Come, First-Served",
+   "ru": "“first come, first served” - scheduling by order of arrival",
+   "note": "Non-preemptive algorithm: processes are executed in the order they arrive. Short tasks wait behind long ones, so the average wait is usually higher than SJF. In tasks, waiting time is calculated using a Gantt chart.",
+   "decoys": [
+    "First-Created, First-Scheduled",
+    "Fixed-Cycle, Fair-Share",
+    "Fastest-Completion, First-Scheduled"
+   ],
+   "qids": [
+    "2017A-A-16",
+    "2018A-A-17",
+    "2019A-A-18",
+    "2022S-A-17",
+    "2024A-A-15",
+    "2025A-A-13"
+   ]
+  },
+  {
+   "id": "ROI",
+   "abbr": "ROI",
+   "topic": "strat",
+   "full": "Return on Investment",
+   "ru": "return on investment - the ratio of profit to investment",
+   "note": "ROI = profit (effect) / investment amount × 100%. The tasks compare projects: profits for the entire period are divided by investments. The time value of money does not take into account, unlike NPV and IRR.",
+   "decoys": [
+    "Revenue on Inventory",
+    "Ratio of Income",
+    "Recovery of Investment"
+   ],
+   "qids": [
+    "2015S-A-65",
+    "2016A-A-66",
+    "2016A-A-71",
+    "2019S-A-79",
+    "2020S-A-79",
+    "2022S-A-63"
+   ]
+  },
+  {
+   "id": "TLS",
+   "abbr": "TLS",
+   "topic": "sec",
+   "full": "Transport Layer Security",
+   "ru": "Transport Layer Security Protocol - successor to SSL, basis of HTTPS",
+   "note": "Encrypts the channel, verifies the integrity and authenticity of the server using the certificate. Hybrid scheme: session key via a public key, data via a symmetric cipher. HTTPS = HTTP over TLS, port 443.",
+   "decoys": [
+    "Trusted Link Service",
+    "Transmission Line Security",
+    "Tunnel Layer Signature"
+   ],
+   "qids": [
+    "2016A-A-36",
+    "2016S-A-48",
+    "2020S-A-45",
+    "2021A-A-44",
+    "2022A-A-39",
+    "2023A-A-44"
+   ],
+   "spellings": [
+    "SSL/TLS"
+   ],
+   "twins": [
+    "SSL"
+   ]
+  },
+  {
+   "id": "CGM",
+   "abbr": "CGM",
+   "topic": "strat",
+   "full": "Consumer Generated Media",
+   "ru": "consumer-generated media - blogs, reviews, social networks",
+   "note": "Content that is created and distributed by users themselves: reviews, blogs, social networks, wikis, videos (close to UGC). Not to be confused with a company website, newsletter, online mall or auction.",
+   "decoys": [
+    "Corporate Generated Media",
+    "Customer Group Marketing",
+    "Content Governance Model"
+   ],
+   "qids": [
+    "2016S-A-72",
+    "2017A-A-73",
+    "2019S-A-72",
+    "2020A-A-73",
+    "2024S-A-55"
+   ]
+  },
+  {
+   "id": "CRM",
+   "abbr": "CRM",
+   "topic": "strat",
+   "full": "Customer Relationship Management",
+   "ru": "customer relationship management - unified customer base",
+   "note": "A single customer base for sales, service, inquiries and complaints to build long-term relationships and increase loyalty. SFA is part of CRM for sellers; SCM is about supplies, ERP is about resources.",
+   "decoys": [
+    "Customer Response Monitoring",
+    "Client Revenue Model",
+    "Customer Retail Marketing"
+   ],
+   "qids": [
+    "2020A-A-69",
+    "2020S-A-70",
+    "2021S-A-61",
+    "2022S-A-68",
+    "2024A-A-51"
+   ]
+  },
+  {
+   "id": "CSS",
+   "abbr": "CSS",
+   "topic": "net",
+   "full": "Cascading Style Sheets",
+   "ru": "cascading style sheets - design of HTML pages",
+   "note": "Set the appearance of HTML/XHTML documents: fonts, colors, sizes, layout; rules are applied cascaded by priority. Distractors: CMS (content management system), RSS (news feed).",
+   "decoys": [
+    "Content Styling Standard",
+    "Common Style Syntax",
+    "Composite Style Schema"
+   ],
+   "qids": [
+    "2015A-A-24",
+    "2016A-A-08",
+    "2017A-A-24",
+    "2021S-A-10",
+    "2022A-A-10"
+   ]
+  },
+  {
+   "id": "GPS",
+   "abbr": "GPS",
+   "topic": "hw",
+   "full": "Global Positioning System",
+   "ru": "global positioning system - satellite coordinates",
+   "note": "The receiver calculates coordinates from signals from several satellites. Trap in questions about IC tags (RFID): the option “tag uses GPS and shows location” is incorrect.",
+   "decoys": [
+    "Geographic Position Sensor",
+    "Global Paging Service",
+    "Geospatial Positioning Satellite"
+   ],
+   "qids": [
+    "2016A-A-70",
+    "2020A-A-72",
+    "2023A-A-74",
+    "2025A-A-50",
+    "2025A-A-54"
+   ]
+  },
+  {
+   "id": "KPI",
+   "abbr": "KPI",
+   "topic": "strat",
+   "full": "Key Performance Indicator",
+   "ru": "key performance indicator - a measurable metric for achieving a goal",
+   "note": "Quantitative indicator of progress towards achieving a goal (KGI - final goal). In ITIL, the KPI for maintainability is Mean Time to Repair (MTRS). In 2019S it says Key Performance Index - this is a variant of the same thing.",
+   "decoys": [
+    "Key Process Improvement",
+    "Key Planning Initiative",
+    "Key Priority Issue"
+   ],
+   "qids": [
+    "2016A-A-66",
+    "2016S-A-61",
+    "2019S-A-57",
+    "2020S-A-55",
+    "2021S-A-68"
+   ]
+  },
+  {
+   "id": "LTE",
+   "abbr": "LTE",
+   "topic": "net",
+   "full": "Long Term Evolution",
+   "ru": "4G mobile communication standard - broadband wireless access",
+   "note": "The 3GPP standard for broadband mobile data transmission (4G), voice is transmitted as VoLTE. Distractors: IEEE 802.11 (Wi-Fi), NFC (Non-Contact Centimeter Communication), UWB (Ultra Wideband).",
+   "decoys": [
+    "Licensed Transmission Extension",
+    "Linked Terminal Exchange",
+    "Layered Transmission Encoding"
+   ],
+   "qids": [
+    "2015S-A-46",
+    "2019A-A-35",
+    "2023A-A-33",
+    "2024S-A-25",
+    "2026S-A-27"
+   ]
+  },
+  {
+   "id": "PDCA",
+   "abbr": "PDCA",
+   "topic": "mgmt",
+   "full": "Plan-Do-Check-Act",
+   "ru": "Deming cycle: plan - do - check - act",
+   "note": "Continuous improvement cycle in ISO 9001, 27001, 20000: Plan - goals and processes, Do - implementation, Check - monitoring and measurement, Act - corrective actions. There is a Plan-Do-Check-Adjust option.",
+   "decoys": [
+    "Plan-Do-Control-Audit",
+    "Plan-Design-Code-Assess",
+    "Prepare-Deploy-Check-Act"
+   ],
+   "qids": [
+    "2015A-A-58",
+    "2015S-A-53",
+    "2018S-A-56",
+    "2021S-A-58",
+    "2022A-A-38"
+   ]
+  },
+  {
+   "id": "PIN",
+   "abbr": "PIN",
+   "topic": "sec",
+   "full": "Personal Identification Number",
+   "ru": "personal identification number - short digital code",
+   "note": "Secret code for the card: IC card + PIN - two-factor authentication (what you have + what you know). Each user has their own PIN; If the card is lost, it is blocked. PIN selection by brute force.",
+   "decoys": [
+    "Primary Identity Name",
+    "Protected Input Notation",
+    "Personal Issuer Number"
+   ],
+   "qids": [
+    "2015A-A-40",
+    "2018S-A-42",
+    "2020S-A-36",
+    "2023A-A-37",
+    "2025S-A-30"
+   ]
+  },
+  {
+   "id": "RDBMS",
+   "abbr": "RDBMS",
+   "topic": "db",
+   "full": "Relational Database Management System",
+   "ru": "relational DBMS - data in tables linked by keys",
+   "note": "DBMS based on the relational model: tables (relations), primary and foreign keys, SQL, normalization, joins (nested loop, sort-merge, hash join). Contrasted with NoSQL.",
+   "decoys": [
+    "Replicated Database Mirroring Service",
+    "Remote Database Monitoring System",
+    "Redundant Database Mapping Standard"
+   ],
+   "qids": [
+    "2017S-A-28",
+    "2018S-A-28",
+    "2021A-A-29",
+    "2022S-A-28",
+    "2025A-A-20"
+   ]
+  },
+  {
+   "id": "ROM",
+   "abbr": "ROM",
+   "topic": "hw",
+   "full": "Read-Only Memory",
+   "ru": "read-only memory (ROM) - read only",
+   "note": "Non-volatile memory: Data is stored without power. Mask ROM is written at the factory during manufacture and then only read - a common answer. PROM, EPROM, EEPROM - programmable options.",
+   "decoys": [
+    "Random-Order Memory",
+    "Read-Optimized Module",
+    "Register-Oriented Memory"
+   ],
+   "qids": [
+    "2017A-A-11",
+    "2022A-A-14",
+    "2023A-A-12",
+    "2025A-A-60",
+    "2026S-A-10"
+   ]
+  },
+  {
+   "id": "SHA-256",
+   "abbr": "SHA-256",
+   "topic": "sec",
+   "full": "Secure Hash Algorithm 256-bit",
+   "ru": "hash function of the SHA-2 family with a 256-bit value",
+   "note": "One-way hash function: data cannot be recovered from a 256-bit digest. It is used to check the integrity, signature, and search for malicious files by hash. There is no key - this is not encryption.",
+   "decoys": [
+    "Symmetric Hash Algorithm 256-bit",
+    "Signed Hash Authenticator 256-bit",
+    "Secure Hybrid Algorithm 256-bit"
+   ],
+   "qids": [
+    "2016A-A-45",
+    "2019S-A-40",
+    "2021S-A-38",
+    "2022A-A-36",
+    "2022A-A-39"
+   ],
+   "spellings": [
+    "SHA"
+   ]
+  },
+  {
+   "id": "SNS",
+   "abbr": "SNS",
+   "topic": "net",
+   "full": "Social Networking Service",
+   "ru": "social network - a service for communication and publication of users",
+   "note": "An online service where users make connections and publish messages to a wide range of people (Facebook, X, LINE); along with blogs - an example of CGM. In the AWS cloud, SNS means something else: Simple Notification Service.",
+   "decoys": [
+    "Shared News Syndication",
+    "Subscriber Network Service",
+    "Social News Stream"
+   ],
+   "qids": [
+    "2017A-A-73",
+    "2020A-A-73",
+    "2021S-A-10",
+    "2022A-A-10",
+    "2024S-A-55"
+   ]
+  },
+  {
+   "id": "UDP",
+   "abbr": "UDP",
+   "topic": "net",
+   "full": "User Datagram Protocol",
+   "ru": "user datagram protocol - transmission without connection and acknowledgment",
+   "note": "Connectionless transport layer: no acknowledgments or retries, but lower latency. They use DNS queries, DHCP, TFTP, SNMP, RTP/VoIP. Unlike TCP, delivery and order are not guaranteed.",
+   "decoys": [
+    "Universal Datagram Protocol",
+    "Unified Data Protocol",
+    "Unicast Delivery Protocol"
+   ],
+   "qids": [
+    "2015A-A-34",
+    "2016A-A-34",
+    "2016S-A-35",
+    "2022A-A-33",
+    "2024S-B-20"
+   ]
+  },
+  {
+   "id": "URL",
+   "abbr": "URL",
+   "topic": "net",
+   "full": "Uniform Resource Locator",
+   "ru": "uniform resource locator - the address of a web page or file",
+   "note": "Resource address of the form schema://host/path, for example http://www.example.com/index.html. The host in the URL is the FQDN, which DNS translates to IP; if the site opens by IP, but not by name, there is a DNS failure (application layer).",
+   "decoys": [
+    "Unified Routing Link",
+    "Unique Request Label",
+    "User Resource Lookup"
+   ],
+   "qids": [
+    "2015S-A-33",
+    "2016S-A-38",
+    "2018A-A-41",
+    "2018S-A-36",
+    "2023S-A-40"
+   ]
+  },
+  {
+   "id": "XP",
+   "abbr": "XP",
+   "topic": "dev",
+   "full": "Extreme Programming",
+   "ru": "Extreme Programming is a flexible technique with short iterations",
+   "note": "XP practices: pair programming, test-first (TDD), refactoring, continuous integration, frequent small releases, collective code ownership. Code inspection is not an XP practice.",
+   "decoys": [
+    "Extended Programming",
+    "Express Prototyping",
+    "Executable Planning"
+   ],
+   "qids": [
+    "2019A-A-51",
+    "2020A-A-50",
+    "2022A-A-50",
+    "2023A-A-49",
+    "2024A-A-40"
+   ]
+  },
+  {
+   "id": "API",
+   "abbr": "API",
+   "topic": "algo",
+   "full": "Application Programming Interface",
+   "ru": "application programming interface - functions for calling from programs",
+   "note": "A set of functions and rules through which one program accesses another; for example, JDBC is a standard Java API for database access. API keys are secrets and cannot be made publicly available.",
+   "decoys": [
+    "Application Process Integration",
+    "Automated Protocol Interface",
+    "Advanced Platform Instruction"
+   ],
+   "qids": [
+    "2022A-A-19",
+    "2025A-B-20",
+    "2025S-B-19",
+    "2026S-B-20"
+   ]
+  },
+  {
+   "id": "BPM",
+   "abbr": "BPM",
+   "topic": "strat",
+   "full": "Business Process Management",
+   "ru": "business process management - a continuous cycle of their improvement",
+   "note": "Builds an analysis → design → execute → monitor → improve cycle (like PDCA) into processes to continually review them. Not to be confused with BPR (one-time radical change) and ERP.",
+   "decoys": [
+    "Business Planning Method",
+    "Business Portfolio Matrix",
+    "Budget Process Monitoring"
+   ],
+   "qids": [
+    "2016A-A-61",
+    "2017A-A-64",
+    "2019A-A-64",
+    "2023A-A-62"
+   ]
+  },
+  {
+   "id": "BYOD",
+   "abbr": "BYOD",
+   "topic": "sec",
+   "full": "Bring Your Own Device",
+   "ru": "“bring your own device” - employees’ personal devices for work",
+   "note": "An employee works on his smartphone or laptop. Risks: data leakage due to loss, mixing of personal and work, infection. Control - through MDM. Issuing a corporate device is not BYOD.",
+   "decoys": [
+    "Backup Your Own Data",
+    "Build Your Own Dashboard",
+    "Bind Your Own Domain"
+   ],
+   "qids": [
+    "2015S-A-45",
+    "2018A-A-44",
+    "2018S-A-65",
+    "2020S-A-64"
+   ]
+  },
+  {
+   "id": "CPI#cost",
+   "abbr": "CPI",
+   "topic": "mgmt",
+   "full": "Cost Performance Index",
+   "ru": "cost performance index - EV/AC ratio",
+   "note": "CPI < 1 - overspending. Forecast: EAC = BAC / CPI, remaining EAC − AC. Example: 60,000 spent, 40% of 100,000 done → CPI ≈ 0.67, EAC = 150,000, 90,000 left. Not to be confused with CPI - Cycles Per Instruction.",
+   "decoys": [
+    "Cost Planning Indicator",
+    "Contract Performance Index",
+    "Cost Projection Index"
+   ],
+   "qids": [
+    "2016A-A-53",
+    "2019S-A-53",
+    "2021A-A-52",
+    "2024S-A-42"
+   ]
+  },
+  {
+   "id": "CSR",
+   "abbr": "CSR",
+   "topic": "strat",
+   "full": "Corporate Social Responsibility",
+   "ru": "corporate social responsibility - ecology, rights, ethics",
+   "note": "The company's responsibility to society and stakeholders. CSR procurement - procurement standards taking into account environmental and human rights, mandatory for suppliers. Green procurement - only ecology.",
+   "decoys": [
+    "Corporate Strategy Review",
+    "Company Supplier Rating",
+    "Consumer Satisfaction Ranking"
+   ],
+   "qids": [
+    "2017A-A-67",
+    "2019S-A-65",
+    "2020S-A-65",
+    "2022S-A-64"
+   ]
+  },
+  {
+   "id": "DoS",
+   "abbr": "DoS",
+   "topic": "sec",
+   "full": "Denial of Service",
+   "ru": "denial of service - an overload that makes a service unavailable",
+   "note": "Availability attack: a server is flooded with requests or a vulnerability is exploited until it stops responding to legitimate users. Attack from multiple machines (botnet) - DDoS.",
+   "decoys": [
+    "Distribution of Spam",
+    "Detection of Spoofing",
+    "Duplication of Segments"
+   ],
+   "qids": [
+    "2015A-A-38",
+    "2016A-A-37",
+    "2018S-A-37",
+    "2019A-A-37"
+   ]
+  },
+  {
+   "id": "ECC",
+   "abbr": "ECC",
+   "topic": "hw",
+   "full": "Error Correction Code",
+   "ru": "error correction code - redundant bits to find and correct errors",
+   "note": "In ECC memory, the Hamming code usually: corrects a one-bit error and detects a two-bit one; RAID 2 also writes ECC. There is also Error Checking and Correction. Not to be confused with Elliptic Curve Cryptography.",
+   "decoys": [
+    "Extended Cyclic Check",
+    "Encoded Checksum Counter",
+    "Error Capture Cache"
+   ],
+   "qids": [
+    "2016A-A-11",
+    "2019S-A-13",
+    "2020A-A-13",
+    "2023A-A-14"
+   ]
+  },
+  {
+   "id": "EDI",
+   "abbr": "EDI",
+   "topic": "strat",
+   "full": "Electronic Data Interchange",
+   "ru": "electronic data interchange - business documents between computers",
+   "note": "Exchange of commercial documents (orders, invoices, invoices) between company computers using standard protocols and formats. Not to be confused with VAN - a service for storing and converting transmitted data.",
+   "decoys": [
+    "Electronic Document Integration",
+    "Enterprise Data Infrastructure",
+    "External Delivery Interface"
+   ],
+   "qids": [
+    "2017A-A-67",
+    "2019A-A-74",
+    "2020S-A-65",
+    "2022S-A-64"
+   ]
+  },
+  {
+   "id": "FTP",
+   "abbr": "FTP",
+   "topic": "net",
+   "full": "File Transfer Protocol",
+   "ru": "File Transfer Protocol - file exchange via TCP (ports 20/21)",
+   "note": "Transfers files over TCP: port 21 - control, 20 - data. Login, password and data are in clear text; secure replacements - SFTP and FTPS. Not to be confused with TFTP (simplified, over UDP).",
+   "decoys": [
+    "Fast Transmission Protocol",
+    "File Tracking Protocol",
+    "Frame Transaction Protocol"
+   ],
+   "qids": [
+    "2015A-A-34",
+    "2017A-A-31",
+    "2021S-A-32",
+    "2023A-A-32"
+   ]
+  },
+  {
+   "id": "MHS",
+   "abbr": "MHS",
+   "topic": "net",
+   "full": "Message Handling System",
+   "ru": "message processing system - X.400 email model",
+   "note": "Email model as recommended by ITU-T X.400 (UA agents, MTA, MS store). In questions about extending the letter format for audio and images, the distractor is the correct answer MIME.",
+   "decoys": [
+    "Mail Header Standard",
+    "Multimedia Handling Service",
+    "Message Hosting Server"
+   ],
+   "qids": [
+    "2020A-A-34",
+    "2020S-A-35",
+    "2023S-A-35",
+    "2025A-A-26"
+   ]
+  },
+  {
+   "id": "NAT",
+   "abbr": "NAT",
+   "topic": "net",
+   "full": "Network Address Translation",
+   "ru": "Network address translation - replacing a private IP with a global one",
+   "note": "The router replaces the private IP address in the packet with the global one on a one-to-one basis. The NAPT (IP masquerade) option also changes the port numbers so that many PCs share one global address.",
+   "decoys": [
+    "Network Access Table",
+    "Node Address Tracking",
+    "Network Allocation Transfer"
+   ],
+   "qids": [
+    "2015A-A-43",
+    "2019S-A-31",
+    "2021A-A-42",
+    "2026S-A-24"
+   ]
+  },
+  {
+   "id": "NTP",
+   "abbr": "NTP",
+   "topic": "net",
+   "full": "Network Time Protocol",
+   "ru": "network time protocol - clock synchronization with a time server",
+   "note": "Synchronizes computer clocks with a time server, calculating latency using request and response timestamps (UDP, port 123). Not to be confused with NNTP (Usenet news) and RTP (streaming audio and video).",
+   "decoys": [
+    "Network Transfer Protocol",
+    "Node Tracking Protocol",
+    "Network Tunneling Protocol"
+   ],
+   "qids": [
+    "2017A-A-34",
+    "2021S-A-32",
+    "2023S-A-34",
+    "2024A-A-25"
+   ]
+  },
+  {
+   "id": "PERT",
+   "abbr": "PERT",
+   "topic": "mgmt",
+   "full": "Program Evaluation and Review Technique",
+   "ru": "method of evaluating and revising programs - network (arrow) work schedule",
+   "note": "Arrow diagram of work with durations: consider early and late deadlines and the critical path; time evaluation (O+4M+P) / 6. Stands for Project Evaluation and Review Technique in 2015 question.",
+   "decoys": [
+    "Process Estimation and Resource Tracking",
+    "Progress Evaluation and Reporting Tool",
+    "Plan Execution and Risk Timeline"
+   ],
+   "qids": [
+    "2015A-A-53",
+    "2019S-A-51",
+    "2022S-A-52",
+    "2025A-A-42"
+   ]
+  },
+  {
+   "id": "RSS",
+   "abbr": "RSS",
+   "topic": "net",
+   "full": "Really Simple Syndication",
+   "ru": "site update feed - XML format for subscribing to news",
+   "note": "XML feed format: the site publishes headlines and links to new materials, and the RSS reader collects them. Other transcripts are Rich Site Summary and RDF Site Summary. The questions contain a distractor for CSS and Ajax.",
+   "decoys": [
+    "Remote Site Synchronization",
+    "Rapid Syndication Service",
+    "Rich Style Sheet"
+   ],
+   "qids": [
+    "2015A-A-24",
+    "2017A-A-24",
+    "2021S-A-10",
+    "2022A-A-10"
+   ]
+  },
+  {
+   "id": "SNMP",
+   "abbr": "SNMP",
+   "topic": "net",
+   "full": "Simple Network Management Protocol",
+   "ru": "simple network management protocol - monitoring and configuring devices",
+   "note": "The manager polls agents on routers, switches and servers (data in MIB), agents themselves send trap notifications; works via UDP, ports 161/162. To the question “what works over TCP,” SNMP is the wrong answer.",
+   "decoys": [
+    "Secure Network Monitoring Protocol",
+    "Standard Node Management Protocol",
+    "Simple Network Messaging Protocol"
+   ],
+   "qids": [
+    "2017S-A-46",
+    "2019S-A-35",
+    "2023A-A-42",
+    "2024A-A-25"
+   ]
+  },
+  {
+   "id": "SSH",
+   "abbr": "SSH",
+   "topic": "net",
+   "full": "Secure Shell",
+   "ru": "secure shell - encrypted remote login and file transfer",
+   "note": "Encrypted channel for remote login and server maintenance via a public network (port 22); Supports key pair login, tunneling, SFTP/SCP. Telnet replacement; not to be confused with TLS, which is used in HTTPS.",
+   "decoys": [
+    "Secure Share",
+    "Session Shield",
+    "System Shell"
+   ],
+   "qids": [
+    "2021A-A-44",
+    "2021S-A-42",
+    "2022A-A-39",
+    "2025A-A-24"
+   ]
+  },
+  {
+   "id": "TCO",
+   "abbr": "TCO",
+   "topic": "strat",
+   "full": "Total Cost of Ownership",
+   "ru": "total cost of ownership - all life cycle costs",
+   "note": "TCO = initial costs (purchase, implementation) + operation, maintenance, training and disposal for the entire period (in tasks often 5 years). For SaaS, this includes subscription and data migration.",
+   "decoys": [
+    "Total Capacity of Output",
+    "Technical Cost of Outsourcing",
+    "Tiered Cost of Overhead"
+   ],
+   "qids": [
+    "2018S-A-62",
+    "2019S-A-56",
+    "2020A-A-55",
+    "2021A-A-57"
+   ]
+  },
+  {
+   "id": "ANSI",
+   "abbr": "ANSI",
+   "topic": "dev",
+   "full": "American National Standards Institute",
+   "ru": "American National Standards Institute - US standards body",
+   "note": "US National Authority and ISO Member; ANSI C, ANSI SQL, ASCII are known. According to the WTO agreement, government agencies apply international standards (ISO), rather than national ones (ANSI, BSI) or FCC rules.",
+   "decoys": [
+    "American Network Standards Institute",
+    "Advanced Network Systems Institute",
+    "American National Security Initiative"
+   ],
+   "qids": [
+    "2020A-A-80",
+    "2023S-A-80",
+    "2026S-A-60"
+   ]
+  },
+  {
+   "id": "BCP",
+   "abbr": "BCP",
+   "topic": "mgmt",
+   "full": "Business Continuity Plan",
+   "ru": "business continuity plan in case of accidents and disasters",
+   "note": "How to continue and restore critical operations during disasters, failures and attacks; builds on BIA with priorities, RTO and RPO, regularly tested and revised. IT Recovery - DRP.",
+   "decoys": [
+    "Backup Control Procedure",
+    "Business Change Policy",
+    "Breach Containment Plan"
+   ],
+   "qids": [
+    "2017A-A-61",
+    "2021A-A-78",
+    "2022A-A-58"
+   ]
+  },
+  {
+   "id": "BI",
+   "abbr": "BI",
+   "topic": "strat",
+   "full": "Business Intelligence",
+   "ru": "business analytics - analysis of accumulated data for decisions",
+   "note": "Analysis of large volumes of data from business systems (DWH, OLAP, data mining, dashboards) to evaluate results and support management decisions. Not to be confused with BPM (process improvement).",
+   "decoys": [
+    "Business Integration",
+    "Benchmark Index",
+    "Business Infrastructure"
+   ],
+   "qids": [
+    "2018A-A-65",
+    "2020A-A-63",
+    "2023A-A-64"
+   ]
+  },
+  {
+   "id": "BOM",
+   "abbr": "BOM",
+   "topic": "strat",
+   "full": "Bill of Materials",
+   "ru": "product specification - a list of components and their quantities",
+   "note": "Hierarchical list of parts, assemblies and materials for a product with quantities. Together with the production schedule and inventory data, BOM is the input to MRP. In BOM encodings - Byte Order Mark, a different meaning.",
+   "decoys": [
+    "Balance of Merchandise",
+    "Basis of Manufacturing",
+    "Budget of Maintenance"
+   ],
+   "qids": [
+    "2015A-A-74",
+    "2019A-A-72",
+    "2023A-A-72"
+   ]
+  },
+  {
+   "id": "BPO",
+   "abbr": "BPO",
+   "topic": "strat",
+   "full": "Business Process Outsourcing",
+   "ru": "business process outsourcing - transferring entire functions to a contractor",
+   "note": "All department processes (accounting, human resources, call center) along with the operation of the system are transferred to an external provider. Not to be confused with hosting (server rental), SaaS (software rental) and temporary staff.",
+   "decoys": [
+    "Business Planning Office",
+    "Business Partner Onboarding",
+    "Business Performance Overview"
+   ],
+   "qids": [
+    "2015A-A-63",
+    "2021A-A-63",
+    "2021S-A-62"
+   ]
+  },
+  {
+   "id": "BPR",
+   "abbr": "BPR",
+   "topic": "strat",
+   "full": "Business Process Reengineering",
+   "ru": "business process reengineering - radical restructuring of processes",
+   "note": "Fundamentally redesign business processes, often IT-enabled, to dramatically improve costs, quality, service and speed. BPR is a one-time radical overhaul, BPM is a continuous cycle of improvement.",
+   "decoys": [
+    "Business Performance Review",
+    "Business Planning Report",
+    "Budget Process Revision"
+   ],
+   "qids": [
+    "2015S-A-64",
+    "2022A-A-62",
+    "2026S-A-46"
+   ]
+  },
+  {
+   "id": "CMS",
+   "abbr": "CMS",
+   "topic": "net",
+   "full": "Content Management System",
+   "ru": "content management system - creating and publishing a website without code",
+   "note": "Platform for creating and publishing website content (WordPress, Drupal); Vulnerable plugins are a common attack vector. In questions about styles, HTML is a distractor (CSS is correct). In ITIL CMS - Configuration Management System.",
+   "decoys": [
+    "Content Markup Standard",
+    "Centralized Media Server",
+    "Cached Metadata Service"
+   ],
+   "qids": [
+    "2015A-A-24",
+    "2017A-A-24",
+    "2025A-B-18"
+   ]
+  },
+  {
+   "id": "CPI#cycles",
+   "abbr": "CPI",
+   "topic": "hw",
+   "full": "Cycles Per Instruction",
+   "ru": "clock cycles per instruction - average number of clock cycles per instruction",
+   "note": "CPI = frequency/instructions per second; CPU time = instructions × CPI / frequency; MIPS = frequency (MHz) / CPI. Not to be confused with CPI = Cost Performance Index (EVM, CPI = EV / AC).",
+   "decoys": [
+    "Cycles Per Interrupt",
+    "Core Performance Index",
+    "Commands Per Interval"
+   ],
+   "qids": [
+    "2019A-A-11",
+    "2021A-A-19",
+    "2022S-A-11"
+   ]
+  },
+  {
+   "id": "CRP",
+   "abbr": "CRP",
+   "topic": "strat",
+   "full": "Capacity Requirements Planning",
+   "ru": "planning capacity needs - will there be enough machines and people?",
+   "note": "Checks whether production capacity (equipment, personnel, hours) is sufficient for the plan derived from MRP. MRP counts materials, CRP — capacities; about the timing of ordering components, the answer is MRP.",
+   "decoys": [
+    "Capacity Reservation Process",
+    "Component Release Plan",
+    "Critical Routing Procedure"
+   ],
+   "qids": [
+    "2017S-A-74",
+    "2019A-A-73",
+    "2021A-A-72"
+   ]
+  },
+  {
+   "id": "DFD",
+   "abbr": "DFD",
+   "topic": "dev",
+   "full": "Data Flow Diagram",
+   "ru": "data flow diagram - processes, threads, stores, external entities",
+   "note": "Structural Analysis Tool: Shows how data moves between processes, stores, and external entities, but not the order or execution conditions (it's a flowchart). Not to be confused with ER diagram.",
+   "decoys": [
+    "Data Format Diagram",
+    "Design Flow Document",
+    "Data Function Definition"
+   ],
+   "qids": [
+    "2021S-A-46",
+    "2023S-A-46",
+    "2025A-A-48"
+   ]
+  },
+  {
+   "id": "EC",
+   "abbr": "EC",
+   "topic": "strat",
+   "full": "Electronic Commerce",
+   "ru": "e-commerce - selling goods and services via the Internet",
+   "note": "Trade through networks: B2B, B2C, C2C. An EC site in the affiliate scheme is an advertiser who pays the site owner a commission on sales that come through an advertising link.",
+   "decoys": [
+    "Enterprise Catalog",
+    "Electronic Checkout",
+    "Express Courier"
+   ],
+   "qids": [
+    "2018A-A-75",
+    "2023S-A-66",
+    "2025S-A-55"
+   ]
+  },
+  {
+   "id": "EEPROM",
+   "abbr": "EEPROM",
+   "topic": "hw",
+   "full": "Electrically Erasable Programmable Read-Only Memory",
+   "ru": "electrically erasable ROM - non-volatile, rewritable",
+   "note": "Non-volatile memory: data is erased and rewritten electrically byte by byte (flash - by blocks). EPROM is erasable by ultraviolet light. It is not built on flip-flop - it is SRAM.",
+   "decoys": [
+    "Embedded Erasable Partitioned Read-Only Memory",
+    "Electrically Encrypted Protected Read-Only Memory",
+    "Extended Electronic Programmable Read-Only Memory"
+   ],
+   "qids": [
+    "2015S-A-25",
+    "2017A-A-23",
+    "2022A-A-22"
+   ]
+  },
+  {
+   "id": "ERP",
+   "abbr": "ERP",
+   "topic": "strat",
+   "full": "Enterprise Resource Planning",
+   "ru": "enterprise resource planning - a single system for all functions",
+   "note": "An integrated package where production, logistics, sales, finance and human resources work with a common database for the overall optimization of company resources. Evolved from MRP and MRP II.",
+   "decoys": [
+    "Enterprise Revenue Projection",
+    "Enterprise Reporting Platform",
+    "Electronic Resource Procurement"
+   ],
+   "qids": [
+    "2019S-A-64",
+    "2023A-A-63",
+    "2025A-A-51"
+   ]
+  },
+  {
+   "id": "GUI",
+   "abbr": "GUI",
+   "topic": "algo",
+   "full": "Graphical User Interface",
+   "ru": "graphical user interface - windows, buttons, menus",
+   "note": "In the exam they ask about GUI elements: radio button - selecting exactly one option from a group, check box - several, list box - selecting from a long list.",
+   "decoys": [
+    "General User Integration",
+    "Graphic Utility Interpreter",
+    "Guided User Input"
+   ],
+   "qids": [
+    "2020A-A-23",
+    "2020S-A-24",
+    "2022A-A-10"
+   ],
+   "spellings": [
+    "UI"
+   ]
+  },
+  {
+   "id": "IaaS",
+   "abbr": "IaaS",
+   "topic": "dev",
+   "full": "Infrastructure as a Service",
+   "ru": "infrastructure as a service - virtual servers, storage, network",
+   "note": "The provider is responsible for virtualization, servers, storage and networking; The OS, middleware and applications are installed and maintained by the client. Therefore, “the user installs the OS images himself” in the exam - this is IaaS.",
+   "decoys": [
+    "Installation as a Service",
+    "Interface as a Service",
+    "Instance as a Service"
+   ],
+   "qids": [
+    "2015A-A-64",
+    "2016S-A-67",
+    "2025S-A-11"
+   ]
+  },
+  {
+   "id": "JIT",
+   "abbr": "JIT",
+   "topic": "strat",
+   "full": "Just in Time",
+   "ru": "“just in time” – production and delivery without excess inventory",
+   "note": "The required part arrives in the right quantity exactly at the time of use, inventories are minimal; Toyota pull system based on kanban. In JIT programming, compilation at run time.",
+   "decoys": [
+    "Joint Inventory Transfer",
+    "Jobs in Transit",
+    "Job Inspection Timing"
+   ],
+   "qids": [
+    "2017S-A-74",
+    "2019A-A-73",
+    "2021A-A-72"
+   ]
+  },
+  {
+   "id": "MIMD",
+   "abbr": "MIMD",
+   "topic": "hw",
+   "full": "Multiple Instruction Multiple Data",
+   "ru": "many command streams, many data streams - multiprocessors",
+   "note": "Each processor independently runs its own program on its data: multi-core CPUs, SMP, clusters. Answer to the question about “multiple instruction streams on multiple data streams”.",
+   "decoys": [
+    "Memory Interleaved Multiple Data",
+    "Multiple Interrupt Memory Dispatch",
+    "Modular Instruction Mapping Design"
+   ],
+   "qids": [
+    "2016S-A-12",
+    "2017S-A-11",
+    "2023A-A-13"
+   ]
+  },
+  {
+   "id": "MISD",
+   "abbr": "MISD",
+   "topic": "hw",
+   "full": "Multiple Instruction Single Data",
+   "ru": "many command streams, one data stream - rare Flynn class",
+   "note": "Multiple processors execute different instructions on the same data stream; in practice it almost never occurs (for example, fault-tolerant systems with mutual verification). The answer options usually contain a distractor.",
+   "decoys": [
+    "Memory Instruction Sequence Decoder",
+    "Multiple Interrupt Shared Device",
+    "Modular Instruction Set Design"
+   ],
+   "qids": [
+    "2016S-A-12",
+    "2017S-A-11",
+    "2023A-A-13"
+   ]
+  },
+  {
+   "id": "NAPT",
+   "abbr": "NAPT",
+   "topic": "net",
+   "full": "Network Address Port Translation",
+   "ru": "translation of addresses and ports - many PCs via one global IP",
+   "note": "NAT extension: replaces both the IP address and the port number, so many PCs on the local network access the Internet through one global address. Other names are IP masquerade and PAT (Port Address Translation).",
+   "decoys": [
+    "Network Access Point Tunneling",
+    "Node Address Packet Translation",
+    "Network Allocation Protocol Table"
+   ],
+   "qids": [
+    "2018A-A-36",
+    "2021A-A-31",
+    "2022S-A-30"
+   ]
+  },
+  {
+   "id": "NFC",
+   "abbr": "NFC",
+   "topic": "hw",
+   "full": "Near Field Communication",
+   "ru": "near field communication - contactless exchange at a distance of ~10 cm",
+   "note": "13.56 MHz radio communication over a few centimeters: contactless payment, travel cards, IC cards. This is not a mobile broadband standard - LTE is the answer to that question.",
+   "decoys": [
+    "Narrowband Frequency Coupling",
+    "Network Frame Control",
+    "Near Frequency Channel"
+   ],
+   "qids": [
+    "2019A-A-35",
+    "2023A-A-33",
+    "2026S-A-27"
+   ]
+  },
+  {
+   "id": "OC",
+   "abbr": "OC",
+   "topic": "strat",
+   "full": "Operating Characteristic",
+   "ru": "operational characteristic - sampling quality control curve",
+   "note": "OC curve: along the X axis is the proportion of defects in the batch, along the Y axis is the probability of acceptance. The lower the permissible number of defective Cs, the lower and steeper the curve. Not to be confused with bathtub curve and Gompertz/logistic curves.",
+   "decoys": [
+    "Output Capacity",
+    "Operational Conformance",
+    "Observed Capability"
+   ],
+   "qids": [
+    "2017A-A-80",
+    "2021S-A-77",
+    "2025A-A-58"
+   ]
+  },
+  {
+   "id": "PC#program",
+   "abbr": "PC",
+   "topic": "hw",
+   "full": "Program Counter",
+   "ru": "program counter - register with the address of the next instruction",
+   "note": "After fetching the command, PC increases by its length, the transition writes a new address to PC. PC-relative addressing: effective address = PC + offset. Not to be confused with PC = Personal Computer.",
+   "decoys": [
+    "Pipeline Controller",
+    "Pointer Cache",
+    "Prefetch Counter"
+   ],
+   "qids": [
+    "2016S-A-13",
+    "2017A-A-10",
+    "2021S-A-11"
+   ]
+  },
+  {
+   "id": "PCM",
+   "abbr": "PCM",
+   "topic": "hw",
+   "full": "Pulse Code Modulation",
+   "ru": "pulse code modulation - audio digitization",
+   "note": "Steps: sampling (measuring at equal intervals) → quantization → encoding. Example: 8 bits × 8000 samples/s = 64,000 bps, sampling interval 125 µs. Not to be confused with Phase Change Memory.",
+   "decoys": [
+    "Phase Carrier Modulation",
+    "Pulse Count Multiplexing",
+    "Packet Coding Method"
+   ],
+   "qids": [
+    "2017A-A-04",
+    "2018S-A-25",
+    "2023A-A-24"
+   ]
+  },
+  {
+   "id": "PPM",
+   "abbr": "PPM",
+   "topic": "strat",
+   "full": "Product Portfolio Management",
+   "ru": "product portfolio management - “market share × market growth” matrix",
+   "note": "Star - high share and growth; Cash cow - high share, low growth; Question mark - low share, high growth, investment needed; Dog - care. Otherwise PPM - Project Portfolio Management.",
+   "decoys": [
+    "Product Pricing Model",
+    "Profit Positioning Matrix",
+    "Production Planning Method"
+   ],
+   "qids": [
+    "2015A-A-67",
+    "2016S-A-69",
+    "2021A-A-66"
+   ]
+  },
+  {
+   "id": "PPP",
+   "abbr": "PPP",
+   "topic": "net",
+   "full": "Point-to-Point Protocol",
+   "ru": "point-to-point protocol - link layer for communication between two nodes",
+   "note": "Link layer protocol for direct communication between two nodes (dial-up, leased line): PAP/CHAP authentication, IP address issuance via IPCP. In questions - a distractor to DHCP; PPPoE carries it over Ethernet.",
+   "decoys": [
+    "Port-to-Port Protocol",
+    "Packet-to-Packet Protocol",
+    "Peer-to-Provider Protocol"
+   ],
+   "qids": [
+    "2015A-A-35",
+    "2017A-A-31",
+    "2023A-A-32"
+   ]
+  },
+  {
+   "id": "PPPoE",
+   "abbr": "PPPoE",
+   "topic": "net",
+   "full": "Point-to-Point Protocol over Ethernet",
+   "ru": "PPP over Ethernet - subscriber authentication with the provider (FTTH, DSL)",
+   "note": "Transfers a PPP session in Ethernet frames: the provider authenticates the FTTH/DSL subscriber using a login and password and issues an IP. For many PCs to share one global IP, you need NAPT, not PPPoE.",
+   "decoys": [
+    "Port-to-Port Protocol over Ethernet",
+    "Packet-to-Packet Protocol over Ethernet",
+    "Peer-to-Provider Protocol over Ethernet"
+   ],
+   "qids": [
+    "2018A-A-36",
+    "2022S-A-30",
+    "2024A-A-26"
+   ]
+  },
+  {
+   "id": "RARP",
+   "abbr": "RARP",
+   "topic": "net",
+   "full": "Reverse Address Resolution Protocol",
+   "ru": "reverse ARP - the host learns its IP address from the MAC address",
+   "note": "The reverse task to ARP: a diskless node uses its MAC address to obtain an IP address from a RARP server. Deprecated, superseded by BOOTP and DHCP; in questions it serves as a distractor to ARP and DNS.",
+   "decoys": [
+    "Remote Address Routing Protocol",
+    "Recursive Address Resolution Protocol",
+    "Reserved Address Registration Protocol"
+   ],
+   "qids": [
+    "2017S-A-35",
+    "2022A-A-31",
+    "2022S-A-35"
+   ]
+  },
+  {
+   "id": "RIP",
+   "abbr": "RIP",
+   "topic": "net",
+   "full": "Routing Information Protocol",
+   "ru": "routing information protocol - distance vector routing",
+   "note": "Distance vector routing protocol: metric - number of hops (hop count, maximum 15), tables are sent every 30 s. In FE it is usually a distractor to ARP, DHCP, NTP; not to be confused with OSPF (link state).",
+   "decoys": [
+    "Routing Interface Protocol",
+    "Remote Index Protocol",
+    "Route Identification Path"
+   ],
+   "qids": [
+    "2018S-A-31",
+    "2022S-A-35",
+    "2023S-A-34"
+   ]
+  },
+  {
+   "id": "SDRAM",
+   "abbr": "SDRAM",
+   "topic": "hw",
+   "full": "Synchronous Dynamic Random Access Memory",
+   "ru": "synchronous DRAM - works on the bus clock signal",
+   "note": "A type of DRAM synchronized with the bus clock (DDR SDRAM - its development); also requires refresh. Trap: S here is Synchronous, not Static, so SRAM is built on flip-flop, not SDRAM.",
+   "decoys": [
+    "Serial Dynamic Random Access Memory",
+    "Static Direct Random Access Memory",
+    "Shared Data Register Access Memory"
+   ],
+   "qids": [
+    "2015S-A-25",
+    "2017A-A-23",
+    "2022A-A-22"
+   ]
+  },
+  {
+   "id": "SEO",
+   "abbr": "SEO",
+   "topic": "strat",
+   "full": "Search Engine Optimization",
+   "ru": "search engine optimization - website promotion in search engine results",
+   "note": "Setting up your site so that it ranks higher in search results. SEO poisoning is an attack in which an attacker brings a malicious site to the top of search results for popular queries.",
+   "decoys": [
+    "Search Entry Override",
+    "Site Exposure Operation",
+    "Search Engine Obfuscation"
+   ],
+   "qids": [
+    "2018S-A-38",
+    "2024A-A-32",
+    "2024S-A-30"
+   ]
+  },
+  {
+   "id": "SIMD",
+   "abbr": "SIMD",
+   "topic": "hw",
+   "full": "Single Instruction Multiple Data",
+   "ru": "one command stream, many data streams - vector processing",
+   "note": "Flynn class: one instruction simultaneously processes a lot of data (vector processors, GPUs). Other classes: SISD - a regular uniprocessor, MISD - almost never found, MIMD - multiprocessors.",
+   "decoys": [
+    "Sequential Instruction Multiple Data",
+    "Shared Instruction Memory Dispatch",
+    "Synchronous Input Multiple Devices"
+   ],
+   "qids": [
+    "2016S-A-12",
+    "2017S-A-11",
+    "2023A-A-13"
+   ]
+  },
+  {
+   "id": "SISD",
+   "abbr": "SISD",
+   "topic": "hw",
+   "full": "Single Instruction Single Data",
+   "ru": "one command stream, one data stream - a regular uniprocessor",
+   "note": "Flynn class for a classical von Neumann sequential processor: one instruction processes one data element at a time. On the exam it is listed next to SIMD, MISD and MIMD.",
+   "decoys": [
+    "Sequential Instruction Stream Decoding",
+    "Shared Instruction Single Data",
+    "Serial Input Synchronous Data"
+   ],
+   "qids": [
+    "2016S-A-12",
+    "2017S-A-11",
+    "2023A-A-13"
+   ]
+  },
+  {
+   "id": "SPD",
+   "abbr": "SPD",
+   "topic": "hw",
+   "full": "Surge Protection Device",
+   "ru": "Surge protection device (lightning protection)",
+   "note": "Discharges short-term surges of voltage and current into the ground, for example from a lightning strike into a communication or power line. Answers to questions about lightning protection. In IEC standards - Surge Protective Device.",
+   "decoys": [
+    "Static Power Distributor",
+    "Supply Phase Detector",
+    "Standby Power Device"
+   ],
+   "qids": [
+    "2017A-A-57",
+    "2018A-A-58",
+    "2020S-A-57"
+   ]
+  },
+  {
+   "id": "SPF",
+   "abbr": "SPF",
+   "topic": "sec",
+   "full": "Sender Policy Framework",
+   "ru": "checking that the letter was sent from a server allowed by the domain",
+   "note": "The domain owner publishes the IP addresses of its mail servers in the DNS (SPF record); the recipient checks the sender's IP with them and detects the forgery of the sender's address. Related methods are DKIM and DMARC.",
+   "decoys": [
+    "Spam Prevention Filter",
+    "Secure Protocol Forwarding",
+    "Server Permission File"
+   ],
+   "qids": [
+    "2021S-A-43",
+    "2024A-B-20",
+    "2025S-A-33"
+   ]
+  },
+  {
+   "id": "UWB",
+   "abbr": "UWB",
+   "topic": "hw",
+   "full": "Ultra Wide Band",
+   "ru": "ultra-wideband communication - short pulses in a wide band",
+   "note": "Radio communication over short distances with short pulses in the band from 500 MHz: precise positioning indoors. Despite the “wide band”, this is not mobile broadband - it is LTE.",
+   "decoys": [
+    "Universal Wireless Broadband",
+    "Unlicensed Wave Band",
+    "Uplink Wireless Bridge"
+   ],
+   "qids": [
+    "2019A-A-35",
+    "2023A-A-33",
+    "2026S-A-27"
+   ]
+  },
+  {
+   "id": "VoIP",
+   "abbr": "VoIP",
+   "topic": "net",
+   "full": "Voice over Internet Protocol",
+   "ru": "IP telephony - voice transmission over IP networks",
+   "note": "The voice is digitized, compressed and transmitted in IP packets: signaling - SIP, media stream - RTP over UDP. Quality depends on latency and jitter, so QoS is configured for voice traffic.",
+   "decoys": [
+    "Video over Internet Protocol",
+    "Voice over Integrated Packet",
+    "Voice over Interconnect Path"
+   ],
+   "qids": [
+    "2017S-A-46",
+    "2023A-A-42",
+    "2024S-A-25"
+   ]
+  },
+  {
+   "id": "XML",
+   "abbr": "XML",
+   "topic": "net",
+   "full": "Extensible Markup Language",
+   "ru": "extensible markup language - custom tags for data exchange",
+   "note": "Metalanguage: allows you to define your own tags (DTD, XML Schema) for data exchange between systems. Not based on HTML - both come from SGML; no special editor is needed, design is XSL or CSS.",
+   "decoys": [
+    "Executable Markup Language",
+    "Exchangeable Metadata Language",
+    "Exclusive Modeling Language"
+   ],
+   "qids": [
+    "2016A-A-08",
+    "2021A-A-10",
+    "2023A-A-10"
+   ]
+  },
+  {
+   "id": "AC",
+   "abbr": "AC",
+   "topic": "mgmt",
+   "full": "Actual Cost",
+   "ru": "actual cost - money actually spent on the work performed",
+   "note": "CV = EV − AC, CPI = EV / AC; CPI < 1 - overspending. Example: BAC $100,000 for 4 months, 1 month has passed, everything is according to plan → EV = 25,000; at AC = 20,000 CPI = 1.25.",
+   "decoys": [
+    "Allocated Cost",
+    "Approved Cost",
+    "Anticipated Cost"
+   ],
+   "qids": [
+    "2016A-A-53",
+    "2024S-A-42"
+   ]
+  },
+  {
+   "id": "AI",
+   "abbr": "AI",
+   "topic": "strat",
+   "full": "Artificial Intelligence",
+   "ru": "artificial intelligence - machines that perform intelligent tasks",
+   "note": "Machine learning is a section of AI where the model itself finds patterns in the data. Entering expert knowledge manually is an expert system, not ML. Deep learning - ML on multilayer neural networks.",
+   "decoys": [
+    "Automated Inference",
+    "Analytical Interface",
+    "Algorithmic Integration"
+   ],
+   "qids": [
+    "2025S-A-03",
+    "2025S-A-59"
+   ]
+  },
+  {
+   "id": "AR",
+   "abbr": "AR",
+   "topic": "strat",
+   "full": "Augmented Reality",
+   "ru": "augmented reality - digital objects on top of the real world",
+   "note": "Overlays computer information onto an image of the real world (smartphone camera, glasses). VR - complete immersion into the virtual world via HMD; MR - mixed reality.",
+   "decoys": [
+    "Adaptive Rendering",
+    "Assisted Recognition",
+    "Ambient Representation"
+   ],
+   "qids": [
+    "2019A-A-26",
+    "2022A-A-24"
+   ]
+  },
+  {
+   "id": "ATA",
+   "abbr": "ATA",
+   "topic": "hw",
+   "full": "Advanced Technology Attachment",
+   "ru": "interface (IDE) for connecting HDD and drives to a PC",
+   "note": "Drive connection standard: original parallel ATA (IDE, PATA), serial version - SATA. In questions about USB 3.0, the “serial version of ATA” option describes SATA. Also ATA = Analog Telephone Adapter.",
+   "decoys": [
+    "Advanced Transfer Architecture",
+    "Array Transport Adapter",
+    "Asynchronous Tape Attachment"
+   ],
+   "qids": [
+    "2018A-A-13",
+    "2021S-A-14"
+   ]
+  },
+  {
+   "id": "BEP",
+   "abbr": "BEP",
+   "topic": "strat",
+   "full": "Break-Even Point",
+   "ru": "break-even point - revenue equals total costs",
+   "note": "Revenue in BEP = fixed costs / (1 − variable costs / revenue). In pieces: FC / (price - variables per unit); with target profit: (FC + profit) / (price - variables per unit).",
+   "decoys": [
+    "Balanced-Earnings Point",
+    "Budget Equilibrium Point",
+    "Base Expense Projection"
+   ],
+   "qids": [
+    "2020S-A-78",
+    "2021S-A-79"
+   ]
+  },
+  {
+   "id": "C&C",
+   "abbr": "C&C",
+   "topic": "sec",
+   "full": "Command and Control",
+   "ru": "botnet control server - issues commands to infected machines",
+   "note": "The attacker’s server, from which infected computers receive commands and where the stolen data is sent; they also write C2. Communication with C&C is a sign of infection; it is detected by sandbox and SIEM.",
+   "decoys": [
+    "Collection and Correlation",
+    "Credential and Certificate",
+    "Compromise and Concealment"
+   ],
+   "qids": [
+    "2022S-A-39",
+    "2024A-A-33"
+   ]
+  },
+  {
+   "id": "CAPTCHA",
+   "abbr": "CAPTCHA",
+   "topic": "sec",
+   "full": "Completely Automated Public Turing test to tell Computers and Humans Apart",
+   "ru": "test that distinguishes a person from a program (distorted symbols, pictures)",
+   "note": "A task that is easy for a person to solve and difficult for a program: distorted letters, selection of pictures. Protects forms from bots - mass registration, spam, online brute force.",
+   "decoys": [
+    "Continuous Access Prevention Test to tell Crawlers and Humans Apart",
+    "Cryptographic Authentication Protocol Test to tell Clients and Hosts Apart",
+    "Completely Automated Password Token test to tell Computers and Hackers Apart"
+   ],
+   "qids": [
+    "2018S-A-36",
+    "2024S-B-19"
+   ]
+  },
+  {
+   "id": "CCO",
+   "abbr": "CCO",
+   "topic": "strat",
+   "full": "Chief Compliance Officer",
+   "ru": "Chief Compliance Officer – monitors compliance with laws and regulations",
+   "note": "The manager responsible for compliance with laws, regulatory requirements and internal rules. In ITPEC it is found as a distractor to CISO; in other contexts, the CCO is Chief Communications/Commercial Officer.",
+   "decoys": [
+    "Chief Continuity Officer",
+    "Chief Certification Officer",
+    "Central Contracts Office"
+   ],
+   "qids": [
+    "2020A-A-76",
+    "2023A-A-75"
+   ]
+  },
+  {
+   "id": "CG",
+   "abbr": "CG",
+   "topic": "hw",
+   "full": "Computer Graphics",
+   "ru": "computer graphics - creating and displaying images",
+   "note": "Stages: modeling → transformation → clipping → rendering, the last stage, turning object data into an image on the screen. Close to questions: anti-aliasing, shading, texture mapping.",
+   "decoys": [
+    "Color Gradient",
+    "Composite Geometry",
+    "Canvas Generator"
+   ],
+   "qids": [
+    "2017S-A-26",
+    "2021A-A-24"
+   ]
+  },
+  {
+   "id": "CI",
+   "abbr": "CI",
+   "topic": "dev",
+   "full": "Configuration Item",
+   "ru": "configuration element - an object taken into account in configuration management",
+   "note": "Any managed service component (hardware, software, document, service) recorded with attributes and relationships in the CMDB. In CI development there is also Continuous Integration.",
+   "decoys": [
+    "Component Inventory",
+    "Change Indicator",
+    "Control Instance"
+   ],
+   "qids": [
+    "2015S-A-55",
+    "2018S-A-57"
+   ]
+  },
+  {
+   "id": "CISO",
+   "abbr": "CISO",
+   "topic": "strat",
+   "full": "Chief Information Security Officer",
+   "ru": "Information Security Director - responsible for protecting the company’s information and data",
+   "note": "Head responsible for information and data security: information security policy, risk management, incident response. In the question with the CCO/CIO/CISO/COO options for data protection officer, the answer is CISO.",
+   "decoys": [
+    "Chief Infrastructure Safety Officer",
+    "Chief Incident Supervision Officer",
+    "Chief Internet Systems Officer"
+   ],
+   "qids": [
+    "2020A-A-76",
+    "2023A-A-75"
+   ]
+  },
+  {
+   "id": "COCOMO",
+   "abbr": "COCOMO",
+   "topic": "dev",
+   "full": "Constructive Cost Model",
+   "ru": "constructive cost model - estimating labor costs by code volume",
+   "note": "Boehm model: labor costs = a × KLOC^b × cost drivers. Intermediate COCOMO - one model per lines of code, COCOMO II - three submodels per project stages. Not to be confused with the FP method.",
+   "decoys": [
+    "Collaborative Cost Monitor",
+    "Complexity Control Model",
+    "Component Count Model"
+   ],
+   "qids": [
+    "2016S-A-58",
+    "2025S-A-42"
+   ]
+  },
+  {
+   "id": "COO",
+   "abbr": "COO",
+   "topic": "strat",
+   "full": "Chief Operating Officer",
+   "ru": "chief operating officer - manages day-to-day operations",
+   "note": "Responsible for executing the business strategy and day-to-day operations of the company, usually second only to the CEO. In the question about the person responsible for data security, there is a distractor (correctly CISO).",
+   "decoys": [
+    "Chief Optimization Officer",
+    "Chief Outsourcing Officer",
+    "Corporate Oversight Office"
+   ],
+   "qids": [
+    "2020A-A-76",
+    "2023A-A-75"
+   ]
+  },
+  {
+   "id": "CPM",
+   "abbr": "CPM",
+   "topic": "mgmt",
+   "full": "Critical Path Method",
+   "ru": "critical path method - the longest chain of work without reserve",
+   "note": "The critical path is the longest path of the network diagram; his work has zero float, and the delay of any of them shifts the entire project. The 2015 question says Critical Path Management.",
+   "decoys": [
+    "Cost Planning Matrix",
+    "Concurrent Process Model",
+    "Critical Phase Monitoring"
+   ],
+   "qids": [
+    "2015A-A-53",
+    "2022S-A-52"
+   ]
+  },
+  {
+   "id": "CRC",
+   "abbr": "CRC",
+   "topic": "net",
+   "full": "Cyclic Redundancy Check",
+   "ru": "cyclic redundancy code - error detection by dividing by a polynomial",
+   "note": "The sender divides the bit string by the generating polynomial and adds the remainder, the recipient checks divisibility. Catches random transmission errors, but does not protect against intentional spoofing - a MAC or digital signature is required.",
+   "decoys": [
+    "Continuous Recovery Check",
+    "Cyclic Retransmission Control",
+    "Checksum Reconstruction Code"
+   ],
+   "qids": [
+    "2017S-A-40",
+    "2023S-A-06"
+   ]
+  },
+  {
+   "id": "CSIRT",
+   "abbr": "CSIRT",
+   "topic": "sec",
+   "full": "Computer Security Incident Response Team",
+   "ru": "computer security incident response team",
+   "note": "The general name of a group in a company, government agency or university that receives incident reports, analyzes them and responds. A related term is CERT; 24/7 monitoring is usually carried out by the SOC.",
+   "decoys": [
+    "Cyber Security Intelligence Reporting Team",
+    "Corporate System Integrity Review Team",
+    "Critical Service Infrastructure Recovery Team"
+   ],
+   "qids": [
+    "2020A-A-41",
+    "2026S-A-33"
+   ]
+  },
+  {
+   "id": "CSMA/CD",
+   "abbr": "CSMA/CD",
+   "topic": "net",
+   "full": "Carrier Sense Multiple Access with Collision Detection",
+   "ru": "multiple access with carrier sense and collision detection",
+   "note": "Classic Ethernet access method: the node listens to the line and transmits when it is free, and if there is a collision, it stops transmission and repeats it after a random time. Not to be confused with CSMA/CA (Wi-Fi) and token ring.",
+   "decoys": [
+    "Carrier Signal Multiplexed Access with Collision Deferral",
+    "Channel Sense Multiple Allocation with Contention Detection",
+    "Carrier Sync Media Access with Channel Division"
+   ],
+   "qids": [
+    "2016A-A-31",
+    "2021S-A-31"
+   ]
+  },
+  {
+   "id": "DH",
+   "abbr": "DH",
+   "topic": "sec",
+   "full": "Diffie-Hellman",
+   "ru": "Diffie-Hellman - public key agreement over a public channel",
+   "note": "The two parties generate a shared secret key over an insecure channel; persistence is a discrete logarithm problem, not factorization (this is RSA). It does not encrypt the data itself; without authentication is vulnerable to MITM.",
+   "decoys": [
+    "Davies-Huffman",
+    "Dolev-Hastad",
+    "Daemen-Hellman"
+   ],
+   "qids": [
+    "2020A-A-36",
+    "2024S-A-29"
+   ]
+  },
+  {
+   "id": "DMA",
+   "abbr": "DMA",
+   "topic": "hw",
+   "full": "Direct Memory Access",
+   "ru": "direct memory access - I/O ↔memory exchange without CPU participation",
+   "note": "The DMA controller (DMAC) transfers data between I/O devices and main memory directly while the CPU performs other operations; Upon completion, it issues an interrupt. Not to be confused with MMU.",
+   "decoys": [
+    "Direct Module Addressing",
+    "Device Memory Arbitration",
+    "Dual Mapping Adapter"
+   ],
+   "qids": [
+    "2015A-A-12",
+    "2021S-A-13"
+   ]
+  },
+  {
+   "id": "DSA",
+   "abbr": "DSA",
+   "topic": "sec",
+   "full": "Digital Signature Algorithm",
+   "ru": "digital signature algorithm (DSS standard); basis - discrete logarithm",
+   "note": "The NIST standard is for digital signature only, not encryption. The robustness is based on a discrete logarithm problem rather than factorization like RSA. An option on elliptic curves is ECDSA.",
+   "decoys": [
+    "Dynamic Symmetric Algorithm",
+    "Distributed Signing Authority",
+    "Data Sealing Architecture"
+   ],
+   "qids": [
+    "2020A-A-36",
+    "2024S-A-29"
+   ]
+  },
+  {
+   "id": "EA",
+   "abbr": "EA",
+   "topic": "strat",
+   "full": "Enterprise Architecture",
+   "ru": "enterprise architecture - business and IT model for overall optimization",
+   "note": "Describes business and IP in four layers - business, data, application, technology - and revises them for the sake of overall optimization. Distractors: DFD (4 data flow elements), UML, E-R.",
+   "decoys": [
+    "Enterprise Alignment",
+    "Engineering Assessment",
+    "Efficiency Audit"
+   ],
+   "qids": [
+    "2017A-A-62",
+    "2022S-A-61"
+   ]
+  },
+  {
+   "id": "FCC",
+   "abbr": "FCC",
+   "topic": "dev",
+   "full": "Federal Communications Commission",
+   "ru": "US Federal Communications Commission - regulator of radio, TV and communications",
+   "note": "US government regulator: allocates radio frequencies and certifies radio devices (FCC ID). This is not an international standardization body, so in the question about the WTO the answer is ISO standards.",
+   "decoys": [
+    "Federal Computing Council",
+    "Federal Cybersecurity Center",
+    "Federal Certification Committee"
+   ],
+   "qids": [
+    "2023S-A-80",
+    "2026S-A-60"
+   ]
+  },
+  {
+   "id": "FQDN",
+   "abbr": "FQDN",
+   "topic": "net",
+   "full": "Fully Qualified Domain Name",
+   "ru": "fully qualified domain name - hostname along with all domains",
+   "note": "The full host name with all domains up to the root (www.itpec.org.), which uniquely identifies the host in DNS. In tasks about DNS cache poisoning, a fake IP address for the FQDN of a web server ends up in the cache.",
+   "decoys": [
+    "Fully Qualified Device Number",
+    "Formally Queried Domain Node",
+    "Fixed Qualified Directory Name"
+   ],
+   "qids": [
+    "2019S-A-36",
+    "2025A-A-29"
+   ]
+  },
+  {
+   "id": "FTTH",
+   "abbr": "FTTH",
+   "topic": "net",
+   "full": "Fiber To The Home",
+   "ru": "fiber to the home - optical line directly to the subscriber",
+   "note": "The optical cable is brought to the apartment or house; The subscriber is equipped with an ONU that converts the optical signal to Ethernet. To allow multiple PCs to access one global IP, the router uses NAPT.",
+   "decoys": [
+    "Fiber To The Hub",
+    "Frame Transfer To Host",
+    "Fiber Trunk Terminal Hub"
+   ],
+   "qids": [
+    "2018A-A-36",
+    "2022S-A-30"
+   ]
+  },
+  {
+   "id": "GCD",
+   "abbr": "GCD",
+   "topic": "algo",
+   "full": "Greatest Common Divisor",
+   "ru": "greatest common divisor - the largest number that divides both numbers",
+   "note": "Considered the Euclidean algorithm: GCD(a, b) = GCD(b, a mod b) until the remainder becomes 0. Connection with LCM: LCM(a, b) = a × b / GCD(a, b).",
+   "decoys": [
+    "Greatest Common Digit",
+    "Generalized Cyclic Division",
+    "Global Common Denominator"
+   ],
+   "qids": [
+    "2021S-A-03",
+    "2025S-B-03"
+   ]
+  },
+  {
+   "id": "HA",
+   "abbr": "HA",
+   "topic": "mgmt",
+   "full": "High Availability",
+   "ru": "high availability - redundant cluster for minimal downtime",
+   "note": "HA cluster with hot standby: a backup server of the same capacity immediately takes over the work, so in the event of a failure, performance is maintained, but the reserve is idle. In a balanced cluster, the load is shared.",
+   "decoys": [
+    "Host Allocation",
+    "Hybrid Architecture",
+    "Hardware Arbitration"
+   ],
+   "qids": [
+    "2018S-A-14",
+    "2022S-A-15"
+   ]
+  },
+  {
+   "id": "HDD",
+   "abbr": "HDD",
+   "topic": "hw",
+   "full": "Hard Disk Drive",
+   "ru": "hard drive - magnetic storage with rotating plates",
+   "note": "Access time = average seek time (seek) + average rotation delay (half turn) + transfer time. For example, at 6000 rpm the rotation is 10 ms, the average rotation delay is 5 ms.",
+   "decoys": [
+    "Hybrid Data Drive",
+    "High Density Disk",
+    "Host Disk Device"
+   ],
+   "qids": [
+    "2024S-A-09",
+    "2025A-A-09"
+   ]
+  },
+  {
+   "id": "HEMS",
+   "abbr": "HEMS",
+   "topic": "strat",
+   "full": "Home Energy Management System",
+   "ru": "home energy management system - control of appliance consumption",
+   "note": "Connects household appliances, solar panels and batteries into a network, visualizes consumption and manages it optimally. Analogues: BEMS - for buildings, FEMS - for factories.",
+   "decoys": [
+    "Household Electricity Metering Service",
+    "Home Equipment Monitoring System",
+    "Hybrid Energy Monitoring Service"
+   ],
+   "qids": [
+    "2021S-A-73",
+    "2022S-A-73"
+   ]
+  },
+  {
+   "id": "IDS",
+   "abbr": "IDS",
+   "topic": "sec",
+   "full": "Intrusion Detection System",
+   "ru": "intrusion detection system - detects attacks and alerts",
+   "note": "Analyzes traffic or host logs and alerts the administrator if there are signs of an attack, but does not block the traffic itself. IPS (Intrusion Prevention System) stands in line and blocks the attack automatically.",
+   "decoys": [
+    "Integrated Defense Service",
+    "Incident Diagnosis System",
+    "Internal Directory Service"
+   ],
+   "qids": [
+    "2024A-B-17",
+    "2025A-A-31"
+   ]
+  },
+  {
+   "id": "IMAP",
+   "abbr": "IMAP",
+   "topic": "net",
+   "full": "Internet Message Access Protocol",
+   "ru": "message access protocol - messages are stored and managed on the server",
+   "note": "Messages are stored on the server, the client manages folders remotely and from different devices (port 143). Unlike POP3, emails remain after downloading; both via TCP. Early decryption - Interactive Mail Access Protocol.",
+   "decoys": [
+    "Internet Mail Authentication Protocol",
+    "Indexed Message Archive Protocol",
+    "Integrated Mailbox Access Protocol"
+   ],
+   "qids": [
+    "2016A-A-34",
+    "2016S-A-36"
+   ]
+  },
+  {
+   "id": "IMC",
+   "abbr": "IMC",
+   "topic": "mgmt",
+   "full": "Incident Management Center",
+   "ru": "incident management center - receiving and processing incidents",
+   "note": "On the exam, there is a distractor next to NOC and SOC: The team that constantly monitors security and responds to incidents with technology and procedures is the SOC. In marketing IMC - Integrated Marketing Communications.",
+   "decoys": [
+    "Information Monitoring Center",
+    "Incident Mitigation Console",
+    "Infrastructure Maintenance Center"
+   ],
+   "qids": [
+    "2017A-A-43",
+    "2024S-A-32"
+   ]
+  },
+  {
+   "id": "IPS",
+   "abbr": "IPS",
+   "topic": "sec",
+   "full": "Intrusion Prevention System",
+   "ru": "intrusion prevention system - detects and blocks attacks",
+   "note": "It is placed in a line break (inline) and immediately blocks traffic when an attack is detected; IDS only detects and alerts. Isolated launch of a suspicious program is a sandbox, not an IPS.",
+   "decoys": [
+    "Integrated Protection Service",
+    "Internet Packet Scanner",
+    "Incident Prioritization System"
+   ],
+   "qids": [
+    "2023S-A-43",
+    "2024A-B-17"
+   ]
+  },
+  {
+   "id": "IRR",
+   "abbr": "IRR",
+   "topic": "strat",
+   "full": "Internal Rate of Return",
+   "ru": "internal rate of return - the rate at which NPV = 0",
+   "note": "IRR is the discount rate at which the NPV of the project is zero. The project is accepted if the IRR is higher than the required return (cost of capital). It is often related to NPV, PBP and ROI.",
+   "decoys": [
+    "Interest Rate of Repayment",
+    "Investment Ratio of Revenue",
+    "Inflation Rate of Reinvestment"
+   ],
+   "qids": [
+    "2016A-A-71",
+    "2019S-A-79"
+   ]
+  },
+  {
+   "id": "JPEG",
+   "abbr": "JPEG",
+   "topic": "net",
+   "full": "Joint Photographic Experts Group",
+   "ru": "Photography Experts Group - Lossy Photo Compression Format",
+   "note": "A lossy photo compression standard (DCT based) for full color images. Compare: GIF - up to 256 colors and animation, PNG - lossless with transparency, TIFF - printing, MPEG - video.",
+   "decoys": [
+    "Joint Picture Encoding Group",
+    "Joint Pixel Exchange Grid",
+    "Joint Photographic Encoding Guideline"
+   ],
+   "qids": [
+    "2015S-A-27",
+    "2016A-A-33"
+   ]
+  },
+  {
+   "id": "LCD",
+   "abbr": "LCD",
+   "topic": "hw",
+   "full": "Liquid Crystal Display",
+   "ru": "liquid crystal display - backlit liquid crystal display",
+   "note": "Pixel Screen: Liquid crystals control the passage of backlight light. When it comes to smoothing out jagged, slanted lines on a screen like an LCD, the answer is anti-aliasing.",
+   "decoys": [
+    "Linear Color Display",
+    "Layered Crystal Diode",
+    "Light Contrast Display"
+   ],
+   "qids": [
+    "2020A-A-24",
+    "2025A-A-17"
+   ]
+  },
+  {
+   "id": "LFU",
+   "abbr": "LFU",
+   "topic": "algo",
+   "full": "Least Frequently Used",
+   "ru": "“least frequently used” - the page with the least number of hits is displaced",
+   "note": "Page replacement algorithm: each page has a hit counter, the page with the lowest value is unloaded. Not to be confused with LRU (longest unused) and FIFO (first loaded).",
+   "decoys": [
+    "Last Fetched Unit",
+    "Lowest Frame Utilization",
+    "Least Fragmented Unit"
+   ],
+   "qids": [
+    "2017S-A-19",
+    "2022A-A-17"
+   ]
+  },
+  {
+   "id": "LMS",
+   "abbr": "LMS",
+   "topic": "strat",
+   "full": "Labor Management System",
+   "ru": "labor management system - planning and recording the work of warehouse personnel",
+   "note": "In logistics, an LMS plans and measures the work of warehouse personnel (standards, output). In the question about routes, tracking and loading, the answer is TMS. Beyond logistics LMS - Learning Management System.",
+   "decoys": [
+    "Load Monitoring System",
+    "Lot Movement Scheduler",
+    "Lading Matching Service"
+   ],
+   "qids": [
+    "2015A-A-71",
+    "2021A-A-70"
+   ]
+  },
+  {
+   "id": "LSB",
+   "abbr": "LSB",
+   "topic": "hw",
+   "full": "Least Significant Bit",
+   "ru": "least significant bit - the bit with the least weight (rightmost)",
+   "note": "The rightmost bit with a weight of 2^0; it shows the parity of the number. The opposite is MSB. In tasks for a 7-segment indicator, the bit order is specified explicitly: P0 - LSB. There is also a Least Significant Byte.",
+   "decoys": [
+    "Logical Shift Bit",
+    "Low Status Byte",
+    "Last Sign Bit"
+   ],
+   "qids": [
+    "2016S-A-26",
+    "2018A-A-24"
+   ]
+  },
+  {
+   "id": "MDM",
+   "abbr": "MDM",
+   "topic": "sec",
+   "full": "Mobile Device Management",
+   "ru": "mobile device management - centralized configuration and protection",
+   "note": "Centrally configures smartphones according to security policies, distributes applications, blocks and remotely erases a lost device; typical answer about BYOD control. Another MDM is Master Data Management.",
+   "decoys": [
+    "Mobile Data Monitoring",
+    "Managed Device Mirroring",
+    "Multi-Device Messaging"
+   ],
+   "qids": [
+    "2015S-A-46",
+    "2024S-A-25"
+   ]
+  },
+  {
+   "id": "MSB",
+   "abbr": "MSB",
+   "topic": "hw",
+   "full": "Most Significant Bit",
+   "ru": "MSB - the bit with the highest weight (leftmost)",
+   "note": "Leftmost bit with weight 2^(n−1); in two's complement code this is the sign bit. The opposite is LSB. In tasks, the bit order is specified explicitly, for example P7 - MSB. There is also Most Significant Byte.",
+   "decoys": [
+    "Main Sign Bit",
+    "Memory Status Byte",
+    "Maximum Shift Bit"
+   ],
+   "qids": [
+    "2016S-A-26",
+    "2018A-A-24"
+   ]
+  },
+  {
+   "id": "MTD",
+   "abbr": "MTD",
+   "topic": "mgmt",
+   "full": "Maximum Tolerable Downtime",
+   "ru": "maximum permissible downtime - the business can’t stand it any longer",
+   "note": "Upper limit of downtime based on business impact analysis (BIA); the target RTO must be less than: RTO < MTD. Synonyms: MTO (Maximum Tolerable Outage) and MTPD.",
+   "decoys": [
+    "Maximum Transfer Delay",
+    "Minimum Tolerance Duration",
+    "Mandatory Testing Deadline"
+   ],
+   "qids": [
+    "2025A-B-18",
+    "2025S-A-44"
+   ]
+  },
+  {
+   "id": "NOC",
+   "abbr": "NOC",
+   "topic": "mgmt",
+   "full": "Network Operations Center",
+   "ru": "network control center - 24/7 network monitoring",
+   "note": "Monitors network and infrastructure availability and performance. SOC - Security Operations Center is responsible for security (detection and response to cyber attacks), and it is chosen during the exam.",
+   "decoys": [
+    "Network Optimization Console",
+    "Node Operations Controller",
+    "Network Outage Coordinator"
+   ],
+   "qids": [
+    "2017A-A-43",
+    "2024S-A-32"
+   ]
+  },
+  {
+   "id": "NoSQL",
+   "abbr": "NoSQL",
+   "topic": "db",
+   "full": "Not Only SQL",
+   "ru": "“not only SQL” - non-relational databases: key-value, documents, graphs",
+   "note": "Databases without a rigid table schema are easily scaled horizontally and often sacrifice strict consistency (BASE instead of ACID). Sometimes deciphered as non-SQL or non-relational.",
+   "decoys": [
+    "Non-Optimized SQL",
+    "Network-Oriented SQL",
+    "Native Object SQL"
+   ],
+   "qids": [
+    "2021A-A-29",
+    "2025A-A-20"
+   ]
+  },
+  {
+   "id": "OJT",
+   "abbr": "OJT",
+   "topic": "mgmt",
+   "full": "On-the-Job Training",
+   "ru": "On-the-job training - during actual work under supervision",
+   "note": "The mentor teaches while working: practical and cheap, but the quality depends on the mentor. Off-the-job training (courses, seminars) - Off-JT; the \"away from work\" option on the exam is Off-JT.",
+   "decoys": [
+    "Off-the-Job Training",
+    "Online Job Tutorial",
+    "Organizational Job Transfer"
+   ],
+   "qids": [
+    "2019S-A-76",
+    "2023S-A-75"
+   ]
+  },
+  {
+   "id": "OMS",
+   "abbr": "OMS",
+   "topic": "strat",
+   "full": "Order Management System",
+   "ru": "order management system - receiving, reserving and executing orders",
+   "note": "Receives orders from all channels, checks availability, reserves goods and transfers the order to the warehouse (WMS) and delivery (TMS). Routes and transport load are analyzed by TMS, not OMS.",
+   "decoys": [
+    "Outbound Movement Scheduler",
+    "Online Merchandising Service",
+    "Operational Mileage System"
+   ],
+   "qids": [
+    "2015A-A-71",
+    "2021A-A-70"
+   ]
+  },
+  {
+   "id": "ONU",
+   "abbr": "ONU",
+   "topic": "net",
+   "full": "Optical Network Unit",
+   "ru": "optical network unit - optical line subscriber terminal",
+   "note": "Subscriber device in FTTH/PON: converts the optical signal into an electrical signal (Ethernet). A related term is ONT (Optical Network Terminal); on the provider side there is OLT.",
+   "decoys": [
+    "Optical Node Uplink",
+    "Online Network Unit",
+    "Outbound Network Utility"
+   ],
+   "qids": [
+    "2018A-A-36",
+    "2022S-A-30"
+   ]
+  },
+  {
+   "id": "OSS",
+   "abbr": "OSS",
+   "topic": "dev",
+   "full": "Open Source Software",
+   "ru": "Open source software - can be studied, changed, distributed",
+   "note": "The conditions are set by the license (GPL, BSD, MIT, Apache); OSS does not mean \"copyright-free\" and is not necessarily free. Examples: Linux, Apache, Eclipse (IDE), GCC. In telecom, OSS stands for Operations Support System.",
+   "decoys": [
+    "Open Standard Specification",
+    "Operating System Software",
+    "Online Software Store"
+   ],
+   "qids": [
+    "2019A-A-21",
+    "2024S-A-60"
+   ]
+  },
+  {
+   "id": "PEST",
+   "abbr": "PEST",
+   "topic": "strat",
+   "full": "Political, Economic, Social and Technological",
+   "ru": "analysis of the external environment: politics, economics, society, technology",
+   "note": "Analysis of the macro environment: political, economic, social and technological factors beyond the control of the company. Extended versions - PESTEL/PESTLE (+ Environmental, Legal). Internal factors are assessed by SWOT.",
+   "decoys": [
+    "Product, Environmental, Strategic and Technical",
+    "Public, Ecological, Statutory and Territorial",
+    "Promotional, Educational, Structural and Tactical"
+   ],
+   "qids": [
+    "2017S-A-70",
+    "2022A-A-67"
+   ]
+  },
+  {
+   "id": "POP3",
+   "abbr": "POP3",
+   "topic": "net",
+   "full": "Post Office Protocol version 3",
+   "ru": "Post Office Protocol v3 - receiving letters from server to client",
+   "note": "The client collects letters from a mailbox on the server (port 110) and usually deletes them there. Unlike IMAP, letters do not remain on the server; both work over TCP. Sending - SMTP; APOP protects the password by hashing.",
+   "decoys": [
+    "Primary Outbox Protocol version 3",
+    "Personal Offline Protocol version 3",
+    "Pull Operation Protocol version 3"
+   ],
+   "qids": [
+    "2015A-A-35",
+    "2016A-A-34"
+   ]
+  },
+  {
+   "id": "POS",
+   "abbr": "POS",
+   "topic": "strat",
+   "full": "Point of Sale",
+   "ru": "point of sale - a cash register that records each sale at the time of purchase",
+   "note": "The POS system records the item, quantity, time and store for each sale. POS data is used to analyze sales, product ratings, orders, and inventory management.",
+   "decoys": [
+    "Proof of Sale",
+    "Price on Shelf",
+    "Purchase of Stock"
+   ],
+   "qids": [
+    "2015S-A-73",
+    "2020A-A-64"
+   ]
+  },
+  {
+   "id": "PaaS",
+   "abbr": "PaaS",
+   "topic": "dev",
+   "full": "Platform as a Service",
+   "ru": "platform as a service - OS, middleware and environment for your applications",
+   "note": "The provider manages the hardware, OS and middleware, including their updates; the client deploys its applications and data. Between IaaS (customer's OS) and SaaS (ready-made application).",
+   "decoys": [
+    "Processing as a Service",
+    "Provisioning as a Service",
+    "Programming as a Service"
+   ],
+   "qids": [
+    "2015A-A-64",
+    "2025S-A-11"
+   ]
+  },
+  {
+   "id": "R&D",
+   "abbr": "R&D",
+   "topic": "strat",
+   "full": "Research and Development",
+   "ru": "R&D - research and development of new products and technologies",
+   "note": "Work on the creation of new technologies and products. Technology strategy and R&D plans are led by the CTO, not the CIO. In break-even problems, R&D costs are considered constant.",
+   "decoys": [
+    "Requirements and Design",
+    "Revenue and Depreciation",
+    "Recruitment and Development"
+   ],
+   "qids": [
+    "2019A-A-78",
+    "2021A-A-77"
+   ]
+  },
+  {
+   "id": "RISC",
+   "abbr": "RISC",
+   "topic": "hw",
+   "full": "Reduced Instruction Set Computer",
+   "ru": "computer with a reduced instruction set - simple commands",
+   "note": "Simple commands of a fixed length, most in 1 clock cycle, hardware (wired logic) control, convenient for the pipeline. The opposite is CISC: complex commands and micro-code control.",
+   "decoys": [
+    "Register Instruction Set Computer",
+    "Rapid Instruction Scheduling Core",
+    "Reduced Interrupt Service Controller"
+   ],
+   "qids": [
+    "2020S-A-09",
+    "2021A-A-13"
+   ]
+  },
+  {
+   "id": "RPO",
+   "abbr": "RPO",
+   "topic": "mgmt",
+   "full": "Recovery Point Objective",
+   "ru": "recovery point - acceptable data loss over time",
+   "note": "To what point in the past can data be rolled back, that is, how much data is acceptable to lose; sets the backup frequency. RTO - how long it will take to restore the service; RTO < MTD.",
+   "decoys": [
+    "Recovery Process Objective",
+    "Restore Priority Order",
+    "Risk Prevention Objective"
+   ],
+   "qids": [
+    "2016S-A-60",
+    "2025S-A-44"
+   ]
+  },
+  {
+   "id": "RTO",
+   "abbr": "RTO",
+   "topic": "mgmt",
+   "full": "Recovery Time Objective",
+   "ru": "target recovery time - how long it takes to return the service",
+   "note": "Target time from failure to service restoration; must be less than MTD (RTO < MTD). Not to be confused with RPO - acceptable data loss. In TCP RTO - Retransmission Timeout.",
+   "decoys": [
+    "Recovery Task Order",
+    "Response Time Objective",
+    "Risk Tolerance Objective"
+   ],
+   "qids": [
+    "2016S-A-60",
+    "2025S-A-44"
+   ]
+  },
+  {
+   "id": "RTP",
+   "abbr": "RTP",
+   "topic": "net",
+   "full": "Real-Time Transport Protocol",
+   "ru": "real-time transport protocol - streaming audio and video",
+   "note": "Transmits audio and video in real time (VoIP, video conferencing) usually over UDP, with packet numbers and timestamps; quality control - RTCP. Not to be confused with NTP (clock) and QoS (traffic prioritization).",
+   "decoys": [
+    "Real-Time Tunneling Protocol",
+    "Round-Trip Timing Protocol",
+    "Real-Time Telemetry Protocol"
+   ],
+   "qids": [
+    "2021S-A-32",
+    "2025A-A-23"
+   ]
+  },
+  {
+   "id": "S/MIME",
+   "abbr": "S/MIME",
+   "topic": "sec",
+   "full": "Secure/Multipurpose Internet Mail Extensions",
+   "ru": "standard for encryption and electronic signature of letters based on certificates",
+   "note": "Encrypts the email body and signs it with X.509 (PKI) certificates: confidentiality and end-to-end sender verification. The channel between the PC and the web service is protected by TLS or VPN.",
+   "decoys": [
+    "Signed/Multimedia Internet Message Exchange",
+    "Secure/Managed Internet Mail Encryption",
+    "Standard/Multipart Inbound Message Envelope"
+   ],
+   "qids": [
+    "2021A-A-44",
+    "2023S-A-45"
+   ]
+  },
+  {
+   "id": "SDLC",
+   "abbr": "SDLC",
+   "topic": "dev",
+   "full": "Software Development Life Cycle",
+   "ru": "software development life cycle - stages from requirements to support",
+   "note": "The order of the six phases in the exam is: requirements analysis → design → programming → testing → deployment → maintenance. Also stands for System Development Life Cycle.",
+   "decoys": [
+    "Structured Design Logic Chart",
+    "Software Defect Lifecycle Control",
+    "Standard Design Layer Concept"
+   ],
+   "qids": [
+    "2016A-A-50",
+    "2024S-A-40"
+   ]
+  },
+  {
+   "id": "SDN",
+   "abbr": "SDN",
+   "topic": "net",
+   "full": "Software-Defined Networking",
+   "ru": "software-defined networking - control separated from forwarding",
+   "note": "Network management (controller) is logically separated from data forwarding (switches) and is set by software; OpenFlow is a protocol between the controller and switches. It is this division that is the essence of the correct answer.",
+   "decoys": [
+    "Service-Driven Networking",
+    "Switch-Distributed Networking",
+    "Security-Domain Networking"
+   ],
+   "qids": [
+    "2018A-A-35",
+    "2021A-A-34"
+   ]
+  },
+  {
+   "id": "SFA",
+   "abbr": "SFA",
+   "topic": "strat",
+   "full": "Sales Force Automation",
+   "ru": "automation of the work of sales personnel - visits, transactions, reports",
+   "note": "IT support for sellers: contacts, visit history, transactions, forecasts, reports - reduces preparation and routine. The tasks calculate how many visits per day will be added after the implementation of SFA. Part of CRM.",
+   "decoys": [
+    "Sales Forecast Analysis",
+    "Store Front Application",
+    "Sales Funnel Assessment"
+   ],
+   "qids": [
+    "2016A-A-63",
+    "2018A-A-62"
+   ]
+  },
+  {
+   "id": "SIEM",
+   "abbr": "SIEM",
+   "topic": "sec",
+   "full": "Security Information and Event Management",
+   "ru": "management of information and security events - collection and correlation of logs",
+   "note": "Centrally collects logs from firewalls, IDS, servers and PCs, correlates them and identifies incidents in real time. Not to be confused with honeypot (attack trap) and sandbox (isolated launch).",
+   "decoys": [
+    "System Integrity and Exception Monitoring",
+    "Secure Identity and Entitlement Management",
+    "Security Intrusion and Exploit Mitigation"
+   ],
+   "qids": [
+    "2022S-A-45",
+    "2024A-A-33"
+   ]
+  },
+  {
+   "id": "SOC",
+   "abbr": "SOC",
+   "topic": "sec",
+   "full": "Security Operations Center",
+   "ru": "security monitoring center - 24/7 monitoring and analysis",
+   "note": "A unit that monitors networks and devices around the clock, analyzes events (often through SIEM) and detects attacks. Compare: NOC monitors the network, CSIRT responds to incidents.",
+   "decoys": [
+    "Security Oversight Committee",
+    "System Operations Console",
+    "Secure Outsourcing Contract"
+   ],
+   "qids": [
+    "2017A-A-43",
+    "2024S-A-32"
+   ]
+  },
+  {
+   "id": "SRTF",
+   "abbr": "SRTF",
+   "topic": "algo",
+   "full": "Shortest Remaining Time First",
+   "ru": "\"shortest remaining time first\" - preemptive variant of SJF",
+   "note": "When a process arrives or terminates, the one with the least amount of execution time remaining gets the CPU; a new short process displaces the current one. There is also a short SRT (Shortest Remaining Time).",
+   "decoys": [
+    "Smallest Response Time First",
+    "Shared Resource Time Frame",
+    "Static Run Time Factor"
+   ],
+   "qids": [
+    "2015S-A-19",
+    "2023S-A-18"
+   ],
+   "spellings": [
+    "SRT"
+   ]
+  },
+  {
+   "id": "SSD",
+   "abbr": "SSD",
+   "topic": "hw",
+   "full": "Solid State Drive",
+   "ru": "solid state drive - flash memory, no moving parts",
+   "note": "Stores data in flash memory (usually NAND): there are no heads or rotation, so there are no seek and rotation delays, access is faster than HDD. Frequently asked question: NAND/NOR memory for SSDs is flash.",
+   "decoys": [
+    "Serial Storage Drive",
+    "Static Storage Disk",
+    "Secure Storage Device"
+   ],
+   "qids": [
+    "2015A-A-21",
+    "2020A-A-20"
+   ]
+  },
+  {
+   "id": "SSL-VPN",
+   "abbr": "SSL-VPN",
+   "topic": "sec",
+   "full": "Secure Sockets Layer Virtual Private Network",
+   "ru": "VPN over SSL/TLS - remote access to the company network via a browser",
+   "note": "A remote employee connects to the internal network through a browser or light client, the channel is encrypted with SSL/TLS (without IPsec). The web server does not protect against SQL injection - this requires a WAF.",
+   "decoys": [
+    "Secure Server Login Virtual Proxy Node",
+    "Secure Sockets Layer Verified Port Negotiation",
+    "Signed Session Link Virtual Private Network"
+   ],
+   "qids": [
+    "2018A-A-45",
+    "2021S-A-41"
+   ]
+  },
+  {
+   "id": "TKIP",
+   "abbr": "TKIP",
+   "topic": "sec",
+   "full": "Temporal Key Integrity Protocol",
+   "ru": "Temporal Key Integrity Protocol - Wi-Fi encryption in WPA",
+   "note": "Wi-Fi encryption protocol from WPA, which replaced WEP: the key changes for each packet. Deprecated, WPA2/WPA3 uses AES (CCMP). In the exam there is an extra option in the question about rootkit.",
+   "decoys": [
+    "Trusted Key Interchange Protocol",
+    "Transient Key Inspection Process",
+    "Token Key Issuance Protocol"
+   ],
+   "qids": [
+    "2020S-A-41",
+    "2024S-A-28"
+   ]
+  },
+  {
+   "id": "TMS",
+   "abbr": "TMS",
+   "topic": "strat",
+   "full": "Transportation Management System",
+   "ru": "transportation management system - routes, tracking, loading",
+   "note": "Plans delivery routes, selects a carrier, tracks cargo and analyzes transport load - the answer to the question about routes, tracking and load tendency. The warehouse is maintained by WMS, orders are maintained by OMS.",
+   "decoys": [
+    "Truck Monitoring System",
+    "Transit Mapping Service",
+    "Terminal Movement Scheduler"
+   ],
+   "qids": [
+    "2015A-A-71",
+    "2021A-A-70"
+   ]
+  },
+  {
+   "id": "VLAN",
+   "abbr": "VLAN",
+   "topic": "net",
+   "full": "Virtual Local Area Network",
+   "ru": "virtual local network - logical division of the network into segments",
+   "note": "Logically divides one physical network into isolated broadcast domains (for example, by department) without relocating cables; frames are tagged with IEEE 802.1Q tag. Not to be confused with VPN (secure tunnel) and DMZ.",
+   "decoys": [
+    "Virtual Link Aggregation Network",
+    "Verified Local Access Network",
+    "Variable Logical Area Network"
+   ],
+   "qids": [
+    "2015A-A-43",
+    "2021A-A-42"
+   ]
+  },
+  {
+   "id": "WAN",
+   "abbr": "WAN",
+   "topic": "net",
+   "full": "Wide Area Network",
+   "ru": "global network - connects remote sites and local networks",
+   "note": "Network over long distances - between cities and countries, through operator lines or the Internet. The WAN interface of the home router receives a global IP address, and PCs from the LAN exit through it using NAPT.",
+   "decoys": [
+    "Wired Access Network",
+    "Wideband Aggregation Network",
+    "Web Access Network"
+   ],
+   "qids": [
+    "2018A-A-36",
+    "2022S-A-30"
+   ]
+  },
+  {
+   "id": "WMS",
+   "abbr": "WMS",
+   "topic": "strat",
+   "full": "Warehouse Management System",
+   "ru": "warehouse management system - acceptance, storage, selection, shipment",
+   "note": "Manages warehouse operations: receiving, placement into cells, accounting for balances, selection and shipment. Delivery routes are the task of TMS. In GIS WMS - Web Map Service, this has a different meaning.",
+   "decoys": [
+    "Wholesale Merchandise System",
+    "Waybill Matching Service",
+    "Wave Monitoring Scheduler"
+   ],
+   "qids": [
+    "2015A-A-71",
+    "2021A-A-70"
+   ]
+  },
+  {
+   "id": "XBRL",
+   "abbr": "XBRL",
+   "topic": "strat",
+   "full": "Extensible Business Reporting Language",
+   "ru": "XML-based business reporting language - machine-readable financial reports",
+   "note": "XML language for financial and business reporting: reports become machine-readable for regulators, exchanges and investors. In the question about the service, “only the necessary functions as needed” is a distractor (SaaS answer).",
+   "decoys": [
+    "Extensible Budget Reconciliation Language",
+    "Extended Business Rules Language",
+    "Exchangeable Balance Record Layout"
+   ],
+   "qids": [
+    "2019S-A-64",
+    "2023A-A-63"
+   ]
+  },
+  {
+   "id": "ACID",
+   "abbr": "ACID",
+   "topic": "db",
+   "full": "Atomicity, Consistency, Isolation, Durability",
+   "ru": "atomicity, consistency, isolation, transaction durability",
+   "note": "Atomicity - all or nothing; Consistency—data remains correct; isolation - parallel transactions do not interfere with each other; durability - what is fixed is not lost if it fails.",
+   "decoys": [
+    "Availability, Concurrency, Integrity, Durability",
+    "Atomicity, Concurrency, Isolation, Distribution",
+    "Accuracy, Consistency, Integrity, Dependability"
+   ],
+   "qids": [
+    "2015S-A-30"
+   ]
+  },
+  {
+   "id": "APOP",
+   "abbr": "APOP",
+   "topic": "sec",
+   "full": "Authenticated Post Office Protocol",
+   "ru": "POP3 with hash authentication instead of clear password",
+   "note": "The server sends a challenge string, the client returns an MD5 hash of it along with the password, so the password is not in clear text. This is a check when receiving mail; the sender is checked by SMTP-AUTH.",
+   "decoys": [
+    "Asymmetric Post Office Protocol",
+    "Authorized Proxy Outbound Protocol",
+    "Anonymous Packet Origin Protocol"
+   ],
+   "qids": [
+    "2023S-A-45"
+   ]
+  },
+  {
+   "id": "APT",
+   "abbr": "APT",
+   "topic": "sec",
+   "full": "Advanced Persistent Threat",
+   "ru": "targeted, long-term covert attack on a specific organization",
+   "note": "An attack on a targeted organization that lasts for months: penetration (often through a targeted email), entrenchment, covert expansion of access and output of data through a C&C server. Signs are a specific goal and duration.",
+   "decoys": [
+    "Adaptive Phishing Technique",
+    "Anonymous Proxy Tunnel",
+    "Automated Patch Tracking"
+   ],
+   "qids": [
+    "2022S-A-40"
+   ]
+  },
+  {
+   "id": "ASCII",
+   "abbr": "ASCII",
+   "topic": "hw",
+   "full": "American Standard Code for Information Interchange",
+   "ru": "American Standard Information Interchange Code - 7-bit encoding",
+   "note": "7-bit code for 128 characters: Latin, numbers, control characters. For emails with non-ASCII text, audio, and images, MIME is used; UTF-8 is the same as ASCII in the first 128 codes.",
+   "decoys": [
+    "Alphanumeric Symbol Code for Information Input",
+    "American Standard Character for International Interchange",
+    "Automated System Coding for Interface Integration"
+   ],
+   "qids": [
+    "2020S-A-35"
+   ]
+  },
+  {
+   "id": "ATM",
+   "abbr": "ATM",
+   "topic": "hw",
+   "full": "Automated Teller Machine",
+   "ru": "ATM - a machine for cash dispensing and banking transactions",
+   "note": "In FE, a banking ATM system is an example of soft real-time: the delay is unpleasant, but not dangerous; hard real-time - airbag. In ATM networks = Asynchronous Transfer Mode (cells of 53 bytes).",
+   "decoys": [
+    "Account Transfer Machine",
+    "Authorized Transaction Monitor",
+    "Automated Terminal Manager"
+   ],
+   "qids": [
+    "2021S-A-74"
+   ]
+  },
+  {
+   "id": "AVR",
+   "abbr": "AVR",
+   "topic": "hw",
+   "full": "Automatic Voltage Regulator",
+   "ru": "automatic voltage regulator - stabilizes voltage",
+   "note": "Compensates for network voltage fluctuations and produces a stable voltage. To the question about protection against overvoltage and overcurrent during a lightning strike, the answer is SPD; AVR, CVCF and UPS are distractors.",
+   "decoys": [
+    "Adaptive Voltage Relay",
+    "Alternating Voltage Rectifier",
+    "Active Variable Resistor"
+   ],
+   "qids": [
+    "2017A-A-57"
+   ]
+  },
+  {
+   "id": "BAC",
+   "abbr": "BAC",
+   "topic": "mgmt",
+   "full": "Budget at Completion",
+   "ru": "budget upon completion - the entire planned budget of the project",
+   "note": "Forecast with unchanged CPI: EAC = BAC / CPI, remainder ETC = EAC − AC. Example: BAC 100,000, 60,000 spent at 40% → CPI ≈ 0.67, EAC = 150,000, 90,000 remaining.",
+   "decoys": [
+    "Budget After Contingency",
+    "Balance at Closing",
+    "Baseline Allocated Cost"
+   ],
+   "qids": [
+    "2024S-A-42"
+   ]
+  },
+  {
+   "id": "BCNF",
+   "abbr": "BCNF",
+   "topic": "db",
+   "full": "Boyce-Codd Normal Form",
+   "ru": "normal Boyce–Codd form - enhanced 3NF",
+   "note": "Each functional dependency determinant must be a candidate key. Stricter than 3NF: it also removes the dependence of key attributes on non-key ones.",
+   "decoys": [
+    "Bachman-Chen Normal Form",
+    "Backus-Codd Normal Form",
+    "Basic Candidate Normal Form"
+   ],
+   "qids": [
+    "2017S-A-29"
+   ]
+  },
+  {
+   "id": "BIOS",
+   "abbr": "BIOS",
+   "topic": "hw",
+   "full": "Basic Input/Output System",
+   "ru": "basic input/output system - firmware that runs the PC before the OS",
+   "note": "Firmware in the flash/ROM of the motherboard: tests the hardware (POST) and loads the OS; the modern replacement is UEFI. The BIOS malware survives OS reinstallation and affects all OSes during multi-boot.",
+   "decoys": [
+    "Boot Input/Output Sequence",
+    "Binary Input/Output Service",
+    "Bus Interrupt/Operation Scheduler"
+   ],
+   "qids": [
+    "2022S-A-40"
+   ]
+  },
+  {
+   "id": "BNF",
+   "abbr": "BNF",
+   "topic": "dev",
+   "full": "Backus-Naur Form",
+   "ru": "Backus-Naur form - notation for describing the syntax of languages",
+   "note": "Rules of the form <digit> ::= 0 | 1 | ...: \"::=\" - \"defined as\", \"|\" - “or”, repetition is given by recursion. During the exam they check which line matches the rule. Sometimes - Backus Normal Form.",
+   "decoys": [
+    "Bracketed Notation Form",
+    "Block Nesting Format",
+    "Binary Node Formula"
+   ],
+   "qids": [
+    "2023S-A-05"
+   ]
+  },
+  {
+   "id": "BSC",
+   "abbr": "BSC",
+   "topic": "strat",
+   "full": "Balanced Scorecard",
+   "ru": "balanced scorecard - 4 perspectives with goals and KPIs",
+   "note": "Four perspectives: finance, customers, internal business processes, training and development; For each, goals, KPIs and activities are set. The questions ask you to assign a goal and KPI to the desired perspective.",
+   "decoys": [
+    "Benchmark Scorecard",
+    "Brand Scorecard",
+    "Business Showcase"
+   ],
+   "qids": [
+    "2026S-A-51"
+   ]
+  },
+  {
+   "id": "BSI",
+   "abbr": "BSI",
+   "topic": "dev",
+   "full": "British Standards Institution",
+   "ru": "British Standards Institution - UK national standards body",
+   "note": "His standard BS 7799 became the basis of ISO/IEC 27001/27002. For the WTO, ISO international standards are chosen rather than national ones. In German information security, BSI is the federal agency for information security.",
+   "decoys": [
+    "British Software Institution",
+    "Business Standards Institute",
+    "British Security Inspectorate"
+   ],
+   "qids": [
+    "2026S-A-60"
+   ]
+  },
+  {
+   "id": "BST",
+   "abbr": "BST",
+   "topic": "algo",
+   "full": "Binary Search Tree",
+   "ru": "binary search tree - the keys on the left are smaller than the node, the keys on the right are larger",
+   "note": "The search goes from the root to the left or to the right: on average O(log n), in a degenerate tree O(n). Symmetric traversal (in-order) produces keys in ascending order.",
+   "decoys": [
+    "Balanced Sort Tree",
+    "Binary Sequence Table",
+    "Block Storage Tree"
+   ],
+   "qids": [
+    "2025A-B-13"
+   ]
+  },
+  {
+   "id": "BYOT",
+   "abbr": "BYOT",
+   "topic": "sec",
+   "full": "Bring Your Own Technology",
+   "ru": "“bring your own technology” - broader BYOD: your own devices and software",
+   "note": "An employee uses not only his own devices, but also his own software and services for work. In the question about centralized configuration of mobile devices according to security policy, the correct answer is MDM, not BYOT.",
+   "decoys": [
+    "Build Your Own Toolkit",
+    "Backup Your Own Terminal",
+    "Bind Your Own Token"
+   ],
+   "qids": [
+    "2015S-A-46"
+   ]
+  },
+  {
+   "id": "CA",
+   "abbr": "CA",
+   "topic": "sec",
+   "full": "Certification Authority",
+   "ru": "certification authority - issues and signs digital certificates",
+   "note": "Trusted third party: verifies the identity of the owner and signs a certificate with his public key with his private key, maintains a CRL. Certificate Authority also writes; in one question - certificate agency.",
+   "decoys": [
+    "Credential Administrator",
+    "Cryptographic Archive",
+    "Compliance Auditor"
+   ],
+   "qids": [
+    "2018S-A-40"
+   ]
+  },
+  {
+   "id": "CISC",
+   "abbr": "CISC",
+   "topic": "hw",
+   "full": "Complex Instruction Set Computer",
+   "ru": "computer with a complex instruction set - many complex commands",
+   "note": "Many complex instructions of variable length, executed in several clock cycles; microprogram control (micro-code). Example - x86. The questions contrast RISC: wired logic and fixed length.",
+   "decoys": [
+    "Compact Instruction Set Computer",
+    "Compound Instruction Sequence Controller",
+    "Central Interrupt Scheduling Core"
+   ],
+   "qids": [
+    "2020S-A-09"
+   ]
+  },
+  {
+   "id": "CMDB",
+   "abbr": "CMDB",
+   "topic": "mgmt",
+   "full": "Configuration Management Database",
+   "ru": "configuration management database - CI, their attributes and relationships",
+   "note": "Stores all configuration items (CI) with attributes and relationships; it is used by incident, problem and change management. Configuration management - identification, control, accounting and verification of CI.",
+   "decoys": [
+    "Change Management Dashboard",
+    "Capacity Monitoring Database",
+    "Component Maintenance Databank"
+   ],
+   "qids": [
+    "2018S-A-57"
+   ]
+  },
+  {
+   "id": "CORS",
+   "abbr": "CORS",
+   "topic": "sec",
+   "full": "Cross-Origin Resource Sharing",
+   "ru": "Sharing of resources between different sources - weakening of SOP",
+   "note": "The server uses headers (Access-Control-Allow-Origin) to allow requests from pages of other origins. It is not CORS that isolates resources from different sources, but Same-Origin Policy - CORS only makes exceptions in it.",
+   "decoys": [
+    "Cross-Origin Request Signing",
+    "Client-Owned Resource Security",
+    "Cross-Object Routing Service"
+   ],
+   "qids": [
+    "2017A-A-41"
+   ]
+  },
+  {
+   "id": "CSA",
+   "abbr": "CSA",
+   "topic": "mgmt",
+   "full": "Configuration Status Accounting",
+   "ru": "accounting of configuration status - recording and reports on the history of each CI",
+   "note": "Recording and reporting of current and historical data of each CI for the entire life cycle (versions, status, changes). In question 2015S·Q55 the correct answer is Performing integrated change control. Also - Cloud Security Alliance.",
+   "decoys": [
+    "Change Status Analysis",
+    "Component Service Audit",
+    "Configuration Scope Approval"
+   ],
+   "qids": [
+    "2015S-A-55"
+   ]
+  },
+  {
+   "id": "CSRF",
+   "abbr": "CSRF",
+   "topic": "sec",
+   "full": "Cross-Site Request Forgery",
+   "ru": "Cross-site request forgery - acting on behalf of the logged-in user",
+   "note": "A victim who has entered the site opens the attacker’s page, and the browser itself sends a request to the site with its cookie (translation, password change). Protection - CSRF token, SameSite cookie. Not to be confused with XSS.",
+   "decoys": [
+    "Cross-Server Resource Fetching",
+    "Client-Side Response Filtering",
+    "Cross-Session Replay Fraud"
+   ],
+   "qids": [
+    "2017A-A-41"
+   ]
+  },
+  {
+   "id": "CVCF",
+   "abbr": "CVCF",
+   "topic": "hw",
+   "full": "Constant Voltage Constant Frequency",
+   "ru": "constant voltage and frequency - stabilized power supply",
+   "note": "An inverter device (the basis of a UPS) that produces alternating current with stable voltage and frequency during network fluctuations. It does not protect against lightning surges - this is the task of SPD.",
+   "decoys": [
+    "Controlled Voltage Current Filter",
+    "Continuous Voltage Conversion Feed",
+    "Constant Variable Current Flow"
+   ],
+   "qids": [
+    "2017A-A-57"
+   ]
+  },
+  {
+   "id": "DDoS",
+   "abbr": "DDoS",
+   "topic": "sec",
+   "full": "Distributed Denial of Service",
+   "ru": "distributed denial of service - attack from multiple nodes (botnet)",
+   "note": "A DoS attack is carried out simultaneously from many infected machines, so blocking one IP does not help. It violates accessibility, not integrity: in the question about integrity, the answer is defacement of the site.",
+   "decoys": [
+    "Directed Distribution of Spam",
+    "Delayed Detection of Spoofing",
+    "Distributed Duplication of Segments"
+   ],
+   "qids": [
+    "2022A-A-35"
+   ]
+  },
+  {
+   "id": "DES",
+   "abbr": "DES",
+   "topic": "sec",
+   "full": "Data Encryption Standard",
+   "ru": "data encryption standard - legacy symmetric block cipher",
+   "note": "Symmetric block cipher: block 64 bits, key 56 bits, so can be cracked by brute force. Replaced by AES; an intermediate solution is Triple DES (3DES).",
+   "decoys": [
+    "Digital Exchange Standard",
+    "Dynamic Encryption Scheme",
+    "Distributed Encoding System"
+   ],
+   "qids": [
+    "2017S-A-41"
+   ]
+  },
+  {
+   "id": "DMAC",
+   "abbr": "DMAC",
+   "topic": "hw",
+   "full": "Direct Memory Access Controller",
+   "ru": "direct memory access controller - drives DMA instead of CPU",
+   "note": "Hardware controller: upon instructions from the CPU, it itself transfers a block of data between the I/O device and memory and issues an interrupt upon completion. It does not convert logical addresses into physical ones - this is an MMU.",
+   "decoys": [
+    "Dynamic Memory Allocation Controller",
+    "Data Mapping Address Converter",
+    "Device Module Access Channel"
+   ],
+   "qids": [
+    "2016S-A-14"
+   ]
+  },
+  {
+   "id": "DaaS",
+   "abbr": "DaaS",
+   "topic": "dev",
+   "full": "Desktop as a Service",
+   "ru": "desktop as a service - virtual desktop from the cloud",
+   "note": "The provider hosts virtual desktops (VDI) in the cloud, the user connects from any device. They install their OS images in IaaS, not DaaS. Outside of this topic, DaaS is also Data as a Service.",
+   "decoys": [
+    "Deployment as a Service",
+    "Display as a Service",
+    "Diagnostics as a Service"
+   ],
+   "qids": [
+    "2015A-A-64"
+   ]
+  },
+  {
+   "id": "ECM",
+   "abbr": "ECM",
+   "topic": "strat",
+   "full": "Enterprise Content Management",
+   "ru": "enterprise content management - documents and records of the organization",
+   "note": "Storing, searching and managing the life cycle of unstructured content: documents, images, letters, records. Not to be confused with MDM - centralized management of employee smartphones.",
+   "decoys": [
+    "Enterprise Compliance Monitoring",
+    "Enterprise Communication Middleware",
+    "Electronic Catalog Management"
+   ],
+   "qids": [
+    "2015S-A-46"
+   ]
+  },
+  {
+   "id": "EFT",
+   "abbr": "EFT",
+   "topic": "mgmt",
+   "full": "Earliest Finish Time",
+   "ru": "Earliest work end time - EST + duration",
+   "note": "Direct network pass: EFT = EST + duration; EST of next job = max EFT of predecessors. Reserve = LST − EST. In finance, EFT stands for Electronic Funds Transfer.",
+   "decoys": [
+    "Extended Float Time",
+    "Estimated Finish Tolerance",
+    "Effective Flow Time"
+   ],
+   "qids": [
+    "2017S-A-54"
+   ]
+  },
+  {
+   "id": "EMS",
+   "abbr": "EMS",
+   "topic": "strat",
+   "full": "Electronics Manufacturing Service",
+   "ru": "contract manufacturing of electronics for other companies",
+   "note": "The contractor produces electronics based on orders from other manufacturers (example: Foxconn). The opposite is fabless: design without its own factories. In other topics EMS - Energy/Environmental Management System.",
+   "decoys": [
+    "Equipment Maintenance Service",
+    "Electronics Marketing Service",
+    "Electronic Merchandise Sourcing"
+   ],
+   "qids": [
+    "2017S-A-65"
+   ]
+  },
+  {
+   "id": "EV",
+   "abbr": "EV",
+   "topic": "mgmt",
+   "full": "Earned Value",
+   "ru": "Earned volume is the planned cost of work actually completed.",
+   "note": "EV = BAC × completion rate: 40% of a project with a budget of $100,000 → EV = $40,000. Not to be confused with money spent (AC): CPI = EV / AC, SPI = EV / PV.",
+   "decoys": [
+    "Estimated Value",
+    "Effort Variance",
+    "Expended Value"
+   ],
+   "qids": [
+    "2016A-A-53"
+   ]
+  },
+  {
+   "id": "EVM",
+   "abbr": "EVM",
+   "topic": "mgmt",
+   "full": "Earned Value Management",
+   "ru": "Earned value management - time and budget control via PV, EV, AC",
+   "note": "CPI = EV/AC, SPI = EV/PV; CV = EV − AC, SV = EV − PV. Example: budget $10,000, 30% completed for $4,200 → EV = 3,000, CPI = 3,000 / 4,200 ≈ 0.714 (less than 1 - overspending).",
+   "decoys": [
+    "Estimated Value Measurement",
+    "Effort Variance Monitoring",
+    "Expected Value Method"
+   ],
+   "qids": [
+    "2017S-A-55"
+   ]
+  },
+  {
+   "id": "FP",
+   "abbr": "FP",
+   "topic": "dev",
+   "full": "Function Point",
+   "ru": "function point - a unit of software functional size",
+   "note": "The size is calculated by inputs, outputs, queries and files with complexity weights, regardless of language (unlike LOC). Labor = FP / productivity: 500 FP at 10 FP/person-month. = 50 person-month",
+   "decoys": [
+    "Function Parameter",
+    "Feature Package",
+    "Functional Partition"
+   ],
+   "qids": [
+    "2020A-A-53"
+   ]
+  },
+  {
+   "id": "GCC",
+   "abbr": "GCC",
+   "topic": "dev",
+   "full": "GNU Compiler Collection",
+   "ru": "GNU compiler suite - free compilers for C, C++ and other languages",
+   "note": "This is a compiler, not an IDE: in the question about the OSS development environment, the answer is Eclipse (Apache Tomcat is a servlet container, Linux is an OS). Originally stood for GNU C Compiler.",
+   "decoys": [
+    "GNU Configuration Checker",
+    "GNU Command Console",
+    "GNU Component Container"
+   ],
+   "qids": [
+    "2019A-A-21"
+   ]
+  },
+  {
+   "id": "GIF",
+   "abbr": "GIF",
+   "topic": "net",
+   "full": "Graphics Interchange Format",
+   "ru": "graphics exchange format - up to 256 colors, animation, lossless",
+   "note": "Raster format with a palette of up to 256 colors, lossless LZW compression, transparency and animation; good for logos and diagrams, bad for photos. Compare with JPEG, PNG, TIFF.",
+   "decoys": [
+    "Graphics Image File",
+    "General Image Format",
+    "Graphics Indexed Frame"
+   ],
+   "qids": [
+    "2015S-A-27"
+   ]
+  },
+  {
+   "id": "GPL",
+   "abbr": "GPL",
+   "topic": "dev",
+   "full": "GNU General Public License",
+   "ru": "GNU General Public License - copyleft license",
+   "note": "Copyleft: when distributed, the modified program must be released under the GPL and the source code must be given to recipients; You can sell copies. The BSD and MIT permissive licenses do not require this.",
+   "decoys": [
+    "GNU General Purpose License",
+    "GNU Global Publishing License",
+    "GNU Generic Program License"
+   ],
+   "qids": [
+    "2024S-A-60"
+   ]
+  },
+  {
+   "id": "HDMI",
+   "abbr": "HDMI",
+   "topic": "hw",
+   "full": "High-Definition Multimedia Interface",
+   "ru": "High-definition multimedia interface - video and sound in one cable",
+   "note": "Digital interface for transmitting video and audio to a monitor or TV with one cable; analogue - DisplayPort. This is not a peripheral bus: “up to 127 devices” connects USB.",
+   "decoys": [
+    "High-Density Media Interconnect",
+    "Hybrid-Digital Monitor Interface",
+    "Host-Device Multimedia Interconnect"
+   ],
+   "qids": [
+    "2024S-A-10"
+   ]
+  },
+  {
+   "id": "I2C",
+   "abbr": "I2C",
+   "topic": "hw",
+   "full": "Inter-Integrated Circuit",
+   "ru": "I²C bus - two wires (SDA, SCL) for connecting chips on the board",
+   "note": "Philips synchronous serial bus: SDA and SCL clock data lines, slave addressing (master/slave). Since there is a clock, this is not the answer to the question about asynchronous transmission - there is a UART.",
+   "decoys": [
+    "Intra-Integrated Channel",
+    "Inter-Interface Controller",
+    "Isolated-Input Circuit"
+   ],
+   "qids": [
+    "2020S-A-12"
+   ]
+  },
+  {
+   "id": "IBG",
+   "abbr": "IBG",
+   "topic": "hw",
+   "full": "Inter-Block Gap",
+   "ru": "interblock space - empty space between blocks on the media",
+   "note": "The space between physical blocks on magnetic tape or disk; the greater the blocking factor, the less losses on the IBG. IBG defragmentation does not delete - it collects the file into contiguous areas.",
+   "decoys": [
+    "Index-Buffer Gap",
+    "Intra-Byte Guard",
+    "Input-Burst Group"
+   ],
+   "qids": [
+    "2024A-A-10"
+   ]
+  },
+  {
+   "id": "ICO",
+   "abbr": "ICO",
+   "topic": "strat",
+   "full": "Initial Coin Offering",
+   "ru": "initial placement of tokens - collection of funds for issued cryptotokens",
+   "note": "A way to attract money, often by startups: issuing their own tokens in exchange for cryptocurrency. Not to be confused with IPO (stock offering) and reward crowdfunding.",
+   "decoys": [
+    "Initial Capital Offering",
+    "Investor Crowdfunding Option",
+    "Issued Currency Obligation"
+   ],
+   "qids": [
+    "2021A-A-73"
+   ]
+  },
+  {
+   "id": "IDF",
+   "abbr": "IDF",
+   "topic": "algo",
+   "full": "Inverse Document Frequency",
+   "ru": "inverse document frequency - how rare a word is in a collection",
+   "note": "IDF = log(N / df), where N is the number of documents, df is how many of them contain the word. The rarer the word, the higher the IDF; TF × IDF (TF-IDF) evaluates the importance of a word in a particular document.",
+   "decoys": [
+    "Indexed Data Field",
+    "Inverse Data Filter",
+    "Integrated Document Format"
+   ],
+   "qids": [
+    "2025A-B-15"
+   ]
+  },
+  {
+   "id": "IETF",
+   "abbr": "IETF",
+   "topic": "dev",
+   "full": "Internet Engineering Task Force",
+   "ru": "Internet Engineering Council - develops protocols and publishes RFCs",
+   "note": "An open community that standardizes Internet protocols (IP, TCP, HTTP, TLS) in the form of RFCs. Not to be confused with IEEE (LAN, 802.x), W3C (HTML, web) and ICANN (domains and IP addresses).",
+   "decoys": [
+    "Internet Exchange Technology Forum",
+    "International Electronics Telecom Federation",
+    "Internet Encryption Task Force"
+   ],
+   "qids": [
+    "2020A-A-80"
+   ]
+  },
+  {
+   "id": "ISMS",
+   "abbr": "ISMS",
+   "topic": "sec",
+   "full": "Information Security Management System",
+   "ru": "information security management system (ISO/IEC 27001)",
+   "note": "Management system according to ISO/IEC 27001: risk assessment, policies, controls and improvement through the PDCA cycle. ISMS internal audit verifies compliance with the standard and the organization's own rules.",
+   "decoys": [
+    "Integrated Service Monitoring Suite",
+    "Internal Security Measurement Standard",
+    "Information System Maintenance Schedule"
+   ],
+   "qids": [
+    "2020S-A-58"
+   ]
+  },
+  {
+   "id": "JDBC",
+   "abbr": "JDBC",
+   "topic": "db",
+   "full": "Java Database Connectivity",
+   "ru": "standard Java API for connecting to relational databases",
+   "note": "Through the JDBC driver, the Java program connects to the DBMS, executes SQL and reads the result (ResultSet). The analogue for other languages ​​is ODBC. Not to be confused with the Java VM, which executes bytecode.",
+   "decoys": [
+    "Java Database Controller",
+    "Java Database Cursor",
+    "Java Database Compiler"
+   ],
+   "qids": [
+    "2022A-A-19"
+   ]
+  },
+  {
+   "id": "KDF",
+   "abbr": "KDF",
+   "topic": "sec",
+   "full": "Key Derivation Function",
+   "ru": "key generation function - obtains the encryption key from the password",
+   "note": "Deterministically derives a cryptographic key from a password or secret (PBKDF2, scrypt, Argon2), usually salted and hashed multiple times to make brute-force attacks difficult. In the task, the file is encrypted with the key KDF(password).",
+   "decoys": [
+    "Key Distribution Framework",
+    "Key Decryption Filter",
+    "Keyed Digest Format"
+   ],
+   "qids": [
+    "2025S-B-18"
+   ]
+  },
+  {
+   "id": "LCS",
+   "abbr": "LCS",
+   "topic": "algo",
+   "full": "Longest Common Subsequence",
+   "ru": "greatest common subsequence of two strings",
+   "note": "A subsequence preserves the order of the characters, but does not have to be contiguous, unlike a substring. Solved by dynamic programming using the table (m+1)×(n+1).",
+   "decoys": [
+    "Linear Character Sequence",
+    "Least Cost Search",
+    "Lexical Comparison Score"
+   ],
+   "qids": [
+    "2024A-B-07"
+   ]
+  },
+  {
+   "id": "LED",
+   "abbr": "LED",
+   "topic": "hw",
+   "full": "Light-Emitting Diode",
+   "ru": "LED - a semiconductor that glows under direct current",
+   "note": "In FE there is a 7-segment indicator: with a common anode, the segment is lit when the port output is 0. Task: convert the hex value into bits P7...P0 and determine the lit segments and symbol.",
+   "decoys": [
+    "Low-Energy Display",
+    "Laser-Emitting Device",
+    "Light-Enhanced Diode"
+   ],
+   "qids": [
+    "2018A-A-24"
+   ]
+  },
+  {
+   "id": "LIFO",
+   "abbr": "LIFO",
+   "topic": "algo",
+   "full": "Last In, First Out",
+   "ru": "“last in, first out” - stacking principle",
+   "note": "Stack principle (push/pop): the last added element is popped first. In questions about replacing pages, this is an extra option; In inventory accounting, LIFO writes off the latest shipments first.",
+   "decoys": [
+    "Linear Input, Fixed Output",
+    "Last Indexed, First Ordered",
+    "Local Input, Fast Output"
+   ],
+   "qids": [
+    "2017S-A-19"
+   ]
+  },
+  {
+   "id": "LST",
+   "abbr": "LST",
+   "topic": "mgmt",
+   "full": "Latest Start Time",
+   "ru": "the latest start time without shifting the project deadline",
+   "note": "Reverse pass: LST = LFT − duration; LFT of work = min LST of subsequent works. Activities with LST = EST (zero slack) are on the critical path.",
+   "decoys": [
+    "Lead Slack Time",
+    "Logical Sequence Table",
+    "Linked Schedule Task"
+   ],
+   "qids": [
+    "2017S-A-54"
+   ]
+  },
+  {
+   "id": "MAC#message",
+   "abbr": "MAC",
+   "topic": "sec",
+   "full": "Message Authentication Code",
+   "ru": "message authentication code - integrity check using a shared key",
+   "note": "Short code from a message and a shared secret key (eg HMAC): the recipient recalculates it and checks the integrity and source. The key is shared, so unlike a digital signature, there is no non-repudiation.",
+   "decoys": [
+    "Message Authorization Certificate",
+    "Mutual Authentication Channel",
+    "Message Archive Checksum"
+   ],
+   "qids": [
+    "2015S-A-39"
+   ]
+  },
+  {
+   "id": "MAR",
+   "abbr": "MAR",
+   "topic": "hw",
+   "full": "Memory Address Register",
+   "ru": "memory address register - address of the cell to read or write",
+   "note": "CPU register, where the address of the main memory cell is placed before access; The data itself goes through the MDR (Memory Data Register). It does not broadcast addresses - the MMU does this.",
+   "decoys": [
+    "Main Access Register",
+    "Memory Allocation Record",
+    "Machine Arithmetic Register"
+   ],
+   "qids": [
+    "2016S-A-14"
+   ]
+  },
+  {
+   "id": "MIMO",
+   "abbr": "MIMO",
+   "topic": "hw",
+   "full": "Multiple-Input Multiple-Output",
+   "ru": "many inputs - many outputs: several antennas for increased speed",
+   "note": "Multiple transmitting and receiving antennas transmit parallel spatial streams, increasing the speed and stability of communications. Used in Wi-Fi (IEEE 802.11n and later) and LTE.",
+   "decoys": [
+    "Multiplexed-Input Mixed-Output",
+    "Multi-Interface Mobile-Operation",
+    "Modulated-Input Multiplexed-Output"
+   ],
+   "qids": [
+    "2024S-A-25"
+   ]
+  },
+  {
+   "id": "MITM",
+   "abbr": "MITM",
+   "topic": "sec",
+   "full": "Man-in-the-Middle",
+   "ru": "“man in the middle” - interception and spoofing of traffic between parties",
+   "note": "The attacker quietly stands between the client and the server, reads and replaces data, impersonating each party. Security - mutual authentication and certificate verification (TLS).",
+   "decoys": [
+    "Message-in-Transit Manipulation",
+    "Malicious Insider Threat Model",
+    "Multi-Interface Traffic Monitoring"
+   ],
+   "qids": [
+    "2020S-A-39"
+   ]
+  },
+  {
+   "id": "MMU",
+   "abbr": "MMU",
+   "topic": "hw",
+   "full": "Memory Management Unit",
+   "ru": "memory management unit - converts logical addresses into physical ones",
+   "note": "A hardware unit that, using a page table, translates virtual (logical) addresses into physical ones and checks access rights; TLB is its translation cache. Answer to the question about address translation.",
+   "decoys": [
+    "Main Memory Unit",
+    "Memory Monitoring Unit",
+    "Multiple Module Unit"
+   ],
+   "qids": [
+    "2016S-A-14"
+   ]
+  },
+  {
+   "id": "MPEG",
+   "abbr": "MPEG",
+   "topic": "net",
+   "full": "Moving Picture Experts Group",
+   "ru": "Moving Image Experts Group - Video Compression Standards",
+   "note": "A family of video and audio compression standards (MPEG-1, MPEG-2, MPEG-4; MP3 - MPEG-1 Audio Layer III) with lossy interframe compression. For email attachments the response is MIME, for photos - JPEG.",
+   "decoys": [
+    "Multimedia Picture Encoding Group",
+    "Media Playback Encoding Guideline",
+    "Motion Pixel Exchange Group"
+   ],
+   "qids": [
+    "2016A-A-33"
+   ]
+  },
+  {
+   "id": "MPU",
+   "abbr": "MPU",
+   "topic": "hw",
+   "full": "Micro Processing Unit",
+   "ru": "microprocessor - CPU made on a single chip",
+   "note": "In IPA materials, it’s essentially a CPU on one chip. In the problem of connecting memory, address lines are counted: for 2^n addressable cells, n lines are needed. Not to be confused with MPU = Memory Protection Unit.",
+   "decoys": [
+    "Micro Peripheral Unit",
+    "Machine Program Unit",
+    "Memory Paging Unit"
+   ],
+   "qids": [
+    "2018A-A-12"
+   ]
+  },
+  {
+   "id": "MTO",
+   "abbr": "MTO",
+   "topic": "mgmt",
+   "full": "Maximum Tolerable Outage",
+   "ru": "maximum permissible work interruption - synonymous with MTD",
+   "note": "The longest downtime that a business will experience; The RTO must fit into it. In the question of acceptable data loss, this is a distractor - RPO is correct. In manufacturing, MTO stands for Make To Order.",
+   "decoys": [
+    "Minimum Throughput Objective",
+    "Maximum Transaction Overload",
+    "Managed Timeout Override"
+   ],
+   "qids": [
+    "2016S-A-60"
+   ]
+  },
+  {
+   "id": "MUX",
+   "abbr": "MUX",
+   "topic": "hw",
+   "full": "Multiplexer",
+   "ru": "multiplexer - passes one of the inputs to the output based on a selection signal",
+   "note": "2-to-1 MUX: two data inputs, a select input and one output; The value of the select signal decides which input goes to the output. The reverse device is a demultiplexer (DEMUX).",
+   "decoys": [
+    "Mutual Exclusion",
+    "Multi-User Exchange",
+    "Multi-Unit Extender"
+   ],
+   "qids": [
+    "2024A-A-16"
+   ]
+  },
+  {
+   "id": "NAS",
+   "abbr": "NAS",
+   "topic": "hw",
+   "full": "Network Attached Storage",
+   "ru": "network storage - file storage connected to the LAN",
+   "note": "Connects to the LAN and distributes files via NFS/SMB; as opposed to a SAN, a separate block access network. For a NAS consisting of two identical disks, RAID 1 provides maximum reliability. Not to be confused with Network Access Server.",
+   "decoys": [
+    "Network Archive System",
+    "Node Allocated Storage",
+    "Network Array Service"
+   ],
+   "qids": [
+    "2026S-A-12"
+   ]
+  },
+  {
+   "id": "NF",
+   "abbr": "NF",
+   "topic": "db",
+   "full": "Normal Form",
+   "ru": "normal form - table normalization level (first, second, third...)",
+   "note": "1NF - atomic values without repeating groups; 2NF - there is no partial dependence on the composite key; 3NF - no transitive dependency of non-key attributes; BCNF - each determinant is a key.",
+   "decoys": [
+    "Normalized Field",
+    "Nested Format",
+    "Null Filter"
+   ],
+   "qids": [
+    "2017S-A-29"
+   ]
+  },
+  {
+   "id": "NIST",
+   "abbr": "NIST",
+   "topic": "dev",
+   "full": "National Institute of Standards and Technology",
+   "ru": "US National Institute of Standards and Technology",
+   "note": "US Agency: FIPS Standards (AES, SHA), SP 800 Series, Cybersecurity Framework, SP 800-145 Cloud Definition (SaaS/PaaS/IaaS). The RFC is not issued by NIST, but by the IETF.",
+   "decoys": [
+    "National Institute of Security and Telecommunications",
+    "National Inspectorate of Software and Testing",
+    "National Initiative for Security and Trust"
+   ],
+   "qids": [
+    "2020A-A-80"
+   ]
+  },
+  {
+   "id": "NNTP",
+   "abbr": "NNTP",
+   "topic": "net",
+   "full": "Network News Transfer Protocol",
+   "ru": "Network News Protocol - Usenet newsgroups",
+   "note": "Distributes and reads articles from Usenet newsgroups (TCP, port 119). In FE it occurs only as a distractor, for example in a question about clock synchronization, where NTP is true.",
+   "decoys": [
+    "Network Node Timing Protocol",
+    "Network Name Translation Protocol",
+    "Network Notification Transport Protocol"
+   ],
+   "qids": [
+    "2021S-A-32"
+   ]
+  },
+  {
+   "id": "NPV",
+   "abbr": "NPV",
+   "topic": "strat",
+   "full": "Net Present Value",
+   "ru": "net present value - discounted flows minus investments",
+   "note": "NPV = Σ CF_t / (1 + r)^t − initial investment; NPV > 0 - the project is profitable. The sum of future cash flows discounted rate method is NPV, not IRR or ROI.",
+   "decoys": [
+    "Net Projected Value",
+    "Nominal Price Variance",
+    "Net Profit Volume"
+   ],
+   "qids": [
+    "2019S-A-79"
+   ]
+  },
+  {
+   "id": "OECD",
+   "abbr": "OECD",
+   "topic": "dev",
+   "full": "Organisation for Economic Co-operation and Development",
+   "ru": "Organization for Economic Cooperation and Development (OECD)",
+   "note": "Her Privacy Principles (1980): limitation of collection, data quality, purpose, limitation of use, protection, openness, subject participation, accountability. Collection without notification violates them.",
+   "decoys": [
+    "Organisation for Electronic Commerce and Data",
+    "Office of European Co-operation and Development",
+    "Organisation for Ethical Computing and Disclosure"
+   ],
+   "qids": [
+    "2016A-A-80"
+   ]
+  },
+  {
+   "id": "OGNL",
+   "abbr": "OGNL",
+   "topic": "sec",
+   "full": "Object-Graph Navigation Language",
+   "ru": "expression language for accessing properties of Java objects (Apache Struts)",
+   "note": "Used in Apache Struts 2 to read and write properties of objects. OGNL injection - injection of an expression into input with remote code execution on the server; The script delivers XSS to the victim's browser.",
+   "decoys": [
+    "Object-Group Naming Language",
+    "Open-Graph Notation Library",
+    "Object-Gateway Network Layer"
+   ],
+   "qids": [
+    "2023A-A-35"
+   ]
+  },
+  {
+   "id": "OOP",
+   "abbr": "OOP",
+   "topic": "dev",
+   "full": "Object-Oriented Programming",
+   "ru": "object-oriented programming - classes, objects, inheritance",
+   "note": "The basis is encapsulation, inheritance, polymorphism. The constructor is called automatically when an object is created and initializes its fields; a class can have several overloaded constructors.",
+   "decoys": [
+    "Object-Oriented Protocol",
+    "Operation-Oriented Programming",
+    "Object-Organized Processing"
+   ],
+   "qids": [
+    "2026S-A-08"
+   ]
+  },
+  {
+   "id": "OP25B",
+   "abbr": "OP25B",
+   "topic": "sec",
+   "full": "Outbound Port 25 Blocking",
+   "ru": "blocking outgoing connections to port 25 from the provider’s network",
+   "note": "The provider does not allow clients to connect to port 25 (SMTP) of other people's servers, so that infected PCs do not send spam directly. Legitimate mail goes through the provider's server or port 587 (submission) with SMTP-AUTH.",
+   "decoys": [
+    "Open Port 25 Bridging",
+    "Outbound Protocol 25 Buffering",
+    "Operator Policy 25 Bypass"
+   ],
+   "qids": [
+    "2021S-A-44"
+   ]
+  },
+  {
+   "id": "PBP",
+   "abbr": "PBP",
+   "topic": "strat",
+   "full": "PayBack Period",
+   "ru": "payback period - how many years will the profit return the investment?",
+   "note": "With equal flows, PBP = investment / annual cash flow, otherwise - the year when the accumulated flow covers the investment. Simple method: does not take into account discounting and post-payback flows.",
+   "decoys": [
+    "PayBack Projection",
+    "PayBack Percentage",
+    "PriceBreak Period"
+   ],
+   "qids": [
+    "2019S-A-79"
+   ]
+  },
+  {
+   "id": "PCI",
+   "abbr": "PCI",
+   "topic": "hw",
+   "full": "Peripheral Component Interconnect",
+   "ru": "bus for connecting expansion cards to the motherboard",
+   "note": "PC expansion bus; PCI Express (PCIe) is its serial version with point-to-point lines. When asked about asynchronous serial transmission, the answer is UART, not PCIe. Not to be confused with PCI DSS (Payment Card Industry).",
+   "decoys": [
+    "Parallel Communication Interface",
+    "Peripheral Control Interface",
+    "Processor Channel Interconnect"
+   ],
+   "qids": [
+    "2020S-A-12"
+   ]
+  },
+  {
+   "id": "PNG",
+   "abbr": "PNG",
+   "topic": "net",
+   "full": "Portable Network Graphics",
+   "ru": "portable network graphics - lossless compression and transparency",
+   "note": "Raster format with lossless compression, full color, with alpha transparency channel; created to replace GIF (there is no animation in the basic standard). For photos with lossy compression - JPEG.",
+   "decoys": [
+    "Pixel Network Graphics",
+    "Portable Native Graphics",
+    "Packed Network Grid"
+   ],
+   "qids": [
+    "2015S-A-27"
+   ]
+  },
+  {
+   "id": "POP3S",
+   "abbr": "POP3S",
+   "topic": "sec",
+   "full": "Post Office Protocol 3 over SSL/TLS",
+   "ru": "POP3 over SSL/TLS - receiving mail over an encrypted channel",
+   "note": "POP3 protected by SSL/TLS (port 995): when receiving mail, the password and letters are encrypted. Secures the channel between the client and the mail server, but does not authenticate the sender of the message.",
+   "decoys": [
+    "Post Office Protocol 3 over SMTP",
+    "Proxy Outbound Protocol 3 over SSH",
+    "Public Outbox Protocol 3 over SSL/TLS"
+   ],
+   "qids": [
+    "2023S-A-45"
+   ]
+  },
+  {
+   "id": "PV",
+   "abbr": "PV",
+   "topic": "mgmt",
+   "full": "Planned Value",
+   "ru": "planned volume - budget of work planned for the current date",
+   "note": "How much work in money according to the plan should be done by the date. SV = EV − PV, SPI = EV / PV; SPI < 1 - behind schedule. In finance, PV stands for Present Value.",
+   "decoys": [
+    "Performance Value",
+    "Progress Variance",
+    "Payment Volume"
+   ],
+   "qids": [
+    "2016A-A-53"
+   ]
+  },
+  {
+   "id": "PWM",
+   "abbr": "PWM",
+   "topic": "hw",
+   "full": "Pulse Width Modulation",
+   "ru": "pulse width modulation - pulse width control",
+   "note": "The average power (LED brightness, motor speed) is set by the fraction of the on state (duty cycle) at a constant frequency. To the question about control for “a little/quite a lot” the answer is fuzzy control, not PWM.",
+   "decoys": [
+    "Phase Wave Modulation",
+    "Pulse Wave Multiplexing",
+    "Power Watt Management"
+   ],
+   "qids": [
+    "2020S-A-74"
+   ]
+  },
+  {
+   "id": "PoE",
+   "abbr": "PoE",
+   "topic": "net",
+   "full": "Power over Ethernet",
+   "ru": "Power over Ethernet - power supply via network cable",
+   "note": "The switch supplies power over the same twisted pair cable as data (IEEE 802.3af/at): convenient for IP cameras, Wi-Fi access points, IP phones. It has nothing to do with traffic prioritization (QoS).",
+   "decoys": [
+    "Packet over Ethernet",
+    "Priority over Ethernet",
+    "Provisioning over Ethernet"
+   ],
+   "qids": [
+    "2025A-A-23"
+   ]
+  },
+  {
+   "id": "QR",
+   "abbr": "QR",
+   "topic": "net",
+   "full": "Quick Response",
+   "ru": "two-dimensional matrix barcode (“fast response”)",
+   "note": "2D barcode (Denso Wave, ISO/IEC 18004) with error correction, readable by smartphone camera. In the question of distinguishing between a person and a program based on a distorted picture, the correct answer is CAPTCHA, not QR code.",
+   "decoys": [
+    "Quick Recognition",
+    "Quantized Raster",
+    "Query Reference"
+   ],
+   "qids": [
+    "2018S-A-36"
+   ]
+  },
+  {
+   "id": "QoS",
+   "abbr": "QoS",
+   "topic": "net",
+   "full": "Quality of Service",
+   "ru": "quality of service - traffic prioritization, bandwidth and latency",
+   "note": "Mechanisms that classify traffic and give priority to what is important (voice, video), reserve bandwidth and reduce latency and losses. Distractors: AAA (authentication), PoE (power over cable), RTP (media stream).",
+   "decoys": [
+    "Quota of Service",
+    "Quality of Signal",
+    "Queue of Sessions"
+   ],
+   "qids": [
+    "2025A-A-23"
+   ]
+  },
+  {
+   "id": "RADIUS",
+   "abbr": "RADIUS",
+   "topic": "sec",
+   "full": "Remote Authentication Dial-In User Service",
+   "ru": "protocol for centralized authentication of remote users (AAA)",
+   "note": "Access points, VPN gateways and switches pass credentials to a RADIUS server for verification (Wi-Fi WPA2-Enterprise, IEEE 802.1X). Does not distribute addresses (DHCP) or broadcast (NAPT).",
+   "decoys": [
+    "Remote Access Directory Interface for User Sessions",
+    "Routed Authentication Data Interchange User Service",
+    "Remote Authorization Dial-In Unified Server"
+   ],
+   "qids": [
+    "2021A-A-31"
+   ]
+  },
+  {
+   "id": "REST",
+   "abbr": "REST",
+   "topic": "net",
+   "full": "Representational State Transfer",
+   "ru": "passing view state - HTTP Web API architectural style",
+   "note": "API style: resources are addressed by URL, operations are HTTP methods (GET, POST, PUT, DELETE), the server does not store the client state between requests (stateless), data is usually in JSON. The alternative is SOAP.",
+   "decoys": [
+    "Resource Session Transfer",
+    "Remote Service Transaction",
+    "Request Status Tracking"
+   ],
+   "qids": [
+    "2026S-B-20"
+   ]
+  },
+  {
+   "id": "RFC",
+   "abbr": "RFC",
+   "topic": "dev",
+   "full": "Request for Comments",
+   "ru": "\"request for comments\" - IETF Internet standards documents",
+   "note": "Numbered IETF protocol specification documents (RFC 791 - IP, RFC 9110 - HTTP). In ITIL, the same abbreviation means Request for Change.",
+   "decoys": [
+    "Review for Compliance",
+    "Release for Certification",
+    "Reference for Conformance"
+   ],
+   "qids": [
+    "2020A-A-80"
+   ]
+  },
+  {
+   "id": "RPA",
+   "abbr": "RPA",
+   "topic": "strat",
+   "full": "Robotic Process Automation",
+   "ru": "robotization of processes - software robots do routine office work",
+   "note": "Software “robots” repeat the actions of an employee on a PC: data entry, reconciliation between systems, standard operations. These are not physical robots on an assembly line or warehouse - a common distractor.",
+   "decoys": [
+    "Remote Process Administration",
+    "Resource Planning Automation",
+    "Routine Pattern Analysis"
+   ],
+   "qids": [
+    "2023S-A-61"
+   ]
+  },
+  {
+   "id": "RS-232C",
+   "abbr": "RS-232C",
+   "topic": "hw",
+   "full": "Recommended Standard 232C",
+   "ru": "serial port standard (COM) for peripherals",
+   "note": "An old EIA standard (now TIA-232) for point-to-point serial asynchronous communication over a COM port, typically a UART. In FE - an example of connecting a measuring device to a PC next to USB.",
+   "decoys": [
+    "Remote Serial 232C",
+    "Routing Signal 232C",
+    "Reference Specification 232C"
+   ],
+   "qids": [
+    "2021A-A-14"
+   ]
+  },
+  {
+   "id": "SATA",
+   "abbr": "SATA",
+   "topic": "hw",
+   "full": "Serial Advanced Technology Attachment",
+   "ru": "Serial ATA - interface for storage devices inside a PC",
+   "note": "Serial ATA (IDE) for connecting HDD/SSD to motherboard: one device per port. In the question about USB, the “serialized ATA specification” option describes SATA; 127 devices are USB.",
+   "decoys": [
+    "Storage Access Transfer Adapter",
+    "Serial Array Transmission Architecture",
+    "System Attached Tape Array"
+   ],
+   "qids": [
+    "2024S-A-10"
+   ]
+  },
+  {
+   "id": "SDO",
+   "abbr": "SDO",
+   "topic": "mgmt",
+   "full": "Service Delivery Objective",
+   "ru": "target level of service in emergency mode until full recovery",
+   "note": "The level of service that must be maintained in the alternate mode until normal operation is restored (ISACA term). On the exam there is a distractor next to the RPO, RTO and MTO.",
+   "decoys": [
+    "System Downtime Objective",
+    "Service Disruption Order",
+    "Storage Duplication Objective"
+   ],
+   "qids": [
+    "2016S-A-60"
+   ]
+  },
+  {
+   "id": "SGML",
+   "abbr": "SGML",
+   "topic": "net",
+   "full": "Standard Generalized Markup Language",
+   "ru": "Standard Generalized Markup Language (ISO 8879) - ancestor of HTML and XML",
+   "note": "An ISO 8879 metalanguage for describing markup languages via DTDs. HTML is built on SGML, and XML is a simplified subset of SGML, so the statement “XML is based on HTML” is false.",
+   "decoys": [
+    "Structured Graphics Modeling Language",
+    "Semantic Generalized Metadata Language",
+    "Standard Graphical Media Language"
+   ],
+   "qids": [
+    "2016A-A-08"
+   ]
+  },
+  {
+   "id": "SIM",
+   "abbr": "SIM",
+   "topic": "hw",
+   "full": "Subscriber Identity Module",
+   "ru": "subscriber identification module - operator card in the phone",
+   "note": "Smart card with subscriber identifier (IMSI) and authentication keys. A phone without SIM-lock works with a SIM card from another operator. Not to be confused with SIM = Security Information Management (part of SIEM).",
+   "decoys": [
+    "Subscriber Interface Module",
+    "Secure Identification Module",
+    "Signal Integration Module"
+   ],
+   "qids": [
+    "2016A-A-73"
+   ]
+  },
+  {
+   "id": "SJF",
+   "abbr": "SJF",
+   "topic": "algo",
+   "full": "Shortest Job First",
+   "ru": "“shortest task first” – process with the shortest time first",
+   "note": "Non-preemptive: the process with the shortest execution time is selected from those waiting; gives the minimum average waiting time, but long tasks may starve. The preemptive version is SRTF.",
+   "decoys": [
+    "Sequential Job Flow",
+    "Scheduled Job Forwarding",
+    "Slowest Job First"
+   ],
+   "qids": [
+    "2017A-A-16"
+   ]
+  },
+  {
+   "id": "SLCP",
+   "abbr": "SLCP",
+   "topic": "dev",
+   "full": "Software Life Cycle Processes",
+   "ru": "software life cycle processes - ISO/IEC 12207 standard",
+   "note": "ISO/IEC 12207 describes the processes from contract to decommissioning; the Japanese equivalent is Common Frame (SLCP-JCF). Software implementation: requirements analysis → design → construction → integration and testing.",
+   "decoys": [
+    "Software Library Configuration Plan",
+    "Software License Compliance Procedures",
+    "System Level Change Process"
+   ],
+   "qids": [
+    "2017A-A-50"
+   ]
+  },
+  {
+   "id": "SMP",
+   "abbr": "SMP",
+   "topic": "hw",
+   "full": "Symmetric Multiprocessing",
+   "ru": "symmetric multiprocessing - equal cores with shared memory",
+   "note": "All processors are equal, share common memory and one OS, any task runs on any core. The opposite is asymmetric (AMP): the master distributes work to slave cores. Otherwise: shared-memory multiprocessing.",
+   "decoys": [
+    "Selective Multiprocessing",
+    "Sequential Multiprogramming",
+    "Static Multiprogramming"
+   ],
+   "qids": [
+    "2017A-A-09"
+   ]
+  },
+  {
+   "id": "SMS",
+   "abbr": "SMS",
+   "topic": "mgmt",
+   "full": "Service Management System",
+   "ru": "service management system - according to ISO/IEC 20000-1",
+   "note": "Management system for planning, delivering and improving IT services according to the PDCA cycle; The Plan phase includes the distribution of powers, responsibilities and roles. Not to be confused with Short Message Service.",
+   "decoys": [
+    "Service Monitoring Standard",
+    "System Maintenance Schedule",
+    "Supplier Management Strategy"
+   ],
+   "qids": [
+    "2018S-A-56"
+   ]
+  },
+  {
+   "id": "SMTP-AUTH",
+   "abbr": "SMTP-AUTH",
+   "topic": "sec",
+   "full": "Simple Mail Transfer Protocol Authentication",
+   "ru": "user authentication on the SMTP server when sending a letter",
+   "note": "Before sending, the client logs into the SMTP server with a username and password, and the server only accepts mail from its users. Answer to the question about sender authentication; APOP and POP3S are about receiving.",
+   "decoys": [
+    "Secure Mail Transport Protocol Authorization",
+    "Simple Message Tunneling Protocol Authority",
+    "Standard Mail Transmission Protocol Authenticity"
+   ],
+   "qids": [
+    "2023S-A-45"
+   ]
+  },
+  {
+   "id": "SPI",
+   "abbr": "SPI",
+   "topic": "hw",
+   "full": "Serial Peripheral Interface",
+   "ru": "serial peripheral interface - synchronous bus with clock",
+   "note": "Synchronous full-duplex master/slave bus (SCLK, MOSI, MISO, SS) for sensors and flash memory. Asynchronous transmission corresponds to UART. Other SPIs: Stateful Packet Inspection, Security Parameter Index.",
+   "decoys": [
+    "Synchronous Port Interconnect",
+    "System Peripheral Integration",
+    "Shared Parallel Interface"
+   ],
+   "qids": [
+    "2020S-A-12"
+   ]
+  },
+  {
+   "id": "SQuaRE",
+   "abbr": "SQuaRE",
+   "topic": "dev",
+   "full": "Systems and Software Quality Requirements and Evaluation",
+   "ru": "ISO/IEC 25000 series - software quality requirements and assessment",
+   "note": "Replaced ISO/IEC 9126. Model ISO/IEC 25010 (2011): 8 characteristics - functional suitability, performance, compatibility, convenience, reliability, security, maintainability, portability.",
+   "decoys": [
+    "Systems and Software Quality Review and Enhancement",
+    "Software and Systems Quality Rating and Engineering",
+    "Systems and Services Quality Reliability and Efficiency"
+   ],
+   "qids": [
+    "2016S-A-49"
+   ]
+  },
+  {
+   "id": "TDD",
+   "abbr": "TDD",
+   "topic": "dev",
+   "full": "Test-Driven Development",
+   "ru": "test-driven development - first test, then code",
+   "note": "The red–green–refactor cycle: we write a test that fails, then a minimum of code to make it pass, then refactoring. Tests are run automatically with each change; one of the XP practices.",
+   "decoys": [
+    "Test-Defined Design",
+    "Task-Driven Deployment",
+    "Test-Driven Debugging"
+   ],
+   "qids": [
+    "2016A-A-47"
+   ]
+  },
+  {
+   "id": "TFTP",
+   "abbr": "TFTP",
+   "topic": "net",
+   "full": "Trivial File Transfer Protocol",
+   "ru": "simplified file transfer protocol - via UDP, without authentication",
+   "note": "Simplified FTP over UDP (port 69) without password login; used for firmware downloads and network booting. In the question “what protocol runs on top of TCP”, TFTP is the wrong option, TELNET is correct.",
+   "decoys": [
+    "Temporary File Transfer Protocol",
+    "Terminal File Transmission Protocol",
+    "Tunneled File Transport Protocol"
+   ],
+   "qids": [
+    "2019S-A-35"
+   ]
+  },
+  {
+   "id": "TIFF",
+   "abbr": "TIFF",
+   "topic": "net",
+   "full": "Tagged Image File Format",
+   "ru": "tagged image file format - exchange of graphics in printing",
+   "note": "Flexible raster format with tags: lossless compression, multi-page files, high color depth. A standard for exchanging images between designers, photographers and publishers - this is how it is described in FE.",
+   "decoys": [
+    "Tiled Image Frame Format",
+    "Textured Image File Format",
+    "Transparent Image Fill Format"
+   ],
+   "qids": [
+    "2015S-A-27"
+   ]
+  },
+  {
+   "id": "TLB",
+   "abbr": "TLB",
+   "topic": "hw",
+   "full": "Translation Lookaside Buffer",
+   "ru": "associative translation buffer - address translation cache",
+   "note": "A small fast cache in the MMU with recent virtual page → physical frame pairs: no need to read the page table on a hit. To the question “what does the address broadcast”, the answer is MMU.",
+   "decoys": [
+    "Translation Lookahead Block",
+    "Transfer Latency Buffer",
+    "Table Load Buffer"
+   ],
+   "qids": [
+    "2016S-A-14"
+   ]
+  },
+  {
+   "id": "TPS",
+   "abbr": "TPS",
+   "topic": "hw",
+   "full": "Transactions Per Second",
+   "ru": "transactions per second - system throughput",
+   "note": "A measure of the performance of OLTP systems. TPS = MIPS × 10^6 × CPU load / number of instructions per transaction; a chain of servers has a total TPS equal to the TPS of the slowest one. Not to be confused with Transaction Processing System.",
+   "decoys": [
+    "Throughput Per Server",
+    "Tasks Per Session",
+    "Traffic Per Segment"
+   ],
+   "qids": [
+    "2022A-A-15"
+   ]
+  },
+  {
+   "id": "UART",
+   "abbr": "UART",
+   "topic": "hw",
+   "full": "Universal Asynchronous Receiver-Transmitter",
+   "ru": "universal asynchronous transceiver - serial port",
+   "note": "Converts parallel data to a serial stream and vice versa without a common clock signal: synchronization with start and stop bits. Answer to the question about asynchronous serial transmission (I2C, SPI - synchronous).",
+   "decoys": [
+    "Unified Asynchronous Relay-Transfer",
+    "Universal Address Register-Translator",
+    "Uniform Analog Receiver-Terminal"
+   ],
+   "qids": [
+    "2020S-A-12"
+   ]
+  },
+  {
+   "id": "UPS",
+   "abbr": "UPS",
+   "topic": "hw",
+   "full": "Uninterruptible Power Supply",
+   "ru": "Uninterruptible power supply (UPS) - battery during network failure",
+   "note": "In the event of a power failure or power failure, it powers the equipment from the battery, giving time for the generator to be turned off or started correctly. SPD, not UPS, protects against overvoltage during thunderstorms.",
+   "decoys": [
+    "Unified Power Switch",
+    "Utility Power Stabilizer",
+    "Undervoltage Protection System"
+   ],
+   "qids": [
+    "2017A-A-57"
+   ]
+  },
+  {
+   "id": "UPnP",
+   "abbr": "UPnP",
+   "topic": "net",
+   "full": "Universal Plug and Play",
+   "ru": "universal Plug and Play - auto-detection of devices on the local network",
+   "note": "Protocols by which devices on the local network find each other and configure themselves; know how to open ports on a router, which creates a risk. When it comes to distributing the Internet from a smartphone, the answer is tethering.",
+   "decoys": [
+    "Universal Port and Protocol",
+    "Unified Pairing and Provisioning",
+    "User Profile and Policy"
+   ],
+   "qids": [
+    "2024A-A-26"
+   ]
+  },
+  {
+   "id": "UTF-8",
+   "abbr": "UTF-8",
+   "topic": "hw",
+   "full": "Unicode Transformation Format 8-bit",
+   "ru": "Unicode conversion format - 1 to 4 bytes per character",
+   "note": "Encodes a Unicode code point with 1–4 bytes: U+0000–007F — 1 byte (as ASCII), U+0080–07FF — 2 bytes using the pattern 110xxxxx 10xxxxxx. Officially also UCS Transformation Format.",
+   "decoys": [
+    "Universal Text Format 8-bit",
+    "Unified Translation Framework 8-bit",
+    "Unicode Transfer Function 8-bit"
+   ],
+   "qids": [
+    "2026S-B-16"
+   ]
+  },
+  {
+   "id": "VLIW",
+   "abbr": "VLIW",
+   "topic": "hw",
+   "full": "Very Long Instruction Word",
+   "ru": "very long command word - several operations in one command",
+   "note": "The compiler prepackages several independent operations into one long word, and they are executed in parallel. Not to be confused with a pipeline: there instructions are executed with a shift in stages.",
+   "decoys": [
+    "Variable Length Instruction Word",
+    "Vector Logic Instruction Window",
+    "Virtual Linked Instruction Word"
+   ],
+   "qids": [
+    "2021A-A-13"
+   ]
+  },
+  {
+   "id": "VM",
+   "abbr": "VM",
+   "topic": "algo",
+   "full": "Virtual Machine",
+   "ru": "virtual machine - software emulation of a computer",
+   "note": "The Java VM (JVM) executes bytecode, so a Java program runs on any OS. Not to be confused with JDBC (database access) and with virtual memory, which is also sometimes abbreviated VM.",
+   "decoys": [
+    "Virtual Module",
+    "Validation Monitor",
+    "Variable Mapper"
+   ],
+   "qids": [
+    "2022A-A-19"
+   ]
+  },
+  {
+   "id": "XHTML",
+   "abbr": "XHTML",
+   "topic": "net",
+   "full": "Extensible HyperText Markup Language",
+   "ru": "extensible HTML - HTML rewritten according to strict XML rules",
+   "note": "HTML redefined as an XML application: strict syntax - all tags are closed, names are lowercase, attributes are in quotes. The design, like HTML, is specified via CSS.",
+   "decoys": [
+    "Executable HyperText Markup Layer",
+    "Exchangeable HyperText Modeling Language",
+    "Exclusive HyperTable Markup Language"
+   ],
+   "qids": [
+    "2015A-A-24"
+   ]
+  },
+  {
+   "id": "XNOR",
+   "abbr": "XNOR",
+   "topic": "hw",
+   "full": "Exclusive NOR",
+   "ru": "XOR-NOT (equivalence) - 1 if inputs are equal",
+   "note": "XOR inversion: output 1 when inputs are the same (0.0 and 1.1), so works as a bit comparison circuit. Together with NOR it gives 1 when both inputs are 0.",
+   "decoys": [
+    "Extended NOR",
+    "Expanded NOR",
+    "Exact NOR"
+   ],
+   "qids": [
+    "2017A-A-22"
+   ]
+  },
+  {
+   "id": "XSL",
+   "abbr": "XSL",
+   "topic": "net",
+   "full": "Extensible Stylesheet Language",
+   "ru": "extensible styling language - XML transformation and styling (XSLT)",
+   "note": "A family of languages for XML: XSLT transforms XML into another XML or HTML, XSL-FO defines print formatting. Both XSL and CSS can be applied to XML.",
+   "decoys": [
+    "Extensible Schema Language",
+    "Executable Script Language",
+    "Exchangeable Syntax Library"
+   ],
+   "qids": [
+    "2016A-A-08"
+   ]
+  },
+  {
+   "id": "XSS",
+   "abbr": "XSS",
+   "topic": "sec",
+   "full": "Cross-Site Scripting",
+   "ru": "cross-site scripting - injection of malicious script into a web page",
+   "note": "The attacker's script enters the page of the vulnerable site and is executed in the victim's browser (stealing cookies and sessions). Protection - escaping the output data: < > & \" ' are replaced with HTML entities.",
+   "decoys": [
+    "Cross-Server Spoofing",
+    "Cross-Session Sniffing",
+    "Cross-Socket Snooping"
+   ],
+   "qids": [
+    "2020S-A-42"
+   ]
+  }
+ ]
+}

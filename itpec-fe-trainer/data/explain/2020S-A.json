@@ -1,0 +1,1685 @@
+{
+ "2020S-A-03": {
+  "answer": "b",
+  "question": "What is the meaning of the following postfix expression? Here A, B, C and D are operands whose values ​​are 4, 3, 5 and 6 respectively. The symbols “+”, “−”, “×” and “÷” are the arithmetic operations of addition, subtraction, multiplication and division, respectively.\nA B 2 × + D B ÷ C × −",
+  "options": {
+   "a": "−3",
+   "b": "0",
+   "c": "3",
+   "d": "40/3"
+  },
+  "terms": [
+   {
+    "term": "postfix notation",
+    "ru": "postfix notation: operation after operands"
+   },
+   {
+    "term": "RPN",
+    "full": "Reverse Polish Notation",
+    "ru": "reverse Polish notation (same as postfix)"
+   },
+   {
+    "term": "infix notation",
+    "ru": "infix (regular) notation: A + B"
+   },
+   {
+    "term": "operand",
+    "ru": "operand is what the operation is performed on"
+   },
+   {
+    "term": "stack",
+    "ru": "stack: last in, first out (LIFO)"
+   }
+  ],
+  "solution": "Postfix notation problem (reverse Polish notation): the operation sign comes after its two operands. We read from left to right: put the operand on the stack, remove the top two numbers at the operation sign (the first removed is the right operand), count and put the result back.\nSubstitute A = 4, B = 3, C = 5, D = 6:\n**Step 1.** A, B, 2 → stack [4, 3, 2]; × → 3 × 2 = 6, stack [4, 6]; + → 4 + 6 = 10, stack [10].\n**Step 2.** D, B → stack [10, 6, 3]; ÷ → 6 ÷ 3 = 2, stack [10, 2].\n**Step 3.** C → stack [10, 2, 5]; × → 2 × 5 = 10, stack [10, 10].\n**Step 4.** − → 10 − 10 = **0**.\nIn regular (infix) notation: (A + B × 2) − D ÷ B × C = (4 + 6) − (6 ÷ 3) × 5 = 10 − 10 = 0 → b).",
+  "why": {
+   "a": "−3 does not produce any typical error in the order of calculations. Such a number will come out, for example, if we release “2 ×” and take A + B = 7: 7 − 10 = −3 - but this is a different expression.",
+   "b": "**Correct.** (4 + 3 × 2) − (6 ÷ 3) × 5 = 10 − 10 = 0.",
+   "c": "3 also does not correspond to a natural error: rearranging the operands for “÷” (B ÷ D) gives 10 − 2.5 = 7.5, and for “−” the result remains 0. This is just a distracting number (the mirror of −3).",
+   "d": "40/3 is not obtained with any arrangement of parentheses with the same order of operands and operations; the fraction only hints at division by B = 3. A distracting option."
+  },
+  "memo": "post = “after”: in postfix the sign is **after** two operands, in prefix - **before** them, in infix - **between**. Postfix calculation is always a stack: number → push, sign → pop two, count, push result. For − and ÷, the order is important: the left operand is the one that was lower on the stack."
+ },
+ "2020S-A-08": {
+  "answer": "a",
+  "question": "In object-oriented programming, which of the following is a description of overriding that provides polymorphism?",
+  "options": {
+   "a": "A feature that allows a class to provide its own (concrete) implementation of a method that is already provided by one of its superclasses",
+   "b": "Creating a class by abstraction - collecting common properties of several classes",
+   "c": "Defining several methods in a class with the same name, but differing either in the number of arguments, or in the types of arguments, or in the order of the arguments",
+   "d": "Hiding an object's internal contracts and structures from its external specification"
+  },
+  "terms": [
+   {
+    "term": "overriding",
+    "ru": "overriding a superclass method in a subclass"
+   },
+   {
+    "term": "overloading",
+    "ru": "overload - same name, different parameters"
+   },
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism - one call, different behavior for different objects"
+   },
+   {
+    "term": "superclass",
+    "ru": "superclass (parent, base class)"
+   },
+   {
+    "term": "generalization",
+    "ru": "generalization - isolating common properties into a superclass"
+   },
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - hiding the internal structure of an object"
+   }
+  ],
+  "solution": "A question about the difference between two similar words: **overriding** (overriding) and **overloading** (overload).\nOverriding: The subclass declares a method with the **same signature** as the superclass and substitutes its own implementation. Then calling the same method through a reference to a superclass executes the code of a specific subclass - this is polymorphism. For example, the Shape superclass has a draw() method, and Circle and Square each override it differently.\nSign in the option: **specific implementation of a method already provided by its superclass** → a).",
+  "why": {
+   "a": "**Correct.** A subclass provides its own implementation of a method already defined in the superclass - this is overriding, the basis of runtime polymorphism.",
+   "b": "This is a generalization / abstraction: the common properties of several classes are placed in a common superclass. This creates a hierarchy, but it is not a method override.",
+   "c": "This is overloading: several methods with the same name but different parameters in one class. The main trap is a similar word, but the choice of method is based on the list of arguments, and not on the class of the object.",
+   "d": "This is encapsulation/information hiding: the internal structure of an object is hidden, only the interface is visible from the outside."
+  },
+  "memo": "over-RIDE - “take over, cancel”: a subclass method takes precedence over a parent method (same signature, different class). over-LOAD - “load” one name with several options (same name, different parameters, one class)."
+ },
+ "2020S-A-15": {
+  "answer": "d",
+  "question": "In terms of failures, the life cycle of a computer system can be divided into three periods: the early failure period, the random failure period, and the wear-out failure period. Which of the following descriptions of measures during early failure is most appropriate?",
+  "options": {
+   "a": "Performing early (preventive) replacement of components.",
+   "b": "Performing scheduled maintenance and condition-based maintenance.",
+   "c": "Performing age-based maintenance based on the total operating time of the elements that make up the system.",
+   "d": "Strengthening design reviews and failure analysis to reduce design and manufacturing errors."
+  },
+  "terms": [
+   {
+    "term": "bathtub curve",
+    "ru": "“bathtub” curve—failure rate over time"
+   },
+   {
+    "term": "early failure period",
+    "ru": "period of early failures (burn-in, “infant mortality”)"
+   },
+   {
+    "term": "random failure period",
+    "ru": "period of random failures (normal operation)"
+   },
+   {
+    "term": "wear-out failure period",
+    "ru": "period of wear failures (aging)"
+   },
+   {
+    "term": "condition-based maintenance",
+    "ru": "service based on actual condition"
+   },
+   {
+    "term": "design review",
+    "ru": "design review - checking design solutions"
+   }
+  ],
+  "solution": "Task on the “bathtub curve” - a graph of the failure rate over time:\n• **Early failures** - intensity is high and falling. The reason is design and production errors, hidden defects. Measures - eliminate the causes: design review, failure analysis, burn-in, debugging.\n• **Random failures** – intensity is low and constant, failures are unpredictable. Measures - scheduled maintenance and condition monitoring.\n• **Wear failures** - the intensity increases due to aging. Measures - replacement of components until failure, service according to operating hours.\nReducing design and manufacturing errors - early action → d).",
+  "why": {
+   "a": "Advance (preventive) replacement of components (prior replacement) is a measure for the period of wear-out failures: parts are replaced before they exhaust their service life.",
+   "b": "Scheduled maintenance and condition-based maintenance are measures for the period of random failures: we regularly check and monitor for signs of malfunction.",
+   "c": "Age-based / time-based maintenance, based on the total operating time, is a measure for the period of wear-out failures: the longer a part has worked, the closer it wears out.",
+   "d": "**Correct.** Early failures are caused by design and manufacturing defects, so they are reduced by increased design reviews and failure analysis."
+  },
+  "memo": "“Bathtub” curve: left edge (early) – “childhood diseases”, treating the cause – design and production; bottom (random) - scheduled maintenance and monitoring; right edge (wear) - “old age”, we change parts in advance, according to operating time. Words age / cumulative time / prior replacement → wear-out; design / manufacturing errors → early."
+ },
+ "2020S-A-16": {
+  "answer": "d",
+  "question": "When the number of concurrently executing programs increases in a virtual storage system with small and insufficient main memory, which of the following conditions occurs in which system overhead increases and processor utilization of application programs decreases?",
+  "options": {
+   "a": "Bottleneck",
+   "b": "Fragmentation",
+   "c": "Paging",
+   "d": "Thrashing"
+  },
+  "terms": [
+   {
+    "term": "virtual storage",
+    "ru": "virtual memory"
+   },
+   {
+    "term": "thrashing",
+    "ru": "slippage: the system almost only pumps up pages"
+   },
+   {
+    "term": "paging",
+    "ru": "paging between memory and disk"
+   },
+   {
+    "term": "page fault",
+    "ru": "page fault: the required page is not in memory"
+   },
+   {
+    "term": "fragmentation",
+    "ru": "free memory fragmentation"
+   },
+   {
+    "term": "overhead",
+    "ru": "OS overhead"
+   }
+  ],
+  "solution": "Question about virtual memory. If there is little main memory and there are many programs, each one does not have enough space for its working pages. Frequent page faults occur: the OS constantly unloads some pages to disk (page-out) and loads others (page-in). The processor waits almost all the time for swapping instead of executing applications - overhead increases, useful CPU load decreases. This state is called **thrashing** → d).\nDifference from paging: paging is the mechanism itself (normal operation), thrashing is its pathological “overload”.",
+  "why": {
+   "a": "A bottleneck is the slowest resource that limits the performance of the entire system. A general concept of performance analysis, not a name for this state of virtual memory.",
+   "b": "Fragmentation - free memory is fragmented into small non-adjacent pieces, and a large block cannot be accommodated, although there is enough space in total. Related to memory allocation, not swap growth.",
+   "c": "Paging is a common virtual memory mechanism: exchanging pages between main memory and disk. In itself this is normal work; when there is too much swapping, it turns into thrashing.",
+   "d": "**Correct.** Thrashing - due to lack of memory, paging occurs continuously, overhead increases, and processor time for applications decreases."
+  },
+  "memo": "thrash - “thresh, fight in vain”: the system is madly thrashing the disk, but there is almost no useful work. Chain: low memory → too much page fault → constant paging → thrashing."
+ },
+ "2020S-A-17": {
+  "answer": "b",
+  "question": "When the LRU (Least Recently Used) method is used to replace a block between cache memory and main memory, which block in the cache memory needs to be replaced?",
+  "options": {
+   "a": "The block that has taken the longest time since it was added",
+   "b": "The block to which the longest time has passed since the last referenced",
+   "c": "Block accessed least frequently (least frequently)",
+   "d": "A block that has not been accessed for a certain period of time"
+  },
+  "terms": [
+   {
+    "term": "LRU",
+    "full": "Least Recently Used",
+    "ru": "the one that has not been used the longest is supplanted"
+   },
+   {
+    "term": "FIFO",
+    "full": "First-In First-Out",
+    "ru": "the one loaded first is forced out"
+   },
+   {
+    "term": "LFU",
+    "full": "Least Frequently Used",
+    "ru": "the least used one is displaced"
+   },
+   {
+    "term": "replacement algorithm",
+    "ru": "block/page replacement algorithm"
+   }
+  ],
+  "solution": "Question about replacement algorithms - decipher the abbreviation verbatim: **Least Recently Used** - “least recently used”, that is, the one that was **last accessed before everyone else**. The countdown starts from the moment of the last reference (last referenced), and not from the download and not from the number of requests → b).\nThe same algorithms apply to replacing pages in virtual memory.",
+  "why": {
+   "a": "The countdown from the moment of adding to the cache is FIFO (First-In First-Out - “first in, first out”): the “oldest” block in terms of loading is displaced, even if it was just accessed.",
+   "b": "**Correct.** LRU evicts the block that has not been accessed for the longest time - the time is counted from the last access.",
+   "c": "The least used one is LFU (Least Frequently Used): the number of requests (frequency) is taken into account, and not their recency.",
+   "d": "“Not used during a given period” - similar to NRU (Not Recently Used): any block without accesses during this interval is suitable, and among them the one with the earliest access is not selected. LRU requires exactly the maximum time since the last call."
+  },
+  "memo": "Recently - “recency of the last request”, Frequently - “frequency”, First-In - “moment of loading”. LRU = recency, LFU = frequency, FIFO = download queue."
+ },
+ "2020S-A-21": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of flash memory?",
+  "options": {
+   "a": "Data must be rewritten periodically.",
+   "b": "Flash memory can be rewritten at high speeds and is used in the cache memory of the CPU (Central Processing Unit).",
+   "c": "Contents can be electrically erased in units of blocks.",
+   "d": "The entire contents can be erased with ultraviolet rays."
+  },
+  "terms": [
+   {
+    "term": "flash memory",
+    "ru": "non-volatile memory, electrically erasable blocks"
+   },
+   {
+    "term": "EEPROM",
+    "full": "Electrically Erasable Programmable ROM",
+    "ru": "electrically erasable programmable ROM"
+   },
+   {
+    "term": "EPROM",
+    "full": "Erasable Programmable ROM",
+    "ru": "UV erasable programmable ROM"
+   },
+   {
+    "term": "DRAM",
+    "full": "Dynamic RAM",
+    "ru": "dynamic RAM, requires regeneration (refresh)"
+   },
+   {
+    "term": "SRAM",
+    "full": "Static RAM",
+    "ru": "static RAM, fast, for cache"
+   }
+  ],
+  "solution": "Problem on types of semiconductor memory. Each option is a “business card” of one type:\n• periodic rewriting (refresh) - DRAM;\n• fast, for CPU cache - SRAM;\n• electrical erasure by blocks - flash memory;\n• ultraviolet erasability – EPROM.\nFlash memory is a type of EEPROM: non-volatile and electrically erasable, but not byte by byte, but in blocks at once, therefore cheaper and denser. USB flash drives, SD cards, SSDs are built on it → c).",
+  "why": {
+   "a": "Description of DRAM (Dynamic RAM - dynamic RAM): the charge in the cell capacitors leaks, so regeneration (refresh) is needed - periodic rewriting. Flash memory is non-volatile and does not require regeneration.",
+   "b": "Description of SRAM (Static RAM): fast memory on triggers, it is used to make the CPU cache. Flash memory writes slowly (you need to erase the block before writing) and is not suitable for cache.",
+   "c": "**Correct.** Flash memory is a type of EEPROM that is electrically erased in entire blocks rather than byte by byte.",
+   "d": "Description of EPROM (UV-EPROM, Erasable Programmable ROM): the microcircuit is irradiated with ultraviolet light through a quartz window, and all contents are erased at once. Flash memory is electrically erased."
+  },
+  "memo": "Sign → type: refresh → DRAM; cache → SRAM; ultraviolet → EPROM; electrically, byte → EEPROM; electrically, in blocks → flash. The name flash was given because erasing an entire block at once was reminiscent of a camera flash."
+ },
+ "2020S-A-22": {
+  "answer": "d",
+  "question": "Which of the following is equivalent to the diagram below?\n[In the figure: x and y are fed to the NAND element (NOT AND); its output and z are fed to the OR element, and at the input z of the OR element there is an inversion circle; the output of the OR gate is f(x,y,z).]",
+  "options": {
+   "a": "Three-input AND element (AND) with inputs x, y, z; output is f(x,y,z).",
+   "b": "y and z are fed through inversion circles to the AND element; its output, together with x, is fed to the OR element; output is f(x,y,z).",
+   "c": "y and z are fed to the OR element; its output, together with x, is fed to the NAND element (NOT AND); output is f(x,y,z).",
+   "d": "Three-input NAND element (NOT AND) with inputs x, y, z; output is f(x,y,z)."
+  },
+  "terms": [
+   {
+    "term": "NAND",
+    "full": "NOT AND",
+    "ru": "NAND: inverse of logical AND"
+   },
+   {
+    "term": "AND / OR",
+    "ru": "logical AND / logical OR"
+   },
+   {
+    "term": "De Morgan's laws",
+    "ru": "de Morgan's laws: ¬(A·B) = ¬A + ¬B, ¬(A+B) = ¬A·¬B"
+   },
+   {
+    "term": "logic circuit",
+    "ru": "logic circuit"
+   }
+  ],
+  "solution": "De Morgan's law problem: write down the function of the circuit and simplify it. The circle is the inversion (NOT).\n**Step 1.** NAND output: ¬(x · y).\n**Step 2.** The circle at the OR input inverts z: the OR receives ¬(x · y) and ¬z.\n**Step 3.** f = ¬(x · y) + ¬z. According to de Morgan's law, ¬A + ¬B = ¬(A · B), where A = x · y, B = z → f = ¬(x · y · z).\n**Step 4.** ¬(x · y · z) is a three-input NAND: f = 0 only when x = y = z = 1, otherwise f = 1. → d)\nCheck: when x = y = z = 1, both OR inputs are equal to 0 → f = 0; if at least one input is 0, one of the terms is 1 → f = 1.",
+  "why": {
+   "a": "Three-input AND: f = x · y · z - exactly the inversion of the correct answer (1 only when x = y = z = 1, and the original circuit has 0 there). The error is to lose inversion at the output.",
+   "b": "f = x + ¬y · ¬z. When x = y = z = 1 gives 1, and the original circuit gives 0; for x = y = 0, z = 1 gives 0, and the original one gives 1. The inversions are in the wrong place.",
+   "c": "f = ¬(x (y + z)). For x = 1, y = 1, z = 0 gives 0, and the original circuit gives 1 (after all, ¬z = 1). Not equivalent.",
+   "d": "**Correct.** ¬(x · y) + ¬z = ¬(x · y · z) - three-input NAND."
+  },
+  "memo": "De Morgan's pattern for the circuits: \"OR inversions = inversion AND\" (¬A + ¬B = ¬(A·B)) and \"AND inversions = inversion OR\" (¬A · ¬B = ¬(A+B)). Here two inversions come to OR - ¬(x·y) and ¬z, which means that the entire circuit is NAND from x·y and z, that is, NAND(x, y, z). A quick test for any such problem is to substitute x = y = z = 1 and one zero at a time."
+ },
+ "2020S-A-24": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate use of a radio button among GUI (Graphical User Interface) components?",
+  "options": {
+   "a": "Select one element from the list of elements or enter a new element in the text field.",
+   "b": "Select one element from the list of elements that appears upon activation.",
+   "c": "Select one element from a group of mutually exclusive elements.",
+   "d": "Select one or more elements from a group of elements."
+  },
+  "terms": [
+   {
+    "term": "GUI",
+    "full": "Graphical User Interface",
+    "ru": "graphical user interface"
+   },
+   {
+    "term": "radio button",
+    "ru": "switch, radio button - select exactly one"
+   },
+   {
+    "term": "check box",
+    "ru": "checkbox - independent selection, several possible"
+   },
+   {
+    "term": "combo box",
+    "ru": "combo box: list + input field"
+   },
+   {
+    "term": "drop-down list",
+    "ru": "dropdown list"
+   },
+   {
+    "term": "mutually exclusive",
+    "ru": "mutually exclusive"
+   }
+  ],
+  "solution": "Question on GUI elements: each option describes its own control.\nRadio buttons are combined into a group, and **exactly one** option can be selected in it: when you select a new one, the previous one is automatically removed. Therefore, they are used for mutually exclusive options, all of which are visible at once (gender, payment method, size S/M/L).\nWe are looking for **one item + mutually exclusive** → c).",
+  "why": {
+   "a": "Combo box: a combination of a list and a text field - you can select a ready-made value or enter your own.",
+   "b": "Drop-down list, pull-down menu: options appear only after clicking on the element.",
+   "c": "**Correct.** One element of the mutually exclusive group is the classic use of radio buttons.",
+   "d": "Check boxes: Each is checked independently, so you can select one or more items."
+  },
+  "memo": "The name comes from the buttons of old car radios: you press the button of one radio station - the previous one pops up, only one is always on. Radio → one of many; check box → as many as you like; combo → select or enter; drop-down → list by click."
+ },
+ "2020S-A-25": {
+  "answer": "c",
+  "question": "Audio signals are recorded in 8-bit samples with a sampling rate of 11,000 times per second. If a flash memory of 512 × 10⁶ bytes is used, what is the maximum write time in minutes for such data?",
+  "options": {
+   "a": "77",
+   "b": "96",
+   "c": "775",
+   "d": "969"
+  },
+  "terms": [
+   {
+    "term": "sampling",
+    "ru": "sampling - measuring a signal at regular intervals"
+   },
+   {
+    "term": "sampling rate",
+    "ru": "sampling rate - number of samples per second"
+   },
+   {
+    "term": "sample",
+    "ru": "count - one measured signal value"
+   },
+   {
+    "term": "quantization",
+    "ru": "quantization - recording a sample as an n-bit number"
+   },
+   {
+    "term": "PCM",
+    "full": "Pulse Code Modulation",
+    "ru": "pulse code modulation - digitization of sound by samples"
+   }
+  ],
+  "solution": "Problem on the volume of digitized sound: volume per second = sampling rate × sample size.\n**Step 1.** Data flow: 11,000 samples/s × 8 bits = 88,000 bps = 11,000 bytes/s (8 bits = 1 byte).\n**Step 2.** How many seconds will the memory last: 512 × 10⁶ bytes ÷ 11,000 bytes/s ≈ 46,545 s.\n**Step 3.** In minutes: 46.545 ÷ 60 ≈ 775.8. **775** minutes fit entirely (the 776th will no longer fit) → c).\nThe capacity is specified as 512 × 10⁶ bytes (decimal megabytes). If you mistakenly take 512 × 2²⁰, you will get ≈ 813 - there is no such option, which means you need to count in 10⁶.",
+  "why": {
+   "a": "77 is exactly 10 times less than the correct one (≈ 775.8 ÷ 10), i.e. one order of magnitude is lost (for example, divided by 600 instead of 60). There is no meaningful error in reasoning behind this number - it is a distracting option.",
+   "b": "96 is obtained if an 8-bit sample is taken as 8 **bytes** (confusion of bits and bytes): 11,000 × 8 = 88,000 bytes/s → 512 × 10⁶ ÷ 88,000 ÷ 60 ≈ 96.97 → 96. The result is 8 times less than the correct one.",
+   "c": "**Correct.** 512 × 10⁶ bytes ÷ 11,000 bytes/s ÷ 60 ≈ 775.8 → maximum 775 full minutes.",
+   "d": "969 ≈ 775.8 × 1.25: this works out if we assume that there are 10 bits in a byte (88,000 bps ÷ 10 = 8,800 bytes/s → 512 × 10⁶ ÷ 8,800 ÷ 60 ≈ 969.7). This is incorrect - there are 8 bits in a byte; essentially a red herring number."
+  },
+  "memo": "Audio volume = sampling rate × bit depth × number of channels × time. With 8-bit samples it is convenient: 1 sample = 1 byte, which means byte/s = sampling rate. Time = volume ÷ speed; “maximum minutes” round down."
+ },
+ "2020S-A-26": {
+  "answer": "b",
+  "question": "Based on the figure below, which set of attributes is appropriate for a table of the \"CatalogProduct\" class?\n[The figure shows a UML (Unified Modeling Language) class diagram: three classes in a row.\nCatalog: CatalogID, Season, Year, Description, EffectiveDate, EndDate\nCatalogProduct: Price, SpecialPrice, ⋮ (other attributes not shown)\nProductItem: ProductID, Vendor, Gender, Description\nRelationships and multiplicities (multiplicity): Catalog “1” - “0..*” CatalogProduct; CatalogProduct \"0..*\" - \"1\" ProductItem.]",
+  "options": {
+   "a": "CatalogID, Price, SpecialPrice",
+   "b": "CatalogID, PoductID, Price, SpecialPrice",
+   "c": "Price, SpecialPrice",
+   "d": "ProductID, Price, SpecialPrice"
+  },
+  "terms": [
+   {
+    "term": "class diagram",
+    "ru": "UML class diagram"
+   },
+   {
+    "term": "multiplicity",
+    "ru": "multiplicity: how many copies at the end of the connection"
+   },
+   {
+    "term": "0..*",
+    "ru": "zero or many"
+   },
+   {
+    "term": "foreign key",
+    "ru": "foreign key - a reference to a key of another table"
+   },
+   {
+    "term": "composite primary key",
+    "ru": "composite primary key (multiple columns)"
+   }
+  ],
+  "solution": "The task of translating class diagrams into tables. First we read multiplicity.\n**Step 1.** Catalog \"1\" - \"0..*\" CatalogProduct: There are zero or many CatalogProduct entries in one directory, and each entry belongs to exactly **one** directory. On the right: each CatalogProduct record refers to exactly **one** ProductItem, and a product can appear in many records.\n**Step 2.** This means that CatalogProduct is a connecting class (associative entity): it decomposes the many-to-many relationship between Catalog and ProductItem (there are many products in the catalog, a product can be found in many catalogs) into two one-to-many relationships.\n**Step 3.** When going to the tables, the “many” side receives a foreign key to the “one” side. CatalogProduct is the \"many\" side of both relationships, so it needs **CatalogID** and **ProductID**. Together they form a composite primary key - “this product in this catalogue”, and Price and SpecialPrice depend on this pair: the price of the product in a specific catalog (season).\nLink keys are not drawn on the class diagram; they are replaced by link lines, so only Price and SpecialPrice are visible in the rectangle.\n→ b).",
+  "why": {
+   "a": "There is a link to the catalog, but no ProductID: it is not clear which product the price refers to. The table reflects only the connection with Catalog; the connection with ProductItem is lost.",
+   "b": "**Correct.** Foreign keys of both neighbors (CatalogID → Catalog, ProductID → ProductItem) plus own attributes Price and SpecialPrice; pair (CatalogID, ProductID) - composite primary key. “PoductID” is a typo in the original, meaning ProductID.",
+   "c": "Only the attributes visible in the class rectangle. Without foreign keys, a row cannot be associated with either a catalog or a product - both connections from the diagram disappear, and there is no primary key.",
+   "d": "There is a link to the product, but no CatalogID: one product appears in many catalogs with different prices, but these lines cannot be distinguished - the ProductID is repeated and cannot be a key."
+  },
+  "memo": "The class in the middle, which has a \"1\" at the far ends of both links and itself a \"*\", is the intersection table for many-to-many. Its composition is always: the key of the left neighbor + the key of the right neighbor + its attributes (here - the price of the product in this catalog)."
+ },
+ "2020S-A-31": {
+  "answer": "b",
+  "question": "Which device performs protocol conversion between different types of networks, operating at the transport layer and above in the basic OSI (Open Systems Interconnection) reference model?",
+  "options": {
+   "a": "Bridge",
+   "b": "Gateway",
+   "c": "Repeater",
+   "d": "Router"
+  },
+  "terms": [
+   {
+    "term": "gateway",
+    "ru": "gateway - layers 4–7, protocol conversion"
+   },
+   {
+    "term": "router",
+    "ru": "router - layer 3, forwarding packets to IP addresses"
+   },
+   {
+    "term": "bridge",
+    "ru": "bridge - layer 2, forwarding frames to MAC addresses"
+   },
+   {
+    "term": "repeater",
+    "ru": "repeater - level 1, amplifies the signal"
+   },
+   {
+    "term": "protocol conversion",
+    "ru": "conversion (translation) of protocols"
+   },
+   {
+    "term": "OSI",
+    "full": "Open Systems Interconnection",
+    "ru": "seven-layer open systems interconnection reference model"
+   }
+  ],
+  "solution": "The task of matching a network device to the OSI model level. The key is the words **transport and above** and **protocol conversion**.\nStaircase from bottom to top:\n• level 1 (physical, physical) - repeater, hub;\n• level 2 (channel, data link) - bridge, switch (L2 switch);\n• level 3 (network) - router;\n• layers 4–7 (transport, session, presentation, application) - gateway.\nIf the networks differ already at the transport level and above, there are few lower devices - a “translator” is needed that converts the protocols of the upper levels. This is the gateway → b).",
+  "why": {
+   "a": "A bridge operates at the data link layer (layer 2): it connects LAN segments and forwards or drops frames to MAC addresses. It does not see the upper levels and does not convert protocols.",
+   "b": "**Correct.** A gateway operates at the transport layer and above (layers 4–7) and converts protocols, connecting networks and systems of different architectures.",
+   "c": "Repeater - physical layer (layer 1): amplifies and restores the electrical signal to increase the length of the line. He does not understand either addresses or protocols.",
+   "d": "Router - network layer (layer 3): selects the route of packets based on IP addresses and connects different networks, but does not convert protocols of the transport layer and higher."
+  },
+  "memo": "From bottom to top: Repeater (1, signal) → Bridge (2, MAC) → Router (3, IP) → Gateway (4–7, protocols). Gateway is a “gate” between different worlds: where a protocol translator is needed or transport layer and above is mentioned, there is a gateway."
+ },
+ "2020S-A-41": {
+  "answer": "b",
+  "question": "Which of the following is a package of unauthorized programs and tools that have functions such as creating a back door on the server and hiding traces of intrusion inside the server?",
+  "options": {
+   "a": "RFID (Radio Frequency Identification)",
+   "b": "Rootkit",
+   "c": "TKIP (Temporal Key Integrity Protocol)",
+   "d": "Web beacon"
+  },
+  "terms": [
+   {
+    "term": "rootkit",
+    "ru": "rootkit - a set of tools for secretly maintaining access"
+   },
+   {
+    "term": "back door",
+    "ru": "backdoor, “back door” to bypass authentication"
+   },
+   {
+    "term": "RFID",
+    "full": "Radio Frequency Identification",
+    "ru": "radio frequency identification (tags)"
+   },
+   {
+    "term": "TKIP",
+    "full": "Temporal Key Integrity Protocol",
+    "ru": "Wi-Fi encryption protocol in WPA"
+   },
+   {
+    "term": "web beacon",
+    "ru": "web beacon - invisible image for tracking"
+   }
+  ],
+  "solution": "Question to identify malware. Signs: **package of tools** + **back door** + **hiding the evidence of intrusion**.\nA rootkit is a set of tools that an attacker installs after a hack: it opens a backdoor for re-entry, replaces system utilities and cleans logs to hide its processes, files and traces of the intrusion. Name: root - superuser in Unix, kit - set, that is, “a set for holding root rights.”\nThe remaining options are not malicious tools at all → b).",
+  "why": {
+   "a": "RFID (Radio Frequency Identification): technology for contactless reading of tags via a radio channel (passes, product tags, travel cards). Not malware.",
+   "b": "**Correct.** Rootkit is a package of unauthorized tools: backdoor + hiding traces of intrusion.",
+   "c": "TKIP (Temporal Key Integrity Protocol): WPA's wireless encryption protocol, which replaced WEP. This is a means of defense, not attack.",
+   "d": "Web beacon (web bug): a tiny invisible image on a web page or in an email, the download of which tracks who opened the page and when. Collects statistics, but does not create a backdoor."
+  },
+  "memo": "Rootkit = root (administrator rights on Unix) + kit: “a kit to secretly keep root.” The two signs in the question are backdoor + hiding evidence - this is always a rootkit."
+ },
+ "2020S-A-43": {
+  "answer": "a",
+  "question": "Which of the following is a way to prevent damage from an SQL injection attack (SQL injection; SQL - Structured Query Language, structured query language)?",
+  "options": {
+   "a": "Prevent input characters from being interpreted as having special meaning when querying or changing data in the database",
+   "b": "Reject any input containing a character string that points to a parent directory (../)",
+   "c": "Reject any input whose total length exceeds the specified limit",
+   "d": "If the input contains an HTML tag (HTML - HyperText Markup Language), replace it with another character string that is not interpreted as an HTML tag"
+  },
+  "terms": [
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection: input is turned into part of an SQL command"
+   },
+   {
+    "term": "escape processing",
+    "ru": "escaping special characters"
+   },
+   {
+    "term": "placeholder / bind mechanism",
+    "ru": "placeholder in prepared query: input - data only"
+   },
+   {
+    "term": "directory traversal",
+    "ru": "directory traversal via ../"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting"
+   }
+  ],
+  "solution": "Task “attack → countermeasure”: each option is a defense against its own attack, you need to find out which one is against SQL injection.\nSQL injection works like this: characters with a special meaning for SQL are entered into the input field - quote ', semicolon, comment -- - and the entered “data” becomes part of the command. For example, entering ' OR '1'='1 makes the WHERE condition always true.\nProtection - make sure that the input is perceived only as data: **escaping** special characters (escape processing) or **placeholders** in prepared queries (placeholder, bind mechanism). This is exactly what a) describes.\nThe remaining options are protections against other attacks: b) - against directory traversal, c) - against buffer overflow, d) - against XSS → a).",
+  "why": {
+   "a": "**Correct.** The prohibition to interpret input as special SQL characters is escaping / parameter binding (placeholder), the main protection against SQL injection.",
+   "b": "Protection against directory traversal, path traversal: with the line ../ the attacker climbs the directory tree and reads files outside the allowed folder. Has nothing to do with SQL queries.",
+   "c": "Limiting the input length is a measure against buffer overflow. It doesn't help against SQL injection: the line ' OR 1=1-- is very short.",
+   "d": "Escaping HTML tags (output sanitization) - protection against cross-site scripting, XSS (Cross-Site Scripting): the injected script will not be executed in the victim’s browser. SQL special characters remain dangerous."
+  },
+  "memo": "Pairs “attack → defense”: SQL injection → escaping special characters SQL / placeholder; XSS → HTML escaping (< > & \"); directory traversal → ban ../; buffer overflow → length check. If in the “special meaning in querying a database” option, this is about SQL."
+ },
+ "2020S-A-46": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of a UML (Unified Modeling Language) use case diagram?",
+  "options": {
+   "a": "It shows the behavior that occurs during the life cycle of an object using finite state transitions.",
+   "b": "It shows the exchange of messages between objects, the transmission of messages, and object lifelines in a time sequence.",
+   "c": "It shows the flow from one activity to another in systems and work.",
+   "d": "It shows scenarios of what the system will do from the perspective of actors, i.e. external users or machines."
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "use case diagram",
+    "ru": "use case diagram"
+   },
+   {
+    "term": "actor",
+    "ru": "actor (actor) - external user or system"
+   },
+   {
+    "term": "state machine diagram",
+    "ru": "state diagram (state machine)"
+   },
+   {
+    "term": "sequence diagram",
+    "ru": "sequence diagram"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram"
+   }
+  ],
+  "solution": "Use case diagram definition question. It describes the system **from the outside**: human actors (actors - users or external systems), ovals - use cases - what the system does for the actor) and lines between them. Answers the question “who can do what with the system”, without details of internal implementation.\nThe feature in the variant is the word **actors** and the point of view of the external user → d).\nThe remaining options are definitions of other UML diagrams: state, sequence, activity.",
+  "why": {
+   "a": "This is a state machine diagram (state diagram): the states of an object throughout its life and transitions between them by events.",
+   "b": "This is a sequence diagram: messages between objects along lifelines, ordered by time from top to bottom.",
+   "c": "This is an activity diagram: a flow from one activity to another with branches - a UML “flow diagram”, convenient for business processes.",
+   "d": "**Correct.** A use case diagram describes what a system does from the perspective of actors—external users or machines."
+  },
+  "memo": "use case = “use case”: how the system is USED externally. I saw actor / external user / functions of the system - this is a use case diagram. Cheat sheet: life cycle + states → state machine; lifelines + time → sequence; flow of activities → activity; actors → use case."
+ },
+ "2020S-A-48": {
+  "answer": "d",
+  "question": "The test data for the part of the program shown in the block diagram below is specified according to the decision coverage criterion (decision condition coverage, branch coverage). If we proceed to specifying test data according to the criterion of combinatorial coverage of conditions (multiple-condition coverage), what test data should be added? Here, the part enclosed in parentheses () denotes the test data set.\n[The figure shows a block diagram: Process 1 → diamond condition “A > 6 or B = 0”; Yes → Process 2 → exit; No → bypassing Process 2 directly to the output.]\n• Test data for branch coverage:\n(A = 4, B = 1), (A = 5, B = 0)",
+  "options": {
+   "a": "(A = 3, B = 0), (A = 7, B = 2)",
+   "b": "(A = 3, B = 2), (A = 8, B = 0)",
+   "c": "(A = 4, B = 0), (A = 8, B = 0)",
+   "d": "(A = 7, B = 0), (A = 8, B = 2)"
+  },
+  "terms": [
+   {
+    "term": "decision condition coverage (branch coverage)",
+    "ru": "decision coverage: each branch (Yes and No) at least once"
+   },
+   {
+    "term": "condition coverage",
+    "ru": "coverage of conditions: each condition at least times T and F"
+   },
+   {
+    "term": "multiple-condition coverage",
+    "ru": "combinatorial coverage: all T/F combinations of all conditions"
+   },
+   {
+    "term": "white box test",
+    "ru": "white box testing (using internal logic)"
+   },
+   {
+    "term": "test case",
+    "ru": "test case (test case)"
+   }
+  ],
+  "solution": "White box coverage criterion problem. The solution \"A > 6 or B = 0\" consists of two conditions: C1 = (A > 6) and C2 = (B = 0). Multiple-condition coverage requires **all combinations** of them to be true: 2² = 4 - (T, T), (T, F), (F, T), (F, F), where T is true, F is false.\n**Step 1.** What is already there: (A = 4, B = 1) → C1 = F, C2 = F (branch No); (A = 5, B = 0) → C1 = F, C2 = T (Yes branch). Both branches have been passed - the solution coverage is indeed complete.\n**Step 2.** There are not enough combinations with C1 = T: (T, T) and (T, F). This means that in both added sets A > 6, and B is once 0 and once not 0.\n**Step 3.** Option d): (A = 7, B = 0) → (T, T); (A = 8, B = 2) → (T, F). Together with the existing ones - all 4 combinations → d).\nPlease note: “decision condition coverage” in ITPEC terms is coverage of **decision** (branches), despite the word condition.",
+  "why": {
+   "a": "(A = 3, B = 0) → (F, T) - repeat what already exists (A = 5, B = 0); (A = 7, B = 2) → (T, F). The combination (T, T) has not yet been tested.",
+   "b": "(A = 3, B = 2) → (F, F) - repeat (A = 4, B = 1); (A = 8, B = 0) → (T, T). Missing (T, F).",
+   "c": "(A = 4, B = 0) → (F, T) - repeat (A = 5, B = 0); (A = 8, B = 0) → (T, T). Missing (T, F).",
+   "d": "**Correct.** (A = 7, B = 0) gives (T, T), (A = 8, B = 2) gives (T, F) - exactly two missing combinations."
+  },
+  "memo": "Multiple-condition = “all combinations”: n conditions → 2ⁿ tests (here 2² = 4). Solve with a truth table: write down (C1, C2) for the existing tests, cross them out from the four - add what is left. ITPEC Trap: In each incorrect option, one set repeats an already covered combination."
+ },
+ "2020S-A-49": {
+  "answer": "c",
+  "question": "Which of the following types of software testing is performed to check whether changes made during software maintenance have affected areas that should not have been affected?",
+  "options": {
+   "a": "Integration testing",
+   "b": "Operational test",
+   "c": "Regression testing",
+   "d": "System testing"
+  },
+  "terms": [
+   {
+    "term": "regression test",
+    "ru": "regression testing - is the old one broken?"
+   },
+   {
+    "term": "integration test",
+    "ru": "integration testing - interaction of modules"
+   },
+   {
+    "term": "system test",
+    "ru": "system testing - the entire system against requirements"
+   },
+   {
+    "term": "operational test",
+    "ru": "operational testing - under real operating conditions"
+   },
+   {
+    "term": "software maintenance",
+    "ru": "software support"
+   }
+  ],
+  "solution": "The key is the phrase **must not be affected by changes**. After fixing a bug or reworking, you need to make sure that what worked before still works - that the changes did not cause a “rollback” (regression) in other places. To do this, previously passed tests are re-run.\nThis is regression testing → c).",
+  "why": {
+   "a": "Integration testing: checking the interaction (interfaces) between modules after they are combined. Performed during development, not to control side effects of changes.",
+   "b": "Operational test: checking that the system works in a real environment and in real operating mode (operating procedures, load, redundancy). The goal is operational readiness, not impact of change.",
+   "c": "**Correct.** Regression testing verifies that changes do not break parts that were not intended to change.",
+   "d": "System testing: checking the entire assembled system for compliance with requirements (functional and non-functional). Does not specifically address side effects of changes."
+  },
+  "memo": "regression = “regression, rollback”: the test checks whether the quality has rolled back after an edit. I saw changes / modification / unaffected parts / side effects in the question - this is a regression test."
+ },
+ "2020S-A-50": {
+  "answer": "b",
+  "question": "Which of the following is a description of reverse engineering software?",
+  "options": {
+   "a": "All software is rebuilt after analyzing and studying existing software.",
+   "b": "Existing software is analyzed and its specification and structure are clarified (reconstructed).",
+   "c": "The internal structure of the software changes without changing the behavior visible from the outside.",
+   "d": "Source code is generated automatically from design information using a development support tool."
+  },
+  "terms": [
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering - restoration of specifications and structure using finished software"
+   },
+   {
+    "term": "reengineering",
+    "ru": "reengineering - analysis of old software and its restructuring"
+   },
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving the internal structure without changing behavior"
+   },
+   {
+    "term": "forward engineering",
+    "ru": "direct development - from project to code"
+   },
+   {
+    "term": "specification",
+    "ru": "specification - a description of what the system does"
+   }
+  ],
+  "solution": "Question about the difference between similar software maintenance terms. Reverse engineering goes “backwards”: usually the path is this: requirements → project → code, and reverse engineering takes a ready-made program (code, binary) and **restores the specification and structure (project)** from it. New software is not created and the code is not changed - the result is only documents/models.\nSign in option: **existing software is analyzed + specification and structure are clarified** → b).",
+  "why": {
+   "a": "This is reengineering: after analyzing existing software, it is rebuilt from scratch. Reverse engineering is only the first step of reengineering; it itself does not rebuild anything.",
+   "b": "**Correct.** Analyzing existing software and restoring its specifications and structure is reverse engineering.",
+   "c": "This is refactoring: the internal structure of the code is improved, but the external behavior remains the same.",
+   "d": "This is forward engineering - automatic code generation from design models using a CASE tool. The direction is the opposite: from project to code, not from code to project."
+  },
+  "memo": "Three words starting with “re-” from one question: reverse engineering = code → specification (understand only); reengineering = understand + rebuild; refactoring = rewrite inside, everything is the same outside. Forward engineering is the usual direction: project → code."
+ },
+ "2020S-A-51": {
+  "answer": "d",
+  "question": "According to PMBOK (Project Management Body of Knowledge), which of the following describes scope creep?",
+  "options": {
+   "a": "Any change in project scope that requires an adjustment to the project cost or schedule",
+   "b": "Approved version of the scope statement, WBS (Work Breakdown Structure) and the associated WBS dictionary",
+   "c": "The process of monitoring project and product scope status and managing changes to the scope baseline",
+   "d": "Uncontrolled expansion of product or project scope without adjusting timelines, costs and resources"
+  },
+  "terms": [
+   {
+    "term": "scope creep",
+    "ru": "sprawl (uncontrolled growth) of content"
+   },
+   {
+    "term": "scope baseline",
+    "ru": "basic content plan"
+   },
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work breakdown structure (WBS)"
+   },
+   {
+    "term": "WBS dictionary",
+    "ru": "WBS dictionary - description of each WBS element"
+   },
+   {
+    "term": "Control Scope",
+    "ru": "content control (PMBOK process)"
+   }
+  ],
+  "solution": "The key is the word *creep* (“crawl, creep”): the content of the project is slowly growing - “let’s add this button” - and no one is revising the deadlines, budget and resources for this. It is the lack of control and adjustments that distinguishes scope creep from ordinary scope change (content changes), which goes through change control.\nWe are looking for the option **uncontrolled expansion** + **without adjustments** → d).",
+  "why": {
+   "a": "This is the definition of scope change: a change accompanied by an adjustment in cost or schedule. Scope creep has no adjustments.",
+   "b": "This is the definition of scope baseline: approved scope statement + WBS + WBS dictionary.",
+   "c": "This is the Control Scope process: monitoring the status of the scope and managing changes to the baseline. It is just needed to prevent scope creep.",
+   "d": "**Correct.** Scope creep is an uncontrolled expansion of the scope of a product or project without adjusting timing, cost, or resources."
+  },
+  "memo": "creep = “crawl, sneak” (cf. creepy): the content “spreads” unnoticed. Pair for distinction: scope change - change with cost/time adjustment (controlled); scope creep - expansion without adjustments (uncontrolled). You see “uncontrolled” or “without adjustments” - this is scope creep."
+ },
+ "2020S-A-53": {
+  "answer": "d",
+  "question": "Which of the following paths is the critical path for the project activities shown in the figure below?\n[The figure shows an arrow diagram; nodes are circles ①–⑨, on the arrow on top is the name of the job, on the bottom is the number of days.\n①—A (2)→ ②\n② —B (3)→ ③;  ②—C (3)→ ④\n④ —D (1)→ ③ (arrow D goes up, from end C to end B)\n③ —E (1)→ ⑤;  ④ —F (3)→ ⑤;  ④ —G (4)→ ⑥\n⑤ —H (3)→ ⑦;  ⑤ —I (2)→ ⑧;  ⑥ —J (2)→ ⑧\n⑦ —K (2)→ ⑨;  ⑧ —L (3)→ ⑨ (end)]\nLegend: ○—Activity name/Required number of days→ ○",
+  "options": {
+   "a": "A → B → E → I → L",
+   "b": "A → C → D → E → H → K",
+   "c": "A → C → F → I → L",
+   "d": "A → C → G → J → L"
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest chain of work"
+   },
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, work on an arrow)"
+   },
+   {
+    "term": "float (slack)",
+    "ru": "work reserve time"
+   },
+   {
+    "term": "CPM",
+    "full": "Critical Path Method",
+    "ru": "critical path method"
+   }
+  ],
+  "solution": "A critical path task is the **longest** path from the beginning to the end of the network in terms of the sum of durations. Its length = the minimum possible duration of the project.\n**Step 1.** Add up the durations of each option:\n• a) A→B→E→I→L = 2 + 3 + 1 + 2 + 3 = 11\n• b) A→C→D→E→H→K = 2 + 3 + 1 + 1 + 3 + 2 = 12\n• c) A→C→F→I→L = 2 + 3 + 3 + 2 + 3 = 13\n• d) A→C→G→J→L = 2 + 3 + 4 + 2 + 3 = **14**\n**Step 2.** Checking nodes with early deadlines (at the entrance to the node we take the maximum): ② = 2; ④ = 2 + 3 = 5; ③ = max(2 + 3, 5 + 1) = 6; ⑤ = max(6 + 1, 5 + 3) = 8; ⑥ = 5 + 4 = 9; ⑦ = 8 + 3 = 11; ⑧ = max(8 + 2, 9 + 2) = 11; ⑨ = max(11 + 2, 11 + 3) = **14**.\nThe project lasts 14 days, and these 14 days are provided only by the path through G and J → d).",
+  "why": {
+   "a": "11 days. Path through B and E with a reserve (float) of 3 days: work on it can be delayed up to 3 days without shifting the end of the project.",
+   "b": "12 days. The longest in terms of **number of works** (6 arrows), but not in terms of the sum of durations. Trap: The critical path is determined by the days, not the number of arrows.",
+   "c": "13 days is 1 day shorter than the path through G and J, i.e. this path has a reserve of 1 day.",
+   "d": "**Correct.** 2 + 3 + 4 + 2 + 3 = 14 days - the maximum among all paths, coincides with the early deadline of the end node."
+  },
+  "memo": "The critical path is the LONGEST path, not the shortest: the project will not end until the longest chain of work is completed. Work on the critical path has float = 0 - any delay shifts the entire project. When counting early deadlines at the entrance to a node, we always take max."
+ },
+ "2020S-A-54": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of the function point method?",
+  "options": {
+   "a": "The scale of development is estimated by summing the number of steps (lines of code) required for each program developed.",
+   "b": "The scope of development is assessed by searching for past examples and then analyzing and evaluating their results and how they differ from the system being developed.",
+   "c": "The scale of development is assessed by the number and characteristics of external inputs and outputs, internal logical files, external inquiries and external interface files.",
+   "d": "The number of man hours required for each activity is estimated by creating a WBS (Work Breakdown Structure) of the activities required for the development project."
+  },
+  "terms": [
+   {
+    "term": "function point method",
+    "ru": "function point method"
+   },
+   {
+    "term": "EI / EO / EQ",
+    "full": "External Input / External Output / External Inquiry",
+    "ru": "external input / external output / external request"
+   },
+   {
+    "term": "ILF",
+    "full": "Internal Logical File",
+    "ru": "internal logical file"
+   },
+   {
+    "term": "EIF",
+    "full": "External Interface File",
+    "ru": "frontend file"
+   },
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work structure"
+   }
+  ],
+  "solution": "Definition question. The function point method measures software size not in lines of code, but in functions visible to the user: counting five types of elements—external inputs, external outputs, external requests, internal logic files, and external interface files—weighing them by complexity and adjusting them for overall system characteristics.\nRecognized by the list input / output / inquiry / logical file / interface file → c).",
+  "why": {
+   "a": "The method for counting lines of code is LOC (Lines of Code), also known as the program step method: size = sum of lines by program.",
+   "b": "Analogy method, analogous estimating: take similar past projects and adjust for differences.",
+   "c": "**Correct.** Five types of functions (EI, EO, EQ, ILF, EIF) taking into account their complexity - this is the function point method.",
+   "d": "Bottom-up estimation using WBS (bottom-up estimating, standard task method): work is divided into small operations and their labor intensity is summed up."
+  },
+  "memo": "FP = “what the system does for the user”: 3 transactions (Input, Output, Inquiry) + 2 types of data (Internal Logical File, External Interface File). You see in the variant this set is a function point; you see steps / lines - this is LOC; past examples - analogy; WBS - bottom up."
+ },
+ "2020S-A-55": {
+  "answer": "c",
+  "question": "In ITIL (Information Technology Infrastructure Library), reducing the value of an indicator expressing maintainability is cited as an example of a KPI (Key Performance Index) in availability management. Which of the following indicators corresponds to such an index?",
+  "options": {
+   "a": "Mean time between failures",
+   "b": "Mean time between service incidents",
+   "c": "Mean time to restore service",
+   "d": "Number of interruptions (service interruptions) over a certain period of time"
+  },
+  "terms": [
+   {
+    "term": "availability management",
+    "ru": "availability management"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - how quickly it recovers after a failure"
+   },
+   {
+    "term": "reliability",
+    "ru": "reliability - how long it works without failures"
+   },
+   {
+    "term": "MTRS",
+    "full": "Mean Time to Restore Service",
+    "ru": "average service recovery time"
+   },
+   {
+    "term": "MTBF",
+    "full": "Mean Time Between Failures",
+    "ru": "mean time between failures"
+   },
+   {
+    "term": "MTBSI",
+    "full": "Mean Time Between Service Incidents",
+    "ru": "average time between service incidents (MTBF + MTRS)"
+   }
+  ],
+  "solution": "ITIL accessibility challenge:\n• **reliability** (reliability) - how long it works without failure → MTBF, MTBSI;\n• **maintainability** (maintainability) - how quickly it can be repaired → MTRS.\nAn indicator of maintainability that is good to **reduce** (reduction) is recovery time: the less, the faster we repair. This is MTRS → c).\n(In ITIL, KPI usually stands for Key Performance Indicator; in this question it says index - the meaning is the same.)",
+  "why": {
+   "a": "MTBF (Mean Time Between Failures) is an indicator of reliability. It should not be reduced, but raised.",
+   "b": "MTBSI (Mean Time Between Service Incidents - the average time between service incidents) = MTBF + MTRS is also an indicator of reliability, which it is advisable to increase.",
+   "c": "**Correct.** MTRS (Mean Time to Restore Service) measures maintainability; its reduction is a KPI for availability management.",
+   "d": "The number of interruptions per period characterizes the frequency of failures, i.e. reliability, and not the speed of recovery."
+  },
+  "memo": "“Between” - time BETWEEN failures → reliability, we want more. “To restore/repair” - time FOR repair → maintainability, we want less. Maintain = to maintain, repair → MTRS."
+ },
+ "2020S-A-56": {
+  "answer": "b",
+  "question": "Which of the following in service management is a requirement for service level management?",
+  "options": {
+   "a": "A capacity plan is created, implemented and maintained taking into account human, technical, information and financial resources.",
+   "b": "For the service provided, a service catalog and SLA (Service Level Agreement) are created, and they are agreed upon with the client.",
+   "c": "Costs are tracked and compared with budget in reports; financial forecasts are revised and costs are controlled.",
+   "d": "Risks to continuity and availability of services are assessed and documented."
+  },
+  "terms": [
+   {
+    "term": "SLM",
+    "full": "Service Level Management",
+    "ru": "service level management"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "service catalog",
+    "ru": "service catalog - list of services provided"
+   },
+   {
+    "term": "capacity management",
+    "ru": "power (capacity) management"
+   },
+   {
+    "term": "budgeting and accounting for services",
+    "ru": "budgeting and cost accounting for services"
+   },
+   {
+    "term": "service continuity and availability management",
+    "ru": "service continuity and availability management"
+   }
+  ],
+  "solution": "The task of distributing requirements across ISO/IEC 20000 / ITIL processes. Service level management is responsible for **what services and with what quality** are promised to the client: it defines services in the service catalog, agrees with the client on SLA (target indicators), then monitors their implementation and reports.\nRecognized by the words **SLA, agreed with the customer**.\n→ b)",
+  "why": {
+   "a": "Capacity plan taking into account resources - capacity management: ensure sufficient resources for current and future demand.",
+   "b": "**Correct.** The service catalog and SLAs agreed upon with the client are the core of service level management.",
+   "c": "Cost control against the budget and financial forecasts - budgeting and accounting for services (in ITIL - financial management for IT services).",
+   "d": "Risk assessment for continuity and availability - service continuity and availability management."
+  },
+  "memo": "Service **Level** Management ↔ **SLA** (Service **Level** Agreement) - one word “Level” in both. I saw the SLA and “agreed with the client” - this is SLM."
+ },
+ "2020S-A-57": {
+  "answer": "a",
+  "question": "Which of the following is an effective means of protecting an information system from over-voltage damage caused by a lightning strike?",
+  "options": {
+   "a": "Connecting the communication cable to the computer through a surge protection device, SPD (Surge Protection Device)",
+   "b": "Conversion of control circuits of electrical power equipment to digital control",
+   "c": "Installation of your own (backup) electric generator",
+   "d": "Dividing the communication line into two (2) systems laid along different routes"
+  },
+  "terms": [
+   {
+    "term": "SPD",
+    "full": "Surge Protection Device",
+    "ru": "Surge protection device"
+   },
+   {
+    "term": "surge",
+    "ru": "surge voltage, power surge"
+   },
+   {
+    "term": "over-voltage",
+    "ru": "overvoltage"
+   },
+   {
+    "term": "lightning strike",
+    "ru": "lightning strike"
+   },
+   {
+    "term": "private power generator",
+    "ru": "own (backup) generator - from power outages"
+   },
+   {
+    "term": "UPS",
+    "full": "Uninterruptible Power Supply",
+    "ru": "uninterruptible power supply"
+   }
+  ],
+  "solution": "The key is to understand **what** threat each product protects against. A lightning strike creates a short-term high voltage pulse (surge) that travels through power and communications cables and burns out electronics.\n**SPD** (surge protector, lightning protection) protects against surge voltages: it is placed in the cable break and removes excess voltage to the ground, preventing it from passing to the computer.\nThe remaining means protect against other threats: the generator - from a power outage, two routes - from a line break → a).",
+  "why": {
+   "a": "**Correct.** An SPD (Surge Protective Device) between the communication cable and the computer conducts the lightning surge to ground and protects the equipment.",
+   "b": "Digitalization of power equipment control circuits is modernization of control, not overvoltage protection; Digital electronics are even more sensitive to impulses.",
+   "c": "Its own generator protects against power outages (power outage / blackout), providing power in the event of a network failure. It does not save you from an overvoltage impulse.",
+   "d": "Two communication lines along different routes—route diversity in case of a break or damage to one line. A lightning impulse can come through any of them."
+  },
+  "memo": "Compare the threat and the remedy: overvoltage/lightning → SPD (surge protector); short-term power failure → UPS (uninterruptible power supply); long shutdown → generator; line break → backup line on a different route. Surge = “wave, jump” - surge protector “quenches the wave.”"
+ },
+ "2020S-A-60": {
+  "answer": "d",
+  "question": "Which of the following at the system design stage is an item that should be checked during an audit of control aimed at reducing the risk of non-fulfillment of user requirements?",
+  "options": {
+   "a": "Programming must be done in accordance with established conventions.",
+   "b": "Program specifications must be created based on the system design.",
+   "c": "The test plan must be created based on the system test requirements and must also be approved by the responsible person in the system operations department.",
+   "d": "The user department should participate in the review of the system design."
+  },
+  "terms": [
+   {
+    "term": "audit of control",
+    "ru": "control audit - checking whether a control measure works against a risk"
+   },
+   {
+    "term": "user requirements",
+    "ru": "user requirements"
+   },
+   {
+    "term": "user department",
+    "ru": "user department (system customer)"
+   },
+   {
+    "term": "design review",
+    "ru": "review (review) of the project"
+   },
+   {
+    "term": "program specifications",
+    "ru": "program specifications"
+   },
+   {
+    "term": "conventions",
+    "ru": "agreements (on coding, design)"
+   }
+  ],
+  "solution": "Question from a system audit: the auditor checks whether there is a control measure that covers a specific risk at a specific stage. We compare two conditions:\n• **risk** — “the system will not fulfill user requirements” → feedback from the users themselves is needed;\n• **stage** - system design → verification should concern the project.\nBoth conditions are met only by the participation of the user department in the project review: the users themselves confirm that the project reflects their requirements, even before programming begins. → d)",
+  "why": {
+   "a": "This is control of the programming stage: compliance with coding conventions reduces the risk of low quality and poor maintainability of code. It has nothing to do with user requirements and the system design stage.",
+   "b": "This is a control of consistency (traceability) between design levels: the program specification is derived from the system design. If the project itself does not reflect user requirements, the error will simply pass on - users are not involved in this verification.",
+   "c": "This is control of the testing phase: the test plan and its approval by the operations department ensure the system is ready for operation (operability). The operations department is not the users, and the stage is not the same.",
+   "d": "**Correct.** User participation in a system design review is a direct way to ensure at the design stage that their requirements are taken into account."
+  },
+  "memo": "The system audit question template is the “risk ↔ control” pair. Risk “user requirements are not met” → control “users participate in reviews / approve” (user department participates). Discard options about another stage (programming, test) or another department (operations)."
+ },
+ "2020S-A-61": {
+  "answer": "b",
+  "question": "Which of the following architectures is the remaining \"four categories\" of enterprise architecture after business architecture, technology architecture, and application architecture?",
+  "options": {
+   "a": "Bus architecture",
+   "b": "Data architecture",
+   "c": "Software architecture",
+   "d": "System architecture"
+  },
+  "terms": [
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "business architecture",
+    "ru": "business architecture: processes, functions, organization"
+   },
+   {
+    "term": "data architecture",
+    "ru": "data architecture: what data is connected and how"
+   },
+   {
+    "term": "application architecture",
+    "ru": "application architecture: composition of information systems"
+   },
+   {
+    "term": "technology architecture",
+    "ru": "technological architecture: equipment, networks, platforms"
+   }
+  ],
+  "solution": "A question about knowledge of the composition of EA (Enterprise Architecture). EA describes the company in four layers - from business to hardware:\n• **BA** — business architecture: what the business does (processes, functions);\n• **DA** - data architecture: what data does the business need and how are they connected;\n• **AA** — application architecture: which applications process this data;\n• **TA** — technology architecture: on what technical platform everything runs.\nThe remaining layer is data → b).",
+  "why": {
+   "a": "Bus architecture is a way of connecting computer components or services through a common bus (for example, ESB - Enterprise Service Bus). This is a technical decision, not one of EA's categories.",
+   "b": "**Correct.** Data architecture is the fourth layer of EA: BA, DA, AA, TA.",
+   "c": "Software architecture is the structure of a separate software system (modules, their connections). This is a single system design layer, not an EA layer; the software is already covered by application architecture.",
+   "d": "System architecture is a general term for the structure of a particular system (hardware and software). It is not included in the four EA categories."
+  },
+  "memo": "Four layers of EA from top to bottom: **B-D-A-T** - Business → Data → Application → Technology. Chain logic: business needs data, applications process data, applications run on technology."
+ },
+ "2020S-A-62": {
+  "answer": "b",
+  "question": "If a workflow system is used to improve business, which of the following effects can be reasonably expected?",
+  "options": {
+   "a": "It is possible to provide a standard protocol used to exchange data between a company and its customers.",
+   "b": "You can increase the speed of processing office procedures - from document submission to its approval.",
+   "c": "Services such as discounts can be provided depending on the amount of the customer's purchases.",
+   "d": "You can automate the shipment and receipt of stored goods in a warehouse."
+  },
+  "terms": [
+   {
+    "term": "workflow system",
+    "ru": "electronic routing and document approval system"
+   },
+   {
+    "term": "approval",
+    "ru": "approval, agreement"
+   },
+   {
+    "term": "EDI",
+    "full": "Electronic Data Interchange",
+    "ru": "electronic data exchange between companies"
+   },
+   {
+    "term": "FSP",
+    "full": "Frequent Shoppers Program",
+    "ru": "loyalty program"
+   },
+   {
+    "term": "automated warehouse",
+    "ru": "automated warehouse"
+   }
+  ],
+  "solution": "The key is to understand what the workflow system automates. Workflow is the route along which a document passes between people: application → verification → approval → approval. The system converts this route into electronic form: it itself transfers the document to the next approver, reminds about the deadlines, shows the status, and stores the history. Papers do not get lost and do not lie on tables - the “submission → approval” procedure is accelerated.\nWe are looking for an option about **document submission → approval** → b).",
+  "why": {
+   "a": "The standard data exchange protocol between the company and external partners is EDI (Electronic Data Interchange). It is about inter-corporate exchange, and not about internal coordination routes.",
+   "b": "**Correct.** Speeding up office procedures from document submission to approval is the main goal of a workflow system: electronic routing and approval of documents.",
+   "c": "Discounts and services depending on the amount of purchases - loyalty program, FSP (Frequent Shoppers Program - a program to reward regular customers), part of CRM (Customer Relationship Management - customer relationship management).",
+   "d": "Automation of shipment and acceptance of goods - automated warehouse and WMS (Warehouse Management System - warehouse management system). This is warehouse logistics, not office document flow."
+  },
+  "memo": "workflow = work + flow, “work flow”: the document “flows” from person to person along the approval route. I saw in the option submission, approval, routing, circulation of documents - this is workflow."
+ },
+ "2020S-A-63": {
+  "answer": "b",
+  "question": "The weighted comprehensive evaluation method is used to combine and quantify scores across multiple criteria in quantifying the effect of improvements. Which improvement proposals in the table below should be given priority?\nEvaluation criterion | Weight factor | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4\nLabor savings | 4 | 6 | 8 | 2 | 5\nShortening of time frame | 3 | 5 | 5 | 9 | 5\nReduction of resources | 3 | 6 | 4 | 7 | 6",
+  "options": {
+   "a": "Sentence 1",
+   "b": "Sentence 2",
+   "c": "Sentence 3",
+   "d": "Sentence 4"
+  },
+  "terms": [
+   {
+    "term": "weighted comprehensive evaluation method",
+    "ru": "weighted comprehensive assessment method"
+   },
+   {
+    "term": "weighting factor",
+    "ru": "weighting coefficient - the importance of the criterion"
+   },
+   {
+    "term": "evaluation item",
+    "ru": "evaluation criterion (item)"
+   },
+   {
+    "term": "labor savings",
+    "ru": "labor saving"
+   },
+   {
+    "term": "improvement proposal",
+    "ru": "proposal for improvement"
+   }
+  ],
+  "solution": "Problem for the weighted scoring method: for each proposal, we calculate the sum “weight × score” for all criteria and select the maximum.\n**Step 1.** Sentence 1: 4x6 + 3x5 + 3x6 = 24 + 15 + 18 = 57.\n**Step 2.** Sentence 2: 4x8 + 3x5 + 3x4 = 32 + 15 + 12 = 59.\n**Step 3.** Sentence 3: 4x2 + 3x9 + 3x7 = 8 + 27 + 21 = 56.\n**Step 4.** Proposition 4: 4x5 + 3x5 + 3x6 = 20 + 15 + 18 = 53.\nThe maximum is 59 for sentence 2 → b).",
+  "why": {
+   "a": "57 points - second place. Without weights, Proposition 1 has a total of 17, the same as Proposal 2, but according to the most significant criterion (labor savings, weight 4) it receives 6, not 8.",
+   "b": "**Correct.** 59 is the highest weighted sum: 8 points on the most weighty criterion (weight 4) gives 32.",
+   "c": "56 points. Trap: Without weights, sentence 3 has the highest simple sum (2 + 9 + 7 = 18), but on the most important criterion (weight 4) it only scores 2.",
+   "d": "53 points is the smallest weighted sum."
+  },
+  "memo": "Weighted score = Σ (weight × score). Do not add up the points “head-on”: the compilers deliberately make it so that the winner by the simple sum (here sentence 3) loses by the weighted one."
+ },
+ "2020S-A-64": {
+  "answer": "c",
+  "question": "Which of the following is an explanation for BYOD (bring your own device)?",
+  "options": {
+   "a": "Carry information devices provided by the company for temporary use for use at work.",
+   "b": "Setting up a use environment for personal use of information devices belonging to the person himself.",
+   "c": "Use of personal information devices of employees for work.",
+   "d": "Use of laptops or other company-owned devices for personal use outside of the company."
+  },
+  "terms": [
+   {
+    "term": "BYOD",
+    "full": "Bring Your Own Device",
+    "ru": "use of employees' personal devices for work"
+   },
+   {
+    "term": "MDM",
+    "full": "Mobile Device Management",
+    "ru": "mobile device management"
+   },
+   {
+    "term": "COPE",
+    "full": "Corporate-Owned, Personally Enabled",
+    "ru": "corporate device authorized for personal use"
+   },
+   {
+    "term": "personally-owned device",
+    "ru": "personal device (employee property)"
+   }
+  ],
+  "solution": "Question to define BYOD. The transcript suggests the answer: Bring Your Own Device - “bring your device” to work. The employee works on **his personal** smartphone, tablet or laptop, and the company allows him to access corporate resources (usually under MDM control).\nWe check two signs: the device is personal (personally-owned) and used for work (for work). Both are only in c).\n→ c)",
+  "why": {
+   "a": "The device is issued by the company (loaned by the company) and is used for work - normal mobile work with corporate equipment. In BYOD, the device belongs to the employee.",
+   "b": "The device is personal, but the use is also personal - it has nothing to do with work. It's just setting up your own gadget.",
+   "c": "**Correct.** Employees' personal devices are used for work purposes - definition of BYOD.",
+   "d": "The opposite situation: the company's device is used for personal purposes. Close to the COPE (Corporate-Owned, Personally Enabled) model rather than BYOD."
+  },
+  "memo": "BYOD = Bring Your Own Device: Own → your device, Bring → you bring it to work. Matrix “whose device × for what”: personal + work = BYOD; corporate + personal use = COPE."
+ },
+ "2020S-A-65": {
+  "answer": "c",
+  "question": "Which of the following descriptions corresponds to CSR procurement (CSR procurement; CSR - Corporate Social Responsibility - corporate social responsibility)?",
+  "options": {
+   "a": "Selecting the product with the lowest price to minimize costs.",
+   "b": "Having multiple suppliers to avoid situations where procurement becomes impossible after a disaster.",
+   "c": "Defining purchasing standards that take into account the environment, human rights, etc., and requiring suppliers to comply with them.",
+   "d": "Using EDI (Electronic Data Interchange) when purchasing goods for fast and accurate purchases."
+  },
+  "terms": [
+   {
+    "term": "CSR",
+    "full": "Corporate Social Responsibility",
+    "ru": "corporate social responsibility"
+   },
+   {
+    "term": "CSR procurement",
+    "ru": "responsible procurement - taking into account the environment, human rights, ethics"
+   },
+   {
+    "term": "supplier",
+    "ru": "supplier"
+   },
+   {
+    "term": "BCP",
+    "full": "Business Continuity Plan",
+    "ru": "business continuity plan"
+   },
+   {
+    "term": "EDI",
+    "full": "Electronic Data Interchange",
+    "ru": "electronic data exchange between companies"
+   }
+  ],
+  "solution": "The key is CSR (Corporate Social Responsibility). CSR purchasing is when a company is held accountable not only for its own actions, but also for **the entire supply chain**: it sets purchasing standards (environmental, human rights, working conditions, no child labor, compliance with laws) and requires suppliers to meet them.\nWe are looking for an option about **environment, human rights** and requirements for suppliers - this is c). → c)",
+  "why": {
+   "a": "Purchasing at the lowest price (lowest-price purchasing) is a purely economic criterion for reducing costs. CSR purchasing, on the other hand, places social and environmental concerns above price alone.",
+   "b": "Multi-sourcing for business continuity is a BCP (Business Continuity Plan) measure, supply risk management, not social responsibility.",
+   "c": "**Correct.** Purchasing standards that take environmental and human rights into account, plus requiring suppliers to comply with them, is CSR purchasing.",
+   "d": "Electronic procurement through EDI (Electronic Data Interchange) is about the speed and accuracy of order processing, that is, about efficiency, not about responsibility."
+  },
+  "memo": "CSR = “social responsibility” → in procurement this is the responsibility for suppliers: environment + human rights + requirement to comply. Price → savings, multiple suppliers → BCP, EDI → efficiency."
+ },
+ "2020S-A-66": {
+  "answer": "b",
+  "question": "An RFP (Request For Proposal) is sent to each vendor that responds to an RFI (Request For Information). Which of the following should be done in advance to ensure that subsequent supplier selection processes are fair?",
+  "options": {
+   "a": "In addition to RFP items, give high marks to a vendor who is familiar with the current system to make it easier to select.",
+   "b": "Establish selection processes - for example, specify evaluation standards or weighting rules for the degree of compliance with the requested items.",
+   "c": "Issue unofficial agreements to all suppliers to whom the RFP has been sent, and ask them to prepare a contract and SOW (Statement of Work) to expedite contract completion once a supplier has been selected.",
+   "d": "Prepare a “bailout” option for a supplier who receives a high score in response to the RFI, in case he does not pass the selection."
+  },
+  "terms": [
+   {
+    "term": "RFI",
+    "full": "Request For Information",
+    "ru": "request for information - initial collection of information about suppliers"
+   },
+   {
+    "term": "RFP",
+    "full": "Request For Proposal",
+    "ru": "request for commercial proposals"
+   },
+   {
+    "term": "SOW",
+    "full": "Statement of Work",
+    "ru": "description of work (technical specifications)"
+   },
+   {
+    "term": "evaluation criteria",
+    "ru": "evaluation criteria"
+   },
+   {
+    "term": "weighting",
+    "ru": "weighing - assigning weights to criteria"
+   }
+  ],
+  "solution": "Purchasing procedure: RFI (gather information about the market and suppliers) → RFP (request specific proposals) → evaluation of proposals → selection of supplier → contract.\nIn order for the selection to be **fair**, the evaluation criteria and weights must be fixed **before** proposals are received. Then all suppliers are assessed according to the same rules, and no one can “tailor” the assessment to their favorite.\nOptions a), c), d) - on the contrary, give someone an advantage or create obligations before choosing. → b)",
+  "why": {
+   "a": "An evaluation outside of the RFP clauses and pre-favorable for a familiar supplier is favoritism; Moreover, it leads to dependence on one supplier (vendor lock-in). Violates the level playing field.",
+   "b": "**Correct.** Pre-defined evaluation criteria and eligibility weights ensure a transparent and equal selection process for all.",
+   "c": "Informal agreements with all suppliers prior to selection create false expectations and actual commitments; The contract and SOW are prepared only with the selected supplier after selection.",
+   "d": "Preparing “salvation” for a specific supplier in advance means predetermining the selection result in its favor. This is directly opposed to making an honest choice."
+  },
+  "memo": "Order of letters = order of steps: RF**I** - Information (first find out who is on the market), RF**P** - Proposal (then ask for proposals). Fairness of selection = “rules of the game (criteria and weights) - before the start of the game.”"
+ },
+ "2020S-A-68": {
+  "answer": "c",
+  "question": "Which of the following is an external factor related to the company's products and identified using a SWOT analysis (SWOT - Strengths, Weaknesses, Opportunities, Threats - strengths, weaknesses, opportunities, threats)?",
+  "options": {
+   "a": "Strengths in product functionality",
+   "b": "Strengths in sales force (distribution capabilities)",
+   "c": "Threats from new market participants (new entrants)",
+   "d": "Weaknesses in product quality"
+  },
+  "terms": [
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   },
+   {
+    "term": "external factor",
+    "ru": "external factor (environment around the company)"
+   },
+   {
+    "term": "internal factor",
+    "ru": "internal factor (resources of the company itself)"
+   },
+   {
+    "term": "new entrant",
+    "ru": "new market participant, new competitor"
+   }
+  ],
+  "solution": "SWOT is divided into two pairs:\n• **internal** factors (internal) - what the company controls itself: S (strengths) and W (weaknesses);\n• **external** factors (external) - what comes from the environment: O (opportunities) and T (threats).\nThey ask about an external factor → we are looking for Opportunity or Threat. Strengths and Weaknesses disappear immediately, leaving “threats from new market participants” → c).",
+  "why": {
+   "a": "Strength (strength) - the product functions are created by the company itself, this is an internal factor.",
+   "b": "Strength - the strength of the sales department is an internal resource of the company, and not the external environment.",
+   "c": "**Correct.** The emergence of new competitors does not depend on the company - it is a Threat, an external factor.",
+   "d": "Weakness (weakness) - the quality of the product depends on the company itself, this is an internal factor."
+  },
+  "memo": "S and W - “about yourself” (inside), O and T - “about the world around” (outside). It is enough to see the word Strengths/Weaknesses in the variant to understand: this is internal. The threat from new entrants is also one of Porter's five forces."
+ },
+ "2020S-A-70": {
+  "answer": "b",
+  "question": "Which of the following is the definition of CRM (Customer Relationship Management)?",
+  "options": {
+   "a": "An infrastructure used to support and integrate processes, people, and information across an organization to provide a unified gateway to information and a knowledge base for employees, partners, and customers.",
+   "b": "Technology for managing all of a company's relationships and interactions with clients and potential clients in order to improve business relationships.",
+   "c": "A type of software that organizations use to manage day-to-day business activities: accounting, purchasing, project management, risk and compliance management, and supply chain operations.",
+   "d": "A wide range of activities necessary to plan, control and implement the movement of a product - from the purchase of raw materials and production to delivery to the final consumer - as rationally and economically as possible."
+  },
+  "terms": [
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   },
+   {
+    "term": "EIP",
+    "full": "Enterprise Information Portal",
+    "ru": "corporate information portal"
+   }
+  ],
+  "solution": "The task is to distinguish between classes of corporate systems. Explanation in the question itself: Customer Relationship Management - management of **customer relationships**.\nWe are looking for an option where there are **customers / potential customers** and **relationships**: CRM stores the entire history of contacts with the client (calls, purchases, requests) and helps sales, marketing and support retain customers and build relationships with them → b).",
+  "why": {
+   "a": "Corporate portal (EIP, Enterprise Information Portal) / knowledge management system: a single “entrance door” to information and a knowledge base for employees, partners and clients. The key is a unified gateway and knowledge base, not customer relationships.",
+   "b": "**Correct.** Managing all relationships and interactions with current and potential customers to improve business relationships is the definition of CRM.",
+   "c": "ERP (Enterprise Resource Planning): a unified system for everyday operations - accounting, procurement, projects, risks, supply chain. Covers the entire enterprise, not just customers.",
+   "d": "SCM (Supply Chain Management): flow of product from raw materials through production and distribution to the final consumer at minimal cost."
+  },
+  "memo": "Look at the management object in decoding: Customer Relationship → clients (CRM); Enterprise Resource → all enterprise resources, accounting and purchasing (ERP); Supply Chain → flow “raw materials → plant → customer” (SCM); gateway + knowledge base → portal."
+ },
+ "2020S-A-71": {
+  "answer": "c",
+  "question": "Which of the following correctly explains the technology S curve?",
+  "options": {
+   "a": "Reflects the process of dissemination (diffusion) of new technology. The frequency distribution curve shows that the penetration rate gradually decreases as technology-based products penetrate the market.",
+   "b": "Reflects the process of technology maturation. Shows how, in the period before a new technology actually spreads, awareness of it changes over time.",
+   "c": "Reflects the process of technological progress. Shows that technology develops slowly at first, then quickly, and after that its development gradually slows down to stagnation.",
+   "d": "Reflects the relationship between production volume and unit cost of production. Shows how unit cost decreases as accumulated (cumulative) production volume increases."
+  },
+  "terms": [
+   {
+    "term": "technology S curve",
+    "ru": "technology S-curve: slow → fast → saturation"
+   },
+   {
+    "term": "hype cycle",
+    "ru": "Gartner technology hype (maturity) cycle"
+   },
+   {
+    "term": "experience curve",
+    "ru": "experience curve - cost falls with accumulated output"
+   },
+   {
+    "term": "diffusion of innovations",
+    "ru": "diffusion (spread) of innovations in the market"
+   },
+   {
+    "term": "penetration rate",
+    "ru": "market penetration level"
+   }
+  ],
+  "solution": "Definition question. **Technology S-curve** (technology S curve) shows how technology characteristics (productivity, quality) grow depending on time or invested effort:\n• at first progress is slow - the technology is crude, approaches are being searched for;\n• then rapid growth - a working principle is found, efforts give maximum return;\n• then saturation - the technology reaches its limit, the returns fall.\nThe graph looks like an elongated letter S - hence the name. During the saturation phase, a new technology with its own S-curve usually appears and displaces the old one.\nSign in the variant: **technological progress + slowly → rapidly → stagnates**. → c)",
+  "why": {
+   "a": "This is the diffusion of innovations (the theory of E. Rogers): the bell-shaped frequency distribution curve shows how many buyers accept the product in each period, and as the market becomes saturated, the increase in penetration falls. We are talking about the distribution of the product on the market, and not about the development of the technology itself.",
+   "b": "This is the Gartner hype cycle: how public awareness and expectations change from the emergence of a technology to its actual implementation - the peak of inflated expectations, the decline of disappointment, then the plateau of productivity. About the perception of technology, and not about its technical progress.",
+   "c": "**Correct.** Slow → Fast → Stagnation: Three Phases of Technology Development, S-Shaped Graph.",
+   "d": "This is an experience curve: with an increase in the accumulated volume of production, the unit cost decreases (classically - by a constant percentage for each doubling of output). Links production and costs, not technological progress."
+  },
+  "memo": "Draw the letter S from left to right: flat bottom (slow start) → steep middle (fast growth) → flat top (stagnation). Trap neighbors: hype cycle - “hump” of expectations (awareness, expectation); experience curve — falling cost curve (unit cost, cumulative production); diffusion - distribution of a product on the market (penetration rate)."
+ },
+ "2020S-A-72": {
+  "answer": "c",
+  "question": "Which of the following is one of the main characteristics of blockchain?",
+  "options": {
+   "a": "Centralized ledger on the server",
+   "b": "Client-server network",
+   "c": "Distributed ledger in a peer to peer network",
+   "d": "Type of cryptocurrency (cryptocurrency)"
+  },
+  "terms": [
+   {
+    "term": "blockchain",
+    "ru": "blockchain - a chain of blocks connected by hashes"
+   },
+   {
+    "term": "distributed ledger",
+    "ru": "distributed ledger (DLT)"
+   },
+   {
+    "term": "P2P",
+    "full": "peer to peer",
+    "ru": "peer-to-peer network (all nodes are equal)"
+   },
+   {
+    "term": "ledger",
+    "ru": "register, ledger"
+   },
+   {
+    "term": "cryptocurrency",
+    "ru": "cryptocurrency"
+   }
+  ],
+  "solution": "A blockchain is a ledger of records, divided into blocks, each of which contains a hash of the previous one. Its key property is **decentralization**: a complete copy of the registry is stored among many peer participants in a peer-to-peer (P2P) network; there is no central server. It is impossible to falsify a record unnoticed: it would be necessary to recalculate all subsequent blocks for most nodes.\nWe are looking for **distributed** + **peer to peer** → c).",
+  "why": {
+   "a": "A centralized ledger on a single server is the exact opposite of a blockchain: a single point of failure and a single owner to trust.",
+   "b": "The client-server model is a classic centralized architecture. The blockchain is built on a peer-to-peer network, where nodes have equal rights.",
+   "c": "**Correct.** A distributed ledger in a P2P network is the essence of a blockchain.",
+   "d": "Cryptocurrency (eg Bitcoin) is an **application** of blockchain, not a feature of it. Blockchain is also used without currencies: supply chains, smart contracts, rights accounting."
+  },
+  "memo": "Blockchain = distributed ledger + P2P + hash chain. If in the centralized or server version, this is not a blockchain. Bitcoin runs on a blockchain, but blockchain ≠ Bitcoin."
+ },
+ "2020S-A-73": {
+  "answer": "b",
+  "question": "When drawing up a production plan, it is important to select an appropriate production system. Which of the following production systems is suitable for varied and flexible high-mix low-volume production in which one or more workers are responsible for all processes?",
+  "options": {
+   "a": "Build-to-order production system",
+   "b": "Cell production system",
+   "c": "Continuous production system",
+   "d": "Single (individual) production (individual production system)"
+  },
+  "terms": [
+   {
+    "term": "cell production",
+    "ru": "cell production - one or more workers assemble the entire product"
+   },
+   {
+    "term": "high-mix low-volume",
+    "ru": "multi-item small-scale production"
+   },
+   {
+    "term": "BTO",
+    "full": "Build To Order",
+    "ru": "production to order"
+   },
+   {
+    "term": "line production",
+    "ru": "conveyor (line) production"
+   },
+   {
+    "term": "continuous production",
+    "ru": "continuous production (mass)"
+   }
+  ],
+  "solution": "The key is **single or several operators in charge of all processes** (“one or more workers perform all operations”).\nIn assembly line production, each worker performs one operation. In cell production, work stations are arranged in a “cell” (often U-shaped), and one person or small group assembles the product from start to finish. It is easy to rebuild a cell for another product - therefore the method is good for **high-mix low-volume** (many types, small batches) → b).",
+  "why": {
+   "a": "Manufacturing to order (BTO, build-to-order): Manufacturing begins after receiving a customer order (like building a PC at Dell). It's about the moment production starts, not how workers are organized.",
+   "b": "**Correct.** Cell production: one or more workers perform all processes, which gives flexibility for high-volume, low-volume production.",
+   "c": "Continuous production: the same product is produced in large quantities and without stopping on a production line, where each operation is assigned to its own workplace. This is the opposite of flexible small-batch production.",
+   "d": "Single (individual) production (individual / job production): each product is unique and is made according to a separate order (ships, special equipment). This is about the type of product, and not about the organization of labor, where one worker conducts all processes."
+  },
+  "memo": "Cell = “cell”: the entire product is assembled inside one cell by one person or a small team. Contrast: line (conveyor) - each one does one operation, cell - one does everything."
+ },
+ "2020S-A-75": {
+  "answer": "c",
+  "question": "Which of the following is a description of a matrix organization?",
+  "options": {
+   "a": "A temporary and flexible organization that brings together specialists from other departments to solve specific problems within a set time frame and for a specific purpose.",
+   "b": "An organization whose departments are divided into functions based on specialized knowledge of work: purchasing, production, sales, finance.",
+   "c": "An organization in which employees, as a rule, are simultaneously part of both a functional unit and a unit performing a specific line of business.",
+   "d": "An organization in which divisions can conduct independent management activities because they have all the functions and profit responsibilities necessary to run a business, by product, client or region."
+  },
+  "terms": [
+   {
+    "term": "matrix organization",
+    "ru": "matrix organization - double subordination"
+   },
+   {
+    "term": "project organization",
+    "ru": "project organization (temporary team)"
+   },
+   {
+    "term": "functional organization",
+    "ru": "functional organization"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional organization (by product/region)"
+   },
+   {
+    "term": "profit responsibility",
+    "ru": "responsibility for profit"
+   }
+  ],
+  "solution": "Question on types of organizational structures. A matrix is ​​a table with rows and columns: functional departments (development, sales, finance) on one axis, business lines (products, projects) on the other. Each employee stands “at the intersection” and reports to two managers at once.\nWe are looking for an option with the word **both** - an employee in both a functional department and a business unit → c).",
+  "why": {
+   "a": "Project organization (task force): a temporary team of specialists from different departments for a specific task with a given deadline and goal; dissolves after completion of the project.",
+   "b": "Functional organization: departments by type of work - purchasing, production, sales, finance. Each employee reports to one functional manager; there is no double reporting.",
+   "c": "**Correct.** Dual affiliation - with a functional department and with a division that conducts a specific business - is the main feature of a matrix organization.",
+   "d": "Divisional organization: independent divisions by product, customer or region, each with its own functions and responsibility for profit (profit center)."
+  },
+  "memo": "Matrix = “table”: employee at the intersection of a row (function) and a column (business/project) → two bosses. Hints in the options: temporary + set time frame → project; procurement, production, sales, finance → functional; per-product/per-region + profit responsibility → divisional; both → matrix."
+ },
+ "2020S-A-76": {
+  "answer": "d",
+  "question": "Which of the following is a description of work sharing?",
+  "options": {
+   "a": "A concept aimed at diverse and flexible work arrangements in order to achieve harmony between work and personal life.",
+   "b": "A method that allows employees to choose welfare services within certain limits.",
+   "c": "A system that allows employees to choose their place of work or job responsibilities.",
+   "d": "A measure to preserve employment by reducing the working hours of each employee and revising the distribution of work."
+  },
+  "terms": [
+   {
+    "term": "work sharing",
+    "ru": "division of work - fewer hours for everyone, but no layoffs"
+   },
+   {
+    "term": "work-life balance",
+    "ru": "work-life balance"
+   },
+   {
+    "term": "cafeteria plan",
+    "ru": "“cafeteria of benefits” - selection of benefits from a set"
+   },
+   {
+    "term": "welfare services",
+    "ru": "social benefits, social package"
+   }
+  ],
+  "solution": "The key is in the term itself: work sharing. When there is less work (crisis, recession), the company does not fire some people, but reduces the hours of **everyone** and redistributes tasks - this saves more jobs.\nWe are looking for an option where there is **securing employment** (maintaining employment) and **shortening of work hours per employee** → d).",
+  "why": {
+   "a": "Work-life balance: flexible work formats for work-life harmony. The goal is the employee’s quality of life, not job security.",
+   "b": "“Cafeteria plan, flexible benefits”: the employee himself chooses benefits from a set within the allocated amount of points - like meals in a cafeteria.",
+   "c": "A system for choosing a place of work or position by an employee (for example, an internal competition for vacancies - internal job posting). This is about career preferences, not about dividing the amount of work.",
+   "d": "**Correct.** Work sharing - maintaining employment by reducing working hours per employee and redistributing work."
+  },
+  "memo": "Work sharing = “to divide the work”: the pie of work has shrunk - we cut it into thinner pieces, but for everyone, instead of leaving someone without a piece. Sign in the option: securing employment + shortening work hours."
+ },
+ "2020S-A-77": {
+  "answer": "b",
+  "question": "Which of the following is the process of discovering useful patterns and relationships by analyzing large amounts of data?",
+  "options": {
+   "a": "Brainstorming",
+   "b": "Data mining",
+   "c": "Decision tree",
+   "d": "Document analysis"
+  },
+  "terms": [
+   {
+    "term": "data mining",
+    "ru": "data mining - searching for patterns"
+   },
+   {
+    "term": "brainstorming",
+    "ru": "brainstorming - generating ideas in a group"
+   },
+   {
+    "term": "decision tree",
+    "ru": "decision tree"
+   },
+   {
+    "term": "document analysis",
+    "ru": "analysis of existing documentation"
+   }
+  ],
+  "solution": "Definition question. Signs: **large volume of data** (large volumes of data) + **discovering patterns and relationships** (search for patterns and connections).\nThis is data mining - “mining” knowledge from data: statistics and machine learning find hidden rules; a classic teaching example is the analysis of the consumer basket: “who buys diapers often buys beer” → b).",
+  "why": {
+   "a": "Brainstorming: The group generates ideas freely without criticism. The source is people and their ideas, not big data analysis.",
+   "b": "**Correct.** Data mining is the process of discovering useful patterns and relationships in large volumes of data.",
+   "c": "Decision tree: a tree diagram of decision options and their outcomes (with probabilities and expected value). It can also be built using data mining methods, but this is a model/tool, and not the process of searching for patterns itself.",
+   "d": "Document analysis: a method of identifying requirements through the study of existing documents - regulations, manuals, specifications. Doesn't work with large data sets."
+  },
+  "memo": "Mining = “mining”: we dig in a mountain of data to find “gold” - hidden patterns. I saw large data + patterns → data mining."
+ },
+ "2020S-A-78": {
+  "answer": "d",
+  "question": "The break-even point, BEP (Break-even point), is the point at which total costs equal total revenue. The table below shows the fixed costs, price per unit, variable costs per unit and BEP in units of production for Company A and Company B.\nIndicator | Company A | Company B\nFixed costs, $ | x | y\nUnit price, $ | 120 | 140\nVariable costs per unit, $ | 40 | 60\nBEP in units of production | 500 | 600\nWhich of the following combinations of Company A and Company B's fixed costs is correct?",
+  "options": {
+   "a": "x = 20,000; y = 36,000",
+   "b": "x = 20,000; y = 48,000",
+   "c": "x = 40,000; y = 36,000",
+   "d": "x = 40,000; y = 48,000"
+  },
+  "terms": [
+   {
+    "term": "BEP",
+    "full": "Break-Even Point",
+    "ru": "break-even point"
+   },
+   {
+    "term": "fixed costs",
+    "ru": "fixed costs (do not depend on volume)"
+   },
+   {
+    "term": "variable costs",
+    "ru": "variable costs (increase with volume)"
+   },
+   {
+    "term": "contribution margin",
+    "ru": "marginal profit (price - variable costs)"
+   }
+  ],
+  "solution": "The problem of the break-even point is solved “in the opposite direction.”\nAt the break-even point, the contribution margin from each unit exactly covers the fixed costs: BEP (pieces) = fixed costs / (price - variable costs per unit). Hence fixed costs = BEP × (price − variable costs per unit).\n**Step 1.** Company A: x = 500 × (120 − 40) = 500 × 80 = 40,000.\n**Step 2.** Company B: y = 600 × (140 − 60) = 600 × 80 = 48,000.\n**Step 3.** Reconciliation: 40,000 / 80 = 500 pcs., 48,000 / 80 = 600 pcs. — coincides with the table → d).",
+  "why": {
+   "a": "20,000 = 500 × 40 and 36,000 = 600 × 60 - BEP multiplied by variable cost per unit instead of contribution margin (price − variable cost). Error for both companies.",
+   "b": "y = 48,000 is correct, but x = 20,000 = 500 × 40 - for Company A, BEP was multiplied by variable costs instead of contribution margin 80.",
+   "c": "x = 40,000 is correct, but y = 36,000 = 600 × 60 - for Company B we took variable costs instead of contribution margin 140 − 60 = 80.",
+   "d": "**Correct.** x = 500 × 80 = 40,000, y = 600 × 80 = 48,000."
+  },
+  "memo": "BEP (pieces) = Fixed / (Price − Variable). Logic: Each unit sold \"earns\" a price minus variable costs, and these \"contributions\" must cover fixed costs. Inverse problem: Fixed = BEP × (Price − Variable)."
+ },
+ "2020S-A-79": {
+  "answer": "b",
+  "question": "An investor purchased property A for $500,000. Two years later, the investor sold the property for $1,000,000. What is the ROI (Return on Investment) of this investment (%)?",
+  "options": {
+   "a": "50",
+   "b": "100",
+   "c": "150",
+   "d": "200"
+  },
+  "terms": [
+   {
+    "term": "ROI",
+    "full": "Return on Investment",
+    "ru": "return on investment"
+   },
+   {
+    "term": "net profit",
+    "ru": "net profit (income minus investments)"
+   }
+  ],
+  "solution": "ROI formula problem.\n**Step 1.** Profit from investment = revenue − investment = 1,000,000 − 500,000 = 500,000.\n**Step 2.** ROI = Profit ÷ Investment × 100 = 500,000 ÷ 500,000 × 100 = **100%** → b).\nThe term “two years” is redundant here: the question is about the ROI of the entire investment, and not about the annual return.",
+  "why": {
+   "a": "50 is obtained if you divide 100% by 2 years (annual return) or divide the profit by the selling price (500,000 ÷ 1,000,000). Both formulas are not ROI.",
+   "b": "**Correct.** ROI = (1,000,000 − 500,000) ÷ 500,000 × 100 = 100%.",
+   "c": "No standard formula gives 150 - it’s just a distracting number.",
+   "d": "200 = 1,000,000 ÷ 500,000 × 100 - the ratio of revenue to investments without deducting the investments themselves. Forgot to take away the purchase price."
+  },
+  "memo": "ROI = (Return − Investment) ÷ Investment × 100%. The numerator is profit, not revenue: money doubled → ROI = 100%, not 200%."
+ },
+ "2020S-A-80": {
+  "answer": "c",
+  "question": "Which of the following is software that has had its copyright waived and is free to use?",
+  "options": {
+   "a": "Free software",
+   "b": "Open Source Software (OSS)",
+   "c": "Public Domain Software",
+   "d": "Shareware"
+  },
+  "terms": [
+   {
+    "term": "public domain",
+    "ru": "public domain - no copyright"
+   },
+   {
+    "term": "freeware",
+    "ru": "free software (rights reserved by the author)"
+   },
+   {
+    "term": "shareware",
+    "ru": "shareware (trial period, then payment)"
+   },
+   {
+    "term": "OSS",
+    "full": "Open Source Software",
+    "ru": "Open source software"
+   },
+   {
+    "term": "copyright",
+    "ru": "copyright"
+   }
+  ],
+  "solution": "The key is **copyright is abandoned** (“the author abandoned copyright”). Several options are free, but only one is waived.\nPublic domain (public domain) is a work for which no one owns exclusive rights: the author has abandoned them or the period of protection has expired. Such software can be freely used, copied and modified → c).",
+  "why": {
+   "a": "Freeware: you can use it for free, but the copyright remains with the author - you cannot, for example, modify or sell it without his permission.",
+   "b": "Open Source Software (OSS): The source code is open and licensed (GPL, MIT, Apache). Copyrights are retained - they are the ones that hold the license and its terms.",
+   "c": "**Correct.** Public domain software - software for which copyright has been waived; it can be used free of charge and without restrictions.",
+   "d": "Shareware: You can try it for free (trial period or reduced version), but you need to pay for further use. Copyright by the author."
+  },
+  "memo": "Public domain = “belongs to everyone (the public)”, which means it does not belong to the author - there are no rights. Freeware - free as in “free”, but the rights belong to the author. Shareware - “share, try, then pay.” OSS is open source under license, rights reserved."
+ }
+}

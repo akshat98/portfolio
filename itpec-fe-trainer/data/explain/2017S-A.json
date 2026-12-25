@@ -1,0 +1,1286 @@
+{
+ "2017S-A-05": {
+  "answer": "c",
+  "question": "The expression below is written in postfix (reverse Polish) notation. What is the meaning of this expression? Here the numbers are decimals, and the symbols “+”, “−”, “*” and “/” represent the operations of addition, subtraction, multiplication and division.\n100 5 6 2 + * 12 4 / − − 36 −",
+  "options": {
+   "a": "18",
+   "b": "21",
+   "c": "27",
+   "d": "5"
+  },
+  "terms": [
+   {
+    "term": "RPN",
+    "full": "Reverse Polish Notation",
+    "ru": "reverse Polish (postfix) notation: operator after operands"
+   },
+   {
+    "term": "postfix notation",
+    "ru": "postfix notation (same as RPN)"
+   },
+   {
+    "term": "infix notation",
+    "ru": "infix (regular) notation: a + b"
+   },
+   {
+    "term": "Polish notation (prefix)",
+    "ru": "Polish (prefix) notation: + a b"
+   },
+   {
+    "term": "stack",
+    "ru": "stack - LIFO, \"last in, first out\""
+   }
+  ],
+  "solution": "The problem of calculating the reverse Polish notation using a stack. Rule: put the number on the stack; Having encountered the operator, we remove the two upper numbers, calculate **“lower ○ upper”** (the order is important for − and /) and put the result back.\n**Step 1.** 100 5 6 2 → stack [100, 5, 6, 2]; “+”: 6 + 2 = 8 → [100, 5, 8].\n**Step 2.** “*”: 5 × 8 = 40 → [100, 40].\n**Step 3.** 12 4 “/”: 12 / 4 = 3 → [100, 40, 3].\n**Step 4.** “−”: 40 − 3 = 37 → [100, 37]; more “−”: 100 − 37 = 63 → [63].\n**Step 5.** 36 “−”: 63 − 36 = **27**.\nIn regular (infix) notation: 100 − (5 × (6 + 2) − 12 / 4) − 36 = 27 → c).",
+  "why": {
+   "a": "18 - there is no typical error that gives this number; It's just a distraction.",
+   "b": "21 = 100 − 40 − 3 − 36: Each “−” was applied to the accumulated result from left to right, as in the notation without parentheses. But two minuses in a row (“− −”) mean first 40 − 3 = 37, then 100 − 37 = 63, that is, 100 − (40 − 3): the three is actually added.",
+   "c": "**Correct.** 100 − (5 × 8 − 12 / 4) − 36 = 100 − 37 − 36 = 27.",
+   "d": "5 - there is no typical error that gives this number; It's just a distraction."
+  },
+  "memo": "Stack: number - push; operator - pop two, calculate “lower ○ upper”, push the result. Two operators in a row (“− −”) are nested parentheses: a b c − − = a − (b − c), not a − b − c."
+ },
+ "2017S-A-27": {
+  "answer": "d",
+  "question": "Which of the following is a database design that consists of several tables with rows and columns that are related to each other through matching data stored in each table?",
+  "options": {
+   "a": "Hierarchical database",
+   "b": "Network database",
+   "c": "Object-oriented database",
+   "d": "Relational database"
+  },
+  "terms": [
+   {
+    "term": "relational database",
+    "ru": "relational database - tables linked by key values"
+   },
+   {
+    "term": "foreign key",
+    "ru": "foreign key - a reference to the primary key of another table"
+   },
+   {
+    "term": "hierarchical database",
+    "ru": "hierarchical database - parent-child tree"
+   },
+   {
+    "term": "network database",
+    "ru": "network database - a graph of records linked by pointers"
+   },
+   {
+    "term": "object-oriented database",
+    "ru": "object-oriented database - stores objects with methods"
+   }
+  ],
+  "solution": "Question on defining data models. The keywords are **tables, rows and columns** and **linked together through matching data**. In the relational model, data is stored in tables (relations) of rows and columns, and the relationship between tables is specified not by physical pointers, but by matching values: the foreign key of one table is equal to the primary key of another. For example, the DNO column in the Employee table is the same as the DNO column in the Department table.\n→d).",
+  "why": {
+   "a": "Hierarchical database (eg IBM IMS): records are organized in a parent-child tree, each child has exactly one parent. Relationships are physical pointers, not matching values ​​in tables.",
+   "b": "Network database (network database, CODASYL model): records are linked by pointers into a graph; a record can have several “owners”. Relationships are defined by sets and pointers, not by matching data in tables.",
+   "c": "Object-oriented database: stores objects along with attributes and methods, supports inheritance and encapsulation; objects refer to each other by object identifiers (OIDs), rather than through tables with rows and columns.",
+   "d": "**Correct.** Tables (relationships) of rows and columns connected through matching key values are the relational model."
+  },
+  "memo": "Tables + relationship based on matching key values → relational. Tree (child has one parent) → hierarchical; graph with pointers (an entry can have several owners) → network; objects with methods and inheritance → object-oriented. The word relation itself in database theory means “relationship” = table."
+ },
+ "2017S-A-47": {
+  "answer": "d",
+  "question": "Which of the following are elements (components) of a state diagram in UML2.x (UML - Unified Modeling Language - a unified modeling language; including version 2.0 and later)?",
+  "options": {
+   "a": "Message and Activity",
+   "b": "Message and Transition",
+   "c": "State and Message",
+   "d": "State and Transition"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "state (machine) diagram",
+    "ru": "state diagram (state machine)"
+   },
+   {
+    "term": "state",
+    "ru": "object state"
+   },
+   {
+    "term": "transition",
+    "ru": "transition between states by event"
+   },
+   {
+    "term": "message",
+    "ru": "communication between objects (interaction diagrams)"
+   },
+   {
+    "term": "activity",
+    "ru": "activity - activity diagram element"
+   }
+  ],
+  "solution": "Determination task. A state machine diagram (statechart) shows the **life cycle of one object**: what states it is in and how it transitions from one to another.\nIts building blocks:\n• **state** (state) — a rectangle with rounded corners;\n• **transition** (transition) - an arrow between states, signed by an event (trigger), sometimes with a [guard] condition and an action;\n• initial state (filled circle) and final state (circle surrounded by a circle).\nMessages are an element of interaction diagrams (sequences, communications), activities are activity diagrams. → d)",
+  "why": {
+   "a": "Message is an element of **interaction diagrams** (sequence diagram, communication diagram), Activity is the main element of **activity diagram** (activity diagram). You can specify do-activity inside a state, but this is a property of the state, and not an independent block of the diagram.",
+   "b": "Transition is true, but Message refers to interaction diagrams: messages are passed between objects, and a state diagram describes the behavior of a single object.",
+   "c": "State is true, but Message is again an element of sequence and communication diagrams. The arrow between states is called transition, not message.",
+   "d": "**Correct.** States and the transitions between them are the basis of a state diagram."
+  },
+  "memo": "The name suggests the answer: **state** diagram = **states** + **transitions**, like a state transition diagram. Message → sequence and communication diagrams, activity → activity diagram."
+ },
+ "2017S-A-49": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of test data for black box testing?",
+  "options": {
+   "a": "Test data is created based on branch coverage.",
+   "b": "Test data is created based on condition coverage.",
+   "c": "Test data is created based on an external specification.",
+   "d": "Test data is created based on the program structure."
+  },
+  "terms": [
+   {
+    "term": "black box testing",
+    "ru": "black box testing - according to specification"
+   },
+   {
+    "term": "white box testing",
+    "ru": "white box testing - based on code structure"
+   },
+   {
+    "term": "external specification",
+    "ru": "external specification - inputs, outputs, functions"
+   },
+   {
+    "term": "branch coverage",
+    "ru": "coverage of branches (decisions)"
+   },
+   {
+    "term": "condition coverage",
+    "ru": "coverage conditions"
+   },
+   {
+    "term": "equivalence partitioning",
+    "ru": "partitioning into equivalence classes"
+   }
+  ],
+  "solution": "A question about contrasting the “black” and “white” boxes.\n• **Black box** (black box): the internals of the program are not visible, tests are built according to **external specification** - what should be the output for a given input. Techniques: equivalence partitioning, boundary value analysis, decision tables, cause-and-effect graphs.\n• **White box** (white box): tests are built according to the **internal structure** of the code. Criteria: coverage of operators, branches, conditions.\nOptions a), b), d) - all about the internal structure, i.e. a white box. That leaves c).",
+  "why": {
+   "a": "Branch/decision coverage is a white-box testing criterion: each branch (True/False) of each decision in the code must be executed at least once. Requires you to know the code.",
+   "b": "Condition coverage is also a “white box”: each elementary condition in a composite solution must accept both True and False. Requires you to know the code.",
+   "c": "**Correct.** In black box testing, test data is constructed from an external specification—inputs, outputs, and functions—without knowledge of the code.",
+   "d": "Program structure is the basis for white box testing, not black box testing."
+  },
+  "memo": "Black box - you can’t look inside, we only see the input and output → we test according to the specification (which MUST be). White (transparent) box - we see the code → test by structure (coverage). If in the coverage or structure option, this is a white box."
+ },
+ "2017S-A-51": {
+  "answer": "c",
+  "question": "According to the CMMI (Capability Maturity Model Integration) model, which stage is the last and has the highest maturity level?",
+  "options": {
+   "a": "Auditable",
+   "b": "Custom",
+   "c": "Optimized",
+   "d": "Quantitative"
+  },
+  "terms": [
+   {
+    "term": "CMMI",
+    "full": "Capability Maturity Model Integration",
+    "ru": "integrated capability maturity model"
+   },
+   {
+    "term": "maturity level",
+    "ru": "level of maturity of the organization's processes"
+   },
+   {
+    "term": "Optimizing",
+    "ru": "optimized - 5th, highest level"
+   },
+   {
+    "term": "Quantitatively Managed",
+    "ru": "quantitatively controlled - level 4"
+   }
+  ],
+  "solution": "Question on knowledge of the CMMI maturity level ladder. There are five of them:\n• 1 — Initial: processes are chaotic, success rests on the heroes;\n• 2 - Managed: projects are planned and controlled;\n• 3 — Defined: unified standard processes for the entire organization;\n• 4 - Quantitatively Managed: processes are measured and managed statistically;\n• 5 - Optimizing: continuous improvement of processes.\nThe last, highest level is Optimizing; in this version of the question it is written as \"Optimized\" → c).",
+  "why": {
+   "a": "Auditable is not a CMMI level. This is a made-up distraction.",
+   "b": "“Custom” (custom-made, individual) is also not the CMMI level; there is no such step in the model.",
+   "c": "**Correct.** Optimizing - Level 5, Highest: The organization continuously improves processes based on quantitative data.",
+   "d": "“Quantitative” is an abbreviation for Level 4 Quantitatively Managed. It is the penultimate one: processes are already being measured, but are not yet being continuously improved."
+  },
+  "memo": "Five steps in order: “I M D Q O” - Initial → Managed → Defined → Quantitatively Managed → Optimizing. Ladder logic: first there is chaos, then we manage projects, then we standardize, then we measure, and only after measuring do we optimize. You can only optimize what has already been measured, which is why Optimizing comes after Quantitatively Managed."
+ },
+ "2017S-A-52": {
+  "answer": "c",
+  "question": "According to the PMBOK (Project Management Body of Knowledge), which of the following process combinations relates to project integration management?\nA. Control costs\nB. Develop project charter\nC. Direct and manage project work\nD. Identify risks\nE. Manage communications\nF. Perform integrated change control",
+  "options": {
+   "a": "A, B, E",
+   "b": "B, C, E",
+   "c": "B, C, F",
+   "d": "C, D, F"
+  },
+  "terms": [
+   {
+    "term": "PMBOK",
+    "full": "Project Management Body of Knowledge",
+    "ru": "project management body of knowledge"
+   },
+   {
+    "term": "project integration management",
+    "ru": "project integration management"
+   },
+   {
+    "term": "project charter",
+    "ru": "project charter - a document that officially launches the project"
+   },
+   {
+    "term": "integrated change control",
+    "ru": "integrated change control"
+   },
+   {
+    "term": "knowledge area",
+    "ru": "PMBOK knowledge area"
+   }
+  ],
+  "solution": "The task is to assign PMBOK processes to knowledge areas. It is convenient to look at the keyword in the process name:\n• A. Control **costs** → cost management;\n• B. Develop project **charter** → integration: charter is the first process of the entire project;\n• C. Direct and manage **project work** → integration: management of the project work as a whole;\n• D. Identify **risks** → risk management;\n• E. Manage **communications** → Communications Management;\n• F. Perform **integrated** change control → integration: the word “integrated” is right in the name.\nIntegration includes B, C, F → c).",
+  "why": {
+   "a": "A (Control costs) - process of cost management (Project Cost Management), E (Manage communications) - communication management (Project Communications Management). Of the three, only B relates to integration.",
+   "b": "B and C are integration processes, but E (Manage communications) refers to Project Communications Management.",
+   "c": "**Correct.** Develop project charter, Direct and manage project work and Perform integrated change control - all three are included in Project Integration Management.",
+   "d": "C and F are integration, but D (Identify risks) is the process of risk management (Project Risk Management)."
+  },
+  "memo": "Integration processes are not tied to one “subject” (cost, risks, communications), but cover the entire project: charter, project management plan, direct and manage project work, manage project knowledge, monitor and control project work, integrated change control, close project or phase. If the name of the process contains a specific object - costs, risks, communications - this is a different area of ​​​​knowledge."
+ },
+ "2017S-A-53": {
+  "answer": "d",
+  "question": "According to PMBOK (Project Management Body of Knowledge), which of the following is an appropriate explanation for the concept of scope creep in project scope management?",
+  "options": {
+   "a": "Hierarchical decomposition of the entire volume of work that the project team must perform to achieve the project goals and create the required deliverables.",
+   "b": "Any change in the content of the project. It almost always requires adjustments to the cost or schedule of the project.",
+   "c": "The set of products, services, and results to be delivered as part of a project.",
+   "d": "Uncontrolled expansion of the scope of a product or project without adjusting timelines, costs and resources."
+  },
+  "terms": [
+   {
+    "term": "scope creep",
+    "ru": "sprawl (uncontrolled growth) of content"
+   },
+   {
+    "term": "project scope management",
+    "ru": "project scope management"
+   },
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work breakdown structure (WBS)"
+   },
+   {
+    "term": "scope change",
+    "ru": "change in project content"
+   },
+   {
+    "term": "deliverable",
+    "ru": "result (delivered result) of the project"
+   }
+  ],
+  "solution": "The key is the word *creep* (“crawl, creep”): the content of the project is slowly growing - “let’s add this button” - and no one is revising the deadlines, budget and resources for this. It is the lack of control and adjustments that distinguishes scope creep from ordinary scope change (content changes), which goes through change control.\nWe are looking for the option **uncontrolled expansion** + **without adjustments** → d).",
+  "why": {
+   "a": "This is the definition of a WBS (Work Breakdown Structure): a hierarchical breakdown of the entire scope of work for a project.",
+   "b": "This is the PMBOK definition of scope change: any change in scope, usually requiring an adjustment to cost or schedule. It is precisely accompanied by adjustments - unlike scope creep.",
+   "c": "This is the PMBOK definition of the scope itself: the sum of the products, services and results of the project. Not about its growth.",
+   "d": "**Correct.** Scope creep is an uncontrolled expansion of the scope of a product or project without adjusting timing, cost, or resources."
+  },
+  "memo": "creep = “crawl, sneak” (cf. creepy): the content “spreads” unnoticed. Pair for distinction: scope change - change with cost/time adjustment (controlled); scope creep - expansion without adjustments (uncontrolled). You see “uncontrolled” or “without adjustments” - this is scope creep."
+ },
+ "2017S-A-54": {
+  "answer": "c",
+  "question": "As shown in the arrow diagram below, there is a project consisting of eight activities A through G [sic; there are eight operations A–H in the figure]. Which of the following combinations of Early Finish Time (EFT) and Latest Start Time (LST) of activity G is correct?\n[The figure shows an arrow diagram (nodes are events, arrows are operations, number is duration in days):\nStart → A (30) → node 2; Start → B (10) → node 3;\nnode 2 → C (20) → node 4; node 2 - - → dummy activity → node 5;\nnode 3 → D (15) → node 5;\nnode 4 → E (15) → node 6 → F (15) → node 7;\nnode 5 → G (20) → node 7;\nnode 7 → H (7) → finish.]",
+  "options": {
+   "a": "EFT = 30, LST = 60",
+   "b": "EFT = 30, LST = 80",
+   "c": "EFT = 50, LST = 60",
+   "d": "EFT = 50, LST = 80"
+  },
+  "terms": [
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, operations on arrows)"
+   },
+   {
+    "term": "EFT",
+    "full": "Earliest Finish Time",
+    "ru": "earliest time to finish the operation"
+   },
+   {
+    "term": "LST",
+    "full": "Latest Start Time",
+    "ru": "the latest allowable start time for the operation"
+   },
+   {
+    "term": "dummy activity",
+    "ru": "dummy operation - dependency only, duration 0"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path in the network"
+   }
+  ],
+  "solution": "Network graph problem: the forward pass gives early deadlines, the reverse pass gives late ones.\n**Step 1. Direct pass (early timing of events).** Start = 0; node 2 = 0 + A 30 = 30; node 3 = 0 + B 10 = 10; node 4 = 30 + C 20 = 50; node 5 = max(30 via dummy operation; 10 + D 15 = 25) = 30; node 6 = 50 + E 15 = 65; node 7 = max(65 + F 15 = 80; 30 + G 20 = 50) = 80; finish = 80 + H 7 = 87.\n**Step 2. EFT operations G** = early start + duration = 30 + 20 = **50**.\n**Step 3. Reverse pass.** Finish = 87 → node 7 = 87 − 7 = 80. G must end no later than 80, so LST = 80 − 20 = **60**.\nCritical path A → C → E → F → H (87 days); G has a reserve of 60 − 30 = 30 days.\nEFT = 50, LST = 60 → c).",
+  "why": {
+   "a": "30 is an early start of G (EST - Earliest Start Time), and not an early end: they forgot to add the duration of G (20).",
+   "b": "30 - early start (EST), 80 - late finish (LFT - Latest Finish Time) of operation G. Both numbers refer to other parameters.",
+   "c": "**Correct.** EFT = 30 + 20 = 50; LST = 80 − 20 = 60.",
+   "d": "50 is a valid early finish, but 80 is a late finish G (LFT), not a late start: forgot to subtract the G duration."
+  },
+  "memo": "Early terms - direct passage from left to right, at the node we take **maximum** incoming ones. Late ones - reverse pass from right to left, at the node we take **minimum**. Connections: EFT = EST + duration; LST = LFT − duration. The dummy operation (dashed line) has a duration of 0, but conveys a dependency - it cannot be ignored."
+ },
+ "2017S-A-55": {
+  "answer": "d",
+  "question": "According to EVM (Earned Value Management), the software development project has a budget of $10,000 and a project duration of 10 weeks. After 4 weeks, it turned out that only 30% of the work was completed at a cost of $4,200. What is the cost performance index?",
+  "options": {
+   "a": "0.126",
+   "b": "0.300",
+   "c": "0.420",
+   "d": "0.714"
+  },
+  "terms": [
+   {
+    "term": "EVM",
+    "full": "Earned Value Management",
+    "ru": "earned value management"
+   },
+   {
+    "term": "CPI",
+    "full": "Cost Performance Index",
+    "ru": "cost performance index"
+   },
+   {
+    "term": "EV",
+    "full": "Earned Value",
+    "ru": "mastered volume - budget cost of work performed"
+   },
+   {
+    "term": "AC",
+    "full": "Actual Cost",
+    "ru": "actual costs"
+   },
+   {
+    "term": "PV",
+    "full": "Planned Value",
+    "ru": "planned volume for the current date"
+   },
+   {
+    "term": "BAC",
+    "full": "Budget at Completion",
+    "ru": "budget upon completion (entire project budget)"
+   }
+  ],
+  "solution": "The task is on EVM, you need CPI = EV / AC.\n**Step 1.** Earned Value: 30% of work completed with budget $10,000 → EV = 0.30 × 10,000 = 3,000.\n**Step 2.** Actual Cost: AC = 4,200.\n**Step 3.** CPI = EV / AC = 3,000 / 4,200 ≈ **0.714** → d).\nCPI < 1: For every dollar spent, only 71 cents worth of work was received—overspending.\nThe “10 weeks” and “4 weeks have passed” data are only needed for PV (10,000 × 4/10 = 4,000) and SPI = 3,000 / 4,000 = 0.75 - this is unnecessary information here.",
+  "why": {
+   "a": "0.126 = 0.30 × 0.42 - the meaningless product of the share of work completed by the share of the budget spent (multiplied instead of dividing).",
+   "b": "0.300 = EV / BAC = 3,000 / 10,000 - percentage complete, not CPI.",
+   "c": "0.420 = AC / BAC = 4,200 / 10,000 - percentage of budget spent, not CPI.",
+   "d": "**Correct.** CPI = EV / AC = 3,000 / 4,200 ≈ 0.714."
+  },
+  "memo": "In EVM, everything is divided by EV: EV is always in the numerator, so index > 1 is good, < 1 is bad. Cost ↔ Actual: CPI = EV / AC. Schedule ↔ Plan: SPI = EV / PV. If the percentage of completion is given, immediately EV = % × BAC."
+ },
+ "2017S-A-58": {
+  "answer": "d",
+  "question": "Which of the following statements correctly describes the relationship between an incident record and a problem record in IT service management?",
+  "options": {
+   "a": "If there are known errors at the time the problem record is closed, the incident record that started the problem record is deleted.",
+   "b": "One (1) problem record is always associated with one (1) incident record.",
+   "c": "Problems are classified and recorded using a different criterion from the incident classification.",
+   "d": "An issue record contains a cross-reference to the incident that originated the issue record."
+  },
+  "terms": [
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or deterioration of service"
+   },
+   {
+    "term": "problem",
+    "ru": "problem - unknown cause of one or more incidents"
+   },
+   {
+    "term": "known error",
+    "ru": "known error - problem with an identified cause"
+   },
+   {
+    "term": "KEDB",
+    "full": "Known Error Database",
+    "ru": "known bug database"
+   },
+   {
+    "term": "cross-reference",
+    "ru": "cross reference"
+   }
+  ],
+  "solution": "Question about linking records in ITSM. A problem is the cause of one or **more** incidents. Therefore, a problem record necessarily refers to related incidents (cross-reference), and for ease of linking, incidents and problems are classified according to the **same** category scheme. The records are not deleted; they are needed for analysis and history.\nCorrect: The issue record is cross-referenced to the source incident → d).",
+  "why": {
+   "a": "Incorrect: Incident records are not deleted even when the cause is found and registered as a known error in the KEDB. History is needed for trend analysis and auditing.",
+   "b": "Incorrect: One-to-many relationship - one problem can cause many incidents. “Always one to one” is a trap.",
+   "c": "Incorrect: ITIL recommends that problems be classified using the same category scheme as incidents so that they can be easily compared.",
+   "d": "**Correct.** An issue record cross-references the incident(s) that caused the issue to ensure traceability."
+  },
+  "memo": "Problem = cause of many incidents: 1:N relationship, general classification, links to each other, nothing is deleted. Options with “always one”, “deleted”, “different criterion” are traps."
+ },
+ "2017S-A-59": {
+  "answer": "a",
+  "question": "Which of the following actions is appropriate for a system auditor performing an access control audit?",
+  "options": {
+   "a": "Checking (confirming) the status of data access control",
+   "b": "Creating and storing a software access control table",
+   "c": "Setting a Network Access Control Policy",
+   "d": "Performing operations to control access to equipment"
+  },
+  "terms": [
+   {
+    "term": "system auditor",
+    "ru": "system auditor (IT systems auditor)"
+   },
+   {
+    "term": "access control",
+    "ru": "access control, access control"
+   },
+   {
+    "term": "independence",
+    "ru": "independence of the auditor from the audited activity"
+   }
+  ],
+  "solution": "The key is the role of the auditor: he **checks and evaluates**, but does not himself create, install or carry out what he checks. Otherwise he would check his own work and lose independence.\nThree options are the work of the verified party (create a table, approve a policy, perform operations). Audit work is “confirmation” only → a).",
+  "why": {
+   "a": "**Correct.** Testing how data access is actually controlled is a typical audit procedure.",
+   "b": "Creating and storing the access rights table is the job of the system administrator (the verified party). The auditor may check this table, but not maintain it.",
+   "c": "Establishing an access control policy is the responsibility of management and information security, not the auditor.",
+   "d": "Performing access control operations is the job of operational personnel. If the auditor does this himself, he will lose independence."
+  },
+  "memo": "Auditor - verb “to check” (confirm, check, evaluate, recommend). If in the option the auditor creates something (create), installs (establish) or performs (implement) - this is not his role."
+ },
+ "2017S-A-61": {
+  "answer": "b",
+  "question": "When data sheets issued by the business operations department are entered into the system in the information system department, which of the following tasks performed by the information systems department is appropriate?",
+  "options": {
+   "a": "Data forms are stored in the information systems department until the due date, and verification, including reconciliation of the number of forms received, is carried out for all forms at once immediately before this due date.",
+   "b": "To allow the business unit to verify the processing results of each form, a processing results list is sent to the business unit.",
+   "c": "To prevent unauthorized use or leakage of confidential information, data forms are destroyed immediately after completion of entry.",
+   "d": "If there is an error in the data form - and only when it is obvious - the form is corrected and the data is entered at the discretion of the entry officer alone."
+  },
+  "terms": [
+   {
+    "term": "information system department",
+    "ru": "information systems department: enters and processes data"
+   },
+   {
+    "term": "business operations department",
+    "ru": "business unit: data owner, issues forms"
+   },
+   {
+    "term": "data sheet",
+    "ru": "form (form) of initial data for input"
+   },
+   {
+    "term": "processing results list",
+    "ru": "list of processing results for reconciliation"
+   },
+   {
+    "term": "due date",
+    "ru": "processing time"
+   },
+   {
+    "term": "detective control",
+    "ru": "detective control: finds errors that have already occurred"
+   }
+  ],
+  "solution": "The key is **who owns the data**. The forms and their contents belong to the business unit: it created them and is responsible for their accuracy. The information systems department only enters and processes. Here's the order of operation:\n• upon reception - immediately count the forms to see if any are lost;\n• do not correct the error in the form yourself, but return the form to the owner for checking and correction;\n• after processing - send the owner a list of results so that he can check each form;\n• store the originals according to the rules, and not destroy them - they are needed for reconciliation and audit.\nThis order only corresponds to sending the list of results → b).",
+  "why": {
+   "a": "The number of forms is checked **immediately upon receipt**, and not before the deadline: if the form is lost or has not arrived, it will become clear when there is no time to correct it. Postponing the check “until the last minute” is an extra risk of missing the deadline.",
+   "b": "**Correct.** The list of processing results is returned to the owner of the data - the business unit, and he checks each form with what was included in the system. This is detective control: this is how input errors and omissions are found.",
+   "c": "You cannot destroy forms immediately after entering: until the owner has verified the results, the original is needed to check and correct errors, and then as confirmation for the audit. Leakage is prevented by storing it under lock and key and destroying it properly rather than immediately.",
+   "d": "You cannot correct the form yourself, even if there is an “obvious” error: the business unit is responsible for the content. The form is returned to the owner for verification and correction; unauthorized editing by the operator is an incident."
+  },
+  "memo": "Rule: **data - owner, input - IT.** The business unit compiles and corrects forms, the information systems department enters and reports with a list of results.\nCycle: accepted → immediately recalculated → entered → returned the list of results for reconciliation. Options where the IT department decides something itself (edits, destroys, postpones verification) are incorrect."
+ },
+ "2017S-A-62": {
+  "answer": "a",
+  "question": "What feasibility evaluation is appropriate when testing whether the benefits of a proposed information system over its lifetime exceed its costs over that same period?",
+  "options": {
+   "a": "Economic feasibility",
+   "b": "Operational feasibility",
+   "c": "Scheduling feasibility",
+   "d": "Technical feasibility"
+  },
+  "terms": [
+   {
+    "term": "feasibility study",
+    "ru": "feasibility analysis (feasibility study) of the project"
+   },
+   {
+    "term": "economic feasibility",
+    "ru": "economic feasibility: will the system pay for itself?"
+   },
+   {
+    "term": "cost-benefit analysis",
+    "ru": "cost-benefit analysis"
+   },
+   {
+    "term": "operational feasibility",
+    "ru": "operational feasibility: will the system take root in operation?"
+   },
+   {
+    "term": "technical feasibility",
+    "ru": "technical feasibility: will there be enough technology and skills"
+   },
+   {
+    "term": "scheduling feasibility",
+    "ru": "feasibility in terms of timing: will they be able to meet the required date?"
+   }
+  ],
+  "solution": "Definition. Before launching a project, a feasibility study is carried out from several sides - the classic TELOS set: Technical, Economic, Legal, Operational, Scheduling.\nComparing **benefits and costs** is money, i.e. cost-benefit analysis, and it refers to **economic feasibility**. The word lifetime suggests that the entire life cycle of the system is considered: development, implementation, operation and maintenance - against all expected benefits over the same period. → a)",
+  "why": {
+   "a": "**Correct.** Economic feasibility answers the question “will the system pay for itself”: the total benefits and costs over its entire lifespan are compared (cost-benefit analysis).",
+   "b": "Operational feasibility - operational feasibility: will the system solve the problem, will it fit into the organization's processes, will users begin to use it (acceptance, resistance to change). There is no talk about the ratio of money here.",
+   "c": "Scheduling feasibility - feasibility in terms of timing: is it possible to create and implement the system by the required date. It's about time, not about benefits and costs.",
+   "d": "Technical feasibility - technical feasibility: are there technologies, equipment and qualifications to build the system. A technically feasible system may turn out to be economically unprofitable - these are different checks."
+  },
+  "memo": "Types of feasibility - the abbreviation **TELOS**: Technical (can we build?), Economic (will it pay off?), Legal (legal?), Operational (will they use it?), Scheduling (will we have time?). Benefits vs costs = money = Economic."
+ },
+ "2017S-A-63": {
+  "answer": "c",
+  "question": "Which of the following is a usage scenario when implementing UML (Unified Modeling Language) as a method for visualizing business processes?",
+  "options": {
+   "a": "Diagrams are built using a data-oriented approach, in which objects are viewed as entities, their attributes, and relationships between entities.",
+   "b": "To represent processes using data flows, data sources and sinks, data stores, and data processing processes are connected by arrows representing data flow.",
+   "c": "To represent processes from multiple viewpoints, purpose-specific modeling techniques are used, and each model is depicted using standardized object modeling notation rules.",
+   "d": "To comprehensively represent the functions of a process, events that occur in response to a single request are described in the form of conditional branches."
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified object modeling language"
+   },
+   {
+    "term": "OMG",
+    "full": "Object Management Group",
+    "ru": "consortium standardizing UML"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "E-R diagram",
+    "full": "Entity-Relationship diagram",
+    "ru": "entity-relationship diagram"
+   },
+   {
+    "term": "DOA",
+    "full": "Data Oriented Approach",
+    "ru": "data driven approach"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram (work flow)"
+   }
+  ],
+  "solution": "The task “learn the notation from the description.” UML is the OMG standard for object-oriented modeling. This is not one diagram, but a **set of diagrams**, each showing a system or business from its own side. For business processes, they usually take, for example, a use case diagram - who is doing what, an activity diagram - the flow of work with branches and “paths” of participants, a sequence diagram - the exchange of messages over time.\nFeatures of UML in the variant: **multiple viewpoints + purpose-specific modeling methods + standardized notation + object modeling** → c).\nThe remaining options are descriptions of other notations: a) - E-R diagram, b) - DFD.",
+  "why": {
+   "a": "Description of the E-R diagram (ERD, Entity-Relationship Diagram): entities, attributes, relationships - a data model in a data-oriented approach (DOA - Data Oriented Approach). This is one look at the data, not a set of UML models.",
+   "b": "Description of DFD (Data Flow Diagram): processes, data sources/receivers (external entities), storage and flow arrows. This is a structural analysis notation, not UML.",
+   "c": "**Correct.** Several models for different purposes, each in a standardized object modeling notation: this is UML.",
+   "d": "Description of conditional “if-then” logic for one request - this is how a decision tree, decision table or flowchart works. One notation and one point of view, without a standard set of object models."
+  },
+  "memo": "Unified - “unified”: one standard, many diagrams = many points of view. Cheat sheet for options: entities/attributes/relationships → E-R; data flows/sources/sinks/data stores → DFD; multiple viewpoints + object modeling → UML."
+ },
+ "2017S-A-64": {
+  "answer": "b",
+  "question": "Which of the following architectures completes the list of \"four categories\" of enterprise architecture after business architecture, technology architecture, and application architecture?",
+  "options": {
+   "a": "Bus architecture",
+   "b": "Data architecture",
+   "c": "Software architecture",
+   "d": "System architecture"
+  },
+  "terms": [
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "business architecture",
+    "ru": "business architecture: processes, functions, organization"
+   },
+   {
+    "term": "data architecture",
+    "ru": "data architecture: what data is connected and how"
+   },
+   {
+    "term": "application architecture",
+    "ru": "application architecture: composition of information systems"
+   },
+   {
+    "term": "technology architecture",
+    "ru": "technological architecture: equipment, networks, platforms"
+   }
+  ],
+  "solution": "A question about knowledge of the composition of EA (Enterprise Architecture). EA describes the company in four layers - from business to hardware:\n• **BA** — business architecture: what the business does (processes, functions);\n• **DA** - data architecture: what data does the business need and how are they connected;\n• **AA** — application architecture: which applications process this data;\n• **TA** — technology architecture: on what technical platform everything runs.\nMissing data layer → b).",
+  "why": {
+   "a": "Bus architecture is a way of connecting computer components or services through a common bus (for example, ESB - Enterprise Service Bus). This is a technical decision, not one of EA's categories.",
+   "b": "**Correct.** Data architecture is the fourth layer of EA: BA, DA, AA, TA.",
+   "c": "Software architecture is the structure of a separate software system (modules, their connections). This is a single system design layer, not an EA layer; the software is already covered by application architecture.",
+   "d": "System architecture is a general term for the structure of a particular system (hardware and software). It is not included in the four EA categories."
+  },
+  "memo": "Four layers of EA from top to bottom: **B-D-A-T** - Business → Data → Application → Technology. Chain logic: business needs data, applications process data, applications run on technology."
+ },
+ "2017S-A-65": {
+  "answer": "c",
+  "question": "Which of the following explanations for EMS (Electronics Manufacturing Service) is correct?",
+  "options": {
+   "a": "Serve as a customer service desk answering telephone questions from a wide range of consumers related to consumer electronics.",
+   "b": "Planning, designing and developing products without owning your own production facilities.",
+   "c": "Contract manufacturing of electronic devices, etc., ordered by other manufacturers.",
+   "d": "Specialized sale of electronic devices, etc., purchased from other manufacturers."
+  },
+  "terms": [
+   {
+    "term": "EMS",
+    "full": "Electronics Manufacturing Service",
+    "ru": "electronics contract manufacturing"
+   },
+   {
+    "term": "fabless",
+    "ru": "company without its own factories (development only)"
+   },
+   {
+    "term": "OEM",
+    "full": "Original Equipment Manufacturer",
+    "ru": "manufacturer of products sold under another brand"
+   },
+   {
+    "term": "foundry",
+    "ru": "a factory that produces chips based on other people's designs"
+   }
+  ],
+  "solution": "Key - decoding: **E**lectronics **M**anufacturing **S**ervice - “electronics production as a service.” The EMS company itself does not sell anything under its own brand: it assembles electronics on order from other manufacturers (for example, Foxconn assembles iPhones for Apple).\nWe are looking for “contract production... ordered by other manufacturers” → c).",
+  "why": {
+   "a": "Call center/customer support outsourcing is a service, not a production.",
+   "b": "Fabless model: the company designs and develops the product, and outsources production. Fabless is precisely the customer of EMS, and not EMS itself.",
+   "c": "**Correct.** EMS is contract manufacturing of electronic devices commissioned by other companies.",
+   "d": "Reselling other people's devices is the job of a distributor or sales agent, not the manufacturer."
+  },
+  "memo": "EMS = Electronics Manufacturing Service: “Manufacturing” - production, “Service” - for others. Pair: fabless (only designs, without a factory) ↔ EMS (only produces, without its own product)."
+ },
+ "2017S-A-66": {
+  "answer": "a",
+  "question": "Which of the following statements is an explanation of green procurement?",
+  "options": {
+   "a": "This means not only meeting quality and price requirements, but also prioritizing the purchase of products and services that have a lower environmental burden from companies working to reduce the environmental burden.",
+   "b": "A certificate that allows commercial trading of “green” electricity generated from natural energy sources - sunlight, biomass, wind and geothermal heat.",
+   "c": "International standards on environmental labels, such as eco marks, which are assigned by a third party based on a specific standard.",
+   "d": "Mass promotion (broad advertising) of the content of environmental protection activities and raising funds from investors."
+  },
+  "terms": [
+   {
+    "term": "green procurement",
+    "ru": "“green” (ecological) procurement"
+   },
+   {
+    "term": "environmental burden",
+    "ru": "environmental burden"
+   },
+   {
+    "term": "green power certificate",
+    "ru": "green electricity certificate"
+   },
+   {
+    "term": "environmental label",
+    "ru": "environmental labeling (ISO 14020)"
+   }
+  ],
+  "solution": "Definition question. Procurement - “purchases”. Green procurement is a policy in which an organization, in addition to quality and price requirements, **priority purchases** goods and services with less environmental impact from suppliers who themselves reduce this burden.\nWe are looking for an option about **purchase** (purchase) - this is a). The remaining options are about certificates, standards and advertising.",
+  "why": {
+   "a": "**Correct.** In addition to quality and price, environmental friendliness is taken into account: priority is given to goods with less impact on the environment from “green” suppliers - this is green procurement.",
+   "b": "Green power certificate: allows you to sell the environmental value of energy from renewable sources. This is about energy trading, not procurement.",
+   "c": "ISO 14020 series environmental labeling standards (environmental labels and declarations); Eco-label assigned by a third party is a Type I label (ISO 14024). This is a labeling system, not a purchasing system.",
+   "d": "Environmental PR and attracting “green” investments (green finance): advertising environmental activities and collecting money from investors. There is no purchasing of goods here."
+  },
+  "memo": "Procurement = procurement. Green procurement = “buy green”: look for the word purchase in the option. Electricity certificates, labeling standards and advertising for investors are distracting options and do not buy anything."
+ },
+ "2017S-A-67": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of an RFI (Request for Information)?",
+  "options": {
+   "a": "This is a document that describes the basic policy for the system, including a brief description of the system, purpose, required functions, system requirements, and contractual issues.",
+   "b": "This is a document that is created after the RFP (Request for Proposal).",
+   "c": "This is a document used by companies planning to implement computerization to solicit specific system proposals from potential suppliers, such as system vendors.",
+   "d": "This is a document used to request computerization-related information from potential suppliers, such as system vendors."
+  },
+  "terms": [
+   {
+    "term": "RFI",
+    "full": "Request for Information",
+    "ru": "request information from suppliers"
+   },
+   {
+    "term": "RFP",
+    "full": "Request for Proposal",
+    "ru": "request for quotation"
+   },
+   {
+    "term": "system vendor",
+    "ru": "system vendor, IT solutions provider"
+   },
+   {
+    "term": "procurement",
+    "ru": "purchasing, acquisition process"
+   }
+  ],
+  "solution": "The key is the decryption itself: RFI = Request for **Information**. Procedure for purchasing an IT system:\n**1.** RFI - the customer collects general information from vendors: what technologies, products, experience, examples are available.\n**2.** Based on this, he writes an RFP - a document with system requirements and conditions, and asks vendors for specific proposals.\n**3.** Vendors send proposals, the customer selects a supplier.\nOnly a “request for information” without requiring a ready proposal is d).",
+  "why": {
+   "a": "This is a description of the contents of the RFP (request for proposal): system overview, purpose, functions, requirements, contract terms. The RFI does not contain such details - it only collects information.",
+   "b": "The order is reversed: RFIs issue **before** the RFP to gather information for its preparation.",
+   "c": "Request for specific system proposals is the definition of an RFP (Request for Proposal), not an RFI.",
+   "d": "**Correct.** RFI is a request from potential suppliers for information (about technologies, products, capabilities) at an early stage of procurement."
+  },
+  "memo": "The letter at the end says what they are asking for: RF**I** - Information (information), RF**P** - Proposal (offer), RF**Q** - Quotation (price). First comes RFI (collect information), then RFP; The textbook RFQ is released at the same time as the RFP."
+ },
+ "2017S-A-68": {
+  "answer": "d",
+  "question": "Companies are classified according to their competitive position in the market. There are usually four types: leader, challenger, follower and nicher. Which of the following is an accurate characteristic of a leader's strategy?",
+  "options": {
+   "a": "A full-scale frontal attack that replicates a competitor's product, advertising, price, and sales, or an indirect attack on a competitor's weaknesses or gaps in its market coverage.",
+   "b": "Capturing a specific market that is not targeted by high-ranking companies and concentrating management resources to secure and maintain dominance in that market.",
+   "c": "Determining the real capabilities of the challenger company in the market and prioritizing sustainable profits rather than expanding market share by doing what the leader does.",
+   "d": "Offering consumers a new product and way to use it to increase overall demand while maintaining or expanding its market share."
+  },
+  "terms": [
+   {
+    "term": "leader",
+    "ru": "market leader - largest share"
+   },
+   {
+    "term": "challenger",
+    "ru": "challenger to leader"
+   },
+   {
+    "term": "follower",
+    "ru": "follower, copies the leader"
+   },
+   {
+    "term": "nicher",
+    "ru": "niche, works in a narrow segment"
+   },
+   {
+    "term": "market share",
+    "ru": "market share"
+   },
+   {
+    "term": "total demand",
+    "ru": "general (aggregate) market demand"
+   }
+  ],
+  "solution": "The task of competitive positions according to Kotler. Each type has its own strategy:\n• **Leader** - benefits most from market growth, so **expands overall demand** (new products, new applications) and protects its share.\n• **Challenger** - attacks the leader (frontally or in weak spots) to take away the share.\n• **Follower** - copies the leader and values ​​stable profits over share growth.\n• **Nicher** - goes into a narrow segment that is not interesting to large ones, and dominates there.\nExpanding overall demand while maintaining share is a sign of a leader → d).",
+  "why": {
+   "a": "An attack on a competitor’s product, prices, sales, or its weaknesses—challenger strategy: the goal is to take away a share from the leader.",
+   "b": "Concentrating resources on a segment that is ignored by large players is a niche strategy.",
+   "c": "Doing “like a leader” and putting stable profits above share growth is a follower strategy.",
+   "d": "**Correct.** The leader expands the entire market (new products and applications) and at the same time maintains or increases its share."
+  },
+  "memo": "One word per type: leader - expands (the entire market), challenger - attacks, follower - copies, nicher - concentrates on a niche. The leader benefits from the growth of the entire “pie”, because he gets the largest piece from it."
+ },
+ "2017S-A-69": {
+  "answer": "c",
+  "question": "Which of the following is a marketing technique that creates demand among consumers through advertising that improves the brand image of a company or product?",
+  "options": {
+   "a": "Direct marketing",
+   "b": "Relationship marketing",
+   "c": "Pull strategy",
+   "d": "Push strategy"
+  },
+  "terms": [
+   {
+    "term": "pull strategy",
+    "ru": "pull strategy - through advertising to the end consumer"
+   },
+   {
+    "term": "push strategy",
+    "ru": "push strategy - through incentives to intermediaries"
+   },
+   {
+    "term": "brand image",
+    "ru": "brand image"
+   },
+   {
+    "term": "direct marketing",
+    "ru": "direct marketing"
+   },
+   {
+    "term": "relationship marketing",
+    "ru": "relationship marketing"
+   }
+  ],
+  "solution": "The key is **who the promotion is aimed at**. Here advertising is addressed to **consumers** and forms the brand image: the consumer himself begins to want the product, goes to the store and asks for it, and stores are forced to purchase it. Demand “pulls” the product through the distribution channel - this is a pull strategy.\nIf incentives (discounts, bonuses) were given to intermediaries so that they would sell more actively, this would be a push strategy.\n→ c).",
+  "why": {
+   "a": "Direct marketing (direct marketing) - the company sells and communicates with the consumer directly (mail, telephone, e-mail, catalogues), without intermediaries. This is a channel, not creating demand through an image.",
+   "b": "Relationship marketing is a long-term relationship with each client for the sake of stable repeat sales.",
+   "c": "**Correct.** Massive image advertising that creates demand among the end consumer is a sign of a pull strategy.",
+   "d": "Push strategy - incentives for distributors and retailers (bonuses, volume discounts) so that they “push” the product to the buyer."
+  },
+  "memo": "Pull - “pull” from the front: advertising → the consumer himself demands the product. Push - “pushing” from behind: bonuses for intermediaries → they promote the product. You see advertising / brand image for consumers - this is a pull; distributors / rebates - push."
+ },
+ "2017S-A-70": {
+  "answer": "a",
+  "question": "PEST analysis (PEST analysis - analysis of the external environment according to four groups of factors, designated by the letters P, E, S, T) is used to analyze the external environment when determining a business strategy. What environmental factors does PEST analysis analyze?",
+  "options": {
+   "a": "Politics, Economics, Society, Technology",
+   "b": "Politics, Enterprises, Society, Time",
+   "c": "Price, Economics, Satisfaction, Technology",
+   "d": "Price, Enterprises, Safety, Time"
+  },
+  "terms": [
+   {
+    "term": "PEST",
+    "full": "Politics, Economics, Society, Technology",
+    "ru": "political, economic, social, technological factors"
+   },
+   {
+    "term": "external environment",
+    "ru": "external (macro) environment of the company"
+   },
+   {
+    "term": "SWOT",
+    "full": "Strengths, Weaknesses, Opportunities, Threats",
+    "ru": "strengths, weaknesses, opportunities, threats"
+   }
+  ],
+  "solution": "Question to decipher the abbreviation. PEST analysis is a tool for analyzing the **macroenvironment**: external factors that the company does not influence, but which influence it.\n• P - Politics: laws, regulation, taxes, political stability.\n• E - Economics: economic growth, inflation, exchange rates, interest rates.\n• S - Society: demography, lifestyle, values, culture.\n• T - Technology: new technologies, innovations.\nAll four are external, “big” forces → a).",
+  "why": {
+   "a": "**Correct.** PEST = Politics, Economics, Society, Technology - four groups of macroenvironmental factors.",
+   "b": "Politics and Society are true, but Enterprises and Time are not PEST factors. Competitors-enterprises are already an industry analysis (for example, Porter's five forces), and not a macro environment.",
+   "c": "Economics and Technology are correct, but Price is an element of the 4P marketing mix, and Satisfaction is a customer indicator; these are not macroenvironmental factors.",
+   "d": "Not a single letter is deciphered correctly: Price, Enterprises, Safety, Time - a random set of words starting with the same letters."
+  },
+  "memo": "PEST = P-E-S-T: Politics, Economics, Society, Technology - reads almost the same in Russian. Extended versions: STEP, PESTLE (+ Legal, Environmental). If an option has Price, it’s from 4P, not PEST."
+ },
+ "2017S-A-71": {
+  "answer": "d",
+  "question": "Which of the following is a description of IoT (Internet of Things)?",
+  "options": {
+   "a": "A form of e-commerce over the Internet is a typical C2C (Consumer to Consumer) transaction in which the seller posts the product name, photo, minimum selling price and other information on the site, after which the bidder who offers the largest amount within the allotted time becomes the winning bidder.",
+   "b": "Data centers designed to connect to the Internet, where server failures are prevented by measures such as quality control of communication lines, server maintenance, air conditioning, and power supply measures in case of power outages and outages.",
+   "c": "Online advertising, such as a banner ad that displays an image with a link to the advertiser's site, or an email advertisement that promotes the advertiser's site.",
+   "d": "Equipping various objects with communication functions - not only information and communication devices - and ensuring their automatic recognition or remote measurement through an Internet connection, in order to implement high-level decision-making services and automatic control through the collection and analysis of large volumes of data."
+  },
+  "terms": [
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "C to C (C2C)",
+    "full": "Consumer to Consumer",
+    "ru": "trade between consumers"
+   },
+   {
+    "term": "online auction",
+    "ru": "online auction"
+   },
+   {
+    "term": "iDC",
+    "full": "Internet Data Center",
+    "ru": "internet data center"
+   },
+   {
+    "term": "banner advertisement",
+    "ru": "banner advertising"
+   }
+  ],
+  "solution": "Definition question. IoT - Internet of **things**: not only computers and phones are connected to the network, but any objects - sensors, meters, household appliances, machines, cars. They transmit the data themselves, the data is collected and analyzed (Big Data), and automatic control is carried out based on the results.\nFeatures in the option: **various objects**, **communication functionality**, **remote measurement**, **collection and analysis of data** → d).",
+  "why": {
+   "a": "This is an online auction - a type of C2C trading: the one who offers the highest price before the deadline wins.",
+   "b": "This is an Internet Data Center (iDC, Internet Data Center): a site with protected power supply, air conditioning and communication channels for hosting servers.",
+   "c": "This is Internet advertising: banners and advertising mailings by e-mail.",
+   "d": "**Correct.** Connecting any “thing” to the Internet for remote measurements, data collection and analysis, and automatic control is IoT."
+  },
+  "memo": "Things - “things”: not people and computers, but objects (sensors, counters, equipment) go online. You see in the variant various objects + sensors / remote measurement - this is IoT."
+ },
+ "2017S-A-72": {
+  "answer": "a",
+  "question": "Which of the following is a description of benchmarking used in corporate management?",
+  "options": {
+   "a": "It is a qualitative and quantitative understanding of a company's own products, services and operations by comparing them with the products, services and activities of competitors or leading companies.",
+   "b": "This is a radical reform of the quality and structure of the company by redesigning its business processes from the client's point of view and making full use of the capabilities of information technology.",
+   "c": "This is the ability to effectively and comprehensively plan and manage the distribution of management resources throughout the company, as well as achieve improved management efficiency.",
+   "d": "This is the concentration of management resources on the unique skills and technologies of the company, which are capable of generating profit and superior to the skills and technologies of other companies."
+  },
+  "terms": [
+   {
+    "term": "benchmarking",
+    "ru": "benchmarking - comparison with the best for improvement"
+   },
+   {
+    "term": "best practice",
+    "ru": "best practice"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency"
+   }
+  ],
+  "solution": "Benchmark - “reference mark”, a reference point for comparison. Benchmarking is the systematic comparison of your products, processes and performance with the best (competitors or leaders in any industry - best practice) in order to measure the gap and adopt the best practices.\nThe attribute in the option is **comparison with competitors or advanced companies** → a).",
+  "why": {
+   "a": "**Correct.** The qualitative and quantitative assessment of one's products and processes through comparison with competitors and leading companies is the definition of benchmarking.",
+   "b": "BPR (Business Process Reengineering - business process reengineering): radical redesign of processes from the client’s perspective with support from IT. Signs: drastically, redesigning business processes.",
+   "c": "ERP (Enterprise Resource Planning) concept: comprehensive planning and management of resources (people, materials, money, information) of the entire enterprise for the sake of management efficiency.",
+   "d": "Core competency management: Focusing resources on the unique strengths in which the company excels compared to its competitors."
+  },
+  "memo": "Benchmark - originally a mark of surveyors on a stone from which heights are measured; in business - the standard with which one compares oneself. You see comparison with competitors / advanced companies - this is benchmarking. Distracting options - a constant set: BPR (drastically, redesign processes), ERP (company-wide resources, integrated), core competence (unique, superior to other companies)."
+ },
+ "2017S-A-73": {
+  "answer": "d",
+  "question": "Which of the following describes a “long tail”?",
+  "options": {
+   "a": "Commonly known as the 80:20 rule of thumb; the name comes from the phenomenon in which 80% of a company's sales come from the top 20% of its best-selling products, or 80% of a company's losses due to quality defects come from the top 20% of defect causes.",
+   "b": "If the “network value” is defined as the utility of mutual access of network subscribers to each other, then the value of the network is approximately proportional to the square of the number of users.",
+   "c": "Allows a company to share management resources, conducting several types of business at the same time, and due to the effective use of common resources, relatively reduce costs compared to running each business separately.",
+   "d": "Effective for reducing the risk of lost profits (opportunity loss) in an online store by displaying a wide range, including products that have little opportunity for sale."
+  },
+  "terms": [
+   {
+    "term": "long tail",
+    "ru": "“long tail” - many rarely sold goods"
+   },
+   {
+    "term": "Pareto principle (80:20 rule)",
+    "ru": "Pareto principle, 80/20 rule"
+   },
+   {
+    "term": "Metcalfe's law",
+    "ru": "Metcalfe's law - network value ∝ n²"
+   },
+   {
+    "term": "economies of scope",
+    "ru": "diversity scale effect (synergy of several businesses)"
+   },
+   {
+    "term": "opportunity loss",
+    "ru": "lost profit, loss of sales opportunity"
+   }
+  ],
+  "solution": "Definition question. If you arrange products in descending order of sales, you will get a graph: a high “head” of hits and a long, low “tail”** of thousands of niche products, each of which is rarely sold. It is not profitable for a regular store to keep them (shelf, warehouse). For an online store, storage costs almost nothing, and in total the “tail” gives a significant share of sales (for example, Amazon).\nFeatures in the option: **online shop**, **broad range of items**, **products with few sales opportunities** → d).",
+  "why": {
+   "a": "This is the Pareto principle (80:20 rule) - essentially the opposite of long tail: focus on 20% of hits, not on the “tail”.",
+   "b": "This is Metcalfe's law: the value of a network increases with the square of the number of users.",
+   "c": "This is an economy of scope: multiple businesses share common resources and reduce costs.",
+   "d": "**Correct.** A wide assortment in an online store, including rarely purchased goods, is the essence of long tail: sales of the “tail” are significant in total."
+  },
+  "memo": "Imagine a sales graph: the head is hits (Pareto, 20%), the tail is a long string of rare goods. Long tail = “we make money on the tail”, and this is only possible online, where the shelf is endless. Pair to remember: Pareto - head, long tail - tail."
+ },
+ "2017S-A-74": {
+  "answer": "d",
+  "question": "Which of the following performs the processing according to steps (1)–(3)?\n(1) Based on the types and quantities, as well as the specification (parts list) of the products that are planned to be produced during a certain period in the future, the required number of components is calculated.\n(2) From the amount of inventory that can be allocated, the net order quantity for each component is calculated.\n(3) Taking into account the lead time of production and procurement, the moment of ordering components is determined.",
+  "options": {
+   "a": "CAD (Computer Aided Design)",
+   "b": "CRP (Capacity Requirements Planning)",
+   "c": "JIT (Just In Time - “just in time”)",
+   "d": "MRP (Material Requirements Planning)"
+  },
+  "terms": [
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "BOM / parts list",
+    "full": "Bill of Materials",
+    "ru": "specification, product composition"
+   },
+   {
+    "term": "net requirement",
+    "ru": "net requirement = gross − available supply"
+   },
+   {
+    "term": "lead time",
+    "ru": "lead time (from order to receipt)"
+   },
+   {
+    "term": "CRP",
+    "full": "Capacity Requirements Planning",
+    "ru": "planning capacity requirements"
+   },
+   {
+    "term": "JIT",
+    "full": "Just In Time",
+    "ru": "\"just in time\", production without inventories"
+   }
+  ],
+  "solution": "We find out MRP using three classic steps:\n**Step 1.** Production plan × specification (parts list, BOM) → **gross requirement** for components.\n**Step 2.** Gross demand - available stock → **net demand** (net order quantity).\n**Step 3.** Count back from the date of need at lead time → **when to order**.\nThis is exactly the MRP algorithm: what, how much and when to order from materials → d).",
+  "why": {
+   "a": "CAD - designing products on a computer (drawings, 3D models). Does not calculate the need for materials.",
+   "b": "CRP is the next step after MRP: according to the order plan, it calculates the utilization of production capacities (machines, sites, people). Counts power, not the number of parts.",
+   "c": "JIT - production philosophy (Toyota): the right thing - in the right quantity and exactly at the right time, often through kanban. This is an approach to organization, not calculation based on specifications and inventories.",
+   "d": "**Correct.** Specification → gross demand → minus stock → net demand → taking into account the lead time, the order period is determined: this is MRP."
+  },
+  "memo": "MRP answers three questions - WHAT (according to specification), HOW MUCH (minus inventory) and WHEN (minus lead time) to order. Material → materials; Capacity (CRP) → power. You see parts list + inventory + lead time - this is MRP."
+ },
+ "2017S-A-75": {
+  "answer": "c",
+  "question": "Which of the following is a procurement process in which suppliers bid against one another over the Internet to sell their goods or services on terms set by the general customer?",
+  "options": {
+   "a": "B to B (Business to Business - “business for business”, trade between companies)",
+   "b": "G to C (Government to Consumer - “state for citizens”, electronic government services)",
+   "c": "Reverse auction",
+   "d": "Virtual shopping center"
+  },
+  "terms": [
+   {
+    "term": "reverse auction",
+    "ru": "reverse auction: sellers reduce the price in the competition for a buyer"
+   },
+   {
+    "term": "bid",
+    "ru": "bid, price request"
+   },
+   {
+    "term": "B to B",
+    "full": "Business to Business",
+    "ru": "e-commerce between companies"
+   },
+   {
+    "term": "G to C",
+    "full": "Government to Consumer",
+    "ru": "interaction between the state and citizens"
+   },
+   {
+    "term": "virtual mall",
+    "ru": "online platform with many stores"
+   }
+  ],
+  "solution": "Key features: **the buyer sets the conditions**, and **sellers compete with bids** (bid against one another). In a regular auction, the opposite is true: one seller puts up a lot, and buyers raise the price. When the roles are reversed - one buyer, many sellers, and the price goes down - this is a reverse auction → c).\nThe remaining options describe the types of e-commerce participants or the platform format, and not the bidding mechanism.",
+  "why": {
+   "a": "B to B (Business to Business) - electronic commerce between companies. This is a classification based on the type of participants in the transaction, rather than a mechanism whereby sellers negotiate bids; Moreover, in the question the buyer is a general customer.",
+   "b": "G to C (Government to Consumer) - electronic government services for citizens (filing applications, online taxes). Does not apply to supplier bidding.",
+   "c": "**Correct.** Reverse auction: the buyer posts demands and online sellers compete by lowering the price; The best offer wins.",
+   "d": "A virtual mall is a site that unites many online stores under one “roof” (like Rakuten). The buyer chooses from display cases; there is no supplier bidding."
+  },
+  "memo": "Regular auction: one seller, many buyers, price ↑. **Reverse** (reverse) - the roles are reversed: one buyer, many sellers, price ↓. You see “suppliers bid against one another” - this is a reverse auction."
+ },
+ "2017S-A-76": {
+  "answer": "d",
+  "question": "Which of the following organizational management structures combines the characteristics of both a project and a functional organization to respond flexibly to changes in the business environment?",
+  "options": {
+   "a": "Divisional organization",
+   "b": "Hierarchical organization",
+   "c": "Line and staff organization",
+   "d": "Matrix organization"
+  },
+  "terms": [
+   {
+    "term": "matrix organization",
+    "ru": "matrix organizational structure"
+   },
+   {
+    "term": "functional organization",
+    "ru": "functional structure (departments by function)"
+   },
+   {
+    "term": "project organization",
+    "ru": "project structure (teams for projects)"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional structure (divisions by product/region)"
+   },
+   {
+    "term": "line and staff organization",
+    "ru": "line-staff structure"
+   }
+  ],
+  "solution": "Question on types of organizational structures. Key words - **both project and functional**: a structure that is both functional and design.\nIn a matrix structure, an employee remains in his functional department (development, sales, accounting) and is simultaneously included in the project team, that is, he reports to two managers - functional and project. The rows of the “matrix” are functions, the columns are projects. This gives flexibility: teams are assembled for new tasks without restructuring the entire company.\n→ d)",
+  "why": {
+   "a": "Divisional organization: The company is divided into relatively independent divisions by product, region or customer, each with its own functions. There is no design “overlay” on top of functions here.",
+   "b": "Hierarchical organization: a classic pyramid with a vertical chain of command and one boss for each. There is no combination of functional and design dimensions in it.",
+   "c": "Line and staff organization: the linear chain of command is supplemented by staff advisory units - lawyers, planning department. The staff advises, but does not command; This does not create project teams.",
+   "d": "**Correct.** The matrix structure combines the functional (vertical) and project (horizontal) axes - an employee has two managers."
+  },
+  "memo": "Matrix = table with two axes: rows - functions, columns - projects. An employee stands at the intersection → two bosses (two-boss system). I saw in the question both project and functional or cross-functional team - this is a matrix organization."
+ },
+ "2017S-A-77": {
+  "answer": "b",
+  "question": "Company A has two media plans. One plan is a series of 30-second commercials (ads) on radio, the other is 60-second spots on television. Coverage (exposure) is assessed in points (points). The company considers coverage of at least 60 points in the city and no more than 40 points outside the city. The table below shows the cost and reach for TV and radio advertising. Which of the following sets of expressions allows you to determine the number of commercials so that the total cost is minimal?\nType of advertising | Cost | City coverage (points) | Out-of-town coverage (points)\nTV ads (TV advertising) | 2000 | 8 | 6\nRadio ads (radio advertising) | 800 | 10 | 3",
+  "options": {
+   "a": "Conditions: 8x + 6y ≥ 60, 10x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize",
+   "b": "Conditions: 8x + 10y ≥ 60, 6x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize",
+   "c": "Conditions: 8x + 6y ≤ 60, 10x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize",
+   "d": "Conditions: 8x + 10y ≤ 60, 6x + 3y ≤ 40, x ≥ 0, y ≥ 0\nObjective function: 2000x + 800y → minimize"
+  },
+  "terms": [
+   {
+    "term": "linear programming",
+    "ru": "linear programming"
+   },
+   {
+    "term": "objective function",
+    "ru": "objective function"
+   },
+   {
+    "term": "constraint (condition)",
+    "ru": "problem constraint"
+   },
+   {
+    "term": "exposure",
+    "ru": "reach, audience contact with advertising"
+   },
+   {
+    "term": "at least / at most",
+    "ru": "no less (≥) / no more (≤)"
+   }
+  ],
+  "solution": "The task of creating a linear programming model. The objective function in all options is the same - 2000x + 800y, which means **x is the number of TV spots** (2000 each), **y is the number of radio spots** (800 each). Only the restrictions differ.\n**Step 1.** Coverage in the city: TV gives 8 points, radio - 10 → 8x + 10y. “At least 60” = at least → **8x + 10y ≥ 60**.\n**Step 2.** Coverage outside the city: TV - 6, radio - 3 → 6x + 3y. “At most 40” = no more than → **6x + 3y ≤ 40**.\n**Step 3.** The number of rollers cannot be negative: x ≥ 0, y ≥ 0.\nThis set is available in option → b).",
+  "why": {
+   "a": "The coefficients are taken by rows of the table, not by columns: 8x + 6y is the coverage of one TV spot in the city and outside the city, such an amount does not make sense. The signs are correct, but the expressions are incorrect.",
+   "b": "**Correct.** City: 8x + 10y ≥ 60 (not less than 60), outside the city: 6x + 3y ≤ 40 (not more than 40), x, y ≥ 0, cost 2000x + 800y → min.",
+   "c": "Double error: row coefficients (8x + 6y, 10x + 3y) and ≤ sign instead of ≥ for urban coverage. With “≤ 60” the minimum cost gives x = y = 0 - not a single video.",
+   "d": "The odds are correct, but for the city it costs ≤ 60, although \"at least 60\" means ≥. With this condition, the minimum cost is not to advertise at all (x = y = 0)."
+  },
+  "memo": "When drawing up restrictions, follow the **column** of the table: one resource/indicator = one inequality, all variables are involved in it. At least → ≥, at most → ≤. Common sense test: if you minimize cost and all the “≤” constraints, the answer is always “do nothing” - so there must be a “≥” somewhere."
+ },
+ "2017S-A-78": {
+  "answer": "a",
+  "question": "If the FIFO (First-In, First-Out) method is applied to the purchase and sales record below, what is the inventory value at the end of March?\nMarch | Operation | Quantity (units) | Purchasing price per unit | Selling price per unit\n1 | Stock held | 400 | 0.4 | —\n4 | Purchased | 600 | 0.42 | —\n8 | Sold | 500 | — | 0.6\n10 | Purchased | 500 | 0.43 | —\n15 | Purchased | 800 | 0.42 | —\n20 | Sold | 1000 | — | 0.6\n24 | Purchased | 200 | 0.44 | —\n30 | Sold | 500 | — | 0.6",
+  "options": {
+   "a": "214",
+   "b": "241",
+   "c": "300",
+   "d": "880"
+  },
+  "terms": [
+   {
+    "term": "FIFO",
+    "full": "First-In, First-Out",
+    "ru": "FIFO - first in, first out"
+   },
+   {
+    "term": "LIFO",
+    "full": "Last-In, First-Out",
+    "ru": "LIFO - last to arrive, first to be written off"
+   },
+   {
+    "term": "inventory value",
+    "ru": "cost of inventory (balance)"
+   },
+   {
+    "term": "purchase price / selling price",
+    "ru": "purchase price/sale price"
+   }
+  ],
+  "solution": "Inventory valuation problem using the FIFO method. With FIFO, the oldest batches are written off first, so **the remainder contains the most recent purchases**. Selling price is not needed to value inventory - inventory is valued at the purchase price.\n**Step 1.** How many units are left: 400 + 600 + 500 + 800 + 200 = 2500 received, 500 + 1000 + 500 = 2000 sold → remaining 500 units.\n**Step 2.** We collect 500 units from the end, from the last purchases: March 24 - 200 × 0.44 = 88; another 300 units from the March 15 batch - 300 × 0.42 = 126.\n**Step 3.** Inventory cost = 88 + 126 = **214** → a).\n(Check step by step: March 8 left 400 at 0.4 and 100 at 0.42; March 20 - 500 at 0.42 and 500 at 0.43; March 30 - 500 left the batch on March 15 at 0.42. 300 at 0.42 and 200 at 0.44 remained.)",
+  "why": {
+   "a": "**Correct.** The remaining 500 units are the last purchases: 200 × 0.44 + 300 × 0.42 = 88 + 126 = 214.",
+   "b": "241 - rearrangement of the numbers of the correct answer, a trap for inattention. At cost, the balance cannot cost more than 500 × 0.44 = 220 (0.44 is the maximum purchase price).",
+   "c": "300 = 500 × 0.6 - the remainder is valued at the selling price. Inventories are recorded at cost of purchase rather than at selling price.",
+   "d": "880 has nothing to do with the balance of 500 units: even at the selling price, it is worth only 300. For example, 2000 × 0.44 = 880 are sold, not remaining units."
+  },
+  "memo": "FIFO: the old ones go first → the remainder is **new** batches, count the remainder from the end of the table. LIFO: new ones go first → the remainder is **old** batches, count from the beginning. Inventories are always valued at the purchase price; the selling price in such problems is a distraction."
+ },
+ "2017S-A-79": {
+  "answer": "a",
+  "question": "Which of the following is a decision-making method based on a discount rate in which the net present value of the payback amount is equal to the investment amount?",
+  "options": {
+   "a": "Internal Rate of Return method (IRR)",
+   "b": "Net Present Value method (NPV)",
+   "c": "Payback Period method",
+   "d": "Return on Investment method (ROI)"
+  },
+  "terms": [
+   {
+    "term": "IRR",
+    "full": "Internal Rate of Return",
+    "ru": "internal rate of return"
+   },
+   {
+    "term": "NPV",
+    "full": "Net Present Value",
+    "ru": "net present value (discounted) value"
+   },
+   {
+    "term": "ROI",
+    "full": "Return on Investment",
+    "ru": "return on investment"
+   },
+   {
+    "term": "payback period",
+    "ru": "payback period"
+   },
+   {
+    "term": "discount rate",
+    "ru": "discount rate"
+   }
+  ],
+  "solution": "Problem on investment evaluation methods. The key phrase is “**the discount rate** at which the present value of receipts **equals** investments,” i.e. NPV = 0.\n• NPV - we calculate at a given rate and get the **amount** of money (NPV > 0 - the project is profitable).\n• IRR — we are looking for the **rate** itself, at which NPV = 0; then we compare it with the required return (cost of capital): IRR is higher - the investment is justified.\nThe answer is the rate, which means IRR → a).",
+  "why": {
+   "a": "**Correct.** IRR (Internal Rate of Return) is the discount rate at which the present value of future income is equal to the investment (NPV = 0). Decision: the project is accepted if the IRR is greater than the required return.",
+   "b": "NPV (Net Present Value) is the difference between the present value of income and investment at a **given** rate. The result is the amount of money, not the bet at which they are equal.",
+   "c": "Payback period - how many years will the proceeds cover the investment; usually without discounting. Looking for time, not bet.",
+   "d": "ROI (Return on Investment) - profit ÷ investment × 100%. A simple ratio without searching for a discount rate."
+  },
+  "memo": "NPV responds with “**how much** money?” (the rate is given), the IRR replies “**what** rate will give zero?” (NPV = 0). The Rate in the name IRR means the answer is the rate."
+ },
+ "2017S-A-80": {
+  "answer": "c",
+  "question": "Which of the following is **not** protected by “copyright” based on the World Trade Organization (WTO) Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)?",
+  "options": {
+   "a": "Database",
+   "b": "Free software publicly available on the Internet",
+   "c": "Programming language and its conventions",
+   "d": "Software operation manual"
+  },
+  "terms": [
+   {
+    "term": "TRIPS",
+    "full": "Agreement on Trade-Related Aspects of Intellectual Property Rights",
+    "ru": "Agreement on Trade-Related Aspects of Intellectual Property Rights"
+   },
+   {
+    "term": "WTO",
+    "full": "World Trade Organization",
+    "ru": "World Trade Organization (WTO)"
+   },
+   {
+    "term": "copyright",
+    "ru": "copyright"
+   },
+   {
+    "term": "idea–expression dichotomy",
+    "ru": "distinction between ideas and forms of expression"
+   },
+   {
+    "term": "compilation of data",
+    "ru": "data compilation (database as an object of protection)"
+   },
+   {
+    "term": "free software",
+    "ru": "free software (distributed under a free license)"
+   }
+  ],
+  "solution": "The key is the principle that “copyright protects **form of expression**, not ideas.” TRIPS (Article 9(2)) is clear: protection extends to expressions, but not to ideas, procedures, methods of operation and mathematical concepts. Art. 10 clarifies: computer programs are protected as literary works, and data compilations (databases) are protected if the selection or arrangement of the material is the result of intellectual creativity.\nA programming language and its rules (syntax, conventions) are a means by which programs are written, and not a specific work. Like the algorithm, it is not protected by copyright: anyone can write in the language. But a program written in this language is protected.\nWe are looking for the option “rule”, not “product” → c).",
+  "why": {
+   "a": "A database is protected as a compilation of data (TRIPS Art. 10(2)) if the selection or arrangement of the material is the result of intellectual creativity. The structure of the database is protected, not the facts themselves.",
+   "b": "Free software is also protected by copyright: “free and open” ≠ “no author”. It is copyright that allows the author to release a program under a free license (for example, GPL) and set its terms.",
+   "c": "**Correct.** A programming language and its rules are a means of expression, akin to an idea or a method; under TRIPS (Article 9(2)), protection does not extend to ideas, procedures and methods of work. Programs written in the language are protected, but not the language itself.",
+   "d": "The instruction manual is an ordinary written (literary) work; its text and illustrations are protected by copyright."
+  },
+  "memo": "Copyright protects the **expression**, not the **idea**. Ask yourself: “is this a specific text/code or a rule by which it is written?” The classic three exceptions to ITPEC issues (from Japanese copyright law): the programming language, its rules (protocols, conventions), and the algorithm. Protected: programs, databases, manuals, free software."
+ }
+}

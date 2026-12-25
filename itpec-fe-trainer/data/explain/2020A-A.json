@@ -1,0 +1,1830 @@
+{
+ "2020A-A-10": {
+  "answer": "b",
+  "question": "When the CPU (Central Processing Unit) needs data, it first accesses the cache memory. If there is no data in the cache, the CPU accesses main memory. If the miss ratio is 0.2 and the cache and main memory access times are given below, what is the approximate average memory access time for the CPU in ns (nanoseconds)? Here the CPU only has cache and main memory; Main memory access time includes the time to check whether data is in the cache, and the overhead time for the cache management can be neglected.\nPlace of appeal | Access time (ns)\nCache | 75\nMain memory | 1500",
+  "options": {
+   "a": "315",
+   "b": "360",
+   "c": "1,215",
+   "d": "1,260"
+  },
+  "terms": [
+   {
+    "term": "cache memory",
+    "ru": "cache memory - a fast buffer between the CPU and main memory"
+   },
+   {
+    "term": "main memory",
+    "ru": "main (RAM) memory"
+   },
+   {
+    "term": "hit ratio",
+    "ru": "hit ratio - the proportion of hits found in the cache"
+   },
+   {
+    "term": "miss ratio",
+    "ru": "miss ratio = 1 − hit ratio"
+   },
+   {
+    "term": "AMAT",
+    "full": "Average Memory Access Time",
+    "ru": "average (effective) memory access time"
+   }
+  ],
+  "solution": "Problem on the average (effective) memory access time with a cache. Key caveat: main memory access time **already includes** checking the cache, so if there is a miss, we just take 1500 ns, without adding anything.\n**Step 1.** Hit ratio = 1 − 0.2 = 0.8.\n**Step 2.** Average time = hit ratio × cache time + miss ratio × main memory time = 0.8 × 75 + 0.2 × 1500.\n**Step 3.** 0.8 × 75 = 60; 0.2 × 1500 = 300; 60 + 300 = **360 ns** → b).\nWithout this clause (the cache is always checked, and if there is a miss, the main memory is also checked) it would be 75 + 0.2 × 1500 = 375 - there is no such option.",
+  "why": {
+   "a": "315 = 0.2 × 75 + 0.2 × 1500 = 0.2 × 1575: The miss rate is incorrectly multiplied by both times. For a cache, the weight is the hit ratio of 0.8, not 0.2.",
+   "b": "**Correct.** 0.8 × 75 + 0.2 × 1500 = 60 + 300 = 360 ns.",
+   "c": "1.215 = 0.2 × 75 + 0.8 × 1500 = 15 + 1200: the coefficients are mixed up - 0.2 is taken as the proportion of hits, not misses. This would make the cache almost useless.",
+   "d": "1,260 = 0.8 × 75 + 0.8 × 1500 = 0.8 × 1575: 0.8 hit rate multiplied by both times. The weights should add up to 1 (0.8 + 0.2), but here it is 0.8 + 0.8."
+  },
+  "memo": "Average access time is a weighted average: hit × T(cache) + miss × T(main memory), where hit + miss = 1. Common sense test: with 80% hits, the answer should be closer to 75 than 1500 (360 yes, 1.215 and 1.260 no). If it is said that the main memory time “includes the time to confirm” cache, then if there is a miss, do not add 75."
+ },
+ "2020A-A-19": {
+  "answer": "b",
+  "question": "Which of the following is correct handling of open source software as defined by the OSI (Open Source Initiative)?",
+  "options": {
+   "a": "For open source software created for a specific industry, the scope of source code disclosure can be limited to that industry.",
+   "b": "If open source software is modified for purposes such as internal company use without redistribution, the modified portion of the source code does not need to be published.",
+   "c": "When open source software is modified and redistributed, it must be redistributed under the same license as the original software so that the distribution terms remain the same as the original.",
+   "d": "When a third party redistributes open source software as a product, the developer of that software may charge the third party a licensing fee."
+  },
+  "terms": [
+   {
+    "term": "OSI",
+    "full": "Open Source Initiative",
+    "ru": "organization leading the definition of open source"
+   },
+   {
+    "term": "OSD",
+    "full": "Open Source Definition",
+    "ru": "definition of open source software - 10 criteria"
+   },
+   {
+    "term": "redistribution",
+    "ru": "redistribution"
+   },
+   {
+    "term": "derived works",
+    "ru": "derivative works (modified versions)"
+   },
+   {
+    "term": "copyleft",
+    "ru": "requirement to distribute derivatives under the same license"
+   },
+   {
+    "term": "royalty / license fee",
+    "ru": "royalty, license fee"
+   }
+  ],
+  "solution": "Question on the definition of open source from OSI (Open Source Definition, 10 criteria). The main ones are: free redistribution without royalties; access to source code; permission to modify and create derivative works; prohibition of discrimination against individuals, groups and areas of activity.\nAll responsibilities of open source licenses are related to **distribution**. If the modified program is used only within the company and is not transferred to anyone, there is no need to disclose the changes (even in a strict GPL).\n→ b).",
+  "why": {
+   "a": "Violates the criteria of “No Discrimination Against Persons or Groups” and “No Discrimination Against Fields of Endeavor”: the circle of recipients cannot be limited to one industry.",
+   "b": "**Correct.** As long as the modified software is not distributed (for example, internal use only), the modified source code does not need to be published.",
+   "c": "The OSD only requires that you **permit** distribution of derivative works under the same terms as the original, but does not oblige you to do so. The mandatory same license is copyleft (for example, GPL), choosing a specific license; Permissive licenses (BSD, MIT) allow you to distribute modified code under other conditions.",
+   "d": "Violates the Free Redistribution criterion: the license cannot require royalties or other distribution fees. A third party can sell a build of open source software, but it is not required to pay the developer a license fee."
+  },
+  "memo": "Open source via OSI - freedom of the recipient: free (no royalties), with source code, can be changed and distributed without discriminating against anyone. Responsibilities are included only when distributing: “within the company - no need to show the code.” \"Must be the same license\" is copyleft (GPL), not an OSI requirement."
+ },
+ "2020A-A-20": {
+  "answer": "a",
+  "question": "Which of the following is a correct description of DRAM (Dynamic Random Access Memory)?",
+  "options": {
+   "a": "This is memory that requires a refresh operation; it is used as the main memory of the PC.",
+   "b": "This is non-volatile memory of the NAND or NOR type; it is used as an SSD (Solid State Drive).",
+   "c": "This is non-volatile memory in which data can be erased and written to byte units; it is used when data must be retained even when the power is turned off.",
+   "d": "Its memory cells consist of flip-flops; it is used for cache memory."
+  },
+  "terms": [
+   {
+    "term": "DRAM",
+    "full": "Dynamic Random Access Memory",
+    "ru": "dynamic RAM: capacitor charge, needs regeneration"
+   },
+   {
+    "term": "SRAM",
+    "full": "Static Random Access Memory",
+    "ru": "static RAM on triggers, without regeneration"
+   },
+   {
+    "term": "refresh",
+    "ru": "regeneration - periodic rewriting of the cell charge"
+   },
+   {
+    "term": "flip-flop",
+    "ru": "flip-flop - a circuit that stores 1 bit as long as there is power"
+   },
+   {
+    "term": "flash memory",
+    "ru": "flash memory: non-volatile, block erasable (NAND/NOR)"
+   },
+   {
+    "term": "EEPROM",
+    "full": "Electrically Erasable Programmable ROM",
+    "ru": "Electrically erasable ROM, byte-by-byte rewrite"
+   }
+  ],
+  "solution": "Question about types of semiconductor memory - each option describes its type, you need to find out DRAM.\nDRAM stores a bit as charge in a tiny capacitor. The charge gradually leaks, so the contents need to be periodically rewritten - this is **regeneration (refresh)**, hence “dynamic”. But the cell is simple (transistor + capacitor): the memory is dense and cheap, so the **main memory** of a PC is made from DRAM. DRAM is volatile - without power, data is lost.\nBoth features - refresh and main memory - are only available in option → a).",
+  "why": {
+   "a": "**Correct.** Regeneration is needed due to capacitor charge leakage; cheap and high-capacity DRAM is the standard main memory of PCs.",
+   "b": "This is flash memory: non-volatile, of the NAND type (drives - SSD, USB flash drives, memory cards) and NOR. DRAM is volatile.",
+   "c": "This is EEPROM (Electrically Erasable Programmable ROM): non-volatile and rewriteable byte by byte, stores, for example, device settings. Flash memory, in contrast, is erased in blocks. DRAM loses data when the power is turned off.",
+   "d": "This is SRAM (Static RAM): the cell is a flip-flop, regeneration is not needed, it works quickly, but is expensive and less capacious - therefore it goes to cache memory and registers, and not to main memory."
+  },
+  "memo": "**Dynamic** - data is “live”, leaks and requires recharging (refresh) → cheap and plentiful → main memory. **Static** - the trigger holds the bit itself, without refresh → fast and expensive → cache. Memory pair: DRAM = capacitor + refresh + main memory; SRAM = flip-flop + cache."
+ },
+ "2020A-A-23": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate use of radio buttons in GUI (Graphical User Interface) applications?",
+  "options": {
+   "a": "Select multiple elements from a group of elements.",
+   "b": "Select one element from a group of mutually exclusive elements.",
+   "c": "Select one item from the list or enter a new item in the text field.",
+   "d": "Select one item from the list that appears when you click a button."
+  },
+  "terms": [
+   {
+    "term": "GUI",
+    "full": "Graphical User Interface",
+    "ru": "graphical user interface"
+   },
+   {
+    "term": "radio button",
+    "ru": "switch, radio button - select exactly one"
+   },
+   {
+    "term": "check box",
+    "ru": "checkbox - independent selection, several possible"
+   },
+   {
+    "term": "combo box",
+    "ru": "combo box: list + input field"
+   },
+   {
+    "term": "drop-down list",
+    "ru": "dropdown list"
+   },
+   {
+    "term": "mutually exclusive",
+    "ru": "mutually exclusive"
+   }
+  ],
+  "solution": "Question on GUI elements: each option describes its own control.\nRadio buttons are combined into a group, and **exactly one** option can be selected in it: when you select a new one, the previous one is automatically removed. Therefore, they are used for mutually exclusive options, all of which are visible at once (gender, payment method, size S/M/L).\nWe are looking for **one item + mutually exclusive** → b).",
+  "why": {
+   "a": "Check boxes: Each one is checked independently, so you can select multiple items at once.",
+   "b": "**Correct.** One element of the mutually exclusive group is the classic use of radio buttons.",
+   "c": "Combo box: a combination of a list and a text field - you can select a ready-made value or enter your own.",
+   "d": "Drop-down list, pull-down menu: options appear only after clicking on the arrow button."
+  },
+  "memo": "The name comes from the buttons of old car radios: you press the button of one radio station - the previous one pops up, only one is always on. Radio → one of many; check box → as many as you like; combo → select or enter; drop-down → list by click."
+ },
+ "2020A-A-24": {
+  "answer": "a",
+  "question": "Which of the following is a method of improving the jagged edge appearance of a slanted line so that it smoothes out on a screen, such as an LCD (Liquid Crystal Display) screen?",
+  "options": {
+   "a": "Anti-aliasing",
+   "b": "Bump mapping",
+   "c": "Shading",
+   "d": "Texture mapping"
+  },
+  "terms": [
+   {
+    "term": "anti-aliasing",
+    "ru": "smoothing stepped edges"
+   },
+   {
+    "term": "aliasing / jaggies",
+    "ru": "gradation, “ladder” on inclined lines"
+   },
+   {
+    "term": "bump mapping",
+    "ru": "imitation of surface topography without changing geometry"
+   },
+   {
+    "term": "shading",
+    "ru": "shading - calculation of brightness from lighting"
+   },
+   {
+    "term": "texture mapping",
+    "ru": "overlaying a 2D image onto a 3D surface"
+   },
+   {
+    "term": "LCD",
+    "full": "Liquid Crystal Display",
+    "ru": "liquid crystal display"
+   }
+  ],
+  "solution": "The key is **jagged edge**. The screen consists of square pixels, so the inclined line turns into a “ladder” - this is called aliasing. Anti-aliasing colors the pixels at the edge with shades intermediate between the line color and the background color, so that the eye perceives the edge as smooth.\nThe remaining options are 3D graphics techniques for surfaces, not for line edges → a).",
+  "why": {
+   "a": "**Correct.** Anti-aliasing removes aliasing by blending the colors of pixels at the edge of a line with the background.",
+   "b": "Bump mapping: simulates surface irregularities (roughness, dents), distorting normals when calculating lighting, without changing the geometry itself.",
+   "c": "Shading: calculating the brightness and color of edges depending on the light source to make an object look three-dimensional.",
+   "d": "Texture mapping: a two-dimensional image (wood, brick, fabric) is “stretched” onto the surface of a 3D object."
+  },
+  "memo": "Alias is a “false name”: a smooth line on a pixel grid pretends to be steps. Anti-aliasing - “against the ladder”. In options with mapping (bump, texture) we are always talking about the surface of the object, and not about the edges of the lines."
+ },
+ "2020A-A-27": {
+  "answer": "d",
+  "question": "In the data model presented in the figure using UML (Unified Modeling Language), what multiplicity should be inserted into gaps I and II?\n[Terms]\n(1) One or more employees belong to a department.\n(2) The employee belongs to any one department.\n(3) The history of the departments to which the employee belongs is recorded as assignment history.\n[The figure shows three classes in a row: Department (Department code, Department name, ...) - Assignment history (Start date, End date, ...) - Employee (Employee code, Name, ...). Relationship Department - Assignment history: Department has “1”, Assignment history has blank I. Relationship Assignment history – Employee: Assignment history has blank II, Employee has blank “1”.]",
+  "options": {
+   "a": "I: 0..*, II: 0..*",
+   "b": "I: 0..*, II: 1..*",
+   "c": "I: 1..*, II: 0..*",
+   "d": "I: 1..*, II: 1..*"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "multiplicity",
+    "ru": "multiplicity - how many objects are involved in the connection"
+   },
+   {
+    "term": "0..*",
+    "ru": "zero or more"
+   },
+   {
+    "term": "1..*",
+    "ru": "one or more"
+   },
+   {
+    "term": "association class / link entity",
+    "ru": "binder class (allows many-to-many relationships)"
+   }
+  ],
+  "solution": "Multiplicity problem in UML. The multiplicity is written **at the end of the connection about which we are asking**: the number for the class X = “how many objects X are there for one object at the other end.”\n**Step 1.** Pass I stands in Assignment history in connection with Department: how many assignment history records are there for one department? According to condition (1), there is at least one employee in the department, and each of his stay in the department is a record of history. This means there is a minimum of one record, a maximum of as many as you like → **1..***.\n**Step 2.** Pass II is in Assignment history in connection with Employee: how many history records does one employee have? According to condition (2), the employee is always a member of some department → at least one record (current assignment); there can be many translations → **1..***.\n**Step 3.** The “1” at the ends of Department and Employee means: each history record belongs to exactly one department and one employee.\nI = 1..*, II = 1..* → d).",
+  "why": {
+   "a": "0..* in both places would allow a department with no employees and an employee who was never listed in any department - contradicts conditions (1) and (2).",
+   "b": "I = 0..* allows a department without a single assignment record, i.e. an empty department - contradicts condition (1) “one or more employees”.",
+   "c": "II = 0..* admits an employee with no assignment history, i.e., not assigned to any department, which contradicts condition (2).",
+   "d": "**Correct.** Every department has at least one assignment (1..*), every employee has at least one assignment (1..*)."
+  },
+  "memo": "Read the multiplicity “through” the connection: “one Department has I Assignment history records.” The lower bound 0 or 1 is the question “can there be none?”: one or more → 1..*, may have none → 0..*. A history table between two entities is a classic way to break up a many-to-many relationship."
+ },
+ "2020A-A-29": {
+  "answer": "c",
+  "question": "Which of the following is a correct explanation of the granularity of locks?",
+  "options": {
+   "a": "When a large number of transactions update the same data and the granularity is set to large, the number of transactions that can be executed simultaneously increases.",
+   "b": "When all the table data is read and the granularity is set to coarse, other transactions can read the data without interference.",
+   "c": "When data is updated and the granularity is set to coarse, the latency of other transactions increases and the overall throughput decreases.",
+   "d": "When the granularity is set to coarse, the number of data covered increases and the number of locks acquired per transaction increases."
+  },
+  "terms": [
+   {
+    "term": "granularity of locks",
+    "ru": "lock granularity - the size of the data unit being locked"
+   },
+   {
+    "term": "lock",
+    "ru": "blocking data while the transaction is running"
+   },
+   {
+    "term": "exclusive lock",
+    "ru": "exclusive lock (for updating)"
+   },
+   {
+    "term": "shared lock",
+    "ru": "shared lock (shared read)"
+   },
+   {
+    "term": "throughput",
+    "ru": "throughput - work per unit of time"
+   },
+   {
+    "term": "transaction",
+    "ru": "transaction - a logical unit of work with a database"
+   }
+  ],
+  "solution": "A question about the granularity trade-off (granularity, the size of the locked unit): database → table → page → row (record).\n• **Large** granule (for example, the entire table): one lock covers a lot of data → there are few locks and their accounting is cheap; but at the same time, something that would not bother others is locked → other transactions wait more often, concurrency and overall throughput drop.\n• **Small** granule (row): only what is needed is blocked → high parallelism; but there are a lot of blockings and their accounting is more expensive.\nOption c) describes exactly the minus of a large granule when updating data. → c)",
+  "why": {
+   "a": "On the contrary: with a large granule, transactions that update the same (and even just neighboring) data are locked into one lock and are executed in turn. There are fewer transactions being executed at the same time; there are more of them with a small granule.",
+   "b": "A large granule only expands the blocked area: it causes no less interference to other transactions, but more - no one will be able to update the entire locked table. Whether others can read is determined by the type of lock (shared lock, which allows shared reading), not by the size of the granule.",
+   "c": "**Correct.** A large update granule (exclusive lock) locks a lot of data at once: other transactions wait longer, reducing overall throughput.",
+   "d": "The consequence is confused: each large lock covers more data, so one transaction needs **fewer** locks (one per table instead of thousands per row). Lots of blocking is a sign of a small granule."
+  },
+  "memo": "Large granule - one lock for the whole house: there are few locks (cheap), but while you are inside, the others are waiting at the door. A small granule is a lock for each room: there are many locks (overhead), but the residents do not interfere with each other. Larger → less locking and less concurrency; finer → more locks and more concurrency."
+ },
+ "2020A-A-32": {
+  "answer": "b",
+  "question": "Which of the following is the role played by DNS (Domain Name System) in a TCP/IP (Transmission Control Protocol/Internet Protocol) network?",
+  "options": {
+   "a": "Allocates an unused IP address from a pool of addresses in response to a request from a PC (Personal Computer) or printer.",
+   "b": "Maps domain or host names to IP addresses.",
+   "c": "Converts private IP addresses used internally to global IP addresses and provides Internet access.",
+   "d": "Allows you to call a program on the server by specifying only the program name, without knowing the server's IP address."
+  },
+  "terms": [
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "domain name system: name ↔ IP address"
+   },
+   {
+    "term": "name resolution",
+    "ru": "name resolution (searching for an IP address by name)"
+   },
+   {
+    "term": "DHCP",
+    "full": "Dynamic Host Configuration Protocol",
+    "ru": "Dynamic host configuration protocol, issues IP addresses"
+   },
+   {
+    "term": "NAT",
+    "full": "Network Address Translation",
+    "ru": "network address translation (private ↔ global)"
+   },
+   {
+    "term": "private IP address",
+    "ru": "private IP address, not routed on the Internet"
+   },
+   {
+    "term": "RPC",
+    "full": "Remote Procedure Call",
+    "ru": "remote procedure call"
+   }
+  ],
+  "solution": "Question about the role of network services: each option describes a separate service, you need to find out DNS.\nDNS is a distributed system that finds an IP address by name (for example, www.example.com) (forward name resolution, A/AAAA records), and by IP address - a name (reverse resolution, PTR record). Computers exchange data using IP addresses, people are more comfortable with names - DNS links one to the other.\nKeywords in the option: **domain / host names ↔ IP addresses** → b).",
+  "why": {
+   "a": "This is DHCP (Dynamic Host Configuration Protocol): the DHCP server, upon request of the client, gives it a free IP address from the pool (along with a subnet mask, default gateway and DNS server address). Addresses are distributed by DHCP, not DNS.",
+   "b": "**Correct.** Mapping domain names and hostnames to IP addresses (name resolution) is the main function of DNS.",
+   "c": "This is NAT (Network Address Translation) or its variation NAPT (Network Address Port Translation, “IP masquerading”): the router replaces the private address with a global one so that internal PCs can access the Internet. DNS does not resolve addresses.",
+   "d": "Pitfall: The phrase “not knowing the IP address” is reminiscent of DNS. But this describes a remote procedure call RPC (Remote Procedure Call) / middleware with location transparency: the program is called by name, and where it is located is determined by the middleware name service. DNS matches host names, not program names, and does not call anything itself."
+  },
+  "memo": "DNS - “Internet phone book”: name → number (IP address). Distinguish between the three: DHCP **gives** addresses, NAT **replaces** addresses, DNS **translates names** into addresses. You see in the name ↔ IP address option - this is DNS."
+ },
+ "2020A-A-34": {
+  "answer": "c",
+  "question": "Which of the following is an Internet standard that extends the format of email header fields to accommodate audio and image files in addition to text messages?",
+  "options": {
+   "a": "HTML",
+   "b": "MHS",
+   "c": "MIME",
+   "d": "SMTP"
+  },
+  "terms": [
+   {
+    "term": "MIME",
+    "full": "Multipurpose Internet Mail Extensions",
+    "ru": "multi-purpose Internet mail extensions"
+   },
+   {
+    "term": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "ru": "simple mail transfer protocol"
+   },
+   {
+    "term": "MHS",
+    "full": "Message Handling System",
+    "ru": "message processing system (ITU-T X.400 standard)"
+   },
+   {
+    "term": "HTML",
+    "full": "HyperText Markup Language",
+    "ru": "hypertext markup language for web pages"
+   },
+   {
+    "term": "Content-Type",
+    "ru": "MIME header field: content type (text/plain, image/jpeg…)"
+   },
+   {
+    "term": "Base64",
+    "ru": "encoding binary data into text characters"
+   }
+  ],
+  "solution": "The task of assigning postal standards. Decoding the abbreviations immediately gives the answer (therefore it is not disclosed in the translation of the options): MIME - Multipurpose Internet **Mail Extensions**, “multipurpose mail extensions”.\nInitially, Internet mail (SMTP) could only transmit text in 7-bit ASCII encoding. MIME **adds new fields** to the header: MIME-Version, **Content-Type** (content type: text/plain, image/jpeg, audio/mpeg, multipart/mixed for email with attachments) and **Content-Transfer-Encoding** (how binary data is converted into text - for example, Base64). This is how pictures, sound and any attachments get into the letter. → c)",
+  "why": {
+   "a": "HTML (HyperText Markup Language) is a web page markup language. An HTML email is itself transmitted as part of MIME (Content-Type: text/html), but HTML does not extend the email header fields.",
+   "b": "MHS (Message Handling System) is an ITU-T X.400 series email standard based on the OSI model. It is an alternative mail system and not an extension of the Internet mail format.",
+   "c": "**Correct.** MIME (Multipurpose Internet Mail Extensions) extends the message header with the Content-Type and Content-Transfer-Encoding fields and allows the transfer of audio, images and other non-text data.",
+   "d": "SMTP (Simple Mail Transfer Protocol) is a protocol for **sending and forwarding** letters between mail servers (TCP port 25). This is a transport, not a content format; in itself it is designed for text, which is why MIME was needed."
+  },
+  "memo": "MIME = Mail **Extensions**: mail “extensions” to carry more than just text. SMTP is the “truck” (deliver the letter), MIME is the “packaging” for non-text cargo. S/MIME - the same MIME plus encryption and digital signature."
+ },
+ "2020A-A-35": {
+  "answer": "a",
+  "question": "Which of the following attacks is DNS cache poisoning (DNS - Domain Name System)?",
+  "options": {
+   "a": "The DNS server accessed by the PC (PC) is injected with false domain information, which leads the user to the fake server.",
+   "b": "Obtain information about the DNS server software version to find a security hole.",
+   "c": "To disrupt the operation of the attacked service, the attacker uses the DNS server as an intermediate “stepping stone” node and sends a large number of recursive queries.",
+   "d": "To obtain internal information, zone information stored on the DNS server is collected in its entirety and transmitted."
+  },
+  "terms": [
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "domain name system: name → IP address"
+   },
+   {
+    "term": "DNS cache poisoning",
+    "ru": "DNS cache poisoning - substitution of cache entries"
+   },
+   {
+    "term": "recursive query",
+    "ru": "recursive query: “find the entire answer for me”"
+   },
+   {
+    "term": "zone transfer",
+    "ru": "zone forwarding - copying the entire zone to a secondary server"
+   },
+   {
+    "term": "DNSSEC",
+    "full": "DNS Security Extensions",
+    "ru": "DNS extensions with digitally signed responses"
+   }
+  ],
+  "solution": "The key is the words **cache** and **poisoning**: “to poison the cache.” The caching DNS server used by the PC remembers the received “name → IP address” responses and returns them from the cache for some time without asking again. The attacker slips a fake response to the server (for example, he manages to send it before the real one), and the server puts a false entry in the cache.\nNow all users of this server receive the IP address of the fake server - and end up on a phishing site, although they typed the correct name.\nWe are looking for the option “false domain information is injected into the DNS server → the user goes to a fake server” → a).\nProtection: DNSSEC (DNS response signing), random port number of the request source, response to recursive requests only to its clients.",
+  "why": {
+   "a": "**Correct.** False domain information gets into the DNS server (in its cache), and the PCs that access it go to the fake server - this is DNS cache poisoning.",
+   "b": "Collecting information about the DNS server software version - reconnaissance, fingerprinting before an attack: they look for a known vulnerability based on the version. The data in the cache is not replaced.",
+   "c": "A reflection/amplification attack via DNS (DNS reflection, DNS amplification) is a type of DoS attack (Denial of Service): the DNS server serves as a “springboard”, and a stream of requests and responses overwhelms the victim. The goal is to disable the service, not to replace the address.",
+   "d": "Abuse of zone transfer: an attacker receives the entire zone - a list of internal hosts and their addresses. This is information gathering; protection - allow zone transfer only to its secondary DNS servers."
+  },
+  "memo": "poisoning - “poisoning”: “poison” was mixed into the DNS server cache - a false “name → IP” entry, and everyone who uses it goes to a fake server. The remaining options are other attacks on the DNS: software version → reconnaissance, a lot of recursive requests → DoS (reflection), zone transfer → leak of internal information."
+ },
+ "2020A-A-38": {
+  "answer": "a",
+  "question": "Which of the following correctly explains an SQL injection attack (SQL injection; SQL - Structured Query Language, structured query language)?",
+  "options": {
+   "a": "An attack in which a command is injected into a website where a web application has a vulnerability to execute a malicious request or operation to obtain or falsify data without permission.",
+   "b": "An attack in which a vulnerability in a commercial DBMS (Database Management System) is used to find database host servers and repeatedly infect them to cause a surge in Internet traffic.",
+   "c": "An attack in which a malicious script is executed in a visitor's web browser: malicious code is sent to a website that displays the data entered by the visitor.",
+   "d": "An attack in which a website visitor is shown a web page with a malicious script embedded, and then is forced to perform an unintended operation on another website."
+  },
+  "terms": [
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection via input field"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting"
+   },
+   {
+    "term": "CSRF",
+    "full": "Cross-Site Request Forgery",
+    "ru": "cross-site request forgery"
+   },
+   {
+    "term": "placeholder (prepared statement)",
+    "ru": "placeholder, prepared request - injection protection"
+   },
+   {
+    "term": "worm",
+    "ru": "worm - self-propagating malicious program"
+   }
+  ],
+  "solution": "The key is the name itself: injection + SQL. The attacker enters into the form field (login, search) not data, but a fragment of an SQL command. If an application merges the input with the request text without checking, the DBMS executes the attacker’s command - reads, changes or deletes the data.\nExample: query WHERE name='admin' AND pass='…'; ' OR '1'='1 is entered in the password field - the condition becomes true for all lines, and login occurs without a password.\nProtection - placeholders (placeholder, prepared statement) and escaping special characters (escape).\nInjecting a malicious command through a vulnerable web application to gain access to data → a).",
+  "why": {
+   "a": "**Correct.** A malicious request is injected through a vulnerable web application to obtain or tamper with database data without permission.",
+   "b": "This is a worm that attacks the DBMS itself - the description is similar to SQL Slammer (2003): it searched for Microsoft SQL Server servers, infected them and caused a surge in traffic on the Internet. Self-propagation and increased traffic are signs of a worm, not web form injection.",
+   "c": "This is XSS (Cross-Site Scripting): the site displays the entered data without processing, and the embedded script is executed in the visitor’s browser (cookie theft, page substitution).",
+   "d": "This is CSRF (Cross-Site Request Forgery): the victim is forced to send an inconspicuous request to another site where he is already logged in (translation, password change, publication)."
+  },
+  "memo": "Distinguish by where the harmful code is triggered: **SQL injection** - in the database on the server (SQL in the input field); **XSS** - in the visitor’s browser (the script is “reflected” by the site); **CSRF** - a request to another site on behalf of the victim (forgery - request forgery). Self-propagation + burst of traffic - worm."
+ },
+ "2020A-A-39": {
+  "answer": "b",
+  "question": "Which of the following is the correct use of a private key in a digital signature?",
+  "options": {
+   "a": "The recipient can use the private key to restore the encrypted message to its original state.",
+   "b": "The sender can use the private key to create a signature and attach it to the message, and the recipient can verify the identity of the sender.",
+   "c": "The sender can use the private key to encrypt the message with a fixed string attached, and the recipient can determine which parts have been tampered with.",
+   "d": "The sender can encrypt the message using the private key, and the contents of the message cannot be understood by unauthorized persons."
+  },
+  "terms": [
+   {
+    "term": "digital signature",
+    "ru": "digital (electronic) signature"
+   },
+   {
+    "term": "private key",
+    "ru": "private key - known only to the owner"
+   },
+   {
+    "term": "public key",
+    "ru": "public key - available to everyone"
+   },
+   {
+    "term": "message digest",
+    "ru": "message digest, hash value"
+   },
+   {
+    "term": "falsification / tampering",
+    "ru": "counterfeit, unauthorized modification"
+   }
+  ],
+  "solution": "Digital signature scheme problem: whose key and who uses it.\n**Step 1.** The sender calculates the hash (message digest) of the message and encrypts it **with his private key** - this is the signature, it is attached to the message.\n**Step 2.** The recipient decrypts the signature **with the sender's public key** and compares the result with the hash of the received message.\n**Step 3.** Matched → only the owner of the private key could sign (the identity of the sender was confirmed, authentication) and the message did not change (integrity). It doesn’t match → only the fact of the fake is visible, but not its location.\nThe signature is made by the sender with his private key, verified by the recipient → b).",
+  "why": {
+   "a": "This decryption is in ordinary public key cryptography: the sender encrypts with the recipient's public key, the recipient recovers the text with his private key. The goal is privacy, not signature; The signature uses the private key of the sender, not the recipient.",
+   "b": "**Correct.** The sender signs with his private key, the recipient verifies the signature with his public key and thereby verifies who the sender is.",
+   "c": "The signature only reveals the fact of the change (the hashes will not match), but does not show which parts are forged. And they sign the hash of the entire message, not the message with a “fixed string”.",
+   "d": "Encryption with the sender's private key does not provide secrecy: anyone who has the sender's public key can decrypt it, and it is public. To prevent others from reading it, it is encrypted with the recipient’s public key."
+  },
+  "memo": "Signature: I sign with **my closed**, check with **my open**. Encryption: I encrypt with **the recipient's public key**, he decrypts with **his private**. The private key is always used by its owner - he signs or reads what is addressed to him."
+ },
+ "2020A-A-41": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate description of CSIRT?",
+  "options": {
+   "a": "This is the generic term for an organization created within a company, organization, or government agency that receives reports of information security incidents for investigation and response.",
+   "b": "This is a general name for people or organizations whose goal is to achieve religious or political goals using IT (Information Technology).",
+   "c": "This is an organization that creates technical documents related to the Internet and studies standardization issues.",
+   "d": "This is the organization that determines the policy for distributing IP (Internet Protocol) addresses. It operates and monitors DNS (Domain Name System) root servers and coordinates DNS management and other similar issues on a global scale."
+  },
+  "terms": [
+   {
+    "term": "CSIRT",
+    "full": "Computer Security Incident Response Team",
+    "ru": "computer security incident response team"
+   },
+   {
+    "term": "security incident",
+    "ru": "information security incident"
+   },
+   {
+    "term": "IETF",
+    "full": "Internet Engineering Task Force",
+    "ru": "Internet Engineering Council issues RFC"
+   },
+   {
+    "term": "RFC",
+    "full": "Request for Comments",
+    "ru": "Internet standards series"
+   },
+   {
+    "term": "ICANN",
+    "full": "Internet Corporation for Assigned Names and Numbers",
+    "ru": "coordination of IP addresses, domain names and DNS"
+   },
+   {
+    "term": "hacktivism",
+    "ru": "hacktivism - attacks for political purposes"
+   }
+  ],
+  "solution": "Definition question - hint in deciphering the abbreviation: CSIRT = **Computer Security Incident Response Team** - “computer security incident response team.”\nThis is a team (internal, industry or national - for example, JPCERT/CC in Japan, ThaiCERT in Thailand) that receives reports of information security incidents, analyzes them, coordinates response and recovery, and shares information with other CSIRTs. A related term is CERT (Computer Emergency Response Team).\nWe are looking for an option with **reports on incidents + investigation and response** → a).",
+  "why": {
+   "a": "**Correct.** That's what a CSIRT is: a unit within a company, organization, or government agency that receives, investigates, and responds to information security incidents.",
+   "b": "These are hacktivists or cyberterrorists: they use IT - hacking, denial of service attacks, website spoofing - for political or religious purposes. That is, these are attackers, not a defensive team.",
+   "c": "This is the IETF (Internet Engineering Task Force): it develops technical standards for the Internet and publishes them in the form of RFC (Request for Comments) documents. Has nothing to do with responding to incidents.",
+   "d": "This is ICANN (Internet Corporation for Assigned Names and Numbers): the global coordination of the distribution of IP addresses, domain names and the DNS root zone. This is Internet resource management, not incident handling."
+  },
+  "memo": "The transcript is the hint itself: ...Incident Response Team = “a team that responds to incidents.” Remember the distracting organizations in threes: IETF writes standards (RFC), ICANN distributes addresses and names (IP, DNS), and CSIRT “puts out” incidents."
+ },
+ "2020A-A-42": {
+  "answer": "c",
+  "question": "There is a network divided by one (1) firewall into three (3) segments (i.e. external segment, DMZ (DeMilitarized Zone) and internal segment). In this network, the service must be made available to users over the Internet using a system consisting of a web server and a database server containing important data. Which of the following server placement methods is most appropriate to protect sensitive data from unauthorized access from the Internet? Here, the firewall allows only a specific protocol for communication between the external segment and the DMZ, and between the DMZ and the internal segment. Direct communication between external and internal segments is not allowed.",
+  "options": {
+   "a": "The web server and database server are located on the internal segment.",
+   "b": "The web server and database server are hosted in the DMZ.",
+   "c": "The web server is located in the DMZ, and the database server is located in the internal segment.",
+   "d": "The web server is hosted on the front end and the database server is hosted on the DMZ."
+  },
+  "terms": [
+   {
+    "term": "DMZ",
+    "full": "DeMilitarized Zone",
+    "ru": "demilitarized zone: segment for public servers"
+   },
+   {
+    "term": "firewall",
+    "ru": "firewall: filters traffic between segments"
+   },
+   {
+    "term": "external segment",
+    "ru": "external segment - Internet side"
+   },
+   {
+    "term": "internal segment",
+    "ru": "internal segment - local network of the company"
+   },
+   {
+    "term": "unauthorized access",
+    "ru": "unauthorized access"
+   }
+  ],
+  "solution": "The task of placing servers in network zones. Let's see who needs access from the Internet and who doesn't.\n**Step 1.** Internet users must reach the web server. There is no connection from the external segment to the internal segment, and in the external segment the server is not covered by anything - which means we put the web server in the DMZ.\n**Step 2.** No one works directly with the database server from the Internet: user requests are received by the web server and it then accesses the database. The DMZ → internal segment connection is allowed according to a certain protocol, so the database with critical data is transferred to the internal segment.\n**Step 3.** To get to the data, the attacker will first have to hack the web server in the DMZ, and then go through the firewall between the DMZ and the internal segment - this is the point of the DMZ.\nThe web server is in the DMZ, the database is in the internal segment → c).",
+  "why": {
+   "a": "Both servers are in the internal segment: the data is protected, but the service does not work - direct communication from the external segment to the internal segment is prohibited, and users from the Internet will not be able to reach the web server.",
+   "b": "Both servers are in the DMZ: the service is running, but the database with critical data is in a zone where traffic from the Internet is allowed. If a web server is hacked, there will not be a single firewall between it and the data - the protection is weaker than the correct option.",
+   "c": "**Correct.** The web server in the DMZ is accessible from the Internet using the allowed protocol, and the database in the internal segment is accessible only from the DMZ. There are two barriers between the Internet and data: the web server itself and the DMZ firewall → internal segment.",
+   "d": "Worst placement: the web server in the external segment is not covered by a firewall at all, and the database in the DMZ is located where traffic from the Internet is allowed. Each server is protected one step worse than necessary."
+  },
+  "memo": "Rule: **public - in the DMZ, valuable - inside.** The DMZ contains what is accessed from the Internet (web, mail, DNS, FTP, proxy), and databases and internal services are located on the internal network. The DMZ is like a factory entrance: visitors are allowed there, not into the workshop.\nIn the options, look for the pair “web → DMZ, DB → internal”. “Everything is inside” - the service is unavailable, “everything is in the DMZ” - data without a second barrier, “web outside” is the worst."
+ },
+ "2020A-A-45": {
+  "answer": "c",
+  "question": "Which of the following UML (Unified Modeling Language) diagrams shows message exchange between objects, message passing, and object lifelines in a time series?",
+  "options": {
+   "a": "Activity diagram",
+   "b": "Communication diagram",
+   "c": "Sequence diagram",
+   "d": "State-machine diagram"
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "sequence diagram",
+    "ru": "sequence diagram - messages along the time axis"
+   },
+   {
+    "term": "lifeline",
+    "ru": "life line - vertical dotted line of an object"
+   },
+   {
+    "term": "communication diagram",
+    "ru": "communication diagram - messages by object connections"
+   },
+   {
+    "term": "state-machine diagram",
+    "ru": "state diagram (state machine)"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram - flow of activities"
+   }
+  ],
+  "solution": "Keywords - **lifelines** (life lines) and **time series** (by time). In a sequence diagram, objects are lined up at the top, with a dotted life line running down from each, and messages are drawn with horizontal arrows between them; time flows from top to bottom.\nThe communication diagram shows the same messages, but the emphasis is on the connections between objects (order - only numbers 1, 1.1, 2...), life lines and time axis are not there → c).",
+  "why": {
+   "a": "Activity diagram: A flow of activities with conditions and branches, like a flowchart. There are no objects with life lines and no messages between them.",
+   "b": "Communication diagram (communication diagram, in UML 1.x - collaboration diagram): also the exchange of messages between objects, but in the form of a graph of connections, the order is indicated by numbers. There is no axis of time and life lines - this is the main trap.",
+   "c": "**Correct.** Sequence diagram: Messages between objects along lifelines, ordered by time from top to bottom.",
+   "d": "State-machine diagram: states of one object and transitions between them by events. Message exchange between objects is not shown."
+  },
+  "memo": "sequence = “sequence in time” → time goes from top to bottom, lifeline is a dotted line under the object. Para-trap: sequence - emphasis on TIME, communication - emphasis on CONNECTION (who communicates with whom). Both are interaction diagrams."
+ },
+ "2020A-A-46": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of the relationship between a class and an instance in object-oriented programming?",
+  "options": {
+   "a": "An instance defines the specifications of a class.",
+   "b": "An instance is created based on the class definition.",
+   "c": "One (1) instance corresponds to multiple classes.",
+   "d": "For one (1) class, there is only one (1) instance."
+  },
+  "terms": [
+   {
+    "term": "class",
+    "ru": "class - template (description) of objects"
+   },
+   {
+    "term": "instance",
+    "ru": "instance - a specific object created by a class"
+   },
+   {
+    "term": "instantiation",
+    "ru": "instantiation (instantiation)"
+   },
+   {
+    "term": "Singleton",
+    "ru": "pattern “Singleton” - exactly one instance of the class"
+   }
+  ],
+  "solution": "Question on the basic concept of OOP. **Class** is a template (“blueprint”): what attributes and methods objects will have. **Instance** (instance) is a specific object created according to this drawing during program operation (instantiation). You can create as many instances of one class as you like, each with its own attribute values.\nThe direction is from class to instance: the class defines, the instance is created by definition → b).",
+  "why": {
+   "a": "Inverted relationship: the class sets the specifications, and the instance just receives them. “The house is not determined by the drawing - the house is built according to the drawing.”",
+   "b": "**Correct.** An instance is instantiated by the definition of a class—the attributes and methods described in the class.",
+   "c": "Usually it’s the other way around—one class corresponds to many instances. An instance is created from one specific class (given inheritance, it can also be an instance of superclasses, but this is not “corresponding to several classes” in the sense of a variant).",
+   "d": "You can create any number of instances of a class. Exactly one instance is a special constraint, a Singleton pattern, not a general rule."
+  },
+  "memo": "A class is a cookie cutter, an instance is a cookie: there is one mold, as many cookies as you like, and the cookies are made according to the shape, and not vice versa. instance - “case, instance”: instance of a class = “specific instance of a class”."
+ },
+ "2020A-A-47": {
+  "answer": "c",
+  "question": "Which of the following types of module coupling has the weakest degree of coupling—one in which information between modules is exchanged only through parameters?",
+  "options": {
+   "a": "Common coupling",
+   "b": "Control coupling",
+   "c": "Data coupling",
+   "d": "Content coupling"
+  },
+  "terms": [
+   {
+    "term": "coupling",
+    "ru": "coupling - the degree of dependence between modules"
+   },
+   {
+    "term": "cohesion",
+    "ru": "coherence - the degree of unity within a module"
+   },
+   {
+    "term": "data coupling",
+    "ru": "data coupling - only simple parameters"
+   },
+   {
+    "term": "control coupling",
+    "ru": "control clutch - flag/attribute is transmitted"
+   },
+   {
+    "term": "common coupling",
+    "ru": "concatenation over a common (global) data area"
+   },
+   {
+    "term": "content coupling",
+    "ru": "content adhesion - direct access to the inside of the module"
+   }
+  ],
+  "solution": "Task on the module coupling scale (according to Myers). From strongest (bad) to weakest (good):\ncontent → common → external → control → stamp → data.\nThe weakest is **data coupling**: modules exchange only the necessary elementary data through parameters, they know nothing about each other’s internal structure. The sign in the question is weakest + only using parameters → c).\nGood design: low coupling between modules and high cohesion within a module.",
+  "why": {
+   "a": "Common coupling: modules read and write common global data (common area). Changing a global variable affects everyone—one of the strongest couplings.",
+   "b": "Control coupling: one module passes to another a control flag that determines which branch of logic it will execute. The caller knows the internal logic of the callee—the cohesion is stronger than the data.",
+   "c": "**Correct.** Data coupling: exchange only through parameters with elementary data is the weakest coupling.",
+   "d": "Content coupling: one module directly accesses the internal data or code of another (for example, jumps inside it). The strongest and worst grip."
+  },
+  "memo": "Scale from worst to best: “**C**ontent, **C**ommon, **E**xternal, **C**ontrol, **S**tamp, **D**ata” - the closer to Data, the weaker and better. Data - “only data in the parameters”, Stamp - “the whole structure (stamp) in the parameter”, Control - “control flag”. Low coupling, high cohesion is the goal of good design."
+ },
+ "2020A-A-48": {
+  "answer": "d",
+  "question": "Which of the following development activities should be performed as part of software architectural design?",
+  "options": {
+   "a": "Step-by-step analysis of requirements with their presentation in the form of diagrams, etc.",
+   "b": "The description of the specifications is so detailed that the program is clear line by line (at the level of each line).",
+   "c": "Finding out the customer's opinion and determining specifications.",
+   "d": "Transforming the requirements for a software item into an architecture that describes its top-level structure and identifies its software components."
+  },
+  "terms": [
+   {
+    "term": "software architectural design",
+    "ru": "software architecture design: top-level structure and components"
+   },
+   {
+    "term": "software item",
+    "ru": "software element (software configuration unit)"
+   },
+   {
+    "term": "software component",
+    "ru": "software component - a large functional piece of software"
+   },
+   {
+    "term": "top-level structure",
+    "ru": "top level structure"
+   },
+   {
+    "term": "software requirements definition",
+    "ru": "determination of software requirements"
+   },
+   {
+    "term": "software detailed design",
+    "ru": "detailed software design (down to modules ready for coding)"
+   }
+  ],
+  "solution": "Task for the stages of the software implementation process according to ISO/IEC 12207 / Common Frame (SLCP - Software Life Cycle Process). The correct keywords are **top-level structure** and **software components**.\nDetailing ladder: **requirements definition** (what the customer needs) → **architecture design** (what large parts the software consists of and how they are connected) → **detailed design** (each component is broken down into modules suitable for coding) → **construction** (coding and unit testing).\nAt the architecture stage, the requirements for a software element are transformed into a top-level structure with selected components - this is an almost verbatim formulation of the task from the standard.\nOptions a) and c) - work with requirements (earlier), b) - level of individual program lines (later). → d)",
+  "why": {
+   "a": "This is requirements analysis - part of software requirements definition: requirements are visually presented with diagrams (DFD, E-R diagrams, UML) and clarified step by step. The stage before architecture: here they figure out what the system should do, and not what parts it consists of.",
+   "b": "Line-by-line development of the program - the level of detailed design (software detailed design, design of programs/modules: flowcharts, pseudo-code) and the coding itself. The architecture does not go down to the lines - it works with large components.",
+   "c": "Collecting customer opinions and agreeing on specifications - identifying and defining requirements (requirements elicitation / definition), for example through interviews (hearing). This is the earliest stage: there is no architecture yet, there is only the question of “what is needed.”",
+   "d": "**Correct.** Converting requirements into a top-level structure highlighting software components is the main task of software architectural design according to ISO/IEC 12207 / Common Frame."
+  },
+  "memo": "Architecture is the “plan of the entire building”: how many floors and rooms (components), not where the outlets are (lines of code). The order of detailing is: requirements (what?) → architecture (what parts?) → detailed design (how is each module arranged?) → construction (code). I saw top-level structure + components - this is architectural design."
+ },
+ "2020A-A-50": {
+  "answer": "b",
+  "question": "Which of the following is an appropriate description of the practice of XP (eXtreme Programming)?",
+  "options": {
+   "a": "Test cases are created after the code has been written and it is confirmed that it can be integrated.",
+   "b": "Code integration and testing are continuously repeated.",
+   "c": "Code that passes the tests is not refactored until the next iteration.",
+   "d": "The customer is responsible for the specification of unit tests."
+  },
+  "terms": [
+   {
+    "term": "XP",
+    "full": "eXtreme Programming",
+    "ru": "extreme programming (agile methodology)"
+   },
+   {
+    "term": "CI",
+    "full": "Continuous Integration",
+    "ru": "continuous integration"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development (the test is written first)"
+   },
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code without changing behavior"
+   },
+   {
+    "term": "unit test / acceptance test",
+    "ru": "unit test / acceptance test"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming"
+   }
+  ],
+  "solution": "Question on knowledge of XP practices. The main ones: continuous integration, test-driven development (TDD: test-first), refactoring at any time, pair programming, short releases, on-site customer, collective code ownership.\nContinuous integration: code is merged into a common branch many times a day, and all tests are run each time. This is exactly “integration and testing are continuously repeated” → b).\nThe remaining options distort XP practices: the test is written **before** the code, refactoring is done constantly, unit tests are written by programmers.",
+  "why": {
+   "a": "It contradicts the practice of “test first” (test-first, TDD - Test-Driven Development, test-driven development): in XP, the test is written before the code, and the code is considered ready when the test passes.",
+   "b": "**Correct.** This is the practice of continuous integration: merging code frequently and running all tests immediately.",
+   "c": "In XP, refactoring is performed continuously, immediately after a test has passed (TDD cycle \"red → green → refactoring\"), rather than being postponed until the next iteration.",
+   "d": "Unit tests are written by programmers themselves. The customer in XP is responsible for acceptance tests / customer tests - checking that the user story is completed."
+  },
+  "memo": "XP takes good practices to the extreme: tests are good - write them FIRST; integration is good - do it CONTINUOUSLY; review is good - program IN PAIR; refactoring is good - do it CONSTANTLY. If an option puts something off “for later”, it’s not XP. Unit tests are for the programmer, acceptance tests are for the customer."
+ },
+ "2020A-A-51": {
+  "answer": "d",
+  "question": "According to the PMBOK Guide (Project Management Body of Knowledge), 6th edition, which of the following activities belongs to the planning process group in project resource management?",
+  "options": {
+   "a": "Acquire resources",
+   "b": "Control resources",
+   "c": "Development project team",
+   "d": "Estimate activity resources"
+  },
+  "terms": [
+   {
+    "term": "PMBOK",
+    "full": "Project Management Body of Knowledge",
+    "ru": "project management body of knowledge"
+   },
+   {
+    "term": "process group",
+    "ru": "process group"
+   },
+   {
+    "term": "project resource management",
+    "ru": "project resource management"
+   },
+   {
+    "term": "activity",
+    "ru": "project schedule operation (work)"
+   }
+  ],
+  "solution": "Question on the distribution of PMBOK 6 processes into groups. There are six processes in the Resource Management area:\n• Planning: Plan Resource Management, **Estimate Activity Resources**;\n• Execution: Acquire Resources, Develop Team, Manage Team;\n• Monitoring and control: Control Resources.\nIt is necessary to estimate how many people, equipment and materials each operation needs before starting work - this is planning → d).",
+  "why": {
+   "a": "Acquire resources - obtaining people, equipment and materials; execution group.",
+   "b": "Control resources - checking that resources are used according to plan; monitoring and controlling group.",
+   "c": "Develop project team (development of the project team) - increasing the competencies and cohesion of the team; execution group.",
+   "d": "**Correct.** Estimate activity resources is a planning team process in resource management."
+  },
+  "memo": "Look at the verb: Plan / Estimate / Define / Create / Develop ...plan - planning; Acquire / Develop team / Manage - execution; Control / Monitor - control. Estimate is always done before work - that means planning."
+ },
+ "2020A-A-52": {
+  "answer": "b",
+  "question": "The project activities and milestones are shown in the arrow diagram below. What is the effect of reducing the duration of operation D by 3 days?\n[The figure shows an arrow diagram. According to legend: above the arrow is the name of the operation, below it is the number of days; the dotted line is a fictitious operation. The nodes are numbered for convenience, in brackets - the duration in days: from the initial node 1 go A (6) to node 2 and C (7) to node 3. From node 2 - B (5) to node 4; from node 3 - D (5) to node 4 and a fictitious operation (dummy activity, dotted line, 0 days) to node 5. From node 4 - E (4), from node 5 - F (6); both lead to end node 6.]",
+  "options": {
+   "a": "The duration of the project will not change.",
+   "b": "The duration of the project will be reduced by 1 day.",
+   "c": "The duration of the project will be reduced by 2 days.",
+   "d": "The duration of the project will be reduced by 3 days."
+  },
+  "terms": [
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, ADM)"
+   },
+   {
+    "term": "dummy activity",
+    "ru": "dummy operation of zero duration"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path"
+   },
+   {
+    "term": "milestone",
+    "ru": "milestone, control point"
+   }
+  ],
+  "solution": "Critical path task: project duration = length of the longest path. Shortening an operation reduces the duration only while the path with it remains the longest.\n**Step 1.** All paths from start to finish:\n• A → B → E = 6 + 5 + 4 = 15;\n• C → D → E = 7 + 5 + 4 = **16** (critical);\n• C → dummy → F = 7 + 0 + 6 = 13.\n**Step 2.** D = 5 − 3 = 2: path C → D → E = 7 + 2 + 4 = 13.\n**Step 3.** Now the longest path is A → B → E = 15. Project: 16 → 15, that is, shorter by **1 day** → b).",
+  "why": {
+   "a": "Incorrect: D lies on the critical path C → D → E, so shortening it reduces the time until it hits the next longest path.",
+   "b": "**Correct.** It was 16 days (C → D → E), it became 15 - now the path A → B → E has become critical.",
+   "c": "It would be 2 days if the next longest journey was 14 days. Here it is 15 (A → B → E).",
+   "d": "3 days - the trap “the operation was shortened by 3 → the project was shorter by 3.” This would only be the case if all other routes were no longer than 13 days; the path A → B → E = 15 limits the payoff."
+  },
+  "memo": "Speeding up a critical operation gives a gain no greater than the difference between the critical path and the next longest one: here 16 − 15 = 1 day. Reduction by X days ≠ project shorter by X."
+ },
+ "2020A-A-53": {
+  "answer": "d",
+  "question": "The functional size of the new system is estimated at 500 function points - FP (Function Points). In addition to development, the project requires a total of 10 man-months to install the system and train developers. In addition, project management requires 10% of the total man-months for development, installation and training. How many total man-months are required for this project? Here the development productivity is 10 FP per person-month.",
+  "options": {
+   "a": "51",
+   "b": "60",
+   "c": "65",
+   "d": "66"
+  },
+  "terms": [
+   {
+    "term": "FP",
+    "full": "Function Point",
+    "ru": "function point - a unit of software functional size"
+   },
+   {
+    "term": "person-month",
+    "ru": "man-month"
+   },
+   {
+    "term": "productivity",
+    "ru": "productivity (volume of work per man-month)"
+   }
+  ],
+  "solution": "The task of estimating labor costs by functional size. The main thing is from what base to calculate 10% for management.\n**Step 1.** Development: 500 FP ÷ 10 FP/person-month. = 50 man-months.\n**Step 2.** Plus installation and training: 50 + 10 = 60 man-months.\n**Step 3.** Project management - 10% of all three types of work: 60 × 0.1 = 6.\n**Step 4.** Total: 60 + 6 = **66** → d).",
+  "why": {
+   "a": "51 = 50 + 10% × 10 - they took the development, but lost 10 man-months on installation and training, and 10% was calculated only from them.",
+   "b": "60 = 50 + 10 - development and installation with training, but forgot 10% for project management.",
+   "c": "65 = 50 + 10 + 10% × 50 - the percentage for management was taken only from development. According to the condition, the base is development, installation and training together (60).",
+   "d": "**Correct.** (500 ÷ 10 + 10) × 1.1 = 60 × 1.1 = 66 person-months."
+  },
+  "memo": "Pattern: Development Effort = Size ÷ Productivity; then add other work; overhead percentage - from the base that is named in the condition (here “of the total ... of development, installation, and education” - from all three)."
+ },
+ "2020A-A-55": {
+  "answer": "c",
+  "question": "Which of the following is the correct definition of TCO (Total Cost of Ownership) in relation to system cost?",
+  "options": {
+   "a": "This is the total cost at the time of implementation (installation) of the system.",
+   "b": "This is the total cost associated with developing business systems.",
+   "c": "This is the total cost, including costs from system implementation to its operation and maintenance/management.",
+   "d": "This is the total operating costs of systems related to communications and networks."
+  },
+  "terms": [
+   {
+    "term": "TCO",
+    "full": "Total Cost of Ownership",
+    "ru": "total cost of ownership"
+   },
+   {
+    "term": "initial cost",
+    "ru": "initial costs (purchase, implementation)"
+   },
+   {
+    "term": "running cost",
+    "ru": "current (operating) costs"
+   },
+   {
+    "term": "maintenance",
+    "ru": "support, technical maintenance"
+   }
+  ],
+  "solution": "The key is the word **Total** and **Ownership**: “everything it costs to own the system” over its entire lifespan.\nTCO = initial costs (initial cost: purchase, development, implementation) + running costs (operation, maintenance, management, user training, support) for the entire period of use.\nWe are looking for an option that covers the entire path from implementation through operation and maintenance → c).",
+  "why": {
+   "a": "Only initial costs at the time of implementation. This is only part of the TCO - without operation and maintenance.",
+   "b": "Development costs alone are also only a part of the initial costs.",
+   "c": "**Correct.** TCO covers the entire life cycle: implementation + operation + maintenance/management.",
+   "d": "Only running costs and only for the network part are too narrow."
+  },
+  "memo": "TCO = Total (all) Cost of Ownership (for the entire period of ownership) = initial cost + running cost. If the option costs only at one stage (installation, development, network operation) - this is not TCO."
+ },
+ "2020A-A-56": {
+  "answer": "d",
+  "question": "Which of the following in IT service management is an activity performed as part of management of incidents and service requests?",
+  "options": {
+   "a": "Assess whether customer satisfaction with the service desk is meeting agreed service targets and conduct analysis to identify opportunities for improvement",
+   "b": "Considering what to do when disk space reaches a threshold",
+   "c": "Study of the impact of changes made to the program",
+   "d": "Receive a crash message from the user and check if it corresponds to a known error"
+  },
+  "terms": [
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or reduction in service quality"
+   },
+   {
+    "term": "service request",
+    "ru": "service request - standard user request (access, information, replacement)"
+   },
+   {
+    "term": "known error",
+    "ru": "known error - problem with identified cause and workaround"
+   },
+   {
+    "term": "KEDB",
+    "full": "Known Error Database",
+    "ru": "known bug database"
+   },
+   {
+    "term": "service desk",
+    "ru": "service desk - a single point of contact between users and IT"
+   },
+   {
+    "term": "capacity management",
+    "ru": "power (capacity) management"
+   }
+  ],
+  "solution": "The task of distributing actions across ITSM processes. Incident management is about quickly restoring a service: accepting a user request, registering, classifying and restoring service as quickly as possible. A typical step is to check the treatment against the Known Error Database (KEDB): if the error is already known, there is a ready-made workaround.\nThe remaining options relate to other processes: service level, capacity, changes.\n→ d)",
+  "why": {
+   "a": "Comparing customer satisfaction with agreed targets and seeking improvements - service level management and continuous improvement rather than incident handling.",
+   "b": "The response to disk fullness approaching the threshold is capacity management: ensuring sufficient resources in the present and future.",
+   "c": "Assessing the impact of program changes - change management: analyzing the impact and risks before implementing the change.",
+   "d": "**Correct.** Receiving a failure message and checking against known errors is a classic incident management step that allows you to quickly apply a workaround."
+  },
+  "memo": "The process is recognized by the “object” in the following variant: user message about failure → incident; free space, resources, threshold → capacity; program change → change; agreed goals, satisfaction → service level."
+ },
+ "2020A-A-58": {
+  "answer": "c",
+  "question": "Which of the following descriptions of a system auditor is most appropriate?",
+  "options": {
+   "a": "The entire interview should be conducted by one (1) systems auditor as discrepancies in records may occur if multiple auditors are involved.",
+   "b": "The systems auditor should direct the audited unit to implement corrective actions to address the deficiencies identified during the interview.",
+   "c": "The systems auditor should endeavor to obtain documents and records that support the information obtained from the auditee during the interview.",
+   "d": "The systems auditor should select interviewees from among administrators who have served as auditors within the unit being audited."
+  },
+  "terms": [
+   {
+    "term": "system auditor",
+    "ru": "system auditor"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "audited department",
+    "ru": "department being audited (audit object)"
+   },
+   {
+    "term": "interviewee",
+    "ru": "interviewee, respondent"
+   },
+   {
+    "term": "improvement recommendation",
+    "ru": "recommendation for improvement"
+   }
+  ],
+  "solution": "Question on system audit technique (all options are about interviews). Interviews are only oral statements from those being tested; in itself it is weak evidence. The auditor's conclusion must be based on sufficient and reliable audit evidence, so what is said during the interview must be **corroborated with documents and records**.\nThe remaining options violate the role of the auditor: he does not give instructions, is not required to work alone, and selects interlocutors based on audit objectives rather than on their audit background.\nWe are looking for an option about **documents and records that support the information** → c).",
+  "why": {
+   "a": "There is no “only one auditor” requirement. On the contrary, they often work together (one asks, the other writes down), and discrepancies are resolved by checking with evidence.",
+   "b": "The auditor does not command those being audited: he makes recommendations for improvement (improvement recommendations) in the report, and instructions for improvement are given by the audit client (management). Otherwise, the auditor loses independence.",
+   "c": "**Correct.** The auditor supports the information from the interview with documents and records - this is how it becomes audit evidence.",
+   "d": "Interviewees are selected based on the goals and scope of the audit—those who know the work being audited. There is no reason to limit the circle to former auditors: the audit experience of the interlocutor is not relevant."
+  },
+  "memo": "The auditor believes only evidence: “they said at the interview” → “show the document.” If in the option the auditor instructs / orders the auditees, this is incorrect: the auditor only recommends, the instructions are given by the audit customer."
+ },
+ "2020A-A-59": {
+  "answer": "a",
+  "question": "Which of the following actions is most appropriate for the management executive to take to ensure the appearance of independence of the internal system auditor?",
+  "options": {
+   "a": "Assign a system auditor to the internal audit department",
+   "b": "Require the system auditor to continuously improve his IT skills",
+   "c": "Create an audit skills training system for a system auditor",
+   "d": "Identify and publish the knowledge and experience required by a systems auditor"
+  },
+  "terms": [
+   {
+    "term": "appearance of independence",
+    "ru": "external (organizational) independence - independence “in form”"
+   },
+   {
+    "term": "independence of mind",
+    "ru": "independence of thought - objectivity, impartiality “in essence”"
+   },
+   {
+    "term": "internal audit department",
+    "ru": "internal audit department (service)"
+   },
+   {
+    "term": "professional competence",
+    "ru": "professional competence of the auditor"
+   }
+  ],
+  "solution": "The key is the words **appearance of independence**. In system audit standards, there are two types of independence:\n• **external (in form, appearance / in appearance)** - the auditor is organizationally independent of those being audited: he is in a separate internal audit service, reporting to senior management, and not to the units being audited;\n• **internal (essentially, in mind / in fact)** - objectivity and impartiality of judgment.\nExternal independence is ensured by **organizational structure**—the placement of the auditor in an independent internal audit department. The remaining options are about qualifications, not about independence.\n→ a)",
+  "why": {
+   "a": "**Correct.** A separate internal audit department, not included in the units being audited, organizationally separates the auditor from the objects of audit - this is external independence.",
+   "b": "Continuous IT training - maintaining professional competence, not independence.",
+   "c": "Training in auditing skills is also the development of professional abilities (professional proficiency), and does not relate to independence.",
+   "d": "Determination of the required knowledge and experience - requirements for the qualifications of the auditor (competence requirements). This is about “can it”, not about “whether it depends”."
+  },
+  "memo": "appearance = “visibility, appearance”: independence should be visible from the outside - in the organizational structure (a separate audit department). Everything about training, knowledge, experience is competence, not independence."
+ },
+ "2020A-A-60": {
+  "answer": "b",
+  "question": "Which of the following actions is most appropriate in a software asset management audit?",
+  "options": {
+   "a": "It is checked whether compatibility with existing systems is assessed at the time of installation.",
+   "b": "Checks to see if evidence, such as a software-license certificate, is properly stored.",
+   "c": "Checks to see if failures can be contained using database partitioning or other methods.",
+   "d": "It is checked whether the organizational and functional structure of the software supplier is taken into account."
+  },
+  "terms": [
+   {
+    "term": "SAM",
+    "full": "Software Asset Management",
+    "ru": "software asset management"
+   },
+   {
+    "term": "software license",
+    "ru": "software license"
+   },
+   {
+    "term": "license certificate",
+    "ru": "certificate (confirmation) of license"
+   },
+   {
+    "term": "audit evidence",
+    "ru": "audit evidence"
+   },
+   {
+    "term": "database partitioning",
+    "ru": "database partitioning"
+   }
+  ],
+  "solution": "The key is what SAM (Software Asset Management) is: accounting for what software is installed and in what quantity and whether there is a legal license for each installation. The main risks are unlicensed use (copyright infringement, fines) and unnecessary expenses for unused licenses.\nTherefore, the SAM auditor checks the actual installations against the licenses and checks whether **evidence of right of use** is stored: license certificates, contracts, purchase documents → b).",
+  "why": {
+   "a": "Assessing compatibility with existing systems during installation is a matter of implementation and change management, i.e. technical quality. Does not apply to accounting for licenses and assets.",
+   "b": "**Correct.** Storing license confirmations (license certificates, contracts, purchase documents) is the main object of verification during a SAM audit: without them, it is impossible to prove the legality of using the software.",
+   "c": "Failure localization through database partitioning is a measure of reliability and availability. This is a matter of system reliability auditing, not software asset management.",
+   "d": "Taking into account the organizational structure of the software supplier is a criterion for vendor selection during procurement. It is not related to the control of licenses within the company."
+  },
+  "memo": "SAM is about the **right** to use software: how much is installed and what is licensed for. In the question about SAM audit, look for the word license: certificates, contracts, reconciliation of “installation vs. licenses.\""
+ },
+ "2020A-A-61": {
+  "answer": "c",
+  "question": "Which of the following is an explanation of application architecture, which (among others) comprises enterprise architecture?",
+  "options": {
+   "a": "It systematically describes the business processes or information flows required for a business strategy.",
+   "b": "It systematically describes the content of data required for business operations, the relationships or structures between data, etc.",
+   "c": "It systematically describes the functions or configurations of systems that support business processes.",
+   "d": "It systematically describes the technical components necessary for the development and operation of information systems."
+  },
+  "terms": [
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "BA",
+    "full": "Business Architecture",
+    "ru": "business architecture: processes and information flows"
+   },
+   {
+    "term": "DA",
+    "full": "Data Architecture",
+    "ru": "data architecture: content, connections, data structure"
+   },
+   {
+    "term": "AA",
+    "full": "Application Architecture",
+    "ru": "application architecture: functions and composition of systems"
+   },
+   {
+    "term": "TA",
+    "full": "Technology Architecture",
+    "ru": "technological architecture: hardware and software components"
+   }
+  ],
+  "solution": "EA (Enterprise Architecture) describes a company in four layers, from top to bottom:\n• **BA** (Business) – business processes and information flows;\n• **DA** (Data) - what data is needed, their connections and structure;\n• **AA** (Application) - which systems/functions support business processes;\n• **TA** (Technology) - technical components (hardware, OS, network, middleware).\nThey ask about application - we are looking for “functions or configurations of systems that support business processes.” → c)",
+  "why": {
+   "a": "This is business architecture (BA, Business Architecture): business processes and information flows under the business strategy. The top layer of EA, there is no talk about systems yet.",
+   "b": "This is a data architecture (DA, Data Architecture): data content, connections and structure - data models, ER diagrams.",
+   "c": "**Correct.** Application architecture (AA) describes the functions and configuration of information systems that support business processes.",
+   "d": "This is a technology architecture (TA, Technology Architecture): technical components (hardware, software, networks) for the development and operation of systems. Bottom layer EA."
+  },
+  "memo": "Four layers of EA from top to bottom - B-D-A-T: **B**usiness (processes) → **D**ata (data) → **A**pplication (system functions) → **T**echnology (hardware and platforms). Key words: process/information flow → BA; data relations/structure → DA; functions/system configuration → AA; technical components → TA."
+ },
+ "2020A-A-63": {
+  "answer": "a",
+  "question": "Which of the following is a suitable example of using BI (Business Intelligence)?",
+  "options": {
+   "a": "Analyze large amounts of data accumulated in a business system to evaluate performance results and develop a business strategy.",
+   "b": "Computerize day-to-day routine work, such as decision requests, so that such procedures are guaranteed to be carried out and completed quickly.",
+   "c": "Enabling employees to access online learning materials and managing their learning and progress.",
+   "d": "Obtaining publications such as competitors' annual reports to understand their business strategies and financial position."
+  },
+  "terms": [
+   {
+    "term": "BI",
+    "full": "Business Intelligence",
+    "ru": "business analytics: data analysis for decision making"
+   },
+   {
+    "term": "data warehouse",
+    "ru": "data warehouse"
+   },
+   {
+    "term": "OLAP",
+    "full": "Online Analytical Processing",
+    "ru": "operational analytical processing"
+   },
+   {
+    "term": "workflow system",
+    "ru": "document flow and approval system"
+   },
+   {
+    "term": "e-learning",
+    "ru": "e-learning"
+   }
+  ],
+  "solution": "BI (Business Intelligence) is a technology and practice in which **large volumes of data** accumulated in internal systems (sales, finance, warehouse) are collected in a data warehouse and analyzed (OLAP, reports, dashboards, data mining) so that management can make decisions: evaluate the results and develop a strategy.\nBI signs in the variant: accumulated data + analysis + decisions/strategy → a).",
+  "why": {
+   "a": "**Correct.** Analyzing the data accumulated in a business system to evaluate results and develop a strategy is BI.",
+   "b": "Automation of approvals and routine procedures - document flow and approvals system (workflow system). It speeds up operations rather than analyzing data for strategy.",
+   "c": "Online e-learning taking into account academic performance - e-learning and LMS (Learning Management System - learning management system).",
+   "d": "Studying competitors' annual reports - competitive intelligence using open sources (competitive intelligence, desk research). There is no analysis of our own accumulated data using IT tools."
+  },
+  "memo": "Intelligence here is “information, intelligence,” as in CIA (Central Intelligence Agency - CIA): BI turns the company’s accumulated data into knowledge for decisions. You see large volume of accumulated data + decision/strategy - this is BI."
+ },
+ "2020A-A-65": {
+  "answer": "a",
+  "question": "Which of the following actions should you perform when planning automation (computerization planning)?",
+  "options": {
+   "a": "When planning the organizational structure for creating (developing) a system, clarify what roles are assigned to business units and the IT department (information-system department); when considering costs, clarify the basis for calculating the cost of development, operation and maintenance.",
+   "b": "Define interfaces, such as screens and forms, based on the requirements definition document and describe them in a design document.",
+   "c": "Maintain and manage the system to ensure it fits the business and environment, analyzing the details of modification requests and understanding their potential impact.",
+   "d": "Schedule system startup and shutdown, file monitoring and maintenance, and verify that business operations are running smoothly."
+  },
+  "terms": [
+   {
+    "term": "computerization planning",
+    "ru": "automation (system) planning - pre-development stage"
+   },
+   {
+    "term": "SLCP",
+    "full": "Software Life Cycle Process",
+    "ru": "software life cycle processes"
+   },
+   {
+    "term": "requirements definition",
+    "ru": "requirements definition"
+   },
+   {
+    "term": "modification request",
+    "ru": "change request"
+   },
+   {
+    "term": "maintenance / operation",
+    "ru": "maintenance / operation"
+   }
+  ],
+  "solution": "Task for the stages of the system life cycle (SLCP - Software Life Cycle Process, software life cycle processes): planning → determination of requirements → development (design, programming, tests) → operation → maintenance. You need to find out which option belongs to the very first stage.\nAutomation planning (computerization planning) resolves issues “before development”: goals and boundaries of the system, project plan, **organization** (who is responsible for what - business or IT), **budget** and the basis for calculating costs for the entire life cycle, evaluation of the effect.\nRoles of departments + cost basis → a). The remaining options are design, maintenance and operation.",
+  "why": {
+   "a": "**Correct.** The distribution of roles between business and IT in the organizational structure of the project and the basis for calculating the costs of development, operation and maintenance are typical automation planning tasks.",
+   "b": "This is the design stage (system design / external design): interfaces - screens, forms - are designed according to ready-made requirements. Comes after planning and defining requirements.",
+   "c": "This is a maintenance process: the system is already working, it is adjusted to changes in the business and environment, requests for changes and their impact are analyzed (impact analysis).",
+   "d": "This is the operation process: scheduled startup and shutdown, monitoring, file maintenance, making sure the business runs smoothly."
+  },
+  "memo": "Determine the stage by the “verb”: plan roles / cost basis - planning; determine screens and forms - design; modification requests - support; startup, shutdown, monitoring - operation. The more “abstract” and “more monetary” the action (roles, budget), the earlier the stage."
+ },
+ "2020A-A-66": {
+  "answer": "a",
+  "question": "According to Philip Kotler's “competitive strategy,” which of the following describes a company that does not have a high market share but has quantitatively greater management resources?",
+  "options": {
+   "a": "Market challenger",
+   "b": "Follower (market follower)",
+   "c": "Market leader",
+   "d": "Market nicher"
+  },
+  "terms": [
+   {
+    "term": "market leader",
+    "ru": "market leader"
+   },
+   {
+    "term": "market challenger",
+    "ru": "challenger to leader"
+   },
+   {
+    "term": "market follower",
+    "ru": "follower"
+   },
+   {
+    "term": "market nicher",
+    "ru": "niche specialist - a specialist in a narrow segment"
+   },
+   {
+    "term": "management resources",
+    "ru": "management resources: people, things, money, information"
+   }
+  ],
+  "solution": "The task is to classify Kotler’s competitive positions according to the company’s resources: **quantity** of resources (many/few) × **quality** of resources (high/low, that is, uniqueness, strong brand, technology):\n• a lot + high quality → **leader** (leader): the largest share;\n• a lot + low quality → **challenger** (challenger): there are a lot of resources, but the share is not the first - attacks the leader;\n• small + high quality → **niche** (nicher): unique in a narrow segment;\n• few + low quality → **follower** (follower): copies the leader.\n“The share is not the highest, but there are a lot of resources quantitatively” → a).",
+  "why": {
+   "a": "**Correct.** Challenger is a large company with great resources, but not the first in terms of share; his strategy is differentiation and attack on the leader.",
+   "b": "Follower - there are few resources and they are not unique; strategy - imitation of successful decisions of a leader with minimal costs.",
+   "c": "Leader - the largest market share and resources, large in both quantity and quality. Contradicts the “no high share” condition.",
+   "d": "Nishevik (nicher) - resources are quantitatively small, but they are qualitatively strong (unique technology, expertise); specializes in a narrow segment."
+  },
+  "memo": "2x2 grid “quantity × quality of resources”: Leader - a lot and good, Challenger - a lot, but not the best, Nicher - few, but unique, Follower - few and usual. Challenger - \"challenger\": to challenge a leader, large resources are needed."
+ },
+ "2020A-A-67": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate explanation for telemarketing?",
+  "options": {
+   "a": "Direct marketing, which involves calling people at home asking for donations, opinions, or purchases.",
+   "b": "Direct marketing, which sells products and services and builds relationships with customers over the Internet.",
+   "c": "Direct marketing, which sends offers, advertisements, reminders, or other materials to a specific person at a specific address.",
+   "d": "Direct marketing that sends sales notifications, site update links, meeting information, or delivery reminders to large groups of people."
+  },
+  "terms": [
+   {
+    "term": "telemarketing",
+    "ru": "telemarketing - sales and surveys by telephone"
+   },
+   {
+    "term": "direct marketing",
+    "ru": "direct marketing - targeted communication to the client"
+   },
+   {
+    "term": "direct-mail marketing",
+    "ru": "direct mail"
+   },
+   {
+    "term": "online marketing",
+    "ru": "internet marketing"
+   },
+   {
+    "term": "mobile marketing",
+    "ru": "mobile marketing (SMS, push notifications)"
+   }
+  ],
+  "solution": "All four options are forms of direct marketing; they differ in **channel**. The clue is in the word: tele- (as in telephone) - “at a distance, by telephone.” Telemarketing is calling people asking them to buy, donate, or answer questions.\nWe are looking for an option with the word **calling** - this is a).",
+  "why": {
+   "a": "**Correct.** Calling people at home asking for a purchase, donation or opinion is the classic definition of telemarketing.",
+   "b": "Internet marketing (online marketing, e-marketing): selling and building relationships with customers via the Internet. The channel is a network, not a phone.",
+   "c": "Direct mail marketing: Offers and reminders are sent to a specific mailing address.",
+   "d": "Mobile marketing: notifications, links and reminders are sent en masse to mobile devices (SMS, push). This is a newsletter, not a call."
+  },
+  "memo": "tele-phone → tele-marketing: selling by voice over the phone. Pairs “channel → type of direct marketing”: calling → telemarketing, address → direct mail, internet → online marketing, alerts/reminders to large groups → mobile marketing."
+ },
+ "2020A-A-68": {
+  "answer": "d",
+  "question": "Which of the following is predominantly tacit knowledge?",
+  "options": {
+   "a": "List of countries and their capitals",
+   "b": "Inventory (register) of assets",
+   "c": "Contents of the instructions for the washing machine",
+   "d": "How to ride a bike"
+  },
+  "terms": [
+   {
+    "term": "tacit knowledge",
+    "ru": "tacit (hidden) knowledge - experience, skills, intuition"
+   },
+   {
+    "term": "explicit knowledge",
+    "ru": "explicit knowledge - recorded in documents"
+   },
+   {
+    "term": "knowledge management",
+    "ru": "knowledge management"
+   },
+   {
+    "term": "SECI model",
+    "ru": "Nonaka–Takeuchi model: transformation of tacit knowledge into explicit knowledge and vice versa"
+   }
+  ],
+  "solution": "Contrasting two types of knowledge (knowledge management).\n• **Tacit knowledge** (tacit knowledge) - experience and skills that are difficult to express in words or write down; transmitted through practice and observation.\n• **Explicit knowledge** (explicit knowledge) - something that has already been written down or is easily written down: lists, documents, instructions.\nCheck: can you master this just by reading the text? You can’t learn to ride a bike from a book—you need experience and a sense of balance. → d)",
+  "why": {
+   "a": "A list of countries and capitals is a ready-made text or table, i.e. explicit knowledge: it can be read and learned.",
+   "b": "An inventory of assets is a document register, explicit knowledge: the data is already formalized and recorded.",
+   "c": "The instructions for a washing machine are a classic example of explicit knowledge: it is specifically written down to be passed on to others.",
+   "d": "**Correct.** The ability to balance on a bicycle is not expressed in words and is acquired only by practice - typical tacit knowledge."
+  },
+  "memo": "tacit - from lat. tacitus, “silent” (cf. tacit agreement - tacit agreement): knowledge that is “silent” - you cannot express it or write it down. Test: if you can learn from the document - explicit; if only with hands and experience - tacit."
+ },
+ "2020A-A-69": {
+  "answer": "a",
+  "question": "Which of the following is an appropriate description of CRM (Customer Relationship Management) software?",
+  "options": {
+   "a": "Mainly provides online tools for sales, customer service and marketing.",
+   "b": "Mainly provides partner relationship management.",
+   "c": "Supports direct-marketing campaigns only.",
+   "d": "Provides information and tools to improve the productivity of call center, help desk, and customer service employees—primarily over the phone."
+  },
+  "terms": [
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "PRM",
+    "full": "Partner Relationship Management",
+    "ru": "partner relationship management"
+   },
+   {
+    "term": "help desk",
+    "ru": "customer support"
+   },
+   {
+    "term": "CTI",
+    "full": "Computer Telephony Integration",
+    "ru": "integration of telephony with computer (call centers)"
+   }
+  ],
+  "solution": "CRM is a system that collects all customer information in one place and supports three “client” processes: **sales, customer service and marketing**. The goal is to retain customers and increase their value to the company.\nDistractive options narrow CRM to one function (“only”, “mainly by phone”) or replace clients with partners. A broad and correct description is a).",
+  "why": {
+   "a": "**Correct.** Sales + service + marketing are the three classic modules of a CRM system.",
+   "b": "This is PRM (Partner Relationship Management): working with dealers and intermediaries, and not with end customers.",
+   "c": "The word **only** is a trap: direct marketing campaigns are just one of the CRM modules, and not all of its functionality.",
+   "d": "This is a description of software for call centers and support services (contact center / help desk software, CTI). One narrow part of customer service and only by phone is not CRM in its entirety."
+  },
+  "memo": "CRM = “three pillars” of the client: Sales, Service, Marketing. If the option narrows the system with the words only or mainly by phone, this is not CRM. Customer → CRM, Partner → PRM, Supplier → SRM/SCM."
+ },
+ "2020A-A-71": {
+  "answer": "d",
+  "question": "Which of the following is an explanation of the sharing economy?",
+  "options": {
+   "a": "It is a concept that uses IT to effectively manage and operate renewable energy and urban infrastructure, leading to improved quality of life for people and helping to achieve continuous economic growth.",
+   "b": "This is the concept that the productivity of the entire economy increases as a result of the use of IT, and the gap between supply and demand is eliminated through the development of SCM (Supply Chain Management), leading to sustainable growth without inflation.",
+   "c": "It is a mechanism in which business activities combine over-the-counter and online sales, and the strengths of both channels are used and combined to increase overall sales.",
+   "d": "It is a mechanism, primarily between individuals, in which community functions and other social networking functions are used to share, lend, or borrow unemployed assets owned by individuals."
+  },
+  "terms": [
+   {
+    "term": "sharing economy",
+    "ru": "sharing economy"
+   },
+   {
+    "term": "smart city",
+    "ru": "\"smart city\""
+   },
+   {
+    "term": "new economy",
+    "ru": "“new economy” - growth without inflation due to IT"
+   },
+   {
+    "term": "click and mortar",
+    "ru": "combination of offline store and online sales"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   }
+  ],
+  "solution": "The key is the word **sharing**. The sharing economy is when individuals, through online platforms and social networks, rent, borrow or share with each other what they have idle: a car (car sharing), housing (Airbnb), things, tools. Features in the option: **between individuals** (C2C, between individuals) + **share, lend, borrow** + **idle/unused assets** (idle assets).\nThe remaining options are definitions of other exam concepts. → d).",
+  "why": {
+   "a": "Smart city: IT for efficient management of renewable energy and urban infrastructure for quality of life and sustainable growth. This is about the city, not about the exchange of things between people.",
+   "b": "New Economy: The theory that IT and SCM development bridge the gap between supply and demand and enable long-term, inflation-free growth. The macroeconomic concept has nothing to do with sharing.",
+   "c": "Click and mortar: A combination of physical and online sales to leverage the strengths of both channels. This is a company sales model, not an exchange between individuals.",
+   "d": "**Correct.** Individuals through social networks share, rent out and take unused property for temporary use - this is the sharing economy."
+  },
+  "memo": "sharing = \"share\". You see between individuals + share/lend/borrow + idle (unused) assets - this is a sharing economy. For those distracted: renewable energy + urban infrastructure → smart city; growth free from inflation → new economy; over-the-counter + Internet sales → click and mortar."
+ },
+ "2020A-A-72": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic of an IC tag (IC tag; IC - Integrated Circuit), i.e. RFID (Radio Frequency IDentification)?",
+  "options": {
+   "a": "It processes a large amount of information. Therefore, it uses an external storage device to store information.",
+   "b": "It is stain-resistant and the recorded information can be read from the outside of the package.",
+   "c": "It is used by inserting a tag into a special magnetic reader.",
+   "d": "It uses GPS (Global Positioning System) to display location information or attribute information about the current location."
+  },
+  "terms": [
+   {
+    "term": "RFID",
+    "full": "Radio Frequency IDentification",
+    "ru": "radio frequency identification, contactless radio reading"
+   },
+   {
+    "term": "IC tag",
+    "ru": "IC tag: memory chip + antenna"
+   },
+   {
+    "term": "IC",
+    "full": "Integrated Circuit",
+    "ru": "integrated circuit, microcircuit"
+   },
+   {
+    "term": "magnetic card",
+    "ru": "magnetic card (with magnetic stripe)"
+   },
+   {
+    "term": "GPS",
+    "full": "Global Positioning System",
+    "ru": "global positioning system"
+   }
+  ],
+  "solution": "Definition of technology. RFID - radio frequency identification: tag (IC tag) = memory chip + antenna. The reader exchanges data with it **via radio, without contact** and without line of sight; The passive tag even receives power from the reader's radio waves.\nHence the main properties: data can be read **through the packaging**, from a distance, and dirt and scratches do not interfere with reading (unlike a barcode, which must be visible and clean). The tag stores a small amount of data in its own chip.\nThis is exactly option b). → b)",
+  "why": {
+   "a": "Incorrect: the data is stored in the memory of the tag chip itself; it does not have any external storage. And the amount of this memory is small (often only an identifier), and detailed information about the product is kept in a database on the server.",
+   "b": "**Correct.** Radio exchange without contact: the tag is read through the packaging and at a distance, surface contamination does not interfere - therefore RFID is used for accounting of goods, traceability and access control.",
+   "c": "This is a description of a magnetic card (magnetic stripe card): it is inserted or swiped through a magnetic card reader. RFID is a contactless technology; you don’t need to insert anything.",
+   "d": "This is a GPS navigation system (for example, a car navigator): the location is determined by satellite signals. The IC tag has neither a GPS receiver nor a display - it only stores and transmits data at the request of the reader."
+  },
+  "memo": "RF = Radio Frequency → “on the radio” → without contact and line of sight → readable through the box and dirt. Traps: “insert / magnetic reader” - magnetic card; “GPS / location” - navigation; “large amount / external storage” is not about the label."
+ },
+ "2020A-A-73": {
+  "answer": "d",
+  "question": "Which of the following is an example of CGM (Consumer Generated Media)?",
+  "options": {
+   "a": "The company's website, through which the company publishes information for individual investors about the state of its management, financial position and dynamics of operating results.",
+   "b": "The company’s website, through which the company transmits information to a wide range of consumers about the characteristics of its products and how to use them.",
+   "c": "A government agency's website through which the agency publishes information about its policies and administrative services to citizens.",
+   "d": "A website, such as a blog or SNS (Social Networking Service), in which an individual sends information about the ratings of products they have used to an indefinite number of people."
+  },
+  "terms": [
+   {
+    "term": "CGM",
+    "full": "Consumer Generated Media",
+    "ru": "media whose content is created by consumers themselves"
+   },
+   {
+    "term": "UGC",
+    "full": "User Generated Content",
+    "ru": "user-generated content (close synonym for CGM)"
+   },
+   {
+    "term": "SNS",
+    "full": "Social Networking Service",
+    "ru": "social network"
+   },
+   {
+    "term": "IR",
+    "full": "Investor Relations",
+    "ru": "investor relations"
+   },
+   {
+    "term": "word of mouth",
+    "ru": "word of mouth, rumor"
+   }
+  ],
+  "solution": "The key is in the decoding itself: Consumer **Generated** Media - media in which the content is created **by consumers themselves**, and not by companies or the state. Examples: blogs, social networks, review sites, video hosting sites with user videos - essentially, word of mouth on the Internet.\nIn options a)–c), the information is published by the organization; only in d) the author is a private person sharing a review of the product → d).",
+  "why": {
+   "a": "IR website (IR - Investor Relations): the company itself discloses information to investors. The author is a company, not a consumer.",
+   "b": "A corporate website about products is a company’s own media, a tool for its marketing. The content is created by the company.",
+   "c": "Portal of a government agency for informing citizens (government public relations). Content is created by the agency, not consumers.",
+   "d": "**Correct.** A blog or SNS where a private person talks to a large audience about the products they have used is a typical CGM."
+  },
+  "memo": "Look at the content author: Consumer Generated - written by a consumer. If in the “company / agency publications” option, this is not CGM. A close synonym is UGC (User Generated Content)."
+ },
+ "2020A-A-74": {
+  "answer": "c",
+  "question": "Which of the following computing concepts describes the idea of physical objects—such as devices, vehicles, and buildings—that are connected to the Internet and are able to identify themselves to other devices?",
+  "options": {
+   "a": "Computer networks",
+   "b": "Deep learning",
+   "c": "Internet of things",
+   "d": "Network topology"
+  },
+  "terms": [
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "deep learning",
+    "ru": "deep learning - multilayer neural networks"
+   },
+   {
+    "term": "network topology",
+    "ru": "network topology - node connection diagram"
+   },
+   {
+    "term": "M2M",
+    "full": "Machine to Machine",
+    "ru": "machine-to-machine interaction without human intervention"
+   }
+  ],
+  "solution": "Definition question. **Internet of Things** (IoT - Internet of Things): not only computers and smartphones are connected to the Internet, but also ordinary physical “things” - household appliances, cars, buildings, sensors in production. Each thing has a unique identifier, communicates about itself and exchanges data with other devices without human intervention (M2M - Machine to Machine, machine-to-machine interaction).\nSign: **physical objects (things) + connected to the Internet + identify themselves** → c).",
+  "why": {
+   "a": "Computer networks are a general concept: computers and other devices connected to exchange data. The Internet of Things works on top of networks, but the word “network” itself does not mean that physical objects like cars and buildings that identify themselves are connected.",
+   "b": "Deep learning is a machine learning method based on multilayer neural networks (image and speech recognition). It's a way of analyzing data rather than connecting things to the internet.",
+   "c": "**Correct.** Physical objects (devices, cars, buildings) connected to the Internet and communicating about themselves to other devices is the definition of the Internet of Things.",
+   "d": "Network topology is a diagram of how nodes are connected: bus, star, ring, mesh. Describes the \"shape\" of the network, not what is connected to it."
+  },
+  "memo": "Internet of **Things** - “Internet of things”: things = physical objects (devices, vehicles, buildings). If it is not people and computers that connect to the Internet, but objects that communicate about themselves, this is IoT."
+ },
+ "2020A-A-75": {
+  "answer": "c",
+  "question": "Which of the following is the main role of the manufacturing department in a company?",
+  "options": {
+   "a": "Attracting, developing and retaining personnel (labor force) and maintaining personnel records about employees",
+   "b": "Financial asset management and financial accounting",
+   "c": "Production of products and services",
+   "d": "Selling products and services"
+  },
+  "terms": [
+   {
+    "term": "manufacturing department",
+    "ru": "production department"
+   },
+   {
+    "term": "HR",
+    "full": "Human Resources",
+    "ru": "personnel management, personnel department"
+   },
+   {
+    "term": "finance / accounting department",
+    "ru": "financial department, accounting"
+   },
+   {
+    "term": "sales department",
+    "ru": "sales department"
+   }
+  ],
+  "solution": "Question about the functional structure of a company (functional organization): each department is responsible for its own function. Manufacturing - “manufacture”, which means that the production department **produces** products (and services). The remaining options are HR, Finance and Sales functions. → c)",
+  "why": {
+   "a": "Attracting, developing and retaining employees and personnel records is a function of the personnel department, HR (Human Resources - personnel management).",
+   "b": "Financial asset management and financial accounting is a function of the finance / accounting department.",
+   "c": "**Correct.** Producing products and services is the primary responsibility of the manufacturing department.",
+   "d": "Selling products and services is a function of the sales department or marketing, not production."
+  },
+  "memo": "manufacture - from lat. manu factum, “made by hand” (hence “manufacture”) → production. Functional departments are named according to their function: manufacturing - does, sales - sells, finance - counts money, HR - works with people."
+ },
+ "2020A-A-76": {
+  "answer": "c",
+  "question": "Which of the following is a manager whose main responsibility is the security of company information and data?",
+  "options": {
+   "a": "CCO (Chief Compliance Officer - director of compliance, i.e. compliance with laws and regulatory requirements)",
+   "b": "CIO (Chief Information Officer - Director of Information Technology)",
+   "c": "CISO (Chief Information Security Officer)",
+   "d": "COO (Chief Operating Officer)"
+  },
+  "terms": [
+   {
+    "term": "CISO",
+    "full": "Chief Information Security Officer",
+    "ru": "information security director"
+   },
+   {
+    "term": "CIO",
+    "full": "Chief Information Officer",
+    "ru": "Director of Information Technology"
+   },
+   {
+    "term": "CCO",
+    "full": "Chief Compliance Officer",
+    "ru": "Compliance Director"
+   },
+   {
+    "term": "COO",
+    "full": "Chief Operating Officer",
+    "ru": "operations director"
+   }
+  ],
+  "solution": "A question about deciphering C-level (senior management) abbreviations. All names are based on the pattern Chief + [area] + Officer. We need the “information security” area - Information **Security**, i.e. the letters IS. They are only available in CISO. → c)",
+  "why": {
+   "a": "CCO - Chief Compliance Officer, compliance director: monitors compliance with laws, regulations and internal rules. Sometimes Chief Communications Officer (communications director) is also abbreviated this way - but neither one nor the other is about information security.",
+   "b": "CIO - Chief Information Officer, IT Director: responsible for IT strategy and investments in information systems in general. Security falls under his umbrella, but the primary responsibility for it lies with the individual CISO role.",
+   "c": "**Correct.** CISO - Chief Information Security Officer: the main responsibility is the company's information security.",
+   "d": "COO - Chief Operating Officer, operating director: manages the daily operating activities of the company, the second person after the CEO (Chief Executive Officer - General Director)."
+  },
+  "memo": "Parse the abbreviation according to the words: Chief + region + Officer. S in CISO = Security. CIO without S is IT in general, CISO with S is security."
+ },
+ "2020A-A-77": {
+  "answer": "d",
+  "question": "Which of the following is a method of teaching and training personnel in which trainees participate in simulated business activities, interact with others to gain experience, and try different behavioral strategies?",
+  "options": {
+   "a": "Case study",
+   "b": "Debate",
+   "c": "Method of “incoming documents” (in-basket)",
+   "d": "Role-playing game (role-playing; in the original with a typo - “Roll-playing”)"
+  },
+  "terms": [
+   {
+    "term": "role-playing",
+    "ru": "role-playing game - role-playing a situation"
+   },
+   {
+    "term": "case study",
+    "ru": "case analysis - analysis of a real example"
+   },
+   {
+    "term": "in-basket",
+    "ru": "in-tray exercise method"
+   },
+   {
+    "term": "OJT",
+    "full": "On-the-Job Training",
+    "ru": "on-the-job training"
+   }
+  ],
+  "solution": "Question on personnel training methods. Key features in the condition: **simulated business activities** (simulated situation), **interact with other people** (interaction with people) and **try out different strategies** (try different behavior options).\nThis is all a role-playing game: participants are given roles (salesman and client, boss and subordinate), and they role-play the situation, trying different approaches, and then discuss the result.\nIn the original version there is a typo “Roll-playing” - meaning role-playing → d).",
+  "why": {
+   "a": "Case study: students analyze a description of a real situation and discuss solutions. This is analysis and discussion, not role-playing the situation.",
+   "b": "Debate: Two sides argue reasonedly about a given topic. Develops reasoning but does not model business activities and role interactions.",
+   "c": "Method of “incoming documents” (in-basket, in-tray): the participant, alone and in a limited time, sorts out the “inbox” - letters, memos - sets priorities and makes decisions. Trains management decisions, not interactions with other people.",
+   "d": "**Correct.** Role-playing: Participants play roles in a simulated business situation, interact with each other, and try different strategies."
+  },
+  "memo": "role-playing = “play a role”: if the description contains **interact with other people** and **simulated**, it is a role-playing game. In-basket - “in-basket” on the manager’s desk: working with papers alone. Case study - analysis of someone else's story."
+ },
+ "2020A-A-78": {
+  "answer": "c",
+  "question": "Which of the following is an inventory asset valuation method in which the unit price of the inventory is recalculated using the formula below each time a new shipment is received?\n(Cost of goods received + Cost of goods in warehouse) / (Number of goods received + Number of goods in warehouse)",
+  "options": {
+   "a": "Final acquisition cost method, final purchase cost method",
+   "b": "FIFO method - “first in, first out” (first-in first-out method)",
+   "c": "Moving average method",
+   "d": "Periodic average method, periodic average method"
+  },
+  "terms": [
+   {
+    "term": "inventory valuation",
+    "ru": "inventory valuation (cost per unit in warehouse)"
+   },
+   {
+    "term": "moving average method",
+    "ru": "moving average method"
+   },
+   {
+    "term": "periodic average method",
+    "ru": "period average method"
+   },
+   {
+    "term": "FIFO",
+    "full": "First-In, First-Out",
+    "ru": "first in, first out"
+   },
+   {
+    "term": "final acquisition cost method",
+    "ru": "valuation based on last purchase price"
+   }
+  ],
+  "solution": "The key is the words **each time that a new inventory asset is received** (“every time upon receipt”).\nThe formula is the weighted average price: we divide the entire cost (old balance + new batch) by the entire quantity. If such averaging is recalculated **for each receipt**, the average price “slides” following purchases - this is the moving average method.\nIf they averaged once for the entire period (month) for all receipts at once, there would be an average method for the period. → c).",
+  "why": {
+   "a": "Final acquisition cost method: The entire balance is valued at the price of the most recent purchase. There is no averaging.",
+   "b": "FIFO (first-in first-out): it is considered that the earliest batches are written off first, so the balance is valued at the prices of the latest receipts. Lots are counted individually and not averaged.",
+   "c": "**Correct.** Moving average: the average price is recalculated using the formula (cost of balance + cost of receipt) / (amount of balance + quantity of receipt) for each receipt.",
+   "d": "Periodic average method (periodic weighted average): the average price is calculated once at the end of the period - (the cost of the initial balance + the cost of all receipts for the period) / (total quantity). Not “every time upon admission.”"
+  },
+  "memo": "Moving - “moves” with each delivery: recalculation with each receipt. Periodic - “once per period”: one recalculation at the end of the month. Both are weighted averages, differing only in the moment of recalculation."
+ },
+ "2020A-A-79": {
+  "answer": "d",
+  "question": "Which of the following profits is calculated in the income statement using the formula below if Japanese company accounting rules are applied?\nOperating profit + (Non-operating revenue − Non-operating expense)",
+  "options": {
+   "a": "Net profit for the period (current net profit)",
+   "b": "Profit before taxes for the period (current net profit before taxes)",
+   "c": "Extraordinary profit",
+   "d": "Ordinary profit, profit from ordinary activities (ordinary profit)"
+  },
+  "terms": [
+   {
+    "term": "income statement",
+    "ru": "profit and loss statement (P/L)"
+   },
+   {
+    "term": "operating profit",
+    "ru": "operating profit (from core activities)"
+   },
+   {
+    "term": "non-operating revenue / expense",
+    "ru": "non-operating income/expenses (interest, dividends)"
+   },
+   {
+    "term": "ordinary profit",
+    "ru": "ordinary profit (from ordinary activities)"
+   },
+   {
+    "term": "extraordinary profit / loss",
+    "ru": "extraordinary gains/losses (one-time)"
+   }
+  ],
+  "solution": "Japanese income statement profit ladder problem. Each stage is derived from the previous one:\n**Step 1.** Revenue − cost = gross profit.\n**Step 2.** Gross profit - selling and administrative expenses (SG&A - Selling, General and Administrative expenses) = operating profit.\n**Step 3.** Operating profit + non-operating income − non-operating expenses = **ordinary profit**.\n**Step 4.** Ordinary profit + extraordinary income - extraordinary loss = net profit before taxes.\n**Step 5.** Profit before tax - taxes = net profit.\nThe formula in the condition is step 3 → d).",
+  "why": {
+   "a": "Net profit (current net profit) is the last step: profit before tax minus income tax. Before it, emergency items and taxes are also taken into account.",
+   "b": "Net profit before taxes = ordinary profit + extraordinary income − extraordinary loss. This is the next step after ordinary profit.",
+   "c": "Extraordinary profit - one-time income outside normal activities, for example from the sale of fixed assets. This is a separate item, and not the result of a formula with non-operating items.",
+   "d": "**Correct.** Ordinary profit = operating profit + non-operating revenue − non-operating expense - the result of core and ordinary financial activities before extraordinary items and taxes."
+  },
+  "memo": "The order of steps is: Gross → Operating → Ordinary → Before taxes → Net. Pairs of articles go in order: “non-operating” (non-operating) turn Operating into Ordinary, “extraordinary” (extraordinary) turn Ordinary into profit before taxes. Ordinary (“ordinary”) - everything that happens regularly; extra-ordinary - “extraordinary”, one-time."
+ },
+ "2020A-A-80": {
+  "answer": "c",
+  "question": "Which of the following organizations manages the standardization of technologies used on the Internet and develops technical specifications in the form of RFCs (Request for Comments, a series of Internet standards documents)?",
+  "options": {
+   "a": "ANSI (American National Standards Institute)",
+   "b": "IEEE (Institute of Electrical and Electronics Engineers)",
+   "c": "IETF (Internet Engineering Task Force - Internet Engineering Council)",
+   "d": "NIST (National Institute of Standards and Technology - US National Institute of Standards and Technology)"
+  },
+  "terms": [
+   {
+    "term": "RFC",
+    "full": "Request for Comments",
+    "ru": "Internet Standards Document Series"
+   },
+   {
+    "term": "IETF",
+    "full": "Internet Engineering Task Force",
+    "ru": "Internet Engineering Council, developer of the RFC"
+   },
+   {
+    "term": "IEEE",
+    "full": "Institute of Electrical and Electronics Engineers",
+    "ru": "Institute of Electrical and Electronics Engineers"
+   },
+   {
+    "term": "ANSI",
+    "full": "American National Standards Institute",
+    "ru": "American National Standards Institute"
+   },
+   {
+    "term": "NIST",
+    "full": "National Institute of Standards and Technology",
+    "ru": "US National Institute of Standards and Technology"
+   }
+  ],
+  "solution": "The question is “which organization standardizes what.” Keywords are **Internet** and **RFC**.\nInternet standards (TCP/IP, HTTP, SMTP, DNS, etc.) are published as RFCs and issued by the IETF, an open community of engineers whose name includes the word Internet → c).",
+  "why": {
+   "a": "ANSI is the US national standards body: coordinates US standards in general (eg ASCII, SQL as an ANSI standard) and represents the US to ISO. Doesn't issue RFC.",
+   "b": "IEEE is a professional association that mainly standardizes the physical and data link layers: Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11), floating point number format (IEEE 754). Internet protocols in RFCs are not her job.",
+   "c": "**Correct.** The IETF develops Internet protocol standards and publishes them as RFCs (for example, IP - RFC 791, HTTP/1.1 - RFC 9112).",
+   "d": "NIST is a US government institute: measurement and information security standards (FIPS, AES, SHA, Cybersecurity Framework, SP 800 series). Doesn't issue RFC."
+  },
+  "memo": "IETF - in the name “Internet” → Internet standards → RFC. IEEE - “802.x” (Ethernet, Wi-Fi). NIST - security and cryptography (AES, SHA). ANSI - US National Standards (ASCII)."
+ }
+}

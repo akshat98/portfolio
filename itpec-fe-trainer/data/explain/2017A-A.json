@@ -1,0 +1,1620 @@
+{
+ "2017A-A-20": {
+  "answer": "a",
+  "question": "Which of the following is a correct explanation of optimization in the compiler?",
+  "options": {
+   "a": "Source code analysis and object code generation with increased runtime processing efficiency",
+   "b": "Generating intermediate code for the interpreter instead of generating object code",
+   "c": "Generate object code that prints the name of a called subroutine or the contents of a variable at a specific point in time during program execution",
+   "d": "Generating object code that runs on a computer with a different architecture than the computer on which the compiler is implemented"
+  },
+  "terms": [
+   {
+    "term": "compiler",
+    "ru": "compiler - converts source code into object code"
+   },
+   {
+    "term": "optimization",
+    "ru": "optimization - improving code speed/size without changing the meaning"
+   },
+   {
+    "term": "object code",
+    "ru": "object code - the result of compilation into machine language"
+   },
+   {
+    "term": "intermediate code",
+    "ru": "intermediate code (eg bytecode)"
+   },
+   {
+    "term": "cross compiler",
+    "ru": "cross-compiler - code for a different architecture"
+   },
+   {
+    "term": "trace / snapshot",
+    "ru": "trace/snapshot - debug output when executed"
+   }
+  ],
+  "solution": "Question about the stages and types of compilation. **Optimization** is a stage of the compiler that analyzes the program and rebuilds the generated code so that it runs faster or takes up less memory, **without changing the result**: removes unnecessary calculations, removes unchanged expressions from the loop, collapses constants.\nThe sign in the option is “improved run-time processing efficiency” (higher execution efficiency) → a).",
+  "why": {
+   "a": "**Correct.** Analyzing code and generating object code that runs more efficiently is optimization.",
+   "b": "Generating intermediate code for later execution by an interpreter (like Java bytecode for a virtual machine) is another way of translation, not optimization.",
+   "c": "Printing the name of a called subroutine or the value of a variable at runtime - debugging functions: **trace** and **snapshot**. On the contrary, they slow down the program.",
+   "d": "Generating code for a machine with a different architecture is the job of a **cross compiler**, for example when developing software for embedded systems on a regular PC."
+  },
+  "memo": "Optimize = “make optimal”: same result, but faster/more compact. Pairs for distracting options: “other architecture” → cross compiler; \"shows routine name/variable value during execution\" → trace/snapshot (debugging); \"intermediate code for the interpreter\" → interpreted execution (bytecode)."
+ },
+ "2017A-A-23": {
+  "answer": "d",
+  "question": "Which of the following uses a flip-flop circuit in a memory cell?",
+  "options": {
+   "a": "DRAM (Dynamic Random Access Memory - dynamic random access memory)",
+   "b": "EEPROM (Electrically Erasable Programmable Read-Only Memory - electrically erasable reprogrammable ROM)",
+   "c": "SDRAM (Synchronous DRAM - synchronous dynamic memory)",
+   "d": "SRAM (Static Random Access Memory)"
+  },
+  "terms": [
+   {
+    "term": "flip-flop",
+    "ru": "flip-flop: bistable circuit, stores 1 bit"
+   },
+   {
+    "term": "SRAM",
+    "full": "Static RAM",
+    "ru": "static RAM: flip-flop cell, no regeneration"
+   },
+   {
+    "term": "DRAM",
+    "full": "Dynamic RAM",
+    "ru": "dynamic RAM: charge in capacitor, needs regeneration"
+   },
+   {
+    "term": "refresh",
+    "ru": "regeneration: periodically rewriting charge to DRAM"
+   },
+   {
+    "term": "SDRAM",
+    "full": "Synchronous DRAM",
+    "ru": "DRAM running synchronously with the bus clock"
+   },
+   {
+    "term": "EEPROM",
+    "full": "Electrically Erasable Programmable ROM",
+    "ru": "Electrically erasable ROM"
+   }
+  ],
+  "solution": "Question about the device of a memory cell. **Trigger (flip-flop)** is a logic circuit with two stable states: switched to 0 or 1, it holds this state as long as there is power. The cell on the trigger is a sign of **SRAM** (Static RAM): “static” because the data is stored without recharging.\nBy comparison, in **DRAM** (Dynamic RAM), a bit is a charge in a tiny capacitor. The charge leaks, and it must be periodically rewritten (refresh) - hence the “dynamic”. SDRAM is a type of DRAM.\nTotal: trigger → static → SRAM → d).",
+  "why": {
+   "a": "DRAM (dynamic RAM) stores bits using the charge of a capacitor. The circuit is simple, so the density is high and the memory is cheap - the main memory is made from it, but the charge leaks and regeneration is needed (refresh).",
+   "b": "EEPROM is a non-volatile read-only memory (ROM) that is electrically erased and rewritten; the number of rewrites is limited, flash memory is a type of it. The data in it is saved even without power, and the trigger without power loses its state.",
+   "c": "SDRAM (Synchronous DRAM) - the same DRAM, only operating synchronously with the bus clock signal; the cell is still on the capacitor. Trap: The S here is Synchronous, not Static.",
+   "d": "**Correct.** SRAM builds a cell on a flip-flop: the state is maintained as long as there is power, no regeneration is needed. It is fast, but complex and expensive, so cache memory and registers are made from it."
+  },
+  "memo": "**S**RAM = **S**tatic = “clicked and standing” trigger. **D**RAM = **D**ynamic = capacitor is leaking, needs refresh.\nContrast: SRAM - fast, expensive, small, cache; DRAM - slower, cheaper, a lot of main memory. Be careful: **S**DRAM is **S**ynchronous DRAM, that is, it is still DRAM."
+ },
+ "2017A-A-27": {
+  "answer": "b",
+  "question": "Which of the following is a correct description of the mapping between a relational model and a relational database as its implementation?",
+  "options": {
+   "a": "A domain is mapped to a character type or character string type.",
+   "b": "The relationship is mapped to a table.",
+   "c": "Attributes and columns are ordered from left to right.",
+   "d": "Neither tuples nor rows contain duplicates."
+  },
+  "terms": [
+   {
+    "term": "relation",
+    "ru": "relation is a set of tuples; in the DBMS - table"
+   },
+   {
+    "term": "tuple",
+    "ru": "motorcade; in the DBMS - row (row)"
+   },
+   {
+    "term": "attribute",
+    "ru": "attribute; in the DBMS - column (column)"
+   },
+   {
+    "term": "domain",
+    "ru": "domain - set of valid attribute values"
+   },
+   {
+    "term": "mapping",
+    "ru": "correspondence, mapping one to another"
+   }
+  ],
+  "solution": "Vocabulary task “theory ↔ implementation”. The relational model is a mathematical abstraction, the relational DBMS is its embodiment in the form of SQL tables. Correspondence of terms:\n• relation → table\n• tuple → row\n• attribute → column\n• domain → column data type\nDifferences: in the model, the relation is a **set** (set), so the tuples are not repeated or ordered, and the attributes are also not ordered (they are accessed by name). In an SQL table, columns have an order, and rows can be duplicated. Without reservations, only the basic correspondence relation → table → b) is true.",
+  "why": {
+   "a": "Domain is a set of valid attribute values; in the DBMS it corresponds to the column data type - any: numeric, date, character, etc. (or the user domain CREATE DOMAIN). Reducing a domain to character types only is incorrect.",
+   "b": "**Correct.** The relation of the relational model is implemented in the DBMS as a table - this is the basic correspondence.",
+   "c": "Only half is true: in a table, the columns do indeed appear in the order of declaration (this can be seen, for example, by SELECT *), but in the relational model the attributes are not ordered - the relationship is defined by a set of attributes that are accessed by name.",
+   "d": "This is also only half true: in the model, tuples are not repeated (the relation is a set), but in a SQL table without a primary key or UNIQUE constraint, duplicate rows are allowed, and SELECT without DISTINCT returns repetitions. A table is a multiset (bag, multiset)."
+  },
+  "memo": "Dictionary “theory → SQL”: relation → table, tuple → row, attribute → column, domain → data type. Everything that the model prohibits (order, duplicates) follows from the fact that a relation is a **set** (set); An SQL table is not a set, so it has an order of columns and duplicate rows are possible."
+ },
+ "2017A-A-29": {
+  "answer": "c",
+  "question": "Which of the following can return a transaction from a deadlock state to a normal state?",
+  "options": {
+   "a": "Commit",
+   "b": "Removing an object (Drop)",
+   "c": "Rollback",
+   "d": "Roll Forward"
+  },
+  "terms": [
+   {
+    "term": "deadlock",
+    "ru": "deadlock: transactions wait indefinitely for each other"
+   },
+   {
+    "term": "rollback",
+    "ru": "rollback - undoing changes to an unfinished transaction"
+   },
+   {
+    "term": "roll forward",
+    "ru": "roll forward - reapply changes from the log"
+   },
+   {
+    "term": "commit",
+    "ru": "commit - successful completion of a transaction"
+   },
+   {
+    "term": "lock",
+    "ru": "locking a resource by transaction"
+   },
+   {
+    "term": "journal (log) file",
+    "ru": "transaction log: images of data before and after the change"
+   }
+  ],
+  "solution": "Question about transaction management in a DBMS.\nDeadlock: transaction T1 holds a lock on resource X and waits for resource Y, and T2 holds Y and waits for X. Both wait for each other indefinitely and cannot get out of this state.\nThe DBMS detects such a waiting cycle, selects one “victim” transaction and **rolls** it back (Rollback): changes are canceled using the “before” image from the log, locks are released. The second transaction receives the resource and continues working, and the rolled back one is started again.\n→ c).",
+  "why": {
+   "a": "Commit is the successful completion of a transaction: its changes become final. A transaction in deadlock cannot reach commit - it is waiting for a lock, its work is not completed.",
+   "b": "DROP is a DDL (Data Definition Language) command that deletes a database object: table, view, index. It has nothing to do with the state of transactions.",
+   "c": "**Correct.** Rolling back one of the mutually pending transactions releases its locks and breaks the waiting loop; the rest continue to work.",
+   "d": "Roll Forward - recovery after media (disk) failure: images “after” (after image) of recorded transactions from the log are reapplied to the backup copy. This is data recovery, not deadlock recovery."
+  },
+  "memo": "Rollback - back: cancel an unfinished transaction by before image (deadlock, transaction failure). Roll forward - forward: from the backup copy, catch up with the state at the time of failure in the after image (disk failure). Commit is a point of no return: what has been committed by rolling back cannot be undone."
+ },
+ "2017A-A-42": {
+  "answer": "c",
+  "question": "When preparing a mirror port to use a LAN analyzer to determine the cause of a network failure, which of the following should you pay attention to?",
+  "options": {
+   "a": "In case of failure, it is necessary to inform network users where the LAN analyzer is stored and how to use it.",
+   "b": "Since LAN cables must be temporarily disconnected during measurements, network users must be notified in advance of the measurement date and time.",
+   "c": "Because a LAN sniffer can display packets as they pass through the network, you must be wary of misuse or abuse, such as wiretapping.",
+   "d": "Since the LAN analyzer disposes of packets, during the measurement it is necessary to limit the use of computers that are not the target of the measurement."
+  },
+  "terms": [
+   {
+    "term": "LAN analyzer",
+    "ru": "network analyzer: intercepts and shows packets"
+   },
+   {
+    "term": "mirror port",
+    "ru": "mirror port: receives a copy of the traffic of other ports"
+   },
+   {
+    "term": "port mirroring",
+    "ru": "port mirroring on a switch"
+   },
+   {
+    "term": "wiretapping",
+    "ru": "eavesdropping, interception of transmitted data"
+   },
+   {
+    "term": "misuse / abuse",
+    "ru": "misuse/abuse"
+   }
+  ],
+  "solution": "The key is to understand **what the mirror port does**. The switch sends each frame only to the recipient port, so the analyzer on a regular port will not see foreign traffic. The mirror port is configured so that the switch **copies** traffic from other ports into it. An analyzer connected to it sees everything that goes over the network: addresses, protocols, and in unencrypted transmission, the content itself (passwords, letters).\nConsequences:\n• **passive** measurement: the network works as usual, cables are not disconnected, packets are not lost;\n• the analyzer is a ready-made wiretapping tool, so access to it and the mirror port is limited.\nHence the answer: be careful with abuse, for example listening → c).",
+  "why": {
+   "a": "On the contrary: since the analyzer sees all the traffic, where it is stored and how to use it, all users are not informed. Only authorized administrators should work with it.",
+   "b": "Mirroring is configured on the switch: traffic is copied to the mirror port, and the working cables remain in place. The measurement is passive, the connection between users is not interrupted.",
+   "c": "**Correct.** A LAN analyzer shows the contents of passing packets, so it can itself become a wiretapping tool - you need to control who uses it and how.",
+   "d": "The analyzer does not destroy anything: it receives a **copy** of the traffic and passively reads it. Source packets reach their destinations, so there is no need to restrict the operation of other computers."
+  },
+  "memo": "Mirror - mirror: the switch shows the analyzer a **copy** of someone else's traffic. This means that we do not touch the network (we do not break cables, packets are not lost), and the main risk is the one who looks in the “mirror”: wiretapping.\nRule for ITPEC: if the tool “sees packets”, the correct option is about protection against abuse."
+ },
+ "2017A-A-43": {
+  "answer": "d",
+  "question": "Which of the following terms is appropriate for an organized, highly skilled team whose mission is to continuously monitor and improve an organization's security posture by preventing, detecting, analyzing and responding to cyber security incidents using both technology and clearly defined processes and procedures?",
+  "options": {
+   "a": "Cybersecurity",
+   "b": "IMC (Incident Management Center - incident management center)",
+   "c": "NOC (Network Operations Center - network control center)",
+   "d": "SOC (Security Operations Center - center for monitoring and responding to security threats)"
+  },
+  "terms": [
+   {
+    "term": "SOC",
+    "full": "Security Operations Center",
+    "ru": "center for monitoring and responding to information security threats"
+   },
+   {
+    "term": "NOC",
+    "full": "Network Operations Center",
+    "ru": "Network Operations Center: Availability and Performance"
+   },
+   {
+    "term": "IMC",
+    "full": "Incident Management Center",
+    "ru": "incident command center (unsettled term)"
+   },
+   {
+    "term": "security posture",
+    "ru": "state (level) of security of the organization"
+   },
+   {
+    "term": "cyber security incident",
+    "ru": "cybersecurity incident"
+   }
+  ],
+  "solution": "Determination task. Features in the formulation: **team** (team), **continuously monitor** (continuously monitor), **security posture** and the full cycle of working with **cybersecurity incidents** - prevention, detection, analysis, response.\nThis is how the SOC (Security Operations Center) is described: an on-call service (often 24/7), which, using technologies (collection and correlation of logs, intrusion detection systems) and regulations, monitors security events and responds to attacks.\nCybersecurity is the name of the area, not the team; The NOC is responsible for network operation, not security. → d)",
+  "why": {
+   "a": "Cybersecurity - **area of activity**: protecting systems, networks and data from cyber attacks. This is not a team or a division, but the question asks for the name of the team.",
+   "b": "IMC (Incident Management Center) is an unsettled information security term, a distracting variant of similar words. Incident management in ITIL is the process of restoring a service as quickly as possible, and the security incident response team is usually called CSIRT (Computer Security Incident Response Team).",
+   "c": "NOC (Network Operations Center) - network control center: monitors the **availability and performance** of the network and infrastructure (failures, channel load). Preventing and analyzing attacks is not the task of the NOC, but the SOC.",
+   "d": "**Correct.** A SOC is a team that continuously monitors security events, detects, analyzes and responds to attacks based on technology and procedures."
+  },
+  "memo": "Look at the first letter: **S**OC - **S**ecurity, **N**OC - **N**etwork. The NOC ensures that the network **works**, the SOC ensures that it **does not get hacked**. On the issue of security posture and cybersecurity incidents → SOC."
+ },
+ "2017A-A-44": {
+  "answer": "a",
+  "question": "A packet filtering firewall controls packets using a list of rules. Which rule will be applied to packet A and what is its effect? Here the firewall applies the rules from the list below in order of numbers 1-4, and if any rule is applied, then the remaining rules are no longer applied.\n[List of rules]\nNumber | Source Address | Destination Address | Protocol | Source Port number | Destination Port number | Action\n1 | 10.1.2.3 | * | * | * | * | Blocked\n2 | * | 10.2.3.* | TCP | * | 25 | Permitted\n3 | * | 10.1.* | TCP | * | 25 | Permitted\n4 | * | * | * | * | * | Blocked\nNote: * denotes a pattern that matches any value.\n[Package A]\nSource address | Destination address | Protocol | Source Port | Destination port\n10.1.2.3 | 10.2.3.4 | TCP | 2100 | 25",
+  "options": {
+   "a": "Blocked by rule number 1",
+   "b": "Blocked by rule number 4",
+   "c": "Permitted by rule number 2",
+   "d": "Permitted by rule number 3"
+  },
+  "terms": [
+   {
+    "term": "packet filtering",
+    "ru": "packet filtering - allowing/denying packets by headers"
+   },
+   {
+    "term": "firewall",
+    "ru": "firewall"
+   },
+   {
+    "term": "source / destination address",
+    "ru": "Sender/Recipient IP Address"
+   },
+   {
+    "term": "first match",
+    "ru": "the first suitable rule works, the rest do not work"
+   },
+   {
+    "term": "TCP port 25",
+    "ru": "SMTP port - email transfer"
+   }
+  ],
+  "solution": "The task is about the order of application of the rules: we go from top to bottom and stop at the **first** rule, which has all five fields matching. What the lower rules allow is no longer important.\n**Step 1.** Rule 1: source 10.1.2.3 = 10.1.2.3, other fields - “*” → matched. Action - Blocked.\n**Step 2.** Once rule 1 is applied, rules 2–4 are not checked. Packet A **forbidden by rule 1** → a).\nTo check: rule 2 would also be suitable (destination 10.2.3.4 matches 10.2.3.*, TCP, port 25), but the queue does not reach it; rule 3 does not apply at all - assignment 10.2.3.4 does not fall into 10.1.*.",
+  "why": {
+   "a": "**Correct.** The first rule matches the source address 10.1.2.3 (the remaining fields are any), the action is Blocked; the rules are not viewed further.",
+   "b": "Rule 4 is “deny everything else” (default deny): it would only work if the packet did not match any of the rules 1–3. Here it is already stopped by rule 1.",
+   "c": "Rule 2 does indeed match the packet (destination 10.2.3.*, TCP, port 25 - SMTP mail), but is below rule 1. The pitfall is to check the rules by “fitting meaning” rather than by order.",
+   "d": "Rule 3 does not match: the pattern 10.1.* is in the **destination** address field, but the packet has a destination 10.2.3.4. Error - compare template with source address 10.1.2.3."
+  },
+  "memo": "The list of firewall rules reads like a chain of if ... else if: **first match wins. Therefore, private bans are placed above general permissions, and the last line is “* * * * * Blocked” (everything that is not explicitly permitted is prohibited)."
+ },
+ "2017A-A-45": {
+  "answer": "d",
+  "question": "Which of the following most accurately describes polymorphism in object-oriented design?",
+  "options": {
+   "a": "Allows developers to define classes incrementally, reusing previously defined classes as the basis for new classes.",
+   "b": "Allows the analyst to focus on important aspects (dimensions), ignoring unimportant ones.",
+   "c": "Combines processes (processing procedures) and data into one object.",
+   "d": "This is the provision of a single interface for entities of different types."
+  },
+  "terms": [
+   {
+    "term": "polymorphism",
+    "ru": "polymorphism - one interface, different implementations"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance - a new class based on an existing one"
+   },
+   {
+    "term": "abstraction",
+    "ru": "abstraction - highlight the essential, discard the unimportant"
+   },
+   {
+    "term": "encapsulation",
+    "ru": "encapsulation - data and methods in one object, details hidden"
+   },
+   {
+    "term": "overriding",
+    "ru": "overriding a method in a subclass"
+   }
+  ],
+  "solution": "Question on the four principles of OOP (Object Oriented Programming): each option is a definition of one of them.\n**Polymorphism** (polymorphism, Greek “many forms”) - the same message (calling a method with the same name) can be sent to objects of different classes, and each will execute it in its own way. Example: the Circle and Square classes have a method area(); the code calls shape.area() without knowing which shape is in front of it - the interface is the same, the implementations are different (usually by overriding the method, overriding).\nSign in the variant: **single interface + different types**. → d)",
+  "why": {
+   "a": "Inheritance: a new class (subclass) is built on the basis of an existing one (superclass) and adds only the differences - hence “incrementally” and “reusing classes”. This is a reuse mechanism; polymorphism often relies on it, but they are different concepts.",
+   "b": "Abstraction: highlight the characteristics of an object that are essential for a task and discard the unimportant ones. This is a modeling technique, not a single interface for different types.",
+   "c": "Encapsulation: data and the procedures that work with them are combined into one object, and the internal structure is hidden from the outside world (information hiding).",
+   "d": "**Correct.** One interface - many implementations: objects of different classes each process the same message in their own way. This is polymorphism."
+  },
+  "memo": "poly - “many”, morph - “form”: one name, many forms of behavior. Key words of options: reuse / basis for new classes → inheritance; important vs nonessential → abstraction; data + processes in a single object → encapsulation; single interface, different types → polymorphism."
+ },
+ "2017A-A-46": {
+  "answer": "d",
+  "question": "Which of the following development activities should be performed during the software architectural design phase?",
+  "options": {
+   "a": "Step-by-step analysis of requests (wishes) with their presentation in the form of a diagram (chart).",
+   "b": "The description of the specifications is so detailed that the program is clear line by line (at the level of each line).",
+   "c": "Finding out the customer's opinion and deciding on specifications.",
+   "d": "Transformation of requirements for a software item into an architecture that describes its top-level structure and identifies software components."
+  },
+  "terms": [
+   {
+    "term": "software architectural design",
+    "ru": "software architecture design: top-level structure and components"
+   },
+   {
+    "term": "software item",
+    "ru": "software element (software configuration unit)"
+   },
+   {
+    "term": "software component",
+    "ru": "software component - a large functional piece of software"
+   },
+   {
+    "term": "top-level structure",
+    "ru": "top level structure"
+   },
+   {
+    "term": "software requirements definition",
+    "ru": "determination of software requirements"
+   },
+   {
+    "term": "software detailed design",
+    "ru": "detailed software design (down to modules ready for coding)"
+   }
+  ],
+  "solution": "Task for the stages of the software implementation process according to ISO/IEC 12207 / Common Frame (SLCP - Software Life Cycle Process). The correct keywords are **top-level structure** and **software components**.\nDetailing ladder: **requirements definition** (what the customer needs) → **architecture design** (what large parts the software consists of and how they are connected) → **detailed design** (each component is broken down into modules suitable for coding) → **construction** (coding and unit testing).\nAt the architecture stage, the requirements for a software element are transformed into a top-level structure with selected components - this is an almost verbatim formulation of the task from the standard.\nOptions a) and c) - work with requirements (earlier), b) - level of individual program lines (later). → d)",
+  "why": {
+   "a": "This is a requirements analysis - part of the software requirements definition: requests and requirements are visually presented with diagrams (DFD, E-R diagrams, UML) and clarified step by step. The stage before architecture: here they figure out what the system should do, and not what parts it consists of.",
+   "b": "Line-by-line development of the program - the level of detailed design (software detailed design, design of programs/modules: flowcharts, pseudo-code) and the coding itself. The architecture does not go down to the lines - it works with large components.",
+   "c": "Collecting customer opinions and agreeing on specifications - identifying and defining requirements (requirements elicitation / definition), for example through interviews (hearing). This is the earliest stage: there is no architecture yet, there is only the question of “what is needed.”",
+   "d": "**Correct.** Converting requirements into a top-level structure highlighting software components is the main task of software architectural design according to ISO/IEC 12207 / Common Frame."
+  },
+  "memo": "Architecture is the “plan of the entire building”: how many floors and rooms (components), not where the outlets are (lines of code). The order of detailing is: requirements (what?) → architecture (what parts?) → detailed design (how is each module arranged?) → construction (code). I saw top-level structure + components - this is architectural design."
+ },
+ "2017A-A-48": {
+  "answer": "b",
+  "question": "Which of the following descriptions of state transition testing as part of a system integration test is correct?",
+  "options": {
+   "a": "A black box testing method that does not pay attention to the internal state of the system.",
+   "b": "A method that checks whether the system behaves in accordance with the combinations of events and internal states specified during design.",
+   "c": "A method suitable for testing computing and processing systems whose internal state does not change depending on the occurrence of events.",
+   "d": "A method that uses a data flow diagram and a decision table to analyze the internal state of a system."
+  },
+  "terms": [
+   {
+    "term": "state transition test",
+    "ru": "state transition testing"
+   },
+   {
+    "term": "state transition diagram",
+    "ru": "state transition diagram"
+   },
+   {
+    "term": "event",
+    "ru": "transition triggering event"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "decision table",
+    "ru": "decision table (conditions → actions)"
+   }
+  ],
+  "solution": "Testing of state transitions is based on the **diagram (table) of state transitions** from the project: for each pair “current state + event” it is specified which state the system should go to and what to do. Tests submit events in different states and check actual behavior against design behavior - including invalid combinations.\nExample: an ATM in the “waiting for card” state receives the “PIN entered” event - the transition should not occur.\nA sign of the correct option is **combinations of events and internal states**. → b)",
+  "why": {
+   "a": "State transition testing is indeed black box, but it is focused on the system states described in the specification. The second half of the statement is incorrect.",
+   "b": "**Correct.** The method checks that the system reacts to each event in each state as specified in the design (diagram or transition table).",
+   "c": "On the contrary: the method is needed specifically for systems whose behavior depends on state and events (protocols, ATMs, UI). For pure stateless computing, equivalence partitioning and boundary value analysis are used.",
+   "d": "The means are mixed up: a state transition diagram or table is used. DFD (Data Flow Diagram) shows the movement of data, not states, and the decision table is the basis of a separate technique for testing combinations of conditions (decision table testing)."
+  },
+  "memo": "State + event → new state (and action). If the option contains “combinations of events and states”, this is state transition testing. If “combinations of conditions and actions” is decision table testing."
+ },
+ "2017A-A-49": {
+  "answer": "d",
+  "question": "Which of the following methods is designed to analyze source and object codes and extract program specifications and design information from them?",
+  "options": {
+   "a": "Reengineering",
+   "b": "Refactoring",
+   "c": "Restructuring",
+   "d": "Reverse engineering"
+  },
+  "terms": [
+   {
+    "term": "reverse engineering",
+    "ru": "reverse engineering: code → specifications, design"
+   },
+   {
+    "term": "reengineering",
+    "ru": "reengineering - analysis and restructuring of the system in a new form"
+   },
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "restructuring",
+    "ru": "restructuring - transforming code at the same level of abstraction"
+   },
+   {
+    "term": "object code",
+    "ru": "object code - the result of compilation"
+   }
+  ],
+  "solution": "We look at the direction and result: **from code → to specifications and design information**. Nothing changes, the program is only analyzed, and the output is documents of a higher level of abstraction. This is reverse engineering—moving “backwards” from implementation to design.\nThe other three terms imply **change** to the code or system. → d)",
+  "why": {
+   "a": "Reengineering is the restructuring of an existing system in a new form: reverse engineering + changes + forward engineering. Extracting the design is just the first step, and the goal is a new system.",
+   "b": "Refactoring is improving the internal structure of the code (readability, duplication) without changing its external behavior. The result is improved code, not specifications.",
+   "c": "Restructuring is the transformation of a program from one representation to another at the same level of abstraction (for example, replacing goto with structural constructs) while preserving the behavior. It does not retrieve project information.",
+   "d": "**Correct.** Reverse engineering is the analysis of source and object code to reconstruct specifications and design information."
+  },
+  "memo": "Re-prefixes based on the result: reverse engineering → you get **documents** (project from code); refactoring and restructuring → you get **the same code, but cleaner**; reengineering → you get a **new system**. Only reverse does not change anything, it only “reads backwards”."
+ },
+ "2017A-A-51": {
+  "answer": "a",
+  "question": "According to PMBOK (Project Management Body of Knowledge), which of the following processes is included in the Executing Process Group?",
+  "options": {
+   "a": "The process of auditing quality requirements and quality control measurements to ensure proper application of appropriate quality standards and operational definitions.",
+   "b": "The process of reviewing and recording the results of quality operations to evaluate performance and make recommendations for necessary changes.",
+   "c": "The process of estimating the types and quantities of materials, people, equipment, or supplies needed to complete each operation.",
+   "d": "The process of prioritizing risks for further analysis or action by assessing and combining the likelihood of their occurrence and their impact."
+  },
+  "terms": [
+   {
+    "term": "PMBOK",
+    "full": "Project Management Body of Knowledge",
+    "ru": "Project Management Body of Knowledge (PMI)"
+   },
+   {
+    "term": "Executing Process Group",
+    "ru": "execution process group"
+   },
+   {
+    "term": "Quality Assurance",
+    "ru": "quality assurance (process audit, execution)"
+   },
+   {
+    "term": "Quality Control",
+    "ru": "quality control (verification of results, monitoring and control)"
+   },
+   {
+    "term": "qualitative risk analysis",
+    "ru": "qualitative risk analysis"
+   }
+  ],
+  "solution": "You need to know the PMBOK process by definition and assign it to the group of processes (initiation - planning - execution - monitoring and control - closing).\n• a) - **quality assurance** (Perform Quality Assurance; in PMBOK 6 - Manage Quality): audit of requirements and quality control results, i.e. checking that **processes** are performed correctly. This is done during operation → group **execution**.\n• b) — quality control (Control Quality) → monitoring and control.\n• c) - Estimate Activity Resources → planning.\n• d) — qualitative risk analysis (Perform Qualitative Risk Analysis) → planning.\nThe execution group includes only a) → a).",
+  "why": {
+   "a": "**Correct.** This is the definition of Perform Quality Assurance, an Executing team process.",
+   "b": "**Quality Control** (Control Quality): checking and recording results, assessing performance, recommending changes. This is the Monitoring and Controlling group.",
+   "c": "**Estimate Activity Resources** - schedule management process (in PMBOK 6 - resource management), planning group (Planning).",
+   "d": "**Qualitative Risk Analysis** (Perform Qualitative Risk Analysis): prioritization of risks by likelihood and impact. Planning group."
+  },
+  "memo": "Quality Assurance vs Quality Control: Assurance - “confidence that the process is correct” (process audit, execution); Control - “checking the product/result” (measurement, monitoring and control). The words estimate / analyze / prioritize in a definition almost always mean planning."
+ },
+ "2017A-A-52": {
+  "answer": "a",
+  "question": "Which of the following correctly describes the Lead relationship in project time management?",
+  "options": {
+   "a": "This is the amount of time by which a successor activity can be shifted earlier relative to the predecessor activity.",
+   "b": "This is the amount of time by which a subsequent operation will be delayed relative to the previous operation.",
+   "c": "This is the amount of time that a scheduled activity can be delayed or extended from its early start without delaying the project completion date or violating schedule constraints.",
+   "d": "This is the number of working periods (hours, days) required to perform individual operations with an estimated amount of resources."
+  },
+  "terms": [
+   {
+    "term": "lead",
+    "ru": "advance - subsequent work begins earlier"
+   },
+   {
+    "term": "lag",
+    "ru": "delay - subsequent work starts with a delay"
+   },
+   {
+    "term": "total float (slack)",
+    "ru": "total time reserve"
+   },
+   {
+    "term": "activity duration",
+    "ru": "duration of operation"
+   },
+   {
+    "term": "predecessor / successor",
+    "ru": "previous / subsequent operation"
+   }
+  ],
+  "solution": "Question on PMBOK schedule management terms. Lead and lag are shifts depending on two operations:\n• **lead**—The follow-up operation can start **earlier** than the dependency allows. Example: in a “finish-start” relationship, testing can begin 2 weeks before the end of coding (lead = 2 weeks);\n• **lag**—the subsequent operation starts **later**. Example: you can start painting a wall only 2 days after finishing plastering (lag = 2 days).\nLead = “how far the subsequent operation can be moved forward” → a).",
+  "why": {
+   "a": "**Correct.** Lead is the time by which the subsequent operation is accelerated (starts earlier) relative to the previous one.",
+   "b": "This is **lag** (lag) - the opposite of lead: the subsequent operation is delayed relative to the previous one.",
+   "c": "This is the **total float** (total float, slack) - how long the operation can be delayed without shifting the project completion date. For critical path operations it is 0.",
+   "d": "This is the **activity duration** - the result of the Estimate Activity Durations process."
+  },
+  "memo": "**Lead** - “to lead, to go ahead” → subsequent work runs **ahead** (overlay). **Lag** - “to lag behind” (jet lag - the body lags behind the time zone) → subsequent work **waiting**. Lead is often written as a negative lag: FS − 2 days."
+ },
+ "2017A-A-53": {
+  "answer": "d",
+  "question": "The following arrow diagram shows the activities and milestones of the project. What is the minimum time to complete the project in days?\n[The figure shows an arrow diagram; nodes ①–⑥, on the arrow the name of the work and the number of days required:\n① —A (7)→ ② (top left node);  ① —B (5)→ ③ (bottom left node)\n② —C (3)→ ④;  ②—G (3)→ ⑥ (end)\n③ —D (4)→ ④;  ③—E (2)→ ⑤\n④ —F (4)→ ⑤;  ④ —H (4)→ ⑥\n⑤—I (5)→ ⑥]",
+  "options": {
+   "a": "10",
+   "b": "12",
+   "c": "14",
+   "d": "19"
+  },
+  "terms": [
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram, work on an arrow)"
+   },
+   {
+    "term": "milestone",
+    "ru": "milestone - control point (node) of the project"
+   },
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest chain of work"
+   },
+   {
+    "term": "earliest event time",
+    "ru": "early date of occurrence of an event (node)"
+   }
+  ],
+  "solution": "Critical path task: Minimum project completion time = length of the **longest** path. We count the early dates of the nodes; at the entrance to the node we take the maximum.\n**Step 1.** ① = 0; ② = 0 + 7 = 7; ③ = 0 + 5 = 5.\n**Step 2.** ④ = max(7 + 3, 5 + 4) = max(10, 9) = 10.\n**Step 3.** ⑤ = max(5 + 2, 10 + 4) = max(7, 14) = 14.\n**Step 4.** ⑥ = max(7 + 3, 10 + 4, 14 + 5) = max(10, 14, 19) = **19**.\nCritical path A → C → F → I = 7 + 3 + 4 + 5 = 19 days → d).",
+  "why": {
+   "a": "10 = A + G = 7 + 3 - the **shortest** path. Trap: the “minimum time” of a project is not the minimum path, but the maximum, because all paths must be completed.",
+   "b": "12 = B + E + I = 5 + 2 + 5 - also one of the shortcuts; work on it has a large reserve.",
+   "c": "14 = A + C + H = 7 + 3 + 4 (or early node term ⑤). The mistake is not to continue the path through F and I.",
+   "d": "**Correct.** The longest path is A → C → F → I = 19 days - the project cannot end earlier."
+  },
+  "memo": "“Minimum project completion time” = length of the critical (LONGEST) path. The project is like a group walking along different paths to one point: everyone will gather only when the longest one has reached."
+ },
+ "2017A-A-54": {
+  "answer": "c",
+  "question": "Company A is about to release a new software product, and then the sales team needs to demonstrate it to customers. There is a risk that the sales team will not understand the product and will not be able to give good demos. As a result, the sales team will make fewer sales and the company will generate less revenue. Therefore, management decided to organize quality training for the sales department. Which of the following methods is the best way to manage this risk?",
+  "options": {
+   "a": "Risk acceptance",
+   "b": "Risk exploitation",
+   "c": "Risk mitigation",
+   "d": "Risk transfer"
+  },
+  "terms": [
+   {
+    "term": "risk mitigation",
+    "ru": "risk reduction (reducing likelihood or impact)"
+   },
+   {
+    "term": "risk acceptance",
+    "ru": "risk taking"
+   },
+   {
+    "term": "risk transfer",
+    "ru": "transfer of risk to a third party"
+   },
+   {
+    "term": "risk avoidance",
+    "ru": "risk avoidance (cause elimination)"
+   },
+   {
+    "term": "risk exploitation",
+    "ru": "exploiting an opportunity (strategy for positive risk)"
+   }
+  ],
+  "solution": "Question on risk response strategies. Let's look at what management does: training **doesn't remove** the risk completely and **doesn't shift** it to others - it **reduces the likelihood** that salespeople won't understand the product (and mitigates the consequences). Reducing the likelihood and/or impact of a threat is **risk mitigation**.\nStrategies for threats (negative risks): avoid - evasion, transfer - transfer, mitigate - reduction, accept - acceptance.\nTraining reduces the likelihood of failing demonstrations → c).",
+  "why": {
+   "a": "Risk acceptance - deliberately not doing anything in advance, just keeping in mind possible losses (or a reserve for unforeseen expenses). Here the management is active and organizes training.",
+   "b": "Exploitation is a strategy for **positive** risks (opportunities): to make sure that the opportunity is realized. Here the risk is negative - loss of revenue.",
+   "c": "**Correct.** Training reduces the likelihood of poor demos and lost revenue—it's mitigation.",
+   "d": "Risk transfer - shift the consequences to a third party: insurance, outsourcing, fixed-price contract. Here the risk remains with the company."
+  },
+  "memo": "Threats - four strategies: Avoid (remove the cause), Transfer (shift - insurance), Mitigate (reduce the probability / damage - training, testing, reservation), Accept (accept). For capabilities - mirrored: Exploit, Share, Enhance, Accept. If in the exploit / enhance / share option, this is about a positive risk."
+ },
+ "2017A-A-55": {
+  "answer": "a",
+  "question": "What is the function point value of a program whose functions and characteristics are described in the table below? Here the correction coefficient of complexity is 0.75.\nUser function type | Quantity (count) | Weighting coefficient\nExternal input | 1 | 4\nExternal output | 2 | 5\nInternal logical file | 1 | 10\nExternal interface file | 0 | 7\nExternal inquiry | 0 | 4",
+  "options": {
+   "a": "18",
+   "b": "24",
+   "c": "30",
+   "d": "32"
+  },
+  "terms": [
+   {
+    "term": "FP",
+    "full": "Function Point",
+    "ru": "function point - a measure of software size based on its functions"
+   },
+   {
+    "term": "weighting coefficient",
+    "ru": "function type weighting factor"
+   },
+   {
+    "term": "correction coefficient of complexity",
+    "ru": "difficulty correction factor"
+   },
+   {
+    "term": "internal logical file",
+    "ru": "internal logical file - data maintained by the system itself"
+   },
+   {
+    "term": "external interface file",
+    "ru": "external interface file - data from someone else's system, readable only"
+   },
+   {
+    "term": "external inquiry",
+    "ru": "external request - input with immediate output without processing"
+   }
+  ],
+  "solution": "Function point method problem: the size of a program is calculated not by lines of code, but by its functions.\n**Step 1.** Unadjusted FP - sum of \"number × weight\" for all types: 1 × 4 + 2 × 5 + 1 × 10 + 0 × 7 + 0 × 4 = 4 + 10 + 10 + 0 + 0 = 24.\n**Step 2.** Take into account the complexity - multiply by the correction factor: 24 × 0.75 = **18** → a).\nRows with a quantity of 0 add up to nothing, their weights (7 and 4) are just noise.",
+  "why": {
+   "a": "**Correct.** (1 × 4 + 2 × 5 + 1 × 10) × 0.75 = 24 × 0.75 = 18.",
+   "b": "24 - unadjusted function points (unadjusted FP): the amount was calculated, but the correction factor of 0.75 was forgotten to be applied.",
+   "c": "30 = 24 × 1.25: the coefficient was applied “in the opposite direction” - they added 25% instead of leaving 75%.",
+   "d": "32 = 24 ÷ 0.75: divided by the correction factor, not multiplied."
+  },
+  "memo": "FP = (Σ quantity × weight) × correction factor. A coefficient less than 1 reduces the size, so the answer must be less than the sum: 18 < 24. An answer greater than the sum (30, 32) is immediately a sign of an error with the coefficient."
+ },
+ "2017A-A-56": {
+  "answer": "b",
+  "question": "Which of the following is a valid purpose for using a WBS (Work Breakdown Structure) in a software development project?",
+  "options": {
+   "a": "Clarify the time sequence of work and understand the critical path, which needs to be managed especially carefully.",
+   "b": "Decompose the development task into smaller subtasks of manageable size and organize them into a hierarchical structure.",
+   "c": "Optimize total cost when there is a trade-off relationship between the number of days and the cost required for development.",
+   "d": "Show the work schedule using a bar (bar) and clarify the start and end points of the work, as well as the progress to date."
+  },
+  "terms": [
+   {
+    "term": "WBS",
+    "full": "Work Breakdown Structure",
+    "ru": "hierarchical work structure"
+   },
+   {
+    "term": "work package",
+    "ru": "work package - lower level WBS"
+   },
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "method of program evaluation and analysis (network diagram)"
+   },
+   {
+    "term": "Gantt chart",
+    "ru": "Gantt chart (bars on timeline)"
+   },
+   {
+    "term": "crashing",
+    "ru": "compression of the schedule due to additional resources (time-cost trade-off)"
+   }
+  ],
+  "solution": "Question on the purpose of planning tools. The name WBS suggests: **breakdown** - “breakdown”. A WBS breaks down the entire scope of a project's work from top to bottom—system → subsystems → tasks → work packages—down to chunks of a size that can be estimated, assigned, and controlled. The result is a tree (hierarchy) of work.\nSequence, timing, cost and progress are shown by other tools built **based on** the WBS.\nDecomposition into manageable subtasks + hierarchy → b).",
+  "why": {
+   "a": "This is the purpose of the **arrow diagram / PERT** (network diagram) and the critical path method (CPM - Critical Path Method): sequence of work and critical path. There are no “what goes with what” relationships in a WBS.",
+   "b": "**Correct.** WBS is a hierarchical breakdown of work into subtasks of manageable size.",
+   "c": "This is a **time-cost trade-off analysis, for example schedule compression (crashing) or the MCX (Minimum Cost eXpediting) method: which work should be accelerated so that the total costs are minimal.",
+   "d": "This is a **Gantt chart**: bars on a timeline show the start, finish, and current progress of each job."
+  },
+  "memo": "WBS = “what to do” (work tree), PERT/arrow chart = “in what order” (critical path), Gantt chart = “when and how ready” (bars), crashing/MCX = “how to speed it up cheapest.” I saw decompose / hierarchical / manageable size - this is WBS."
+ },
+ "2017A-A-57": {
+  "answer": "c",
+  "question": "Which of the following devices is used to protect power circuits, communications devices, and other equipment from overvoltage and overcurrent caused by overvoltage?",
+  "options": {
+   "a": "AVR (Automatic Voltage Regulator - automatic voltage regulator)",
+   "b": "CVCF (Constant Voltage Constant Frequency - constant voltage and constant frequency power supply)",
+   "c": "SPD (Surge Protective Device)",
+   "d": "UPS (Uninterruptible Power Supply - uninterruptible power supply)"
+  },
+  "terms": [
+   {
+    "term": "SPD",
+    "full": "Surge Protective Device",
+    "ru": "Surge protection device (lightning protection)"
+   },
+   {
+    "term": "surge",
+    "ru": "impulse overvoltage, surge (for example, from lightning)"
+   },
+   {
+    "term": "UPS",
+    "full": "Uninterruptible Power Supply",
+    "ru": "Uninterruptible power supply (UPS)"
+   },
+   {
+    "term": "AVR",
+    "full": "Automatic Voltage Regulator",
+    "ru": "automatic voltage stabilizer"
+   },
+   {
+    "term": "CVCF",
+    "full": "Constant Voltage Constant Frequency",
+    "ru": "stabilized source (constant voltage and frequency)"
+   }
+  ],
+  "solution": "The key is **overvoltage** (overvoltage) and the overcurrent it causes: this is a surge, usually from a lightning strike or switching. SPD - Surge Protective Device protects against it: during a surge, it diverts excess current to the ground, preventing it from passing to the equipment.\nThe remaining devices solve the problem of power outages or instability, not pulsed bursts → c).",
+  "why": {
+   "a": "AVR (Automatic Voltage Regulator - voltage stabilizer): equalizes slow voltage fluctuations (dips and slight overshoots), but is not designed for a pulsed surge from lightning.",
+   "b": "CVCF (Constant Voltage Constant Frequency): Provides stable voltage and frequency for sensitive equipment, but is not a surge protector.",
+   "c": "**Correct.** SPD (Surge Protective Device) is precisely a device for protecting against surges and currents caused by them in power circuits and communication lines.",
+   "d": "UPS (Uninterruptible Power Supply - uninterruptible power supply): in the event of a power outage, it powers the equipment from batteries. Its task is power continuity, not surge protection."
+  },
+  "memo": "Surge = surge, “wave” of voltage → SPD dampens surges. UPS - Uninterruptible: the lights go out, but the equipment is working. AVR - Regulator: equalizes the voltage. CVCF - Constant: constant voltage and frequency."
+ },
+ "2017A-A-59": {
+  "answer": "a",
+  "question": "According to ITIL (Information Technology Infrastructure Library), which of the following characteristics of a service desk organization describes a virtual service desk?",
+  "options": {
+   "a": "Due to the use of communication technologies, services for the user appear as if they were provided by a single service desk, even if the service desk employees are distributed across several regions.",
+   "b": "Instead of dedicated full-time service desk employees, these part-time responsibilities are performed by employees responsible for core activities: research, development, sales, etc.",
+   "c": "It is located where the users are, or physically close to them.",
+   "d": "In order to increase cost efficiency and communication efficiency, service desk employees are located in one or more locations."
+  },
+  "terms": [
+   {
+    "term": "service desk",
+    "ru": "service desk, support service - single point of contact"
+   },
+   {
+    "term": "virtual service desk",
+    "ru": "virtual service desk: distributed employees, single view"
+   },
+   {
+    "term": "local service desk",
+    "ru": "local service desk close to users"
+   },
+   {
+    "term": "centralized service desk",
+    "ru": "centralized service desk in one place"
+   },
+   {
+    "term": "follow the sun",
+    "ru": "“following the sun” - around the clock across time zones"
+   }
+  ],
+  "solution": "Question on ITIL service desk structures: local, centralized, virtual, follow the sun. The key is the word **virtual**: employees can physically be anywhere, but thanks to technology (a single number, a common system for registering requests, the Internet), the user sees one service desk.\nWe are looking for “communication technology” + “single service desk as observed by the user” → a).",
+  "why": {
+   "a": "**Correct.** Employees are distributed across regions, but due to technology, it is a single service desk for the user - the definition of a virtual service desk.",
+   "b": "Combining support functions with core work (research, development, sales) instead of dedicated staff is not the ITIL service desk structure, but simply the absence of a full-time service.",
+   "c": "Local service desk: located near or in the same location as users.",
+   "d": "Centralized service desk: Employees are concentrated in one or more locations for the sake of economy and efficiency."
+  },
+  "memo": "Four keyword structures: local - near the users; centralized - single site, saving; virtual - communication technology, “for the user as one”; follow the sun - time zones, 24/7."
+ },
+ "2017A-A-61": {
+  "answer": "b",
+  "question": "Which of the following situations is considered appropriate when conducting a BCP (Business Continuity Plan) audit?",
+  "options": {
+   "a": "The same standard level of BCP is applied to all business operations without any prioritization.",
+   "b": "A list of employee emergency contacts has been compiled and maintained up to date.",
+   "c": "In normal times, the BCP is not disclosed to employees.",
+   "d": "Important documents are stored all together in one place without making copies."
+  },
+  "terms": [
+   {
+    "term": "BCP",
+    "full": "Business Continuity Plan",
+    "ru": "business continuity plan"
+   },
+   {
+    "term": "BIA",
+    "full": "Business Impact Analysis",
+    "ru": "business impact analysis - identification of critical processes"
+   },
+   {
+    "term": "emergency contact list",
+    "ru": "emergency contact list"
+   },
+   {
+    "term": "SPOF",
+    "full": "Single Point of Failure",
+    "ru": "single point of failure"
+   }
+  ],
+  "solution": "BCP Common Sense Objective: The plan must (1) prioritize process criticality, (2) be known to people and practiced in training, (3) not depend on one storage location, (4) contain relevant contacts to quickly gather people in an emergency.\nThree options violate these principles, and a current list of emergency contacts is exactly the sign of a good BCP → b).",
+  "why": {
+   "a": "Incorrect: BCP is based on Business Impact Analysis (BIA), critical processes are restored first. The same level for everyone without priorities is a disadvantage.",
+   "b": "**Correct.** An up-to-date list of employee emergency contacts is needed to quickly notify and mobilize people in the event of an emergency. The auditor will evaluate this positively.",
+   "c": "Incorrect: Employees must know the plan and their roles in advance, and the plan must be practiced regularly in drills. A hidden plan will not work in an accident.",
+   "d": "Incorrect: Storing important documents in one place without copies is a single point of failure (SPOF). In a fire or flood, everything will be lost; copies should be stored in a remote location."
+  },
+  "memo": null
+ },
+ "2017A-A-62": {
+  "answer": "b",
+  "question": "Which of the following is a description of enterprise architecture, EA (Enterprise Architecture)?",
+  "options": {
+   "a": "It is a technique for abstractly representing business processes using four (4) basic elements: data flow, process, file, and data sources and absorption.",
+   "b": "It is a technique in which every business operation and information system is analyzed through four (4) systems—business, data, application, and technology—and reviewed from a total optimization perspective.",
+   "c": "It is a technique for analyzing or designing a system using schematic diagrams such as a class diagram; it was developed by combining and standardizing various techniques that support object-oriented design.",
+   "d": "It is a technique for clarifying the structure of data and the relationships between data elements by representing a conceptual data model in terms of entities and relationships."
+  },
+  "terms": [
+   {
+    "term": "EA",
+    "full": "Enterprise Architecture",
+    "ru": "enterprise architecture"
+   },
+   {
+    "term": "total optimization",
+    "ru": "general (end-to-end) optimization of the entire organization"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "E-R diagram",
+    "full": "Entity-Relationship diagram",
+    "ru": "entity-relationship diagram"
+   }
+  ],
+  "solution": "All four options are descriptions of well-known modeling techniques; you need to recognize each one by its “composition”.\nEA (Enterprise Architecture) describes the entire organization in **four layers**: business architecture (business), data architecture (data), application architecture (application) and technology architecture (technology). The goal is to see the business and IT of the entire organization together and optimize them as a whole, and not by individual departments (total optimization instead of partial).\nSign - **business, data, application, technology** + **total optimization**. → b)",
+  "why": {
+   "a": "This is a DFD (Data Flow Diagram): four elements - data flow, process, data storage (file) and external entity (data source and receiver).",
+   "b": "**Correct.** Analysis of business and IS through four architectures (business, data, application, technology) for the purpose of overall optimization - the definition of EA.",
+   "c": "This is UML (Unified Modeling Language): a set of diagrams (class diagram, etc.) created by combining and standardizing several object-oriented methods (Booch, Rambo, Jacobson).",
+   "d": "This is an E-R diagram (Entity-Relationship diagram): a conceptual data model of entities and the relationships between them."
+  },
+  "memo": "EA = “four layers of BDAT”: Business → Data → Application → Technology, from top to bottom from business to hardware. Recognize distractors by elements: data flow / process / storage / external entity → DFD; class diagram + combination of OO methods → UML; entities and connections → E-R."
+ },
+ "2017A-A-63": {
+  "answer": "c",
+  "question": "Which of the following is a description of a project organization?",
+  "options": {
+   "a": "An organization whose structure spans several companies in order to make active use of external management resources, for example in strategic alliances or joint development.",
+   "b": "Each organizational unit, identified by product, region, etc., is given responsibility for profit.",
+   "c": "It is created only for a certain period of time to solve a given problem and is disbanded when the problem is solved.",
+   "d": "Work is divided into functions and orders and instructions are given to subordinates for each function."
+  },
+  "terms": [
+   {
+    "term": "project organization",
+    "ru": "project organization - temporary team for a task"
+   },
+   {
+    "term": "divisional organization",
+    "ru": "divisional structure (by product/region)"
+   },
+   {
+    "term": "functional organization",
+    "ru": "functional structure (by function)"
+   },
+   {
+    "term": "matrix organization",
+    "ru": "matrix structure (function × project)"
+   },
+   {
+    "term": "profit center",
+    "ru": "profit center - a department responsible for profit"
+   },
+   {
+    "term": "strategic alliance",
+    "ru": "strategic alliance of companies"
+   }
+  ],
+  "solution": "Question on types of organizational structures. The main feature of a project is **temporariness**: according to PMBOK, a project is a temporary enterprise with a beginning and an end. The project organization is assembled from specialists from different departments for a specific task and dissolves after its completion.\nWe are looking for “only for a certain period” and “dissolved” → c).",
+  "why": {
+   "a": "Intercompany (virtual, network) organization (virtual corporation, network organization): several companies pool resources through an alliance or joint development. The sign is “across multiple companies”, nothing is said about temporality.",
+   "b": "Divisional organization: divisions are separated by product or region, and each is a profit center.",
+   "c": "**Correct.** Created for a time to solve a problem and dissolved after its solution - this is a project organization.",
+   "d": "Functional organization: Work is divided into functions (production, sales, accounting), and instructions flow along functional lines."
+  },
+  "memo": "Project = temporary: “assembled - decided - disbanded.” To distinguish the rest: divisional → profit responsibility (product/region); functional → by function; matrix → two bosses (functional and project)."
+ },
+ "2017A-A-64": {
+  "answer": "c",
+  "question": "Which of the following is the goal of BPM (Business Process Management) in the activities of an enterprise?",
+  "options": {
+   "a": "Analysis and effective use of information resources.",
+   "b": "Storage and analysis of customer information.",
+   "c": "Continuous improvement of business processes.",
+   "d": "Effective use of management resources."
+  },
+  "terms": [
+   {
+    "term": "BPM",
+    "full": "Business Process Management",
+    "ru": "business process management"
+   },
+   {
+    "term": "PDCA",
+    "full": "Plan-Do-Check-Act",
+    "ru": "“plan-do-check-act” cycle"
+   },
+   {
+    "term": "CRM",
+    "full": "Customer Relationship Management",
+    "ru": "customer relationship management"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Re-engineering",
+    "ru": "business process reengineering - radical restructuring"
+   }
+  ],
+  "solution": "The answer is hidden in the name itself: Business **Process** Management - management of **processes**. BPM is an approach in which business processes are modeled, executed, monitored and improved in a circular manner (PDCA cycle). The key word is **continuous** process improvement.\nWe are looking for an option with the words business processes + improvement - this is c). → c)",
+  "why": {
+   "a": "This is information resource management (IRM, Information Resource Management): data and information as a company resource. The object is information, not processes.",
+   "b": "Storing and analyzing customer information is CRM (Customer Relationship Management).",
+   "c": "**Correct.** BPM is a continuous cycle of business process improvement: model, execute, measure, improve.",
+   "d": "Effective use of management resources (people, goods, money, information) is the goal of ERP (Enterprise Resource Planning). This is about resources, not processes."
+  },
+  "memo": "Listen to the last word of the acronym-goal: BPM - Process → process improvement; ERP - Resource → resources; CRM - Customer → clients. Distinguish BPM from BPR: BPM is a continuous gradual improvement in a cycle, BPR (Re-engineering) is a one-time radical restructuring “from scratch.”"
+ },
+ "2017A-A-65": {
+  "answer": "d",
+  "question": "We are considering the purchase of two types of IT devices A and B. The payout period is set taking into account the useful life of each device. Which of the following statements correctly describes the minimum annual profit required to return the investment amount within the specified payback period for A and B? Here, the annual profit is obtained evenly every year, and the interest rate is not taken into account.\nIndicator | A | B\nInvestment amount (10,000 yen) | 90 | 300\nPayback period (years) | 3 | 5",
+  "options": {
+   "a": "It is necessary that A and B bring the same annual profit.",
+   "b": "It is necessary that A generates twice the annual profit of B.",
+   "c": "It is necessary that B generates 1.5 times the annual profit of A.",
+   "d": "It is necessary that B generates twice the annual profit of A."
+  },
+  "terms": [
+   {
+    "term": "payout period",
+    "ru": "payback period (same as payback period)"
+   },
+   {
+    "term": "useful life",
+    "ru": "useful life"
+   },
+   {
+    "term": "amount of investment",
+    "ru": "investment amount"
+   },
+   {
+    "term": "annual profit",
+    "ru": "annual profit"
+   }
+  ],
+  "solution": "Problem for the payback period without taking into account interest: to return the investment in N years with equal profit each year, the minimum annual profit = investment ÷ payback period.\n**Step 1.** A: 90 ÷ 3 = 30 (×10,000 yen per year).\n**Step 2.** B: 300 ÷ 5 = 60 (×10,000 yen per year).\n**Step 3.** Ratio: 60 ÷ 30 = 2 - B should earn twice as much as A. → d)",
+  "why": {
+   "a": "There would be the same profit if the investment and the term were the same. Here 30 ≠ 60.",
+   "b": "Inverted ratio: A actually needs half as much (30) as B (60), not twice as much.",
+   "c": "1.5 times is not obtained from any correct calculation: 60 ÷ 30 = 2. The ratio of terms 5 ÷ 3 ≈ 1.67 and the ratio of investments 300 ÷ 90 ≈ 3.3 also do not give 1.5.",
+   "d": "**Correct.** Minimum annual profit A = 90 ÷ 3 = 30, B = 300 ÷ 5 = 60, that is, B needs twice as much."
+  },
+  "memo": "Payback period = investment ÷ annual profit, hence annual profit = investment ÷ payback period. Compare not investments and terms separately, but their quotient."
+ },
+ "2017A-A-66": {
+  "answer": "b",
+  "question": "To quantify the effect of improvements, the weighted comprehensive evaluation method is used, which combines assessments of several criteria and expresses them quantitatively. Which improvement proposals in the table below should be given priority?\nEvaluation criterion | Criterion weighting coefficient | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4\nLabor savings | 4 | 6 | 8 | 2 | 5\nShortening of time frame | 3 | 5 | 5 | 9 | 5\nReduction of resources | 3 | 6 | 4 | 7 | 6",
+  "options": {
+   "a": "Sentence 1",
+   "b": "Sentence 2",
+   "c": "Sentence 3",
+   "d": "Sentence 4"
+  },
+  "terms": [
+   {
+    "term": "weighted comprehensive evaluation method",
+    "ru": "weighted comprehensive assessment method"
+   },
+   {
+    "term": "weighting factor",
+    "ru": "weighting coefficient - the importance of the criterion"
+   },
+   {
+    "term": "evaluation item",
+    "ru": "evaluation criterion (item)"
+   },
+   {
+    "term": "labor savings",
+    "ru": "labor saving"
+   },
+   {
+    "term": "improvement proposal",
+    "ru": "proposal for improvement"
+   }
+  ],
+  "solution": "Problem for the weighted scoring method: for each proposal, we calculate the sum “weight × score” for all criteria and select the maximum.\n**Step 1.** Sentence 1: 4x6 + 3x5 + 3x6 = 24 + 15 + 18 = 57.\n**Step 2.** Sentence 2: 4x8 + 3x5 + 3x4 = 32 + 15 + 12 = 59.\n**Step 3.** Sentence 3: 4x2 + 3x9 + 3x7 = 8 + 27 + 21 = 56.\n**Step 4.** Proposition 4: 4x5 + 3x5 + 3x6 = 20 + 15 + 18 = 53.\nThe maximum is 59 for sentence 2 → b).",
+  "why": {
+   "a": "57 points - second place. Without weights, Proposition 1 has a total of 17, the same as Proposal 2, but according to the most significant criterion (labor savings, weight 4) it receives 6, not 8.",
+   "b": "**Correct.** 59 is the highest weighted sum: 8 points on the most weighty criterion (weight 4) gives 32.",
+   "c": "56 points. Trap: Without weights, sentence 3 has the highest simple sum (2 + 9 + 7 = 18), but on the most important criterion (weight 4) it only scores 2.",
+   "d": "53 points is the smallest weighted sum."
+  },
+  "memo": "Weighted score = Σ (weight × score). Do not add up the points “head-on”: the compilers deliberately make it so that the winner by the simple sum (here sentence 3) loses by the weighted one."
+ },
+ "2017A-A-67": {
+  "answer": "c",
+  "question": "Which of the following descriptions corresponds to CSR procurement (CSR procurement; CSR - Corporate Social Responsibility - corporate social responsibility)?",
+  "options": {
+   "a": "Selecting the product with the lowest price to minimize costs.",
+   "b": "Having multiple suppliers to avoid situations where procurement becomes impossible after a disaster.",
+   "c": "Defining procurement standards that take into account the environment, human rights, etc., and requiring suppliers to comply with them.",
+   "d": "Using EDI (Electronic Data Interchange) when purchasing goods for fast and accurate purchases."
+  },
+  "terms": [
+   {
+    "term": "CSR",
+    "full": "Corporate Social Responsibility",
+    "ru": "corporate social responsibility"
+   },
+   {
+    "term": "CSR procurement",
+    "ru": "responsible procurement - taking into account the environment, human rights, ethics"
+   },
+   {
+    "term": "supplier",
+    "ru": "supplier"
+   },
+   {
+    "term": "BCP",
+    "full": "Business Continuity Plan",
+    "ru": "business continuity plan"
+   },
+   {
+    "term": "EDI",
+    "full": "Electronic Data Interchange",
+    "ru": "electronic data exchange between companies"
+   }
+  ],
+  "solution": "The key is CSR (Corporate Social Responsibility). CSR purchasing is when a company is held accountable not only for its own actions, but also for **the entire supply chain**: it sets purchasing standards (environmental, human rights, working conditions, no child labor, compliance with laws) and requires suppliers to meet them.\nWe are looking for an option about **environment, human rights** and requirements for suppliers - this is c). → c)",
+  "why": {
+   "a": "Purchasing at the lowest price (lowest-price purchasing) is a purely economic criterion for reducing costs. CSR purchasing, on the other hand, places social and environmental concerns above price alone.",
+   "b": "Multi-sourcing for business continuity is a BCP (Business Continuity Plan) measure, supply risk management, not social responsibility.",
+   "c": "**Correct.** Purchasing standards that take environmental and human rights into account, plus requiring suppliers to comply with them, is CSR purchasing.",
+   "d": "Electronic procurement through EDI (Electronic Data Interchange) is about the speed and accuracy of order processing, that is, about efficiency, not about responsibility."
+  },
+  "memo": "CSR = “social responsibility” → in procurement this is the responsibility for suppliers: environment + human rights + requirement to comply. Price → savings, multiple suppliers → BCP, EDI → efficiency."
+ },
+ "2017A-A-68": {
+  "answer": "b",
+  "question": "An RFP (Request For Proposal) is sent to each vendor that responds to an RFI (Request For Information). Which of the following should be done in advance to ensure that subsequent supplier selection processes are fair?",
+  "options": {
+   "a": "In addition to RFP items, give high marks to a vendor who is familiar with the current system to make it easier to select.",
+   "b": "Establish selection processes - for example, specify evaluation standards or weighting rules for the degree of compliance with the requested items.",
+   "c": "Issue unofficial agreements to all suppliers to whom the RFP has been sent, and ask them to prepare a contract and SOW (Statement of Work) to expedite contract completion once a supplier has been selected.",
+   "d": "Prepare a “bailout” option for a supplier who receives a high score in response to the RFI, in case he does not pass the selection."
+  },
+  "terms": [
+   {
+    "term": "RFI",
+    "full": "Request For Information",
+    "ru": "request for information - initial collection of information about suppliers"
+   },
+   {
+    "term": "RFP",
+    "full": "Request For Proposal",
+    "ru": "request for commercial proposals"
+   },
+   {
+    "term": "SOW",
+    "full": "Statement of Work",
+    "ru": "description of work (technical specifications)"
+   },
+   {
+    "term": "evaluation criteria",
+    "ru": "evaluation criteria"
+   },
+   {
+    "term": "weighting",
+    "ru": "weighing - assigning weights to criteria"
+   }
+  ],
+  "solution": "Purchasing procedure: RFI (gather information about the market and suppliers) → RFP (request specific proposals) → evaluation of proposals → selection of supplier → contract.\nIn order for the selection to be **fair**, the evaluation criteria and weights must be fixed **before** proposals are received. Then all suppliers are assessed according to the same rules, and no one can “tailor” the assessment to their favorite.\nOptions a), c), d) - on the contrary, give someone an advantage or create obligations before choosing. → b)",
+  "why": {
+   "a": "An evaluation outside of the RFP clauses and pre-favorable for a familiar supplier is favoritism; Moreover, it leads to dependence on one supplier (vendor lock-in). Violates the level playing field.",
+   "b": "**Correct.** Pre-defined evaluation criteria and eligibility weights ensure a transparent and equal selection process for all.",
+   "c": "Informal agreements with all suppliers prior to selection create false expectations and actual commitments; The contract and SOW are prepared only with the selected supplier after selection.",
+   "d": "Preparing “salvation” for a specific supplier in advance means predetermining the selection result in its favor. This is directly opposed to making an honest choice."
+  },
+  "memo": "Order of letters = order of steps: RF**I** - Information (first find out who is on the market), RF**P** - Proposal (then ask for proposals). Fairness of selection = “rules of the game (criteria and weights) - before the start of the game.”"
+ },
+ "2017A-A-69": {
+  "answer": "c",
+  "question": "Which of the following is a marketing technique that incentivizes distributors through incentives such as kickbacks and rebates and increases consumer demand?",
+  "options": {
+   "a": "Direct marketing",
+   "b": "Pull strategy",
+   "c": "Push strategy",
+   "d": "Relationship marketing"
+  },
+  "terms": [
+   {
+    "term": "push strategy",
+    "ru": "push strategy - through incentives to intermediaries"
+   },
+   {
+    "term": "pull strategy",
+    "ru": "pull strategy - through advertising to the end consumer"
+   },
+   {
+    "term": "rebate",
+    "ru": "retro bonus, return of part of the payment to the intermediary"
+   },
+   {
+    "term": "distributor",
+    "ru": "distributor, wholesale intermediary"
+   },
+   {
+    "term": "direct marketing",
+    "ru": "direct marketing"
+   }
+  ],
+  "solution": "The key is **recipient of incentives**. Here incentives (kickbacks, rebates) are received by **distributors**, that is, intermediaries in the distribution channel. This is a push strategy: the manufacturer “pushes” the product through the channel - motivates wholesalers and stores to more actively purchase and offer the product, and through them, sales to consumers grow.\nIf advertising were aimed directly at the consumer so that he himself would come and demand the product, this would be a pull strategy.\n→ c).",
+  "why": {
+   "a": "Direct marketing (direct marketing) - the company addresses the consumer directly (mail, telephone, e-mail, catalogues) without intermediaries. It is the intermediaries who are being stimulated.",
+   "b": "Pull strategy - advertising and promotion are aimed at the end consumer so that demand “pulls” the product through the channel. Distributors are not given bonuses.",
+   "c": "**Correct.** Incentives for intermediaries (kickbacks, retro bonuses, volume discounts) are a sign of a push strategy.",
+   "d": "Relationship marketing is a long-term relationship with each client for the sake of stable repeat sales."
+  },
+  "memo": "Push - we “push” the product from behind through intermediaries (bonuses for distributors). Pull - “pull” from the front: the consumer, having seen the advertisement, himself demands the product in the store. You see in the question distributors / retailers + incentives - this is push."
+ },
+ "2017A-A-70": {
+  "answer": "d",
+  "question": "The figure below shows the relationship between the 4Ps (Product, Price, Place, Promotion) from a seller's perspective and the 4Cs (four Cs) from a buyer's perspective in the marketing mix. Which of the following corresponds to blank A in the figure? Here, each of the options a)–d) corresponds to exactly one of the gaps A–D, without exceptions.\n[The figure shows two columns with arrows from left to right:\n4P → 4C\nProduct → A\nPrice → B\nPlace (place / distribution channels) → C\nPromotion → D]",
+  "options": {
+   "a": "Communication (communication - interaction with customers)",
+   "b": "Convenience (convenience for customers)",
+   "c": "Cost (buyer costs)",
+   "d": "Customer value"
+  },
+  "terms": [
+   {
+    "term": "marketing mix",
+    "ru": "marketing mix, marketing complex"
+   },
+   {
+    "term": "4P",
+    "full": "Product, Price, Place, Promotion",
+    "ru": "product, price, place, promotion - seller's view"
+   },
+   {
+    "term": "4C",
+    "full": "Customer value, Cost, Convenience, Communication",
+    "ru": "value, cost, convenience, communication - the buyer's perspective"
+   }
+  ],
+  "solution": "4P ↔ 4C match task (Lauterborn concept): every P of the seller is translated into something that is important to the buyer.\n• Product → **Customer value** (the buyer does not need the product itself, but the value it provides).\n• Price → Cost (how much everything costs the buyer).\n• Place → Convenience (how convenient it is to buy).\n• Promotion → Communication (dialogue with the buyer, not one-way advertising).\nA stands opposite Product → Customer value → d).",
+  "why": {
+   "a": "Communication is a pair to Promotion, that is, pass D.",
+   "b": "Convenience is a pair to Place, that is, pass C.",
+   "c": "Cost is a pair to Price, that is, skip B.",
+   "d": "**Correct.** Product from the buyer's point of view is Customer value, pass A."
+  },
+  "memo": "Each C is the same P, but through the eyes of the buyer: product → what value I receive (Customer value), price → how much I end up paying (Cost), place → how convenient it is for me to buy (Convenience), promotion → how they communicate with me (Communication). The pairs are in the same order as P."
+ },
+ "2017A-A-71": {
+  "answer": "d",
+  "question": "The selling price of products is determined by different pricing methods. Which of the following approaches sets a high selling price using the consumer psychology of \"high quality = high price\"?",
+  "options": {
+   "a": "Cost plus pricing",
+   "b": "Differential pricing",
+   "c": "Marketing price following pricing",
+   "d": "Prestige pricing"
+  },
+  "terms": [
+   {
+    "term": "prestige pricing",
+    "ru": "prestigious pricing - high price as a sign of quality"
+   },
+   {
+    "term": "cost plus pricing",
+    "ru": "“cost plus” - cost + markup"
+   },
+   {
+    "term": "differential pricing",
+    "ru": "differentiated prices for different segments"
+   },
+   {
+    "term": "going-rate pricing",
+    "ru": "pricing based on market prices"
+   }
+  ],
+  "solution": "Definition question. The key phrase is **high quality equals high price**: the consumer perceives a high price as a sign of high quality and status. Prestige pricing is built on this: the price is deliberately set high - expensive watches, cosmetics, luxury brands. A price reduction here may even reduce demand.\n→ d).",
+  "why": {
+   "a": "Cost plus pricing - a fixed markup is added to the cost. The cost-based method does not take into account the psychology of the buyer.",
+   "b": "Differential pricing - the same product is sold at different prices to different segments, at different times or in different places (day/night rates, student discounts). The goal is not “expensive = high quality.”",
+   "c": "Following the market price (going-rate pricing) - the price is set at the price level of competitors. The “market based” method is not about a deliberately high price.",
+   "d": "**Correct.** Prestige pricing uses the “expensive = quality / status” connection and deliberately sets a high price."
+  },
+  "memo": "prestige - “prestige”: expensive because it is prestigious. Three basic approaches to price: from costs (cost plus), from competitors (going-rate / market following), from buyer perception (prestige, psychological pricing)."
+ },
+ "2017A-A-72": {
+  "answer": "c",
+  "question": "Which of the following correctly explains the technology S-curve?",
+  "options": {
+   "a": "Reflects the process of dissemination (diffusion) of a new technology: the frequency distribution curve shows that the increase in the spread of a new technology gradually decreases as a product based on it becomes popular in the market.",
+   "b": "Reflects the process of technology maturation. Shows how, in the period before a new technology actually spreads, awareness and expectations change over time.",
+   "c": "Reflects the process of technological progress. Shows that technology develops slowly at first, then quickly, and after that its progress gradually slows down to stagnation.",
+   "d": "Reflects the relationship between production volume and unit cost of production. Shows how unit cost decreases as accumulated (cumulative) production volume increases."
+  },
+  "terms": [
+   {
+    "term": "technology S-curve",
+    "ru": "technology S-curve: slow → fast → saturation"
+   },
+   {
+    "term": "hype cycle",
+    "ru": "Gartner technology hype (maturity) cycle"
+   },
+   {
+    "term": "experience curve",
+    "ru": "experience curve - cost falls with accumulated output"
+   },
+   {
+    "term": "diffusion of innovations",
+    "ru": "diffusion (spread) of innovations in the market"
+   },
+   {
+    "term": "penetration rate",
+    "ru": "market penetration level"
+   }
+  ],
+  "solution": "Definition question. **Technology S-curve** (technology S-curve) shows how technology characteristics (productivity, quality) grow depending on time or effort invested:\n• at first progress is slow - the technology is crude, approaches are being searched for;\n• then rapid growth - a working principle is found, efforts give maximum return;\n• then saturation - the technology reaches its limit, the returns fall.\nThe graph looks like an elongated letter S - hence the name. During the saturation phase, a new technology with its own S-curve usually appears and displaces the old one.\nSign in the variant: **technological progress + slowly → rapidly → stagnates**. → c)",
+  "why": {
+   "a": "This is the diffusion of innovations (the theory of E. Rogers): the bell-shaped frequency distribution curve shows how many buyers accept the product in each period, and as the product becomes more popular, the increase in distribution falls. We are talking about the distribution of the product on the market, and not about the development of the technology itself.",
+   "b": "This is the Gartner hype cycle: how public awareness and expectations change from the emergence of a technology to its actual implementation - the peak of inflated expectations, the decline of disappointment, then the plateau of productivity. About the perception of technology, and not about its technical progress.",
+   "c": "**Correct.** Slow → Fast → Stagnation: Three Phases of Technology Development, S-Shaped Graph.",
+   "d": "This is an experience curve: with an increase in the accumulated volume of production, the unit cost decreases (classically - by a constant percentage for each doubling of output). Links production and costs, not technological progress."
+  },
+  "memo": "Draw the letter S from left to right: flat bottom (slow start) → steep middle (fast growth) → flat top (stagnation). Trap neighbors: hype cycle - “hump” of expectations (awareness, expectation); experience curve — falling cost curve (unit cost, cumulative production); diffusion - distribution of a product on the market (penetration rate)."
+ },
+ "2017A-A-73": {
+  "answer": "d",
+  "question": "Which of the following is an example of CGM (Consumer Generated Media)?",
+  "options": {
+   "a": "A company's website through which the company makes available to individual investors information about its management and financial position, as well as performance trends.",
+   "b": "A company's website through which the company communicates to a wide range of consumers information about the characteristics of its products and how to use them.",
+   "c": "A government agency's website through which the agency publishes information about its policies and administrative services to citizens.",
+   "d": "A website, such as a blog, SNS (Social Networking Service), etc., through which an individual communicates to the general public information about the ratings of products, etc., that he has used."
+  },
+  "terms": [
+   {
+    "term": "CGM",
+    "full": "Consumer Generated Media",
+    "ru": "media whose content is created by consumers themselves"
+   },
+   {
+    "term": "UGC",
+    "full": "User Generated Content",
+    "ru": "user-generated content (close synonym for CGM)"
+   },
+   {
+    "term": "SNS",
+    "full": "Social Networking Service",
+    "ru": "social network"
+   },
+   {
+    "term": "IR",
+    "full": "Investor Relations",
+    "ru": "investor relations"
+   },
+   {
+    "term": "word of mouth",
+    "ru": "word of mouth, rumor"
+   }
+  ],
+  "solution": "The key is in the decoding itself: Consumer **Generated** Media - media in which the content is created **by consumers themselves**, and not by companies or the state. Examples: blogs, social networks, review sites, video hosting sites with user videos - essentially, word of mouth on the Internet.\nIn options a)–c), the information is published by the organization; only in d) the author is a private person sharing a review of the product → d).",
+  "why": {
+   "a": "IR website (IR - Investor Relations): the company itself discloses information to investors. The author is a company, not a consumer.",
+   "b": "A corporate website about products is a company’s own media, a tool for its marketing. The content is created by the company.",
+   "c": "Portal of a government agency for informing citizens (government public relations). Content is created by the agency, not consumers.",
+   "d": "**Correct.** A blog or SNS where an individual writes reviews about products they have used is a typical CGM."
+  },
+  "memo": "Look at the content author: Consumer Generated - written by a consumer. If in the “company / agency publications” option, this is not CGM. A close synonym is UGC (User Generated Content)."
+ },
+ "2017A-A-74": {
+  "answer": "b",
+  "question": "Which of the following describes the price setting method based on the cost plus approach?",
+  "options": {
+   "a": "Setting the price by adding a mark-up (margin) from the very beginning - based on the fact that the client will be given a discount",
+   "b": "Setting prices by including the desired margin based on manufacturing costs and business expenses",
+   "c": "Setting prices at a level at which you can count on competitiveness in the market",
+   "d": "Step-by-step pricing, taking into account maximum profit and minimum risk based on price analysis"
+  },
+  "terms": [
+   {
+    "term": "cost plus approach",
+    "ru": "Cost-plus pricing: price = costs + markup"
+   },
+   {
+    "term": "margin",
+    "ru": "markup, margin - profit included in the price"
+   },
+   {
+    "term": "manufacturing cost",
+    "ru": "production cost"
+   },
+   {
+    "term": "business expenses",
+    "ru": "commercial and administrative expenses"
+   },
+   {
+    "term": "competition-oriented pricing",
+    "ru": "competitive pricing"
+   }
+  ],
+  "solution": "The key is the name itself: cost plus = “cost plus”. The price is based on your own costs: manufacturing cost + sales and management expenses (business expenses) + desired markup (margin). This is a cost-oriented method.\nExample: unit cost 800, desired markup 25% → price = 800 × 1.25 = 1,000.\nWe are looking for an option where there is both **cost / expenses** and **margin** → b).",
+  "why": {
+   "a": "The reliance here is not on costs, but on a future discount to the client: the markup is set “with a margin” in order to give it up later. Costs are not mentioned at all in the description, so this is not a cost plus.",
+   "b": "**Correct.** Cost and expenses + desired markup - definition of cost plus approach.",
+   "c": "Competitive pricing (competition-oriented pricing; in the FE textbook - market price following approach): the price is set according to the level of market prices in order to withstand competition, and not based on one’s own costs.",
+   "d": "Step-by-step selection of prices through price analysis for the sake of maximum profit with minimum risk is a descriptive distracting option without a generally accepted name, closer to pricing based on market analysis. There is no cost basis in it."
+  },
+  "memo": "cost plus = cost + margin: if an option has costs (cost, expenses) and a markup, this is cost plus. The remaining price guidelines are competitors (market, compete) and buyer demand (demand, value)."
+ },
+ "2017A-A-75": {
+  "answer": "c",
+  "question": "The figure below shows the relationships between the components of Product A; the number in parentheses is the quantity of a component required to produce one unit of the parent product or component. How many units of component C must be ordered when producing 10 units of product A? Here, there are currently five units of component C in the warehouse, and the components from the warehouse must be used in production before an order can be placed.\n[The figure shows the product composition tree: A consists of B(2) and C(1); B, in turn, consists of D(1), E(1) and C(1).]",
+  "options": {
+   "a": "15",
+   "b": "20",
+   "c": "25",
+   "d": "30"
+  },
+  "terms": [
+   {
+    "term": "BOM",
+    "full": "Bill of Materials",
+    "ru": "product specification (composition)"
+   },
+   {
+    "term": "MRP",
+    "full": "Material Requirements Planning",
+    "ru": "material requirements planning"
+   },
+   {
+    "term": "gross requirement",
+    "ru": "gross (total) need"
+   },
+   {
+    "term": "net requirement",
+    "ru": "net demand = gross − stock"
+   },
+   {
+    "term": "inventory",
+    "ru": "stock in warehouse"
+   }
+  ],
+  "solution": "The task of calculating the requirements for the product composition tree (BOM, Bill of Materials) - MRP logic. Component C appears **twice** in the tree: directly below A and inside B.\n**Step 1.** C directly to A: 10 × 1 = 10.\n**Step 2.** C through B: you need B = 10 × 2 = 20 pieces, in each B - 1 C → 20 × 1 = 20.\n**Step 3.** Gross requirement: 10 + 20 = 30.\n**Step 4.** First we use 5 pcs. from warehouse: net requirement = 30 − 5 = **25** → c).",
+  "why": {
+   "a": "15 = 20 − 5: only C inside B is taken into account, and straight C within A is forgotten. Or 10 + 10 − 5 - if you forget the factor of 2 for B.",
+   "b": "20 - requirement only for C within B (10 × 2 × 1) without direct C from A and without deducting stock; or 10 + 10, if you forget the factor of 2 for B.",
+   "c": "**Correct.** Gross requirement 30 minus 5 units. in stock = 25 pcs. to order.",
+   "d": "30 - gross requirement without deduction of 5 pcs. from warehouse. The condition directly requires that the supply be used up first."
+  },
+  "memo": "MRP template: gross requirement = sum over all paths in the tree, where quantities are multiplied from top to bottom (A → B(2) → C(1): 10 × 2 × 1); net demand = gross − stock. The main trap is a component that appears several times in the tree."
+ },
+ "2017A-A-76": {
+  "answer": "b",
+  "question": "Which of the following concepts refers to the oversight and control of a company's activities to ensure transparency of business administration - in terms of questions such as: for whom the company does business, what is the structure of senior management, and is the organization capable of self-improvement?",
+  "options": {
+   "a": "Core competence",
+   "b": "Corporate governance",
+   "c": "Corporate identity",
+   "d": "Stakeholder analysis"
+  },
+  "terms": [
+   {
+    "term": "corporate governance",
+    "ru": "corporate governance - supervision of company management"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency is the unique strength of the company"
+   },
+   {
+    "term": "CI",
+    "full": "Corporate Identity",
+    "ru": "corporate identity, corporate style"
+   },
+   {
+    "term": "stakeholder",
+    "ru": "interested party"
+   },
+   {
+    "term": "transparency",
+    "ru": "transparency"
+   }
+  ],
+  "solution": "The key words are **transparency**, **supervises and monitors** and **structure of the top management**. Corporate governance is a system through which shareholders, the board of directors and independent directors control management: in whose interests the company operates, how management is structured and controlled, and how transparent and accountable it is.\n→ b)",
+  "why": {
+   "a": "Core competence is unique knowledge and technologies in which the company is superior to its competitors. It is a source of competitive advantage, not management oversight.",
+   "b": "**Correct.** Supervision and control of management for the sake of transparency and accountability is corporate governance.",
+   "c": "Corporate identity (CI) is a unified image of the company: mission, values, logo, corporate identity. About image, not about control.",
+   "d": "Stakeholder analysis - identifying stakeholders, their interests and influence. The question “for whom the company works” is close to it, but this is an analysis tool, not a management oversight system."
+  },
+  "memo": "governance (like government) goes back to the Latin gubernare - “to rule”: governance is “who and how governs those who govern.” You see supervise / monitor management, transparency, top management structure - this is corporate governance."
+ },
+ "2017A-A-77": {
+  "answer": "b",
+  "question": "Which of the following items should be reported in the Liabilities and Stockholder's Equity section of the balance sheet?",
+  "options": {
+   "a": "Cash",
+   "b": "Common stock",
+   "c": "Fixed assets",
+   "d": "Inventories"
+  },
+  "terms": [
+   {
+    "term": "balance sheet",
+    "ru": "balance sheet"
+   },
+   {
+    "term": "liabilities",
+    "ru": "liabilities (debts to creditors)"
+   },
+   {
+    "term": "stockholder's equity",
+    "ru": "own (share) capital"
+   },
+   {
+    "term": "common stock",
+    "ru": "ordinary shares - capital contributed by shareholders"
+   },
+   {
+    "term": "assets",
+    "ru": "assets"
+   },
+   {
+    "term": "fixed assets",
+    "ru": "fixed assets (non-current assets)"
+   }
+  ],
+  "solution": "The balance sheet consists of two sides: **Assets = Liabilities + Equity**. Assets - what the funds are invested in (money, supplies, equipment); liabilities - where they came from (debts to creditors and investments of owners).\nCommon stock - ordinary shares, i.e. capital contributed by shareholders. This is the source of funds → equity section → b). The other three options are assets.",
+  "why": {
+   "a": "Cash is a current asset, the asset side.",
+   "b": "**Correct.** Common stock is part of the stockholder's equity, the liability side.",
+   "c": "Fixed assets - non-current assets: buildings, equipment. Asset side.",
+   "d": "Inventories are a current asset: raw materials, work in progress, finished goods. Asset side."
+  },
+  "memo": "Assets - “what we have”, Liabilities + Equity - “whose is it”: creditors or owners. Everything that can be touched or spent (cash, inventories, equipment) is an asset; stock, retained earnings (retained earnings), loans, accounts payable (accounts payable) - in liabilities."
+ },
+ "2017A-A-78": {
+  "answer": "a",
+  "question": "Which of the following types of financial statements shows the financial position of an enterprise at a specific point in time?",
+  "options": {
+   "a": "Balance sheet",
+   "b": "Cash flow statement",
+   "c": "Income statement",
+   "d": "Statement of changes in equity (statements of shareholders' equity)"
+  },
+  "terms": [
+   {
+    "term": "financial statements",
+    "ru": "financial statements"
+   },
+   {
+    "term": "balance sheet",
+    "ru": "balance sheet - position as of date"
+   },
+   {
+    "term": "income statement",
+    "ru": "profit and loss statement (P/L) for the period"
+   },
+   {
+    "term": "cash flow statement",
+    "ru": "cash flow statement for the period"
+   },
+   {
+    "term": "statement of shareholders' equity",
+    "ru": "statement of changes in equity"
+   },
+   {
+    "term": "financial position",
+    "ru": "financial situation"
+   }
+  ],
+  "solution": "The key is “at a particular point of time.” Only the balance sheet is a “snapshot” of the date: assets, liabilities and equity, for example, December 31. The remaining three reports describe the **period** (year, quarter) - what happened between the two balance sheet dates.\n→ a)",
+  "why": {
+   "a": "**Correct.** The balance sheet (balance sheet, in IFRS - statement of financial position) shows assets, liabilities and equity as of a specific date.",
+   "b": "Cash flow statement - receipts and payments of money for the period for operating, investing and financing activities.",
+   "c": "Income statement (P/L - Profit and Loss) - income, expenses and profit for the period, i.e. financial performance, not position.",
+   "d": "Statement of changes in equity (statement of shareholders' equity) - how capital has changed over the period: profit, dividends, issue of shares."
+  },
+  "memo": "Balance - “photo” on the date; the rest of the reports are “videos” for the period. In IFRS, the balance sheet is called: statement of financial position - the same financial position from the question."
+ },
+ "2017A-A-79": {
+  "answer": "b",
+  "question": "Which of the following is the role of CIO (Chief Information Officer)?",
+  "options": {
+   "a": "Conduct study, research and training in the field of information technology.",
+   "b": "Develop a computerization strategy from a company-wide perspective, and review and evaluate its alignment with the business strategy.",
+   "c": "Manage the project using extensive business experience, knowledge of information technology and leadership skills.",
+   "d": "Submit proposals to the information systems department for informatization of your division - as a representative of each division."
+  },
+  "terms": [
+   {
+    "term": "CIO",
+    "full": "Chief Information Officer",
+    "ru": "IT Director (member of senior management)"
+   },
+   {
+    "term": "computerization strategy",
+    "ru": "information strategy (IT strategy)"
+   },
+   {
+    "term": "business strategy",
+    "ru": "business strategy"
+   },
+   {
+    "term": "business-IT alignment",
+    "ru": "alignment of IT with business"
+   },
+   {
+    "term": "PM",
+    "full": "Project Manager",
+    "ru": "project manager"
+   }
+  ],
+  "solution": "CIO (Chief Information Officer) is a member of senior management (C-level, like CEO and CFO), responsible for IT **company-wide**. His main task is to build an IT strategy that flows from and supports the business strategy (business-IT alignment), and to monitor this consistency.\nWe are looking for an option with the words **corporate level** and **business strategy** → b).",
+  "why": {
+   "a": "IT research, research, and training are the responsibility of a research or training unit (such as an IT department or a competency center) and not a strategic role for the top manager.",
+   "b": "**Correct.** Defining IT strategy from a company-wide perspective and ensuring it aligns with business strategy is a key function of the CIO.",
+   "c": "The role of the project manager (PM, Project Manager): leads a specific project, relying on experience, IT knowledge and leadership. The CIO is responsible for the IT of the entire company, and not for an individual project.",
+   "d": "The role of the representative of the user department (key user): he conveys the needs of his department to the IT service. The CIO, on the contrary, looks at the interests of the entire company."
+  },
+  "memo": "Chief = highest level → scale of the entire company. If the option is “his/her own department” or “a project”, the scale is too small for “Chief”. Check words for CIO: corporate level, IT / computerization strategy, consistency with business strategy."
+ },
+ "2017A-A-80": {
+  "answer": "b",
+  "question": "The horizontal and vertical axes of the OC curve (OC - Operating Characteristic) in quality management usually represent, respectively, the percentage defective of a lot and the success rate of a lot. From a batch of size N, a sample of size n is taken; if the number of defective products in the sample is less than or equal to the acceptance number C (pass quantity), the batch is considered accepted, and if it exceeds C, it is rejected.\nWhich of the following diagrams shows how the OC curve changes when N and n are fixed and C takes the values ​​0, 1, and 2?",
+  "options": {
+   "a": "[Figure] Three descending curves, all starting at the same top point on the vertical axis and not intersecting; to the left of all (falls first) - C=2, in the middle - C=1, to the right of all - C=0.",
+   "b": "[Figure] Three descending curves, all starting at the same top point on the vertical axis and not intersecting; to the left of all (falls first) - C=0, in the middle - C=1, to the right of all - C=2.",
+   "c": "[Figure] Three curves start from one upper point, intersect at one point near the beginning and then diverge; below the intersection, to the left of all - C=0, in the middle - C=1, to the right of all - C=2.",
+   "d": "[Figure] Curves as in c) intersect at one point near the beginning; below the intersection, to the left of all - C=2, in the middle - C=1, to the right of all - C=0."
+  },
+  "terms": [
+   {
+    "term": "OC curve",
+    "full": "Operating Characteristic curve",
+    "ru": "operational characteristics of the control plan"
+   },
+   {
+    "term": "acceptance sampling",
+    "ru": "selective acceptance inspection"
+   },
+   {
+    "term": "acceptance number (C)",
+    "ru": "acceptance number - how many defects in the sample are acceptable"
+   },
+   {
+    "term": "percent defective",
+    "ru": "percentage (share) of marriage"
+   },
+   {
+    "term": "lot",
+    "ru": "batch of products"
+   },
+   {
+    "term": "sample size (n)",
+    "ru": "sample size"
+   }
+  ],
+  "solution": "Acceptance sampling OC curve problem: for each percentage of defects in a batch, it shows the probability that the batch will be accepted.\nWe reason: n is fixed, and the acceptance number C increases - the criterion becomes **softer** (more defects are forgiven in the sample). This means that for **any** percentage of defects, the probability of acceptance at C=2 is no less than at C=1, and at C=1 it is no less than at C=0. From here:\n• the curves do not intersect - they are nested one within the other;\n• C=0 is the most left (strict criterion, the curve falls immediately), C=2 is the most right (soft criterion, stays high longer).\nThis is figure b).",
+  "why": {
+   "a": "The order is mixed up: here C=0 is to the right of all, i.e. the most stringent criterion would accept the parties most often. By allowing more defects, the probability of acceptance cannot be reduced.",
+   "b": "**Correct.** The curves do not intersect, and with increasing C the curve shifts to the right and upward: the soft criterion accepts batches with a higher percentage of defects.",
+   "c": "The curves intersect: with a small percentage of defects, C=2 would be stricter than C=0, and with a large percentage, it would be softer. For a fixed n, this does not happen: the probability of “defective in the sample ≤ C” for any percentage of defects increases with increasing C. Intersection appears when both n and C are changed simultaneously.",
+   "d": "The same impossible intersecting curves, and even with the reverse order (C=0 to the right of all) is a doubly mistake."
+  },
+  "memo": "C is “how many defects in the sample we will forgive.” Forgive more - the game passes more often → the curve is higher and to the right. Increasing n at the same C has the opposite effect: the check is stricter, the curve is steeper and to the left."
+ }
+}

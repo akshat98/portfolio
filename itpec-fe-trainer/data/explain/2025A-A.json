@@ -1,0 +1,2478 @@
+{
+ "2025A-A-01": {
+  "answer": "d",
+  "question": "In the single precision format of the IEEE Standard for Binary Floating-Point Arithmetic (IEEE 754 - standard for binary floating-point arithmetic; IEEE - Institute of Electrical and Electronics Engineers), a 32-bit floating point number is represented as follows:\nS: Sign - sign (1 bit) | E: Exponent (8 bits) | F: Fraction - fractional part (23 bits)\nIf 0 < E < 255, then the value of the number is (−1)^S × 2^(E−127) × (1+F),\nwhere F is the fractional part of the number, stored as a 23-bit binary sequence. F is the sum of the weighted binary digits: F = b₁×2⁻¹ + b₂×2⁻² + ⋯ + b₂₃×2⁻²³, where b₁, b₂, …, b₂₃ are the binary digits of F.\nWhich of the following numbers, according to the IEEE-754 standard, is the decimal equivalent of the 32-bit floating point number below?\n01000001011000000000000000000000",
+  "options": {
+   "a": "0.1875",
+   "b": "0.4375",
+   "c": "6.0",
+   "d": "14.0"
+  },
+  "terms": [
+   {
+    "term": "IEEE 754",
+    "full": "IEEE Standard for Binary Floating-Point Arithmetic",
+    "ru": "binary floating point standard"
+   },
+   {
+    "term": "single precision",
+    "ru": "single precision: 32 bits = 1 + 8 + 23"
+   },
+   {
+    "term": "exponent",
+    "ru": "order (power of two), stored with offset"
+   },
+   {
+    "term": "fraction",
+    "ru": "fractional part of the mantissa (without hidden unit)"
+   },
+   {
+    "term": "bias",
+    "ru": "order offset: 127 for single"
+   },
+   {
+    "term": "floating point",
+    "ru": "floating point (comma)"
+   }
+  ],
+  "solution": "IEEE 754 number decoding task: cutting 32 bits into fields 1 + 8 + 23.\n**Step 1.** 0 | 10000010 | 11000000000000000000000 → S = 0, positive number.\n**Step 2.** E = 10000010₂ = 128 + 2 = 130 → exponent 130 − 127 = 3.\n**Step 3.** F = 1×2⁻¹ + 1×2⁻² = 0.5 + 0.25 = 0.75 → 1 + F = 1.75 (the 1 before the dot is not stored - it is a “hidden bit”).\n**Step 4.** Value = (+1) × 2³ × 1.75 = 8 × 1.75 = **14.0** → d).\nVerification in binary: 1.11₂ × 2³ = 1110₂ = 14.",
+  "why": {
+   "a": "0.1875 = 0.75 × 2⁻² = F × 2⁻²: two errors at once - the hidden unit is forgotten (F is taken instead of 1 + F) and the indicator −2 instead of +3 (this will happen if you read a field of the order of 10000010 as a number with the sign “1 = minus, 0000010 = 2” instead of the shifted code 130 − 127).",
+   "b": "0.4375 = 1.75 × 2⁻²: the mantissa 1 + F is calculated correctly, but the exponent is taken as −2 instead of +3 - the order field is read as a signed number, and not as 130 − 127.",
+   "c": "6.0 = 0.75 × 2³ = F × 2³: the indicator is correct, but the hidden unit is forgotten - you need to multiply by 1 + F = 1.75, and not by F = 0.75.",
+   "d": "**Correct.** S = 0, exponent 130 − 127 = 3, mantissa 1.75: 2³ × 1.75 = 14.0."
+  },
+  "memo": "Single = 1 | 8 | 23, bias 127. Procedure: “sign → order minus 127 → assign 1. before the fractional part → shift the point.” Here 1.11₂, shift by 3 to the right → 1110₂ = 14. For double: 1 | 11 | 52 and bias 1023."
+ },
+ "2025A-A-02": {
+  "answer": "c",
+  "question": "Let n be a binary integer represented in two's complement. Which of the following operations produces the value 9 × n using only bit shifting and addition or subtraction?",
+  "options": {
+   "a": "Shift n 2 bits to the left, then add n to the result.",
+   "b": "Shift n 2 bits to the left, then subtract n from the result.",
+   "c": "Shift n 3 bits to the left, then add n to the result.",
+   "d": "Shift n 3 bits to the left, then subtract n from the result."
+  },
+  "terms": [
+   {
+    "term": "two's complement",
+    "ru": "two's complement code (representation of negative numbers)"
+   },
+   {
+    "term": "bit shifting",
+    "ru": "bit shift"
+   },
+   {
+    "term": "shift left",
+    "ru": "left shift: multiply by 2 for each bit"
+   },
+   {
+    "term": "arithmetic shift",
+    "ru": "arithmetic shift: sign bit preserved"
+   }
+  ],
+  "solution": "Key: shift left by k bits = multiply by 2^k (for two's complement code - arithmetic shift, sign is preserved if there is no overflow).\nWe expand the factor to a power of two ± n: 9 = 8 + 1 = 2³ + 1.\n**Step 1.** Shift n 3 bits to the left → 8n.\n**Step 2.** 8n + n = 9n → c).\nCheck for n = 5 (0101₂): shift by 3 → 101000₂ = 40; 40 + 5 = 45 = 9 × 5.",
+  "why": {
+   "a": "Shifting by 2 gives 4n; 4n + n = **5n** - this is how you multiply by 5, not by 9.",
+   "b": "Shifting by 2 gives 4n; 4n − n = **3n** — multiplication by 3.",
+   "c": "**Correct.** Shifting by 3 gives 8n; 8n + n = 9n.",
+   "d": "Shift by 3 gives 8n; 8n − n = **7n** — multiplication by 7."
+  },
+  "memo": "Shift to the left by k = ×2^k, to the right by k = ÷2^k. Expand the multiplier to the “nearest power of two ± remainder”: 9 = 8 + 1 → (n << 3) + n; 7 = 8 − 1 → (n << 3) − n; 10 = 8 + 2 → (n << 3) + (n << 1)."
+ },
+ "2025A-A-03": {
+  "answer": "d",
+  "question": "Three friends and 4 other people are randomly seated in 7 rows of seats. What is the probability that 3 friends will sit next to each other?",
+  "options": {
+   "a": "1/168",
+   "b": "1/42",
+   "c": "1/35",
+   "d": "1/7"
+  },
+  "terms": [
+   {
+    "term": "probability",
+    "ru": "probability"
+   },
+   {
+    "term": "permutation",
+    "ru": "permutation (placement taking into account order), n!"
+   },
+   {
+    "term": "combination",
+    "ru": "combination (choice without regard to order), C(n, r)"
+   },
+   {
+    "term": "at random",
+    "ru": "randomly, all options are equally likely"
+   }
+  ],
+  "solution": "Combinatorics problem: the “sitting next to each other” condition is solved by “gluing” friends into one block.\n**Step 1.** Total seating for 7 people: 7! = 5040.\n**Step 2.** Favorable: block of 3 friends + 4 people = 5 “objects” → 5! = 120 ways to arrange them; Inside the block, friends switch places 3! = 6 ways → 120 × 6 = 720.\n**Step 3.** P = 720 / 5040 = **1/7** → d).\nChecking through places: friends get 3 places out of 7 - in total C(7,3) = 35 equally probable sets, and there are 5 consecutive ones among them (places 1–3, 2–4, 3–5, 4–6, 5–7): 5/35 = 1/7.",
+  "why": {
+   "a": "1/168 = 5 × 3! / 7! = 30/5040: 5 positions of the block and the order of friends in it are taken into account, but the permutations of the remaining 4 people are forgotten (×4! = 24), although they are counted in the denominator (7!).",
+   "b": "1/42 = 5! / 7! = 120/5040: it is forgotten that friends inside the block can also change places (×3! = 6).",
+   "c": "1/35 = 1/C(7,3) - the probability that friends will occupy one **specific** set of three places (for example, places 1-3). It is forgotten that three consecutive places can be selected in 5 ways.",
+   "d": "**Correct.** 5! × 3! / 7! = 720/5040 = 1/7 (or 5 suitable sets of places out of 35)."
+  },
+  "memo": "“Sitting next to each other” → glue them into one block: P = (n − k + 1)! × k! /n!. The most common pitfall is to forget ×k!: the block is also rearranged inside."
+ },
+ "2025A-A-04": {
+  "answer": "a",
+  "question": "For an automaton with input and output symbols {0, 1} and a state transition diagram shown below, which of the following lines is the output line for the input line 0011001110? Here S₁ is the initial state, and the x/y label on each arc means: if x is input, then y is output at this transition.\n[The figure shows a transition diagram, the arrow points to the initial state S₁:\nS₁: 0/0 → S₁ (loop), 1/0 → S₂\nS₂: 0/0 → S₁, 1/1 → S₃\nS₃: 1/1 → S₃ (loop), 0/0 → S₁]",
+  "options": {
+   "a": "0001000110",
+   "b": "0001001110",
+   "c": "0010001000",
+   "d": "0011111110"
+  },
+  "terms": [
+   {
+    "term": "automaton",
+    "ru": "automaton (finite state machine), pl. part automata"
+   },
+   {
+    "term": "state transition diagram",
+    "ru": "state transition diagram"
+   },
+   {
+    "term": "initial state",
+    "ru": "initial state"
+   },
+   {
+    "term": "input string / output string",
+    "ru": "input/output string"
+   },
+   {
+    "term": "Mealy machine",
+    "ru": "Mili machine: the output is written on the arcs"
+   }
+  ],
+  "solution": "Task for tracing a finite state machine: we go along the input line character by character and write out the output of each arc.\nQuick filter: all arcs with input 0 have output 0, which means that at the positions of input zeros (1, 2, 5, 6, 10) the answer also has 0 - this immediately cuts off d).\n**Step 1.** “00”: S₁ → S₁ → S₁, output 00.\n**Step 2.** “11”: S₁ → S₂ (output 0), S₂ → S₃ (output 1) → 01.\n**Step 3.** “00”: S₃ → S₁ (0), S₁ → S₁ (0) → 00.\n**Step 4.** “111”: S₁ → S₂ (0), S₂ → S₃ (1), S₃ → S₃ (1) → 011.\n**Step 5.** “0”: S₃ → S₁ → 0.\nGlue: 00 | 01 | 00 | 011 | 0 = **0001000110** → a).\nThe meaning of the machine: it outputs 1 when the current and previous input symbols are both equal to 1 (detector “11”).",
+  "why": {
+   "a": "**Correct.** The ones output are only on the 4th, 8th and 9th characters - where the 1 comes immediately after the 1.",
+   "b": "It differs from the correct one in the 7th symbol: before it there was “00” at the input, the machine is in S₁, and the arc from S₁ at input 1 is labeled 1/0 - the output is 0, not 1. Trace error.",
+   "c": "Gives 1 on the first unit of each series (3rd and 7th symbols) and 0 on the next ones - this would be the case if the outputs were mixed up: S₁ → S₂ with output 1, and S₂ → S₃ and loop S₃ with output 0. According to the diagram, it’s the other way around.",
+   "d": "Contains 1 in the 5th and 6th positions, where the input is 0. But all arcs with an input of 0 in the diagram have an output of 0 (0/0), so such a line cannot exist."
+  },
+  "memo": "Label x/y = \"input/output\". Before tracing, look at which arcs generally give 1: here only 1/1 (S₂ → S₃ and loop S₃), that is, 1 at the output is possible only on the second and subsequent units in a row. This often cuts off options without a full route."
+ },
+ "2025A-A-05": {
+  "answer": "c",
+  "question": "The table below shows list structure data with bidirectional pointers. A new employee, Employee G, needs to be inserted into this table between Employee A and Employee K. Which of the following options contains only those pointers (from a-f) whose values ​​will change after the insertion?\nTable:\nAddress | EmployeeName | NextPointer | PreviousPointer\n100 | Employee A | 300 | 0\n200 | Employee T | 0 | 300\n300 | Employee K | 200 | 100\nTable after the addition:\nAddress | EmployeeName | NextPointer | PreviousPointer\n100 | Employee A | a | b\n200 | Employee T | c | d\n300 | Employee K | e | f\n400 | Employee G | x | y\n[Address - element address, NextPointer - pointer to the next element, PreviousPointer - pointer to the previous one; 0 - no pointer.]",
+  "options": {
+   "a": "a, b, e, f",
+   "b": "a, e, f",
+   "c": "a, f",
+   "d": "b, e"
+  },
+  "terms": [
+   {
+    "term": "list structure",
+    "ru": "list structure (linked list)"
+   },
+   {
+    "term": "bidirectional list",
+    "ru": "bidirectional (doubly linked) list"
+   },
+   {
+    "term": "pointer",
+    "ru": "pointer - address of another element"
+   },
+   {
+    "term": "next / previous pointer",
+    "ru": "pointer to next/previous element"
+   },
+   {
+    "term": "unidirectional list",
+    "ru": "unidirectional (simply linked) list"
+   }
+  ],
+  "solution": "Insertion problem into a doubly linked list. First, we restore the order by pointers: A previous = 0 is the head; A (100) → K (300) → T (200), T next = 0 is the tail.\nAfter insertion, the order is: A → G → K → T.\n**Step 1.** New element G (400): next = 300 (K), previous = 100 (A) - these are x and y, they are not included in a-f.\n**Step 2.** A changes next: 300 → 400 (**a**). Previous A remains 0 (b does not change).\n**Step 3.** K changes previous: 100 → 400 (**f**). Next K remains 200 (e does not change).\n**Step 4.** T is not adjacent to the insertion point - c = 0 and d = 300 are the same.\nOnly a and f → c change).",
+  "why": {
+   "a": "It's as if both neighbors change both pointers. But A's previous (b = 0) and K's next (e = 200) look away from G and remain the same.",
+   "b": "The extra e: next of K still points to T (200)—the insertion before K does not affect it.",
+   "c": "**Correct.** Only two “internal” pointers change: A’s next (a: 300 → 400) and K’s previous (f: 100 → 400).",
+   "d": "The directions are mixed up: previous from A and next from K are taken - exactly those pointers that look from the insertion point and do not change."
+  },
+  "memo": "Inserting into a doubly linked list changes exactly 2 old pointers: next for the left neighbor and previous for the right one (plus 2 pointers of the new element are filled). In a singly linked list, only 1 changes - next in the left neighbor."
+ },
+ "2025A-A-06": {
+  "answer": "b",
+  "question": "The flowchart below expresses an algorithm that determines the greatest common divisor of two integers a and b. How many times is A traversed?\n[The figure shows a block diagram: Start → a ← 56, b ← 48 → r ← a mod b → a ← b, b ← r → condition r = 0: Yes → print a → End; No → along the return line, next to which there is a circle A, again to the block r ← a mod b.]",
+  "options": {
+   "a": "1",
+   "b": "2",
+   "c": "4",
+   "d": "8"
+  },
+  "terms": [
+   {
+    "term": "flowchart",
+    "ru": "block diagram"
+   },
+   {
+    "term": "GCD",
+    "full": "greatest common divisor",
+    "ru": "greatest common divisor (GCD)"
+   },
+   {
+    "term": "mod",
+    "full": "modulo",
+    "ru": "remainder of division"
+   },
+   {
+    "term": "Euclidean algorithm",
+    "ru": "Euclidean algorithm"
+   }
+  ],
+  "solution": "Loop tracing problem - Euclidean algorithm through remainder (mod).\n**Pass 1.** r = 56 mod 48 = 8; a ← 48, b ← 8; r ≠ 0 → No, return to the beginning of the cycle.\n**Pass 2.** r = 48 mod 8 = 0; a ← 8, b ← 0; r = 0 → Yes, a = 8 (GCD) is printed.\nThe loop (section marked A) is executed **2 times** - two mod calculations and two checks r = 0 → b).\nThe official key counts exactly the number of passes of the cycle; see note about reading the diagram literally.",
+  "why": {
+   "a": "1 — number of returns along branch No (after the first check r = 8). If you count only the transitions along the return line, you get 1, but the official key counts the entire cycle passes, and there are 2 of them.",
+   "b": "**Correct.** The loop is executed twice: 56 mod 48 = 8 → 48 mod 8 = 0 → exit.",
+   "c": "No typical tracing error produces a 4: the loop ends on the second division, because 48 is divisible by 8.",
+   "d": "8 is the result of the algorithm (GCD(56, 48) = 8, which is printed at the end), not the number of passes."
+  },
+  "memo": "Euclidean algorithm: (a, b) → (b, a mod b) until the remainder is 0; the answer is the last non-zero divisor. When tracing, write one line per pass: r | a | b → 8 | 48 | 8 → 0 | 8 | 0.",
+  "note": "Literally, circle A is on the return line of branch No, and the algorithm passes along it only 1 time (after r = 8; at r = 0 the cycle ends) - this is option a). The key b) = 2 coincides with the number of executions of the loop (two calculations r ← a mod b); Apparently, the compilers considered A to designate the entire cycle."
+ },
+ "2025A-A-07": {
+  "answer": "d",
+  "question": "Which of the following object-oriented programming concepts refers to the situation where a class defines a method with the same name and type signature as a method of its superclass?",
+  "options": {
+   "a": "Hiding",
+   "b": "Inheritance",
+   "c": "Overloading",
+   "d": "Overriding"
+  },
+  "terms": [
+   {
+    "term": "overriding",
+    "ru": "overriding a superclass method in a subclass"
+   },
+   {
+    "term": "overloading",
+    "ru": "overload - same name, different parameters"
+   },
+   {
+    "term": "superclass",
+    "ru": "superclass (parent class)"
+   },
+   {
+    "term": "type signature",
+    "ru": "signature - method name, types of parameters (and result)"
+   },
+   {
+    "term": "inheritance",
+    "ru": "inheritance"
+   }
+  ],
+  "solution": "The key is **same name and type signature** + **in its superclass** (in the superclass). A subclass replaces the inherited implementation with its own - this is **overriding**. Example: Animal.speak() and Dog.speak() with the same signature; for a Dog object, the Dog version will be called. Overriding is the basis of polymorphism.\nNot to be confused with **overloading**: the name is the same, but the parameters are different.\n→ d).",
+  "why": {
+   "a": "**Hiding** - in OOP, information hiding / encapsulation is usually hidden: the internal structure of a class is hidden from the user. In Java, \"hiding\" also refers to the case with static methods and fields, but the general concept for instance methods with the same signature is overriding.",
+   "b": "**Inheritance** is a mechanism in which a subclass receives the attributes and methods of a superclass. It makes overriding possible, but does not itself define a method with the same signature.",
+   "c": "**Overloading** - several methods with the same name, but **different** parameters (number or types), usually in the same class. The signatures differ, which means this is not our case.",
+   "d": "**Correct.** Overriding: A subclass declares a method with the same name and signature as the superclass and overrides its implementation."
+  },
+  "memo": "over-RIDE - “move over”: the new method lies on top of the old one from the parent (same signature). over-LOAD - “load” one name with several options (different parameters). Override - vertically (parent → child), overload - horizontally (in one class)."
+ },
+ "2025A-A-08": {
+  "answer": "a",
+  "question": "There is a main process and two (2) interrupt processes A and B, as shown in the table below. Nested (multiplex) interrupts are allowed. When interrupts A and B occur at the times shown in the diagram below, how many milliseconds (ms) can the main process use the CPU (Central Processing Unit) between 0 ms and 5 ms? Here, the overhead of calling the interrupt process and returning from it can be neglected.\nInterrupt | Processing time (processing time, ms) | Interrupt priority\nA | 0.5 | High\nB | 1.5 | Low\n[The diagram shows a time scale of 0–5 ms with divisions at 0.5 ms: interrupt A occurs at 1, 2.5 and 3.5 ms; interrupt B - at 0 and 5 ms.]\nNote: The ↓ arrow indicates when the interrupt occurs.",
+  "options": {
+   "a": "2",
+   "b": "2.5",
+   "c": "3.5",
+   "d": "5"
+  },
+  "terms": [
+   {
+    "term": "interrupt",
+    "ru": "interrupt"
+   },
+   {
+    "term": "multiplex (multiple) interrupts",
+    "ru": "nested interrupts: the handler itself can be interrupted"
+   },
+   {
+    "term": "interrupt priority",
+    "ru": "interrupt priority"
+   },
+   {
+    "term": "CPU",
+    "full": "Central Processing Unit",
+    "ru": "central processing unit"
+   },
+   {
+    "term": "overhead",
+    "ru": "overhead"
+   }
+  ],
+  "solution": "Nested Interrupt Timing Task: Priority A can interrupt processing of B that is already in progress.\n**Step 1.** 0–1 ms: B occurred → processed by B (1.0 of 1.5 ms done).\n**Step 2.** 1–1.5 ms: A (High) arrived → interrupts B, A executes 0.5 ms.\n**Step 3.** 1.5–2 ms: B finishes the remaining 0.5 ms.\n**Step 4.** 2–2.5 ms: main process (0.5 ms).\n**Step 5.** 2.5–3 ms: A; 3–3.5 ms: main process (0.5 ms).\n**Step 6.** 3.5–4 ms: A; 4–5 ms: main process (1.0 ms). The second B at 5 ms begins outside the interval.\nTotal: 0.5 + 0.5 + 1.0 = **2 ms** → a).\nCheck: 5 − 3 × 0.5 (A) − 1.5 (B) = 2 ms.",
+  "why": {
+   "a": "**Correct.** Handlers take 3 × 0.5 + 1.5 = 3 ms out of 5, leaving 2 ms for the main process (2–2.5, 3–3.5, 4–5).",
+   "b": "2.5 = 5 − 1.5 − 2 × 0.5: this turns out if we decide that A at the moment of 1 ms “fit” inside the 1.5 ms processing of B and did not move its end. Actually B pauses and ends in only 2 ms.",
+   "c": "3.5 = 5 − 1.5: only one is taken into account - either three interrupts A (3 × 0.5 = 1.5) or processing B (1.5); the second is forgotten.",
+   "d": "5 - the entire interval, as if there were no interruptions at all."
+  },
+  "memo": "With nested interrupts, the high-priority one interrupts the processing of the low-priority one, and the interrupted one then finishes the rest. If all handlers manage to finish within the interval, main time = interval length − sum of handler times: the order changes the picture, but not the sum."
+ },
+ "2025A-A-09": {
+  "answer": "b",
+  "question": "HDD (Hard Disk Drive) has the characteristics shown in the table below. What is the average access time of the HDD when transferring 16 kB of data, in milliseconds (ms)? Average access time is calculated as the sum of average seek time, controller overhead, rotational latency and transfer time. Other overhead costs can be neglected. Here 1 MB = 1.024 kB.\nAverage seek time: 5 ms\nRotation Speed: 6,000 RPM (Revolutions Per Minute)\nTransfer rate: 1 MB/s\nController overhead: 0.1 ms",
+  "options": {
+   "a": "20.1",
+   "b": "25.725",
+   "c": "30.725",
+   "d": "74.1"
+  },
+  "terms": [
+   {
+    "term": "HDD",
+    "full": "Hard Disk Drive",
+    "ru": "hard drive"
+   },
+   {
+    "term": "RPM",
+    "full": "Revolutions Per Minute",
+    "ru": "rpm"
+   },
+   {
+    "term": "seek time",
+    "ru": "seek time: moving the head to the track"
+   },
+   {
+    "term": "rotational latency",
+    "ru": "rotation delay: waiting for the desired sector"
+   },
+   {
+    "term": "transfer time",
+    "ru": "data transfer time"
+   },
+   {
+    "term": "controller overhead",
+    "ru": "delay (overhead) of the controller"
+   }
+  ],
+  "solution": "Disk access time task: count four terms and add them up.\n**Step 1.** Revolution: 6,000 rpm = 100 rps → 1 revolution = 10 ms. Average rotation delay - **half revolution**: 5 ms.\n**Step 2.** Transfer time: 16 kB ÷ 1.024 kB/s = 0.015625 s = 15.625 ms.\n**Step 3.** Sum: 5 (search) + 0.1 (controller) + 5 (rotation) + 15.625 (transmit) = **25.725 ms** → b).",
+  "why": {
+   "a": "20.1 = 5 + 0.1 + 5 + 10: instead of the transmission time of 16 kB (15.625 ms), the time of one complete revolution (10 ms) is substituted.",
+   "b": "**Correct.** 5 + 0.1 + 5 + 15.625 = 25.725 ms.",
+   "c": "30.725 = 5 + 0.1 + **10** + 15.625: rotation delay is taken as a full revolution, and the average delay is half a revolution (5 ms).",
+   "d": "74.1 = 5 + 0.1 + 5 + **64**: transmission time is calculated “upside down” - 1.024 ÷ 16 = 64 instead of 16 ÷ 1.024 s."
+  },
+  "memo": "Access time = seek + latency + transfer (+ controller overhead). Average latency = ½ turn = 30,000 / RPM ms: 6,000 RPM → 5 ms, 15,000 RPM → 2 ms. Transfer = volume ÷ speed - volume in the numerator."
+ },
+ "2025A-A-10": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate description of the function of a 3D printer?",
+  "options": {
+   "a": "It determines the shape of three-dimensional objects and produces 3D data as output.",
+   "b": "It works by pressing the pins of a high-temperature print head onto heat-sensitive paper.",
+   "c": "He creates three-dimensional objects using techniques such as fused filament fabrication.",
+   "d": "It projects computer graphics onto jagged 3D objects such as buildings and furniture."
+  },
+  "terms": [
+   {
+    "term": "3D printer",
+    "ru": "3D printer - layer-by-layer production of an object according to a model"
+   },
+   {
+    "term": "FFF",
+    "full": "Fused Filament Fabrication",
+    "ru": "filament fusion manufacturing (same as FDM)"
+   },
+   {
+    "term": "additive manufacturing",
+    "ru": "additive manufacturing - layer-by-layer addition of material"
+   },
+   {
+    "term": "3D scanner",
+    "ru": "3D scanner - reads the shape of an object into 3D data"
+   },
+   {
+    "term": "thermal printer",
+    "ru": "thermal printer - printing by heating on thermal paper"
+   },
+   {
+    "term": "projection mapping",
+    "ru": "projection mapping on volumetric surfaces"
+   }
+  ],
+  "solution": "We distinguish the direction of the data. A 3D printer is an **output device**: using a digital 3D model, it creates a physical object layer by layer (additive manufacturing). The most common method is FFF (Fused Filament Fabrication - manufacturing by fusing filament, also known as FDM - Fused Deposition Modeling): plastic filament is melted in a hot nozzle and extruded in layers. Other methods are stereolithography, SLA (Stereolithography), and selective laser sintering of powder, SLS (Selective Laser Sintering).\nWe are looking for **makes three-dimensional objects** → c).",
+  "why": {
+   "a": "3D scanner: reverse direction - an input device that reads the shape of a real object and turns it into 3D data.",
+   "b": "Thermal printer: heated elements of the print head are pressed against thermal paper, and it darkens in places of heating (cash receipts, labels). Prints on flat paper, not objects.",
+   "c": "**Correct.** Creating three-dimensional objects, such as filament deposition (FFF), is a function of a 3D printer.",
+   "d": "Projection mapping: the image is projected onto uneven volumetric surfaces (building facades, scenes), adapting to their shape. Doesn't create anything physically."
+  },
+  "memo": "The printer always outputs: 3D printer = data → item; 3D scanner = object → data. If the option is “fused filament”, “layer”, “makes objects” - this is a 3D printer."
+ },
+ "2025A-A-11": {
+  "answer": "b",
+  "question": "Which of the following explanations most accurately describes edge computing?",
+  "options": {
+   "a": "Increasing the usability and expressiveness of web applications due to the fact that screen generation and data processing are performed on the client side.",
+   "b": "Increased processing efficiency (working in real time, real-time) due to the fact that primary data processing is performed on a server or other similar computer located close to the data source, for example, to a sensor attached to a user or device.",
+   "c": "Increased throughput through parallel processing: multiple servers and PCs are virtualized and combined into one high-performance computer.",
+   "d": "Starting the required server only when data arrives, and freeing resources by stopping the server immediately after processing is complete."
+  },
+  "terms": [
+   {
+    "term": "edge computing",
+    "ru": "peripheral (edge) computing"
+   },
+   {
+    "term": "real-time",
+    "ru": "in real time, with minimal delay"
+   },
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "throughput",
+    "ru": "throughput"
+   },
+   {
+    "term": "grid computing",
+    "ru": "grid computing: many computers as one"
+   },
+   {
+    "term": "serverless computing",
+    "ru": "serverless computing: resources only for processing time"
+   }
+  ],
+  "solution": "The key is the word **edge** (“edge”): processing is transferred to the edge of the network, closer to devices and sensors (IoT - Internet of Things), and not to a distant data center or cloud. Primary processing close to the source reduces latency and network load - hence real-time; The result is already sent to the cloud.\nWe are looking for an option with **close to the origin of data** + **real-time** → b).",
+  "why": {
+   "a": "Rich client (rich client, RIA - Rich Internet Application, rich Internet application): screen and processing - in the browser for the sake of interface convenience. This is about the UI of a web application, and not about processing near the data source.",
+   "b": "**Correct.** Primary processing on the edge server next to the sensor or device → lower latency, higher efficiency.",
+   "c": "Grid computing: Many computers are combined into one virtual high-performance computer for parallel processing. The goal is performance, not proximity to the data source.",
+   "d": "Serverless computing (serverless computing, FaaS - Function as a Service): resources are allocated by event and released immediately after processing. This is a model for using cloud resources, not placing them."
+  },
+  "memo": "edge = edge of the network: “count where the data is born” (sensor, camera, machine), and send the finished result to the cloud. Pairs for comparison: edge - proximity to the source; grid - many cars as one; serverless - on-demand server; rich client - logic in the browser."
+ },
+ "2025A-A-12": {
+  "answer": "d",
+  "question": "One (1) server, three (3) clients and two (2) printers are connected via LAN (Local Area Network) as shown in the figure below. This system prints data located on the server based on client commands. If the availability of each device is as in the table below, which of the following expressions represents the availability of the system? Here, the system is considered operational if one (1) of three (3) clients and one (1) of two (2) printers are working.\n[The figure shows a common LAN bus to which a server (Server), three clients (Client) and two printers (Printer) are connected.]\nDevice | Availability\nServer | a\nClient | b\nPrinter | c\nLAN | 1",
+  "options": {
+   "a": "ab³c²",
+   "b": "a(1 − b³)(1 − c²)",
+   "c": "a(1 − b)³(1 − c)²",
+   "d": "a(1 − (1 − b)³)(1 − (1 − c)²)"
+  },
+  "terms": [
+   {
+    "term": "availability",
+    "ru": "availability factor (availability)"
+   },
+   {
+    "term": "LAN",
+    "full": "Local Area Network",
+    "ru": "local area network"
+   },
+   {
+    "term": "series system",
+    "ru": "sequential system: all elements needed"
+   },
+   {
+    "term": "parallel system",
+    "ru": "parallel system: one element is enough"
+   }
+  ],
+  "solution": "System reliability task: clients and printers are parallel groups (“one of three”, “one of two” = at least one is working). In this version, the server is not named in the operability condition, but the data lies only on it, so printing is impossible without the server - it is listed sequentially (the a factor is present in all versions).\n**Step 1.** There is only one server, the data is on it → it is connected in series, the multiplier is a.\n**Step 2.** Clients: the group does not work only if all three fail, - probability (1 − b)³ → readiness of group 1 − (1 − b)³.\n**Step 3.** Printers: same as 1 − (1 − c)².\n**Step 4.** LAN = 1 does not affect the result. The server and two groups are connected in series → multiply: a(1 − (1 − b)³)(1 − (1 − c)²) → d).",
+  "why": {
+   "a": "ab³c² - this is considered if **all** devices are needed for operation (everything is connected in series). But according to the conditions, one client and one printer are enough.",
+   "b": "1 − b³ — the probability that **not all** three clients are working (at least one is broken). “At least one works” and “all do not work” are confused.",
+   "c": "(1 − b)³ is the probability that **all** clients are broken, (1 − c)² — that both printers are broken. These are the groups' failure probabilities, not their readiness.",
+   "d": "**Correct.** Server in series (a), clients and printers in parallel groups: 1 − (1 − b)³ and 1 − (1 − c)²."
+  },
+  "memo": "Consistently - multiply readiness: A₁ × A₂. In parallel, multiply the downtime and subtract from 1: 1 − (1 − A₁)(1 − A₂). “1 − (1 − x)ⁿ” = “at least one of n is working.”"
+ },
+ "2025A-A-13": {
+  "answer": "c",
+  "question": "Five processes A, B, C, D, and E arrive almost simultaneously in the order A, B, C, D, and E. The estimated execution times of the processes are 10, 6, 2, 8, and 4 milliseconds, respectively. What is the average process turnaround time with the FCFS (First-Come-First-Served) scheduling algorithm?",
+  "options": {
+   "a": "14",
+   "b": "19.2",
+   "c": "20",
+   "d": "22"
+  },
+  "terms": [
+   {
+    "term": "FCFS",
+    "full": "First-Come-First-Served",
+    "ru": "First come, first serve (FIFO queue)"
+   },
+   {
+    "term": "turnaround time",
+    "ru": "turnaround time: from the arrival of a process to its completion"
+   },
+   {
+    "term": "waiting time",
+    "ru": "waiting time in queue before launch"
+   },
+   {
+    "term": "SJF",
+    "full": "Shortest Job First",
+    "ru": "The shortest task is executed first"
+   },
+   {
+    "term": "scheduling algorithm",
+    "ru": "algorithm for planning (dispatching) processes"
+   }
+  ],
+  "solution": "CPU scheduling task. Turnaround time - from the arrival of a process to its completion. All processes arrived at time ≈ 0, so the turnover of each is equal to the moment of its completion.\n**Step 1.** FCFS executes processes strictly in order of arrival: A → B → C → D → E.\n**Step 2.** Completion points (cumulative total): A = 10, B = 10 + 6 = 16, C = 16 + 2 = 18, D = 18 + 8 = 26, E = 26 + 4 = 30.\n**Step 3.** Average turnaround time = (10 + 16 + 18 + 26 + 30) / 5 = 100 / 5 = **20** ms → s).",
+  "why": {
+   "a": "14 = (0 + 10 + 16 + 18 + 26) / 5 - average **waiting time** (waiting time) with FCFS: start moments are taken, not completion. Turnover = waiting + completion: 14 + 30 / 5 = 20. The same number 14 gives the average turnover with SJF (Shortest Job First - the shortest task first): C, E, B, D, A → (2 + 6 + 12 + 20 + 30) / 5 = 14.",
+   "b": "19.2 = 96 / 5. There is no typical error that gives this number: it is obtained only by arbitrarily rearranging processes (for example, if you execute E before D). With FCFS, the order is specified by the condition - A, B, C, D, E.",
+   "c": "**Correct.** Completion points 10, 16, 18, 26, 30; average = 100 / 5 = 20.",
+   "d": "22 is the average turnover if you run the processes from longest to shortest (A, D, B, E, C): (10 + 18 + 24 + 28 + 30) / 5 = 110 / 5. This is the reverse order of SJF, not FCFS."
+  },
+  "memo": "Turnaround = completion − arrival = waiting + execution. If everyone arrived at 0, add up the execution time as a cumulative total and divide the sum of completion times by the number of processes. The minimum average turnover is given by SJF; with FCFS, everything depends on the order of arrival: a long process at the beginning (like A = 10) delays everyone else (convoy effect)."
+ },
+ "2025A-A-14": {
+  "answer": "c",
+  "question": "Which of the following is an appropriate way to calculate the record address from the record key in the superposition addressing method, or folding and adding method, in indirect addressing in a direct file organization? Here the entry key is 123456 in decimal. The total number of entries is 1,000, and the closest prime number to 1,000 is 997. The decimal number 123456 is equal to 361100 in octal.",
+  "options": {
+   "a": "Convert the entry key to 361100 and use this number as the address",
+   "b": "Divide the write key by 997 and use the remainder 825 as the address",
+   "c": "Split the write key into 123 and 456 and use their sum, 579, as the address",
+   "d": "Use the record key itself 123456 as the address"
+  },
+  "terms": [
+   {
+    "term": "direct organization file",
+    "ru": "direct organization file: access record by address calculated from key"
+   },
+   {
+    "term": "indirect addressing",
+    "ru": "indirect addressing: the address is calculated from the key using a hash function"
+   },
+   {
+    "term": "superposition / folding",
+    "ru": "overlay (roll): parts of the key are folded"
+   },
+   {
+    "term": "division (division-remainder)",
+    "ru": "division method: remainder when dividing the key by a prime number"
+   },
+   {
+    "term": "radix conversion",
+    "ru": "number system conversion method"
+   },
+   {
+    "term": "synonym (collision)",
+    "ru": "synonym (collision): different keys gave the same address"
+   }
+  ],
+  "solution": "A question about hashing methods - calculating the address of a record from its key in a direct organization file. The key word is **folding**: the key is cut into pieces, superpositioned and folded.\n**Step 1.** Divide 123456 into two parts of three numbers: 123 and 456.\n**Step 2.** Add: 123 + 456 = 579. This number is less than 1,000, so it is suitable as the address of one of the 1,000 records.\nThe remaining numbers from the condition (simple 997, octal 361100) are needed for distracting options - these are other methods. → c)",
+  "why": {
+   "a": "Radix conversion method: the key is converted to another number system (here octal: 123456 = 361100₈) and the result (usually its least significant digits) is taken as an address. Another method, not convolution.",
+   "b": "Division method (division, division-remainder method): address = remainder of division of the key by a prime number close to the number of records; 123456 mod 997 = 825 - the calculation is correct, but the method is different. A prime number is used so that the addresses are distributed more evenly.",
+   "c": "**Correct.** Superposition (folding): parts of the key 123 and 456 “superpose” each other and add up - the address 579 is obtained.",
+   "d": "Direct addressing: the key itself serves as an address, without calculations. This is the opposite of the indirect addressing that is being asked about; besides, the address 123456 does not fit into 1,000 records."
+  },
+  "memo": "Folding is like folding a sheet of paper: parts of the key are placed on top of each other (superposition) and added up. Division - “divide by a prime number, take the remainder.” Radix conversion - “we change the base of the number system.” Direct addressing - “the key is the address”; the other three methods are indirect addressing (hashing)."
+ },
+ "2025A-A-15": {
+  "answer": "b",
+  "question": "The main memory capacity is three pages, page accesses are in the order {1, 2, 3, 2, 1, 4, 5}. Which page will be evicted from main memory on the last access if LRU (Least Recently Used) is used as the page replacement technique?",
+  "options": {
+   "a": "1",
+   "b": "2",
+   "c": "3",
+   "d": "4"
+  },
+  "terms": [
+   {
+    "term": "LRU",
+    "full": "Least Recently Used",
+    "ru": "the page that has not been accessed for the longest time is evicted"
+   },
+   {
+    "term": "FIFO",
+    "full": "First In, First Out",
+    "ru": "the page that is loaded the earliest is pushed out"
+   },
+   {
+    "term": "LFU",
+    "full": "Least Frequently Used",
+    "ru": "the page with the least number of hits is evicted"
+   },
+   {
+    "term": "page fault",
+    "ru": "page fault: the required page is not in memory"
+   },
+   {
+    "term": "page replacement",
+    "ru": "replacement (eviction) of pages"
+   }
+  ],
+  "solution": "The task for the LRU page replacement algorithm: when there is no space, the page that has not been accessed for the longest time is evicted (the moment of the last access is important, not loading).\n**Step 1.** 1, 2, 3 - three page faults, memory full: {1, 2, 3}.\n**Step 2.** 2 and 1 are already in memory - hits. Recency of last request: 3 - oldest, then 2, then 1.\n**Step 3.** 4 - failure; we displace the oldest page 3 → {1, 2, 4}. Now in terms of recency: 2 (oldest), 1, 4.\n**Step 4.** 5 - failure; displace 2 → {1, 4, 5}. → b)\nNote: FIFO would also displace 2 at the last step, but at step 3 it would select another page (1) - the algorithms are different.",
+  "why": {
+   "a": "1 - the page that was loaded first; it is supplanted by FIFO (First In, First Out) when 4 is accessed. But LRU looks at the last use, and 1 was accessed very recently (5th access).",
+   "b": "**Correct.** Before accessing 5 in memory {1, 2, 4}: 2 was last accessed 4th in a row, 1 was accessed 5th, 4 was accessed 6th. 2 has not been used for the longest time.",
+   "c": "3 is evicted by the LRU in the previous step - when accessing 4. This is the answer for the penultimate access, not for the last one.",
+   "d": "4 - just loaded page, the most recent one for LRU. It would be replaced by LFU (Least Frequently Used): 4 was accessed 1 time, 1 and 2 - 2 times each."
+  },
+  "memo": "LRU = Least **Recently** Used: look back in time - whoever has been left untouched for the longest time leaves. Trick: keep a list of pages and move the page to the end every time you access it; The first one in the list is replaced. FIFO looks at the moment of **loading**, LFU - at the **number** of requests, LRU - at the time of the **last** request."
+ },
+ "2025A-A-16": {
+  "answer": "b",
+  "question": "Which of the following is equivalent to the logic circuit shown below?\n[In the diagram: input A goes through the inverter (NOT), then ¬A and B go to the NAND gate. Inputs A and B also feed into a NOR gate. The NAND and NOR outputs go to the NOR output gate, its output is Y.]\n[The bar above the letter in the diagram and in the variants is negative (NOT); here it is written as ¬: ¬A = A with a bar.]",
+  "options": {
+   "a": "A · B",
+   "b": "¬A · B",
+   "c": "A · ¬B",
+   "d": "¬A · ¬B"
+  },
+  "terms": [
+   {
+    "term": "logical circuit",
+    "ru": "logic circuit"
+   },
+   {
+    "term": "NAND",
+    "ru": "NAND: inversion of conjunction, ¬(X Y)"
+   },
+   {
+    "term": "NOR",
+    "ru": "NOR: inverse of disjunction, ¬(X + Y)"
+   },
+   {
+    "term": "De Morgan's laws",
+    "ru": "de Morgan's laws: ¬(X + Y) = ¬X · ¬Y, ¬(X · Y) = ¬X + ¬Y"
+   }
+  ],
+  "solution": "Logic circuit simplification task: write down the output of each gate and simplify according to De Morgan's laws (¬ - negation, the same as an overbar).\n**Step 1.** NAND Top Gate: X = ¬(¬A · B).\n**Step 2.** Bottom NOR gate: Z = ¬(A + B).\n**Step 3.** Output NOR: Y = ¬(X + Z) = ¬X · ¬Z (de Morgan). Double negatives are removed: ¬X = ¬A · B, ¬Z = A + B.\n**Step 4.** Y = ¬A · B · (A + B) = ¬A · A · B + ¬A · B · B = 0 + ¬A · B = **¬A · B** → b).\nTruth table check: Y = 1 only when A = 0, B = 1.",
+  "why": {
+   "a": "A · B is obtained if you pass the inverter at input A: then Y = A · B · (A + B) = A · B. But with A = 1, B = 1, the circuit gives Y = 0, and A · B = 1.",
+   "b": "**Correct.** Y = ¬A · B · (A + B) = ¬A · B; unity only at A = 0, B = 1.",
+   "c": "A · ¬B is the result if you mix up which input is inverted (inverter on B instead of A). For A = 1, B = 0, the circuit gives Y = 0, not 1.",
+   "d": "¬A · ¬B = ¬(A + B) is the output of the low NOR gate alone, not the entire circuit. When A = 0, B = 0, the lower NOR outputs 1, and the output NOR inverts it: Y = 0."
+  },
+  "memo": "NOR from two signals = And from their inversions: ¬(X + Z) = ¬X · ¬Z - “split the line - change the sign.” Inverting the NAND or NOR output simply removes them as \"NOT\". If you don’t have time to simplify, substitute four combinations A, B (00, 01, 10, 11) and compare with the options: this takes a minute of work and almost zero risk of error."
+ },
+ "2025A-A-17": {
+  "answer": "a",
+  "question": "Which of the following is a method that is used to improve the jagged edge of a slanted line so that it appears smooth on a screen, such as an LCD (Liquid Crystal Display) screen?",
+  "options": {
+   "a": "Anti-aliasing",
+   "b": "Bump mapping",
+   "c": "Shading",
+   "d": "Texture mapping"
+  },
+  "terms": [
+   {
+    "term": "anti-aliasing",
+    "ru": "smoothing stepped edges"
+   },
+   {
+    "term": "aliasing / jaggies",
+    "ru": "gradation, “ladder” on inclined lines"
+   },
+   {
+    "term": "bump mapping",
+    "ru": "imitation of surface topography without changing geometry"
+   },
+   {
+    "term": "shading",
+    "ru": "shading - calculation of brightness from lighting"
+   },
+   {
+    "term": "texture mapping",
+    "ru": "overlaying a 2D image onto a 3D surface"
+   },
+   {
+    "term": "LCD",
+    "full": "Liquid Crystal Display",
+    "ru": "liquid crystal display"
+   }
+  ],
+  "solution": "The key is **jagged edge**. The screen consists of square pixels, so the inclined line turns into a “ladder” - this is called aliasing. Anti-aliasing colors the pixels at the edge with shades intermediate between the line color and the background color, so that the eye perceives the edge as smooth.\nThe remaining options are 3D graphics techniques for surfaces, not for line edges → a).",
+  "why": {
+   "a": "**Correct.** Anti-aliasing removes aliasing by blending the colors of pixels at the edge of a line with the background.",
+   "b": "Bump mapping: simulates surface irregularities (roughness, dents), distorting normals when calculating lighting, without changing the geometry itself.",
+   "c": "Shading: calculating the brightness and color of edges depending on the light source to make an object look three-dimensional.",
+   "d": "Texture mapping: a two-dimensional image (wood, brick, fabric) is “stretched” onto the surface of a 3D object."
+  },
+  "memo": "Alias is a “false name”: a smooth line on a pixel grid pretends to be steps. Anti-aliasing - “against the ladder”. In options with mapping (bump, texture) we are always talking about the surface of the object, and not about the edges of the lines."
+ },
+ "2025A-A-18": {
+  "answer": "d",
+  "question": "Which of the following correctly describes the attributes in the relational model?",
+  "options": {
+   "a": "You can define attributes that do not have a name.",
+   "b": "The domains of definition of attributes within one relation must not overlap.",
+   "c": "Two (2) or more attributes in the same relation can be given the same name.",
+   "d": "The order of attributes within a relation is meaningless: if the order is changed, the relation remains the same."
+  },
+  "terms": [
+   {
+    "term": "relational model",
+    "ru": "relational data model"
+   },
+   {
+    "term": "relation",
+    "ru": "relation - in SQL this is a table"
+   },
+   {
+    "term": "attribute",
+    "ru": "attribute - table column (field)"
+   },
+   {
+    "term": "tuple",
+    "ru": "tuple - row (record) of a table"
+   },
+   {
+    "term": "domain",
+    "ru": "domain - set of valid attribute values"
+   }
+  ],
+  "solution": "Question on the properties of relationships in the relational model. A relation is a **set** of tuples built over a **set** of attributes. The set has no order, so:\n• the order of the attributes (columns) is not important - the attribute is accessed by name, not by position number;\n• the order of tuples (rows) is also not important, and there cannot be identical tuples.\nHence the requirements for names: each attribute has a name, and within the relation the names are unique. Rearranging the columns does not change the relationship → d).",
+  "why": {
+   "a": "Incorrect: the attribute is identified by its name - since there is no order, there is no other way to refer to the column. There are no nameless attributes.",
+   "b": "Incorrect: Different attributes can take values from the same domain - for example, \"order date\" and \"ship date\" from the date domain. A common domain allows you to compare attributes and join tables: a foreign key is defined in the same domain as the primary key it refers to.",
+   "c": "Incorrect: Attribute names within the same relation are unique, otherwise it is not clear which column you are talking about. The names may be the same in different relationships (for example, department_id in two tables).",
+   "d": "**Correct.** The attributes form a set, the order in it does not make sense: if you swap the columns, the relationship will remain the same."
+  },
+  "memo": "Relation = **set**, and a set has no order or repetitions. Hence all the properties: the order of columns and rows is not important, there are no identical rows, and since a column cannot be accessed by number, it must have a unique name."
+ },
+ "2025A-A-19": {
+  "answer": "a",
+  "question": "When the following functional dependencies are satisfied, which of the following transitive functional dependencies occurs? Here \"A→B\" means that B is functionally dependent on A, and \"A→{B, C}\" means that both \"A→B\" and \"A→C\" are satisfied.\n[Functional Dependencies]\n{OrderCode, ProductCode} → {CustomerOrderQuantity, OrderAmount}\nOrderCode → {OrderDate, CustomerCode, OrderManagerCode}\nProductCode → {ProductName, SupplierCode, ProductSalePrice}\nSupplierCode → {SupplierName, SupplierAddress, SupplierManagerCode}\nCustomerCode → {CustomerName, CustomerAddress}\n[Notation: OrderCode - order code, ProductCode - product code, CustomerOrderQuantity - quantity ordered by the client, OrderAmount - order amount, OrderDate - order date, CustomerCode - customer code, OrderManagerCode - order manager code, ProductName - product name, SupplierCode - supplier code, ProductSalePrice - product sales price, SupplierName / SupplierAddress - supplier name / address, SupplierManagerCode - manager code supplier, CustomerName / CustomerAddress - customer name / address.]",
+  "options": {
+   "a": "OrderCode → CustomerCode → CustomerAddress",
+   "b": "OrderCode → ProductCode → CustomerOrderQuantity",
+   "c": "ProductCode → SupplierCode → ProductSalePrice",
+   "d": "SupplierCode → SupplierManagerCode → SupplierAddress"
+  },
+  "terms": [
+   {
+    "term": "functional dependency",
+    "ru": "functional dependence: the value of A uniquely determines B"
+   },
+   {
+    "term": "transitive functional dependency",
+    "ru": "transitive dependence: A → B and B → C, which means A → C through B"
+   },
+   {
+    "term": "full functional dependency",
+    "ru": "complete dependence: on the entire composite key"
+   },
+   {
+    "term": "partial functional dependency",
+    "ru": "partial dependency: on part of a composite key"
+   },
+   {
+    "term": "3NF",
+    "full": "Third Normal Form",
+    "ru": "third normal form: no transitive dependencies"
+   }
+  ],
+  "solution": "A transitive functional dependence A → B → C is a chain in which **both links** are among the given dependencies: A → B and B → C (while B does not determine A). Then C depends on A not directly, but through B. We check each link against the list:\n• a) OrderCode → CustomerCode (2nd line), CustomerCode → CustomerAddress (5th line) - both links are present;\n• b) OrderCode → ProductCode - there is no such dependency;\n• c) SupplierCode → ProductSalePrice - none;\n• d) SupplierManagerCode → SupplierAddress - none.\n→ a). During normalization, such chains are eliminated by moving to 3NF (third normal form): client data is placed in a separate client table.",
+  "why": {
+   "a": "**Correct.** The order code identifies the customer, and the customer code identifies the customer's address; This means the address depends on the order code transitively, through CustomerCode.",
+   "b": "OrderCode → ProductCode is not executed: there can be several products in one order. CustomerOrderQuantity depends on the entire composite key {OrderCode, ProductCode}—this is a full functional dependency, not a transitive one.",
+   "c": "The first link (ProductCode → SupplierCode) is correct, but the sales price does not depend on the supplier: ProductSalePrice is determined directly by the product code. The correct transitive chain here would be, for example, ProductCode → SupplierCode → SupplierName.",
+   "d": "SupplierManagerCode → SupplierAddress is not in the list: one manager can manage several suppliers, and the address cannot be clearly determined by its code. The address depends directly on the SupplierCode."
+  },
+  "memo": "Transitivity = “through an intermediary”: A → B → C, where B is not a key. Check each arrow in the chain against the list of dependencies: if at least one is missing, the option disappears. Do not confuse it with partial dependence - on part of a composite key: it is removed when moving to 2NF, and transitive - when moving to 3NF."
+ },
+ "2025A-A-20": {
+  "answer": "d",
+  "question": "Which of the following correctly describes a distributed database?",
+  "options": {
+   "a": "Access to the database server is shared among users distributed around the world so that everyone can access the database.",
+   "b": "This is a database that is distributed to all interested researchers and other users around the world so that everyone can benefit from it.",
+   "c": "This is a NoSQL database (Not only SQL - non-relational database) instead of RDBMS (Relational Database Management System - relational database management system).",
+   "d": "It stores different parts of the database in different places, and its processing is distributed among these parts."
+  },
+  "terms": [
+   {
+    "term": "distributed database",
+    "ru": "distributed database: parts on different nodes, logically - one database"
+   },
+   {
+    "term": "RDBMS",
+    "full": "Relational Database Management System",
+    "ru": "relational database management system"
+   },
+   {
+    "term": "NoSQL",
+    "full": "Not only SQL",
+    "ru": "non-relational databases (key-value, document, etc.)"
+   },
+   {
+    "term": "location transparency",
+    "ru": "location transparency: the user does not know where the data is located"
+   },
+   {
+    "term": "two-phase commit",
+    "ru": "two-phase transaction commit on multiple nodes"
+   }
+  ],
+  "solution": "Definition question. A distributed database is one logical database, parts of which are **physically stored on different network nodes** (in different places), and queries and transactions are processed by these nodes jointly. For the user, it looks like one database: he does not need to know where exactly the data is located (location transparency). To ensure that a transaction that affects multiple nodes is committed either everywhere or nowhere, a two-phase commit is used.\nA sign of the correct option is “different parts of the base in different places” → d).",
+  "why": {
+   "a": "This is a centralized database with remote access: there is one database server, only users are distributed (client-server model). The data itself is in one place.",
+   "b": "This is open, publicly available data: “distributed” here in the sense of “distributed to people.” This has nothing to do with the storage architecture - a trap for the double meaning of the word.",
+   "c": "NoSQL is a different data model (not tables, but key-value pairs, documents, graphs), not a layout method. A relational database can also be distributed, and a NoSQL database can run on one server.",
+   "d": "**Correct.** Parts of the database are stored on different nodes, processing is distributed between them - this is the definition of a distributed database."
+  },
+  "memo": "Distributed = “distributed across places”: **data** lies in different places, but it seems to the user that there is one database. If in the variant only users are distributed (a) or the database is “distributed” to people (b), this is a trap for the word distributed."
+ },
+ "2025A-A-21": {
+  "answer": "a",
+  "question": "What clause should be inserted into gap A of the SQL statement to return the names of employees who work in the same department as any employee located in \"New York\"?\nEmployees (employee_id, employee_name, salary, department_id)\nDepartments (department_id, department_name, location)\n[The primary keys are underlined: employee_id in Employees and department_id in Departments.]\n[SQL Command]\nSELECT employee_name FROM Employees WHERE [ A ]",
+  "options": {
+   "a": "department_id IN (SELECT department_id FROM Departments WHERE location = 'New York');",
+   "b": "department_id NOT IN (SELECT department_id FROM Departments WHERE location = 'New York');",
+   "c": "department_id IN (SELECT department_id FROM Employees WHERE location = 'New York');",
+   "d": "department_id = ALL (SELECT department_id FROM Employees WHERE location = 'New York');"
+  },
+  "terms": [
+   {
+    "term": "subquery",
+    "ru": "subquery: SELECT inside another query"
+   },
+   {
+    "term": "IN",
+    "ru": "true if the value is among the results of the subquery"
+   },
+   {
+    "term": "NOT IN",
+    "ru": "true if the value is not among the results of the subquery"
+   },
+   {
+    "term": "= ALL",
+    "ru": "true if the value is equal to each subquery result"
+   },
+   {
+    "term": "= ANY",
+    "ru": "true if value equals at least one result (same as IN)"
+   }
+  ],
+  "solution": "Subquery task. First, let's look at where the location column is: it is **only in the Departments table**, it is not in Employees. This means that using Departments we find departments in New York, and then using Employees we find the employees of these departments.\n**Step 1.** The subquery SELECT department_id FROM Departments WHERE location = 'New York' gives a list of department numbers in New York.\n**Step 2.** An external request with department_id IN (...) leaves employees whose department is in this list.\nExample check: departments 10 and 30 - in New York, 20 - in Boston; employees Ann (10), Bob (20), Cid (30), Dan (20) → Ann and Cid are displayed. → a)",
+  "why": {
+   "a": "**Correct.** The Departments subquery returns the departments in New York, and IN selects the employees of those departments.",
+   "b": "NOT IN gives the opposite result - employees of all departments located **not** in New York (in the example - Bob and Dan).",
+   "c": "The subquery looks for location in the Employees table, but there is no such column there - the DBMS will return an error (no such column). We need a Departments table.",
+   "d": "Same error with the Employees table, and = ALL means \"equal to **every** subquery value\": the condition is true only if all subquery values match the employee's department (that is, the subquery returned the same department). For “at least one” you need IN or = ANY."
+  },
+  "memo": "IN (...) ≡ = ANY (...) - “equal to at least one”; = ALL - “equal to all at once.” Before comparing IN and NOT IN, check which table has a column from the WHERE subquery: a common pitfall is accessing a column that does not exist in that table."
+ },
+ "2025A-A-22": {
+  "answer": "d",
+  "question": "Which condition in the context of transaction management provides the Isolation property?",
+  "options": {
+   "a": "Once the transaction is completed, the data is recorded forever.",
+   "b": "Only correct data is written to the database.",
+   "c": "Transactions are either completed in full or canceled.",
+   "d": "Transactions are executed without affecting each other."
+  },
+  "terms": [
+   {
+    "term": "ACID",
+    "full": "Atomicity, Consistency, Isolation, Durability",
+    "ru": "four transaction properties"
+   },
+   {
+    "term": "Atomicity",
+    "ru": "atomicity: all or nothing"
+   },
+   {
+    "term": "Consistency",
+    "ru": "consistency: only valid data"
+   },
+   {
+    "term": "Isolation",
+    "ru": "isolation: transactions do not interfere with each other"
+   },
+   {
+    "term": "Durability",
+    "ru": "durability: the commit result is not lost"
+   }
+  ],
+  "solution": "Question about ACID transaction properties. Each option describes one of four properties:\n• A — Atomicity: the transaction is executed entirely or not executed at all → c);\n• C — Consistency: the base goes from the correct state to the correct one → b);\n• I — Isolation: parallel transactions do not affect each other, the result is the same as when they are executed sequentially → d);\n• D - Durability: recorded changes are retained even if there is a failure → a).\nIsolation is provided by locks: while one transaction updates data, another cannot change it. → d)",
+  "why": {
+   "a": "Durability: The result of a committed transaction is preserved forever, even if the system fails, through logging and recovery.",
+   "b": "Consistency: The transaction does not violate integrity constraints, so only correct data remains in the database.",
+   "c": "Atomicity: a transaction is either committed in its entirety (commit) or rolled back in its entirety (rollback) - there is no partial result.",
+   "d": "**Correct.** Isolation: transactions running at the same time do not affect each other, as if they were taking turns."
+  },
+  "memo": "Option keywords → letter ACID: fully completed or revoked → **A**tomicity (“the atom is indivisible”); valid data → **C**onsistency; without affecting each other → **I**solation (“isolated from each other”); permanently → **D**urability (“durable”)."
+ },
+ "2025A-A-23": {
+  "answer": "c",
+  "question": "What mechanism is used to prioritize traffic based on its importance and minimize network latency for network applications?",
+  "options": {
+   "a": "AAA (Authentication, Authorization, Accounting - authentication, authorization, accounting)",
+   "b": "PoE (Power over Ethernet)",
+   "c": "QoS (Quality of Service)",
+   "d": "RTP (Real-time Transport Protocol)"
+  },
+  "terms": [
+   {
+    "term": "QoS",
+    "full": "Quality of Service",
+    "ru": "quality of service: traffic prioritization"
+   },
+   {
+    "term": "latency",
+    "ru": "data transfer delay"
+   },
+   {
+    "term": "AAA",
+    "full": "Authentication, Authorization, Accounting",
+    "ru": "authentication, authorization, accounting"
+   },
+   {
+    "term": "PoE",
+    "full": "Power over Ethernet",
+    "ru": "powering devices via Ethernet cable"
+   },
+   {
+    "term": "RTP",
+    "full": "Real-time Transport Protocol",
+    "ru": "real-time audio and video transmission protocol"
+   }
+  ],
+  "solution": "The keywords are **prioritize traffic** and **latency**. QoS (quality of service) is a set of network equipment mechanisms that divides traffic into classes and allows important traffic to pass first: packets are marked with priority, routers and switches put them in different queues and reserve bandwidth. This way, voice and video receive low latency and low jitter, even when the channel is busy, for example, with file transfers. → c)",
+  "why": {
+   "a": "AAA - access control scheme: authentication (who you are), authorization (what you can do), accounting (what you have done); implemented, for example, by a RADIUS server. It has nothing to do with traffic priorities.",
+   "b": "PoE - supplying power over the same Ethernet cable as data (for IP phones, cameras, Wi-Fi access points). This is about powering devices, not about traffic.",
+   "c": "**Correct.** QoS classifies traffic and serves important traffic (voice, video) first, reducing its latency.",
+   "d": "RTP is a protocol for streaming audio and video (usually over UDP): it adds numbers and timestamps to packets. It **carries** real-time data, but itself does not give it priority in the network - for this purpose, RTP traffic is served by QoS means."
+  },
+  "memo": "QoS = Quality of Service - “quality of service” of traffic: who to let through first. I saw in the question priority, latency, jitter, guaranteed bandwidth - this is QoS."
+ },
+ "2025A-A-24": {
+  "answer": "d",
+  "question": "PC5 has just been connected to the network. He wants to send data to PC4 via SSH (Secure Shell). Before sending data, it must determine the MAC (Media Access Control) address of the PC4 from its IP (Internet Protocol) address. What destination MAC address does the PC5 use in its ARP (Address Resolution Protocol) request?\n[The figure shows a Network Switch with computers connected to it (IP address, MAC address):\nPC1: 192.168.1.2, 78:E1:00:3C:A1:5D\nPC2: 192.168.1.5, 78:E1:00:3C:A1:6E\nPC3: 192.168.1.7, 78:E1:00:3C:A1:7A\nPC4: 192.168.1.10, 78:E1:00:3C:A1:8B\nPC5 (new, connected by dotted line): 192.168.1.11, 78:E1:00:3C:A1:9F]",
+  "options": {
+   "a": "00:00:00:00:00:00",
+   "b": "78:E1:00:3C:A1:8B",
+   "c": "78:E1:00:3C:A1:9F",
+   "d": "FF:FF:FF:FF:FF:FF"
+  },
+  "terms": [
+   {
+    "term": "ARP",
+    "full": "Address Resolution Protocol",
+    "ru": "protocol for determining MAC address by IP address"
+   },
+   {
+    "term": "MAC address",
+    "full": "Media Access Control address",
+    "ru": "physical address of the network interface, 48 bits"
+   },
+   {
+    "term": "broadcast",
+    "ru": "broadcast to all nodes on the segment"
+   },
+   {
+    "term": "unicast",
+    "ru": "address transmission - to one specific node"
+   },
+   {
+    "term": "ARP request / ARP reply",
+    "ru": "ARP request (to everyone) / ARP response (only to the person asking)"
+   },
+   {
+    "term": "SSH",
+    "full": "Secure Shell",
+    "ru": "secure remote access protocol"
+   }
+  ],
+  "solution": "ARP mechanism task. The SSH in the condition is an unnecessary detail: before sending at least one frame with data, PC5 must find out the recipient's MAC address.\n**Step 1.** PC5 knows PC4's IP address (192.168.1.10) but doesn't know its MAC address - that's why it's asking. You cannot address the request personally to PC4: its MAC is unknown.\n**Step 2.** Therefore, the ARP request is sent **broadcast** - to a MAC address consisting of only units FF:FF:FF:FF:FF:FF. The switch sends such a frame to all ports, PC1–PC4 receive it: “Who has IP 192.168.1.10? Tell me your MAC.\"\n**Step 3.** Only PC4 responds with an ARP reply personally from PC5 (unicast) with its MAC 78:E1:00:3C:A1:8B. PC5 remembers it in the ARP cache and then sends SSH frames to this address.\n→ d)",
+  "why": {
+   "a": "00:00:00:00:00:00 - the value of the Target Hardware Address field **inside** ARP messages: it is not yet known, so the field is usually filled with zeros. But the destination address of the frame in which the request is made is a broadcast address, not a null address.",
+   "b": "78:E1:00:3C:A1:8B is the MAC address of PC4, i.e. exactly what PC5 wants to find out using ARP. If PC5 had known it in advance, the request would not have been needed. It will become the destination address after the ARP response - for frames with SSH data.",
+   "c": "78:E1:00:3C:A1:9F - PC5's own MAC address. In an ARP request, it is in the **source field (source MAC) so that PC4 knows who to respond to, and not in the destination field.",
+   "d": "**Correct.** The ARP request is broadcast: the frame to FF:FF:FF:FF:FF:FF is received by all nodes on the segment, and only the owner of the sought-after IP address, PC4, responds."
+  },
+  "memo": "An ARP request is a “shout to the whole room”: “Who is 192.168.1.10 here?” - everyone can hear (broadcast, FF:FF:FF:FF:FF:FF - all 48 bits are equal to 1). An ARP response is an “answer in the ear” only of the person who asked (unicast). Zeros 00:00:00:00:00:00 - “I don’t know yet”, not the delivery address."
+ },
+ "2025A-A-25": {
+  "answer": "b",
+  "question": "Which of the following devices performs protocol conversion between LAN (Local Area Network) systems, which are differentiated from the transport layer upward in the basic OSI (Open Systems Interconnection) reference model?",
+  "options": {
+   "a": "Bridge",
+   "b": "Gateway",
+   "c": "Repeater",
+   "d": "Router"
+  },
+  "terms": [
+   {
+    "term": "gateway",
+    "ru": "gateway - layers 4–7, protocol conversion"
+   },
+   {
+    "term": "router",
+    "ru": "router - layer 3, forwarding packets to IP addresses"
+   },
+   {
+    "term": "bridge",
+    "ru": "bridge - layer 2, forwarding frames to MAC addresses"
+   },
+   {
+    "term": "repeater",
+    "ru": "repeater - level 1, amplifies the signal"
+   },
+   {
+    "term": "protocol conversion",
+    "ru": "conversion (translation) of protocols"
+   },
+   {
+    "term": "OSI",
+    "full": "Open Systems Interconnection",
+    "ru": "seven-layer open systems interconnection reference model"
+   }
+  ],
+  "solution": "The task of matching a network device to the OSI model level. The key is **from the transport layer upward** and **protocol conversion**.\nStaircase from bottom to top:\n• level 1 (physical, physical) - repeater, hub;\n• level 2 (channel, data link) - bridge, switch (L2 switch);\n• level 3 (network) - router;\n• layers 4–7 (transport, session, presentation, application) - gateway.\nSystems that differ at the transport level and above cannot be connected by a bridge or router - a “translator” of upper-level protocols is needed. This is the gateway → b).",
+  "why": {
+   "a": "A bridge operates at the data link layer (layer 2): it connects LAN segments and forwards or drops frames to MAC addresses. It does not see the upper levels and does not convert protocols.",
+   "b": "**Correct.** A gateway operates at the transport layer and above (layers 4–7) and converts protocols between systems of different architectures.",
+   "c": "Repeater - physical layer (layer 1): amplifies and restores the electrical signal to increase the length of the line. He does not understand either addresses or protocols.",
+   "d": "Router - network layer (layer 3): selects the route of packets based on IP addresses and connects different networks, but does not convert protocols of the transport layer and higher."
+  },
+  "memo": "From bottom to top: Repeater (1, signal) → Bridge (2, MAC) → Router (3, IP) → Gateway (4–7, protocols). Gateway is a “gate” between different worlds: where a protocol translator is needed or transport layer upward is mentioned, there is a gateway."
+ },
+ "2025A-A-26": {
+  "answer": "c",
+  "question": "Which of the following is an Internet standard that extends the format of email header fields to accommodate audio and image files in addition to text messages?",
+  "options": {
+   "a": "HTML",
+   "b": "MHS",
+   "c": "MIME",
+   "d": "SMTP"
+  },
+  "terms": [
+   {
+    "term": "MIME",
+    "full": "Multipurpose Internet Mail Extensions",
+    "ru": "multi-purpose Internet mail extensions"
+   },
+   {
+    "term": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "ru": "simple mail transfer protocol"
+   },
+   {
+    "term": "MHS",
+    "full": "Message Handling System",
+    "ru": "message processing system (ITU-T X.400 standard)"
+   },
+   {
+    "term": "HTML",
+    "full": "HyperText Markup Language",
+    "ru": "hypertext markup language for web pages"
+   },
+   {
+    "term": "Content-Type",
+    "ru": "MIME header field: content type (text/plain, image/jpeg…)"
+   },
+   {
+    "term": "Base64",
+    "ru": "encoding binary data into text characters"
+   }
+  ],
+  "solution": "The task of assigning postal standards. Decoding the abbreviations immediately gives the answer (therefore it is not disclosed in the translation of the options): MIME - Multipurpose Internet **Mail Extensions**, “multipurpose mail extensions”.\nInitially, Internet mail (SMTP) could only transmit text in 7-bit ASCII encoding. MIME **adds new fields** to the header: MIME-Version, **Content-Type** (content type: text/plain, image/jpeg, audio/mpeg, multipart/mixed for email with attachments) and **Content-Transfer-Encoding** (how binary data is converted into text - for example, Base64). This is how pictures, sound and any attachments get into the letter. → c)",
+  "why": {
+   "a": "HTML (HyperText Markup Language) is a web page markup language. An HTML email is itself transmitted as part of MIME (Content-Type: text/html), but HTML does not extend the email header fields.",
+   "b": "MHS (Message Handling System) is an ITU-T X.400 series email standard based on the OSI model. It is an alternative mail system and not an extension of the Internet mail format.",
+   "c": "**Correct.** MIME (Multipurpose Internet Mail Extensions) extends the message header with the Content-Type and Content-Transfer-Encoding fields and allows the transfer of audio, images and other non-text data.",
+   "d": "SMTP (Simple Mail Transfer Protocol) is a protocol for **sending and forwarding** letters between mail servers (TCP port 25). This is a transport, not a content format; in itself it is designed for text, which is why MIME was needed."
+  },
+  "memo": "MIME = Mail **Extensions**: mail “extensions” to carry more than just text. SMTP is the “truck” (deliver the letter), MIME is the “packaging” for non-text cargo. S/MIME - the same MIME plus encryption and digital signature."
+ },
+ "2025A-A-27": {
+  "answer": "a",
+  "question": "The attacker left a USB flash drive (USB - Universal Serial Bus) in front of the office with the inscription “Next ITPEC exam questions and answers”, on which a malicious program (malware) was recorded, in the hope that someone would insert it into the PC. As soon as the flash drive is connected, the attacker gains control of the PC. What type of attack is this?",
+  "options": {
+   "a": "Baiting",
+   "b": "Identity theft",
+   "c": "Phishing",
+   "d": "Pretexting"
+  },
+  "terms": [
+   {
+    "term": "social engineering",
+    "ru": "social engineering - an attack through deception of a person"
+   },
+   {
+    "term": "baiting",
+    "ru": "“bait” attack (infected media, “free” file)"
+   },
+   {
+    "term": "phishing",
+    "ru": "phishing - fake emails and sites to lure out data"
+   },
+   {
+    "term": "pretexting",
+    "ru": "pretexting - luring out data under a fictitious pretext"
+   },
+   {
+    "term": "identity theft",
+    "ru": "identity theft - using someone else's personal data"
+   },
+   {
+    "term": "malware",
+    "ru": "malware"
+   }
+  ],
+  "solution": "The task is to look at types of social engineering—attacks that deceive people rather than hack equipment. The key is **bait**: a flash drive with a seductive inscription “answers to the exam” is planted so that the victim, out of curiosity or profit, connects it to the PC.\nThis is **baiting** (bait - “bait”): the attacker does not need to write to the victim or talk to her - just leave the “bait” and wait for someone to bite. → a)",
+  "why": {
+   "a": "**Correct.** Baiting is an attack on curiosity or greed through “bait”: an infected medium (flash drive, disk) or a “free” download is left where the victim himself will pick it up and launch it.",
+   "b": "Identity theft is more of a goal than a method of attack: an attacker takes possession of someone else’s personal data (documents, card number, credentials) and acts on behalf of the victim. The goal here is control over the PC, there is no talk of other people’s personal data.",
+   "c": "Phishing (phishing) - fake letters and messages or fake sites for a bank or well-known service in order to lure out a password, card number, etc. You need a communication channel with the victim (letter, link), and not a planted medium.",
+   "d": "Pretexting - the attacker comes up with a plausible pretext and role (“I’m from technical support”, “I’m calling from the bank”) and lures out information in a conversation. Requires direct communication with the victim; here there is no communication at all."
+  },
+  "memo": "bait - “bait”: left the bait and wait for someone to bite → baiting. Phishing is also fishing, but with a fishing rod: a letter with a link. Pretext - “preposition”: a made-up legend in conversation."
+ },
+ "2025A-A-28": {
+  "answer": "d",
+  "question": "When X receives a message from Y with a digital signature based on public key cryptography, what key does X use to verify that the message actually came from Y?",
+  "options": {
+   "a": "X’s private key",
+   "b": "X's public key",
+   "c": "Y’s private key",
+   "d": "Y's public key"
+  },
+  "terms": [
+   {
+    "term": "digital signature",
+    "ru": "digital (electronic) signature"
+   },
+   {
+    "term": "public key cryptography",
+    "ru": "public key cryptography (asymmetric)"
+   },
+   {
+    "term": "private key",
+    "ru": "private (secret) key - only the owner has it"
+   },
+   {
+    "term": "public key",
+    "ru": "public key - available to everyone"
+   },
+   {
+    "term": "message digest",
+    "ru": "message digest (hash)"
+   }
+  ],
+  "solution": "Digital signature scheme problem. Rule: **sign with their private key, check with the signer’s public key**.\n**Step 1.** Sender Y calculates the hash (message digest) of the message and encrypts it **with his private key** - this is the signature. Only Y has the private key, so no one else can make such a signature.\n**Step 2.** Recipient X decrypts the signature **with Y's public key**, recalculates the hash of the received message and compares. Matched - the message is really from Y (authenticity) and has not been changed along the way (integrity).\nKeys X are not involved in verifying signature Y at all. → d)",
+  "why": {
+   "a": "X's private key is needed by X to **decrypt** messages encrypted for it by its public key (confidentiality) or to sign its own messages. They can't verify Y's signature.",
+   "b": "X's public key is used by the **sender** when encrypting a message for X so that only X can read it. This is encryption for privacy, not signature verification.",
+   "c": "Y's private key is the key with which Y **creates** the signature. It is secret and only Y has it; X does not have one and should not have one - otherwise X could forge Y's signatures.",
+   "d": "**Correct.** The signature made by the private key Y is verified by its matching public key Y, which is available to everyone (usually in a digital certificate)."
+  },
+  "memo": "Encryption - **recipient** keys (they encrypt it with the open key, they decrypt it with their private key). Signature - **sender** keys (he signs with his private key, checks everything with his public key). “One can sign, anyone can check.”"
+ },
+ "2025A-A-29": {
+  "answer": "c",
+  "question": "The IP (Internet Protocol) address of the attacker's server X is recorded on the DNS cache server (DNS - Domain Name System) of company B as the IP address corresponding to the FQDN (Fully Qualified Domain Name) of the web server of company A. Which users would end up unintentionally connecting to server X? Here, employees of Company A and Company B use their company's caching DNS server for name resolution.",
+  "options": {
+   "a": "Employees of Company A trying to connect to Company A's web server",
+   "b": "Employees of Company A trying to connect to Company B's web server",
+   "c": "Employees of Company B trying to connect to Company A's web server",
+   "d": "Employees of Company B trying to connect to Company B's web server"
+  },
+  "terms": [
+   {
+    "term": "DNS cache poisoning",
+    "ru": "DNS cache poisoning - spoofing a cache entry"
+   },
+   {
+    "term": "DNS cache server",
+    "ru": "caching DNS server - remembers received responses"
+   },
+   {
+    "term": "FQDN",
+    "full": "Fully Qualified Domain Name",
+    "ru": "host fully qualified domain name (www.example.com)"
+   },
+   {
+    "term": "name resolution",
+    "ru": "name resolution - obtaining an IP address by name"
+   },
+   {
+    "term": "DNS",
+    "full": "Domain Name System",
+    "ru": "domain name system"
+   },
+   {
+    "term": "DNSSEC",
+    "full": "DNS Security Extensions",
+    "ru": "DNS protection by digitally signing records"
+   }
+  ],
+  "solution": "DNS cache poisoning task. The victims are determined by two conditions at once: **whose server is poisoned** and **what name is replaced in it**.\n**Step 1.** The caching DNS server of company B has been poisoned → it can only deceive those who resolve names through it, i.e. employees of B. Employees of A use their own “clean” server.\n**Step 2.** The record for the FQDN of the web server of company A is spoofed → only requests for this name will be spoofed. Web server B's name resolves correctly.\n**Step 3.** Intersection: employee B enters the address of site A, his DNS server returns a fake IP address from the cache - and the browser connects to the attacker's server X. → c)",
+  "why": {
+   "a": "Employees of A ask for their DNS server, and it is not poisoned - they receive the real IP address of web server A. Web server A itself is not hacked: the spoofing is only in the cache of another company.",
+   "b": "Not a single condition is met: employees A are using a non-poisoned server, and no one has replaced the record for web server B.",
+   "c": "**Correct.** Employees B resolve names through the poisoned cache of company B, and it is the record for the FQDN of web server A that is spoofed - they will end up on server X.",
+   "d": "Employees B use the poisoned server, but the fake entry only affects Web server A; the entry for web server B is correct and they will end up on the real server."
+  },
+  "memo": "A poisoned cache only harms **its clients** and only on the **spoofed name**: victims = clients of the poisoned server × requests to the spoofed name. Here: clients B × server name A."
+ },
+ "2025A-A-30": {
+  "answer": "b",
+  "question": "When fraud is committed, all three (3) elements of the fraud triangle are believed to be present. Which of the following statements correctly explains one element of the fraud triangle?",
+  "options": {
+   "a": "“Information and communication” is the identification, understanding and processing of necessary information and its proper transfer both within and outside the organization, as well as between interested parties.",
+   "b": "Opportunity is the presence of an environment, such as technology such as an information system, physical environment, organizational rules, etc., that makes fraud possible or facilitates its commission.",
+   "c": "Pressure, also called incentive or motivation, is selfish reasoning that justifies committing fraud, such as interpreting a situation to overcome guilt or shift responsibility to others.",
+   "d": "Rationalization is a feeling of pressure caused by unrealistic performance targets."
+  },
+  "terms": [
+   {
+    "term": "fraud triangle",
+    "ru": "Fraud Triangle: Pressure, Opportunity, Rationalization"
+   },
+   {
+    "term": "pressure (incentive, motivation)",
+    "ru": "pressure, motive - what pushes to fraud"
+   },
+   {
+    "term": "opportunity",
+    "ru": "opportunity - conditions that allow fraud to be committed"
+   },
+   {
+    "term": "rationalization",
+    "ru": "rationalization - self-justification of a fraudster"
+   },
+   {
+    "term": "internal control",
+    "ru": "internal control"
+   }
+  ],
+  "solution": "Fraud triangle problem, criminologist D. Cressey - Donald Cressey. Fraud occurs when three elements converge:\n• **pressure / motive (pressure, incentive, motivation)** - what pushes: debts, unrealistic sales plans, fear of dismissal;\n• **opportunity** — something that allows: weak control, unnecessary access rights, lack of checks;\n• **rationalization** - what they use to justify themselves: “I’ll pay it back later,” “I’m underpaid,” “everyone does this.”\nIn c) and d) the definitions of pressure and rationalization are **swapped**, and a) is not an element of the triangle at all. Only possibility → b) is described correctly.",
+  "why": {
+   "a": "“Information and communication” is one of the components of **internal control** (internal control) according to the COSO model, along with the control environment, risk assessment, control actions and monitoring. This does not apply to the fraud triangle.",
+   "b": "**Correct.** Opportunity - Circumstances in which fraud is possible: access to the system, weak rules and checks. It is this element of the organization that is most easily reduced by control measures.",
+   "c": "“Selfish reasoning that relieves guilt and shifts responsibility” is **rationalization** (rationalization), not pressure. The element name and definition do not match.",
+   "d": "“Feeling pressured by unrealistic targets” is **pressure**, not rationalization. The definitions in c) and d) have been swapped."
+  },
+  "memo": "Three questions to the scammer: **Why?** - pressure, **How?** - opportunity, **Why is “this normal”?** - rationalization. The pitfall of ITPEC is the reversal of definitions, so check the name against the description: “feeling forced” = pressure, “justification” = rationalization."
+ },
+ "2025A-A-31": {
+  "answer": "c",
+  "question": "Which of the following is a function of IDS?",
+  "options": {
+   "a": "It checks whether the software products installed on the PC are the latest versions.",
+   "b": "It collects information about the status of information security controls—for example, the status of operational control of the information system—as well as obtaining information about the company and then performing a self-diagnosis of how the organization conducts information security activities.",
+   "c": "It monitors a server or network and notifies the administrator when it detects an intrusion or infringement.",
+   "d": "It sends test data to the product being tested and detects vulnerabilities based on the responses or behavior of that product."
+  },
+  "terms": [
+   {
+    "term": "IDS",
+    "full": "Intrusion Detection System",
+    "ru": "intrusion detection system"
+   },
+   {
+    "term": "IPS",
+    "full": "Intrusion Prevention System",
+    "ru": "intrusion prevention system (blocks)"
+   },
+   {
+    "term": "NIDS / HIDS",
+    "full": "Network-based / Host-based IDS",
+    "ru": "network/node IDS"
+   },
+   {
+    "term": "fuzzing",
+    "ru": "fuzzing - searching for vulnerabilities by submitting unusual data"
+   },
+   {
+    "term": "intrusion",
+    "ru": "intrusion - unauthorized entry"
+   }
+  ],
+  "solution": "The task of assigning protective equipment. The decryption immediately suggests the answer (therefore it is not disclosed in the translation of the question): IDS - Intrusion **Detection** System, **intrusion detection system**.\nAn IDS monitors the network (network, NIDS) or a specific server (node, HIDS), compares traffic and events with signatures of known attacks or with “normal” behavior and, if suspicious, **notifies the administrator**. The IDS itself does not block the attack - the IPS (Intrusion Prevention System) does this.\nThe IDS sign in the option is **monitor + detect + notify** → c).",
+  "why": {
+   "a": "Ensuring that installed software is up to date is the job of **patch management** and software version checking tools: they proactively patch known vulnerabilities rather than detect intrusions.",
+   "b": "This is a **self-assessment tool for information security** of an organization: based on responses about measures taken and data about the company, it assesses the level of its security (for example, the Japanese IPA IS measures benchmark). This is a control check, not an attack watch.",
+   "c": "**Correct.** An IDS continuously monitors a server or network, detects signs of intrusion or disruption, and alerts the administrator.",
+   "d": "Sending test (often obviously incorrect) data and searching for vulnerabilities based on the product's response is **fuzzing**, a method of testing security before going into production. IDS monitors the actual operation of the system."
+  },
+  "memo": "IDS - **D**etection: “saw and reported” (alarm). IPS - **P**revention: “saw and blocked” (guard at the door). Fuzzing - “throw garbage data at a program and see where it breaks.”"
+ },
+ "2025A-A-32": {
+  "answer": "b",
+  "question": "Which of the following correctly describes the moment (stage) and purpose of port scanning when an attacker penetrates a system?",
+  "options": {
+   "a": "Performed during the post-processing stage to find any traces of an attack that may have been left in the system log.",
+   "b": "Performed at the preliminary investigation stage to find services that can be attacked.",
+   "c": "Performed during the privilege escalation stage to find accounts whose privileges can be gained.",
+   "d": "Performed during the unauthorized action stage to find user information that could be useful to an attacker."
+  },
+  "terms": [
+   {
+    "term": "port scanning",
+    "ru": "port scanning - searching for open ports and services"
+   },
+   {
+    "term": "port",
+    "ru": "port - the number on which the network service accepts connections"
+   },
+   {
+    "term": "reconnaissance",
+    "ru": "reconnaissance - collecting information about a target before an attack"
+   },
+   {
+    "term": "privilege escalation",
+    "ru": "privilege escalation"
+   }
+  ],
+  "solution": "Port scanning - sending requests to different TCP and UDP ports of the target to find out which of them are open and which services are running on them (22 - SSH, 25 - SMTP, 80 - HTTP, etc.), sometimes their versions. The attacker is not yet **inside** the system - he is looking for a place to “knock”, that is, a vulnerable service.\nTypical stages of an attack: reconnaissance → penetration → privilege escalation → unauthorized actions → covering tracks. Port scanning is reconnaissance, the first stage → b).",
+  "why": {
+   "a": "This is covering tracks: at the last stage, the attacker checks and cleans the logs. He is already inside the system, and there is no need for him to scan ports.",
+   "b": "**Correct.** Port scanning - reconnaissance before an attack: looking for open ports and vulnerable services.",
+   "c": "Elevation of privileges is performed within the system - searching for accounts with administrator rights and OS vulnerabilities. Port scanning does not show accounts.",
+   "d": "This is the stage of the attack itself - data theft (data exfiltration) inside an already hacked system. The port scanner only sees open services, not user information."
+  },
+  "memo": "Port = “door” to the system. A port scanner goes through all the doors and checks which ones are open - this is pre-invasion reconnaissance. You see port scan - look for preliminary investigation / reconnaissance."
+ },
+ "2025A-A-33": {
+  "answer": "c",
+  "question": "On a system with the configuration and communication services shown in the figure below, what is the most appropriate location to install a WAF (Web Application Firewall) as a measure to protect against web application vulnerability? Here the WAF does not have the function of encrypting or decrypting connections.\n[The picture shows a chain from top to bottom:\nPC, PC, PC → Internet\n↓ section A: HTTPS (HyperText Transfer Protocol Secure - secure hypertext transfer protocol)\nFirewall\n↓ Section B: HTTPS\nSSL accelerator (SSL - Secure Sockets Layer, secure sockets layer)\n↓ Section C: HTTP (HyperText Transfer Protocol)\nWeb server\n↓ Section D: service for accessing the database\nDatabase server]",
+  "options": {
+   "a": "A",
+   "b": "B",
+   "c": "C",
+   "d": "D"
+  },
+  "terms": [
+   {
+    "term": "WAF",
+    "full": "Web Application Firewall",
+    "ru": "firewall for web applications (parses HTTP)"
+   },
+   {
+    "term": "SSL accelerator",
+    "ru": "SSL accelerator - takes care of SSL/TLS encryption and decryption"
+   },
+   {
+    "term": "HTTPS",
+    "full": "HyperText Transfer Protocol Secure",
+    "ru": "HTTP over SSL/TLS - encrypted"
+   },
+   {
+    "term": "SQL injection",
+    "ru": "SQL injection - injection of SQL commands via input"
+   },
+   {
+    "term": "XSS",
+    "full": "Cross-Site Scripting",
+    "ru": "cross-site scripting"
+   }
+  ],
+  "solution": "WAF placement task. Two facts:\n• WAF analyzes the **content of HTTP requests** to a web application (URL, parameters, form data) and blocks attacks like SQL injection and cross-site scripting (XSS) - which means it must stand **in front of the web server**;\n• according to the condition, WAF **does not know how to decrypt** traffic - it needs a section where HTTP is in clear text.\nWe follow the chain: HTTPS is on A and B - the content is encrypted, WAF will not read it. The SSL accelerator removes encryption instead of the web server, and at section **C** regular HTTP goes to the web server. D - behind the web server: there are not user requests, but application requests to the database. → c)",
+  "why": {
+   "a": "Section A is between the Internet and the firewall, HTTPS traffic is encrypted. A WAF without decryption functionality will only see the ciphertext and will not be able to verify requests.",
+   "b": "Section B - after the firewall, but still **before** the SSL accelerator: the traffic is still HTTPS, the same problem as in a).",
+   "c": "**Correct.** After the SSL accelerator, the traffic is decrypted (HTTP), and this is the last stage before the web server - the WAF sees every request to the web application in the clear.",
+   "d": "Section D is between the web server and the database server: here are application calls to the database, not HTTP user requests. An attack on a web application must be stopped before the request reaches it."
+  },
+  "memo": "WAF is placed where **HTTP has already been decrypted, but has not yet reached the web server**: “after decryption - before the application.” A regular firewall looks at IP addresses and ports, WAF looks at the contents of the HTTP request (application layer)."
+ },
+ "2025A-A-34": {
+  "answer": "d",
+  "question": "Which of the following is an appropriate description of a UML (Unified Modeling Language) use case diagram?",
+  "options": {
+   "a": "It shows behavior during the life cycle of an object using finite state transitions.",
+   "b": "It shows the exchange of messages between objects and the lifelines of objects in time sequence.",
+   "c": "It shows the flow from one activity to another in a system or business process.",
+   "d": "It shows scenarios of how actors, i.e. external users or machines, interact with the system."
+  },
+  "terms": [
+   {
+    "term": "UML",
+    "full": "Unified Modeling Language",
+    "ru": "unified modeling language"
+   },
+   {
+    "term": "use case diagram",
+    "ru": "use case diagram"
+   },
+   {
+    "term": "actor",
+    "ru": "actor (actor) - external user or system"
+   },
+   {
+    "term": "state machine diagram",
+    "ru": "state diagram (state machine)"
+   },
+   {
+    "term": "sequence diagram",
+    "ru": "sequence diagram"
+   },
+   {
+    "term": "activity diagram",
+    "ru": "activity diagram"
+   }
+  ],
+  "solution": "Use case diagram definition question. It describes the system **from the outside**: human actors (actors - users or external systems), ovals - use cases - what the system does for the actor) and lines between them. Answers the question “who can do what with the system”, without details of internal implementation.\nThe feature in the variant is the word **actors** and their interaction with the system → d).\nThe remaining options are definitions of other UML diagrams: state, sequence, activity.",
+  "why": {
+   "a": "This is a state machine diagram (state diagram): the states of an object throughout its life and transitions between them by events.",
+   "b": "This is a sequence diagram: messages between objects along lifelines, ordered by time from top to bottom.",
+   "c": "This is an activity diagram: a flow from one activity to another with branches - a UML “flow diagram”, convenient for business processes.",
+   "d": "**Correct.** A use case diagram shows how actors—external users or machines—interact with a system."
+  },
+  "memo": "use case = “use case”: how the system is USED externally. I saw actor / external user / functions of the system - this is a use case diagram. Cheat sheet: life cycle + states → state machine; lifelines + time → sequence; flow of activities → activity; actors → use case."
+ },
+ "2025A-A-35": {
+  "answer": "d",
+  "question": "Which of the following development activities should be performed during the software architecture design phase?",
+  "options": {
+   "a": "Step-by-step analysis of requirements with their presentation in the form of a diagram (chart).",
+   "b": "The description of the specifications is so detailed that the program is clear line by line (at the level of each line).",
+   "c": "Finding out the customer's opinion and deciding on specifications.",
+   "d": "Transformation of requirements for software items into a project that describes their top-level structure and identifies software components."
+  },
+  "terms": [
+   {
+    "term": "software architecture design",
+    "ru": "software architecture design: top-level structure and components"
+   },
+   {
+    "term": "software item",
+    "ru": "software element (software configuration unit)"
+   },
+   {
+    "term": "software component",
+    "ru": "software component - a large functional piece of software"
+   },
+   {
+    "term": "top-level structure",
+    "ru": "top level structure"
+   },
+   {
+    "term": "software requirements definition",
+    "ru": "determination of software requirements"
+   },
+   {
+    "term": "software detailed design",
+    "ru": "detailed software design (down to modules ready for coding)"
+   }
+  ],
+  "solution": "Task for the stages of the software implementation process according to ISO/IEC 12207 / Common Frame (SLCP - Software Life Cycle Process). The correct keywords are **top-level structure** and **software components**.\nDetailing ladder: **requirements definition** (what the customer needs) → **architecture design** (what large parts the software consists of and how they are connected) → **detailed design** (each component is broken down into modules suitable for coding) → **construction** (coding and unit testing).\nAt the architecture stage, the requirements for a software element are transformed into a top-level structure with selected components - this is an almost verbatim formulation of the task from the standard.\nOptions a) and c) - work with requirements (earlier), b) - level of individual program lines (later). → d)",
+  "why": {
+   "a": "This is requirements analysis - part of software requirements definition: requirements are visually presented with diagrams (DFD, E-R diagrams, UML) and clarified step by step. The stage before architecture: here they figure out what the system should do, and not what parts it consists of.",
+   "b": "Line-by-line development of the program - the level of detailed design (software detailed design, design of programs/modules: flowcharts, pseudo-code) and the coding itself. The architecture does not go down to the lines - it works with large components.",
+   "c": "Collecting customer opinions and agreeing on specifications - identifying and defining requirements (requirements elicitation / definition), for example through interviews (hearing). This is the earliest stage: there is no architecture yet, there is only the question of “what is needed.”",
+   "d": "**Correct.** Converting requirements into a top-level structure highlighting software components is the main task of software architectural design according to ISO/IEC 12207 / Common Frame."
+  },
+  "memo": "Architecture is the “plan of the entire building”: how many floors and rooms (components), not where the outlets are (lines of code). The order of detailing is: requirements (what?) → architecture (what parts?) → detailed design (how is each module arranged?) → construction (code). I saw top-level structure + components - this is architectural design."
+ },
+ "2025A-A-36": {
+  "answer": "b",
+  "question": "Which of the following descriptions of state transition testing as part of a system integration test is correct?",
+  "options": {
+   "a": "A black box testing method that does not pay attention to the internal state of the system.",
+   "b": "A method that checks whether the system behaves in accordance with the combinations of events and internal states specified during design.",
+   "c": "A method suitable for testing computing and processing systems whose internal state does not change depending on the occurrence of events.",
+   "d": "A method that uses a data flow diagram and a decision table to analyze the internal state of a system."
+  },
+  "terms": [
+   {
+    "term": "state transition test",
+    "ru": "state transition testing"
+   },
+   {
+    "term": "state transition diagram",
+    "ru": "state transition diagram"
+   },
+   {
+    "term": "event",
+    "ru": "transition triggering event"
+   },
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "decision table",
+    "ru": "decision table (conditions → actions)"
+   }
+  ],
+  "solution": "Testing of state transitions is based on the **diagram (table) of state transitions** from the project: for each pair “current state + event” it is specified which state the system should go to and what to do. Tests submit events in different states and check actual behavior against design behavior - including invalid combinations.\nExample: an ATM in the “waiting for card” state receives the “PIN entered” event - the transition should not occur.\nA sign of the correct option is **combinations of events and internal states**. → b)",
+  "why": {
+   "a": "State transition testing is indeed black box, but it is focused on the system states described in the specification. The second half of the statement is incorrect.",
+   "b": "**Correct.** The method checks that the system reacts to each event in each state as specified in the design (diagram or transition table).",
+   "c": "On the contrary: the method is needed specifically for systems whose behavior depends on state and events (protocols, ATMs, UI). For pure stateless computing, equivalence partitioning and boundary value analysis are used.",
+   "d": "The means are mixed up: a state transition diagram or table is used. DFD (Data Flow Diagram) shows the movement of data, not states, and the decision table is the basis of a separate technique for testing combinations of conditions (decision table testing)."
+  },
+  "memo": "State + event → new state (and action). If the option contains “combinations of events and states”, this is state transition testing. If “combinations of conditions and actions” is decision table testing."
+ },
+ "2025A-A-37": {
+  "answer": "d",
+  "question": "Which of the following is a correct description of acceptance testing?",
+  "options": {
+   "a": "It is carried out by developers to check response time and other performance indicators.",
+   "b": "It is carried out by testers to ensure that the interfaces and connections between different parts of the software work correctly.",
+   "c": "It is carried out by the project manager to check whether the functional requirements of the users are met.",
+   "d": "It is conducted by users to confirm that the software is complete and meets the business needs for which it was developed."
+  },
+  "terms": [
+   {
+    "term": "acceptance test",
+    "ru": "acceptance testing: user/customer testing before acceptance"
+   },
+   {
+    "term": "UAT",
+    "full": "User Acceptance Testing",
+    "ru": "user acceptance testing"
+   },
+   {
+    "term": "integration test",
+    "ru": "integration testing: joints and interfaces of modules"
+   },
+   {
+    "term": "system test",
+    "ru": "system testing (in SLCP - qualification test, qualification)"
+   },
+   {
+    "term": "performance test",
+    "ru": "performance testing (response time, throughput)"
+   },
+   {
+    "term": "business needs",
+    "ru": "business needs of the customer"
+   }
+  ],
+  "solution": "Definition - we distinguish levels of testing based on two criteria: **who conducts it** and **what it checks**.\nAcceptance testing is the last level before commissioning. It is carried out by the **user/customer** (acquirer), and not the developer, under conditions close to real work, and based on the results he decides whether to accept the system. What is checked is not “whether the program matches the project”, but “whether it solves the business problem for which it was ordered.”\nLevels (V-model): modular (unit) - the developer checks a separate module; integration - joints of modules; system (system / qualification) - the entire system against the requirements, by the developer; acceptance - users.\nIn option d) both characteristics: **by users** + **business needs**. → d)",
+  "why": {
+   "a": "This performance test is part of the system (qualification) testing, which is carried out by the developer: response time, throughput. The performer is developers, not users, so this is not acceptance.",
+   "b": "This is integration testing: modules and components are put together and the interfaces and interactions between them are checked. The level below acceptance is carried out by the development team.",
+   "c": "Verification of functional requirements by the project team is a system test, or in SLCP terms, a qualification test, its functional part. Acceptance is carried out not by the project manager on the developer’s side, but by the customer’s users.",
+   "d": "**Correct.** Acceptance testing is performed by users (the customer) to ensure that the software is ready and meets business needs; Based on its results, the system is accepted."
+  },
+  "memo": "accept = “accept”: the work is accepted by the one who ordered it, which means that the test is carried out by users/customer. Cheat sheet “who → what”: developer → unit (module); testers → integration (interfaces); developer side → system (requirements, performance); users → acceptance (business needs)."
+ },
+ "2025A-A-38": {
+  "answer": "a",
+  "question": "What is the expected value of the cost to fix the application in the first year (in dollars) under the conditions given below?\n[Terms]\n(1) Program size: 2,000 k steps (k steps - thousand lines of code)\n(2) Potential defective rate: 0.04 defects / k steps\n(3) Annual discovery rate of potential defects: 20% / year\n(4) Classification of detected defects:\n– Major impact: 20%\n– Minor impact: 80%\n(5) Cost of correcting one defect:\nMajor Impact Defects: $20,000\nMinor Impact Defects: $5,000\n(6) In the first year, only defects with a serious impact are corrected",
+  "options": {
+   "a": "64,000",
+   "b": "128,000",
+   "c": "160,000",
+   "d": "640,000"
+  },
+  "terms": [
+   {
+    "term": "k steps",
+    "ru": "thousands of steps - thousands of lines of code (KLOC, kilo lines of code)"
+   },
+   {
+    "term": "potential defect",
+    "ru": "potential (hidden) defect"
+   },
+   {
+    "term": "defect density",
+    "ru": "defect density: defects per 1,000 lines"
+   },
+   {
+    "term": "discovery rate",
+    "ru": "percentage of detected defects"
+   },
+   {
+    "term": "expected value",
+    "ru": "expected value, mathematical expectation"
+   }
+  ],
+  "solution": "The task is a “chain of interest”: we consistently narrow the number of defects, then multiply by the cost.\n**Step 1.** Total potential defects: 2,000 × 0.04 = 80.\n**Step 2.** Found in the first year: 80 × 20% = 16.\n**Step 3.** Of these, major ones: 16 × 20% = 3.2.\n**Step 4.** Only major corrections are made: 3.2 × 20,000 = **$64,000** → a).\nThe fractional number of defects (3.2) is normal: it is an expected value, not an exact number.",
+  "why": {
+   "a": "**Correct.** 2,000 x 0.04 x 0.2 x 0.2 x 20,000 = 64,000.",
+   "b": "128,000 = 64,000 (major) + 12.8 × 5,000 = 64,000 (minor) - corrected all detected defects, ignoring condition (6).",
+   "c": "160,000 does not correspond to any natural chain of calculation according to the conditions - it is a distracting number, 2.5 times larger than the correct one.",
+   "d": "640,000 is an order of magnitude error, for example if you read the defect density as 0.4 instead of 0.04 (800 defects instead of 80)."
+  },
+  "memo": "Funnel pattern: size × defect density → × detection rate → × target category share → × cost. Each condition is one factor; an extra condition (minor cost) is a trap."
+ },
+ "2025A-A-39": {
+  "answer": "a",
+  "question": "Which of the following is refactoring among software development activities?",
+  "options": {
+   "a": "To improve the maintainability of a program, its internal structure is changed without any change to the external specifications.",
+   "b": "To improve the quality of a program, two programmers collaborate to code the same program.",
+   "c": "To obtain feedback from users, a prototype of the provided program is created at an early stage.",
+   "d": "To quickly develop a program for operation, test scenarios (test cases) are specified in advance, and then the program code is written."
+  },
+  "terms": [
+   {
+    "term": "refactoring",
+    "ru": "refactoring - improving code structure without changing behavior"
+   },
+   {
+    "term": "maintainability",
+    "ru": "maintainability - ease of changing and fixing software"
+   },
+   {
+    "term": "pair programming",
+    "ru": "pair programming"
+   },
+   {
+    "term": "prototyping",
+    "ru": "prototyping"
+   },
+   {
+    "term": "TDD",
+    "full": "Test-Driven Development",
+    "ru": "test-driven development (tests first, code later)"
+   },
+   {
+    "term": "XP",
+    "full": "Extreme Programming",
+    "ru": "extreme programming (agile methodology)"
+   }
+  ],
+  "solution": "All four options are flexible development practices (agile, especially XP - Extreme Programming), they must be distinguished by description.\n**Refactoring** (refactoring) - changing the **internal structure** of the code **without changing the external behavior** (specifications) for the sake of readability and maintainability: rename, highlight a method, remove duplication. Correctness is checked by tests - before and after they pass the same way.\nFeatures in the option: internal structure modified + without any change to the external specifications + maintainability → a).",
+  "why": {
+   "a": "**Correct.** The internal structure changes, the external specifications do not, the goal is maintainability. This is the definition of refactoring.",
+   "b": "Pair programming: one writes the code (driver), the other immediately checks it (navigator). XP practice for code quality, but this is not refactoring.",
+   "c": "Prototyping: An early sample of the system to show users and refine requirements based on their feedback.",
+   "d": "Test-driven development (TDD - Test-Driven Development, test-first): first they write tests, then the code that passes them. By the way, refactoring is the third step of the TDD cycle “red → green → refactor”, but the option itself is described by test-first."
+  },
+  "memo": "Re-factor - like factoring in algebra: 2 × 6 = 3 × 4, different notation, same meaning. Nothing changes on the outside (external specifications), but the inside is cleaner. Cheat sheet for XP: “two programmers - one program” = pair programming; “tests first, code later” = TDD; \"early review sample\" = prototyping."
+ },
+ "2025A-A-40": {
+  "answer": "c",
+  "question": "Which of the following is the correct explanation for comprehensive patent cross-licensing?",
+  "options": {
+   "a": "An agreement is concluded to share the costs necessary to register a patent.",
+   "b": "The source code is published freely on the Internet or elsewhere, and anyone can improve and redistribute the software.",
+   "c": "Companies mutually license each other to use patent rights in certain areas of technology or products.",
+   "d": "To prevent a company from violating a company's patent rights, it exercises the right to require the other party to cease production."
+  },
+  "terms": [
+   {
+    "term": "cross-licensing",
+    "ru": "cross-licensing - mutual permission to use patents"
+   },
+   {
+    "term": "comprehensive",
+    "ru": "comprehensive, package (for the whole area)"
+   },
+   {
+    "term": "patent right",
+    "ru": "patent law"
+   },
+   {
+    "term": "injunction",
+    "ru": "prohibition (court order to stop the violation)"
+   },
+   {
+    "term": "OSS",
+    "full": "Open Source Software",
+    "ru": "Open source software"
+   }
+  ],
+  "solution": "Let's analyze the term in parts: **cross** - “crosswise”, mutually; **license** - permission to use; **comprehensive** - “comprehensive”, that is, not for one patent, but for an entire area of ​​technologies or products.\nTwo companies, each of which has many patents in one area (for example, smartphone manufacturers), agree: “you can use my patents, and I can use yours.” This eliminates the risk of cross-suits and eliminates the need for negotiations on each patent.\nWe are looking for an option with **mutually licensed** → c).",
+  "why": {
+   "a": "Agreement on sharing the costs of registering a patent - for example, in a joint application. We are talking about the costs of obtaining a patent, not about mutual permission to use.",
+   "b": "Open source software (OSS, open source software): the code is open, anyone can improve and distribute it. This is about software copyright and open licenses, not about the exchange of patents between companies.",
+   "c": "**Correct.** Companies mutually license patents to each other in certain areas of technology or products - this is (batch) cross-licensing.",
+   "d": "Right to injunction: The patent owner prohibits the other party from producing the product. This is patent protection - the opposite of mutual authorization."
+  },
+  "memo": "Cross = “crosswise”: licenses go in both directions (A → B and B → A). Comprehensive = “package” for an entire field, rather than for a separate patent. I saw mutually licensed - this is cross-licensing."
+ },
+ "2025A-A-41": {
+  "answer": "a",
+  "question": "The eight (8) activities and milestones of the project are shown in the arrow diagram below. Which of the following paths is the critical path for this project?\n[The figure shows an arrow diagram, the nodes are numbered for convenience:\n• A (15 days): 1 → 2; B (10 days): 1 → 3\n• C (15 days): 2 → 3; D (10 days): 2 → 4\n• dummy work (dummy, dotted line): 3 → 4\n• E (15 days): 4 → 5; F (15 days): 3 → 6\n• H (10 days): 5 → 7; G (5 days): 6 → 7 (7 is the end of the project)\nLegend: above the arrow - the name of the work, below it - the number of days required; dotted arrow - dummy work.]",
+  "options": {
+   "a": "A, C, E, H",
+   "b": "A, C, F, G",
+   "c": "B, E, H",
+   "d": "B, F, G"
+  },
+  "terms": [
+   {
+    "term": "critical path",
+    "ru": "critical path - the longest path from start to finish"
+   },
+   {
+    "term": "arrow diagram",
+    "ru": "arrow diagram (network diagram)"
+   },
+   {
+    "term": "dummy",
+    "ru": "dummy job: zero duration, dependency only"
+   },
+   {
+    "term": "milestone",
+    "ru": "control point (milestone)"
+   }
+  ],
+  "solution": "A task on the critical path is the longest path in the network; its length is equal to the minimum project duration.\n**Step 1.** Early node timing (maximum by incoming arrows): node 2 = 15; node 3 = max(10, 15 + 15) = 30; node 4 = max(15 + 10, 30 + 0) = 30; node 5 = 30 + 15 = 45; node 6 = 30 + 15 = 45; end = max(45 + 10, 45 + 5) = **55**.\n**Step 2.** Path lengths from the options: A, C, E, H = 15 + 15 + (dummy 0) + 15 + 10 = **55**; A, C, F, G = 15 + 15 + 15 + 5 = 50; B, E, H = 10 + 0 + 15 + 10 = 35; B, F, G = 10 + 15 + 5 = 30.\n**Step 3.** The longest - 55 days, coincides with the project period → a).\nPlease note: the path A → C → E goes through the fictitious job 3 → 4, it is not included in the list, but connects C to E.",
+  "why": {
+   "a": "**Correct.** 15 + 15 + 0 + 15 + 10 = 55 days is the longest path equal to the project duration.",
+   "b": "A, C, F, G = 50 days: the path is real, but shorter than the critical one by 5 days (it has a reserve of 5 days).",
+   "c": "B, E, H = 35 days: B leads to node 3, which waits for C to finish (day 30), so B does not specify a time limit.",
+   "d": "B, F, G = 30 days - the shortest path on the network."
+  },
+  "memo": "Critical path = the LONGEST path (not the shortest): the project will not end before the longest chain has been completed. Calculate the length of each path from the options and choose the maximum, not forgetting the dotted line (dummy = 0 days)."
+ },
+ "2025A-A-42": {
+  "answer": "b",
+  "question": "Based on the collected requirements, the cost of the software project under normal conditions is estimated at $70,000. If the project goes smoothly, some work will not be required and the cost estimate is reduced to $50,000; however, in a worst-case scenario, additional tasks would be required and the cost would rise to $120,000. What is the expected cost of the project (in dollars) based on a three-point estimate based on beta distribution, also known as PERT (Program Evaluation and Review Technique)?",
+  "options": {
+   "a": "70,000",
+   "b": "75,000",
+   "c": "80,000",
+   "d": "85,000"
+  },
+  "terms": [
+   {
+    "term": "three-point estimate",
+    "ru": "three-point estimate"
+   },
+   {
+    "term": "PERT",
+    "full": "Program Evaluation and Review Technique",
+    "ru": "program evaluation and analysis method"
+   },
+   {
+    "term": "beta distribution",
+    "ru": "beta distribution"
+   },
+   {
+    "term": "optimistic / most likely / pessimistic",
+    "ru": "optimistic / most likely / pessimistic estimate"
+   }
+  ],
+  "solution": "PERT formula problem (beta distribution): E = (O + 4M + P) / 6.\n**Step 1.** We assign estimates: O (optimistic, optimistic, “smooth implementation”) = 50,000; M (most likely, “normal conditions”) = 70,000; P (pessimistic, pessimistic, “worst-case”) = 120,000.\n**Step 2.** E = (50,000 + 4 × 70,000 + 120,000) / 6 = (50,000 + 280,000 + 120,000) / 6 = 450,000 / 6 = **75,000** → b).",
+  "why": {
+   "a": "70,000 is simply the most likely estimate of M, without taking into account the optimistic and pessimistic scenarios.",
+   "b": "**Correct.** (50,000 + 4 × 70,000 + 120,000) / 6 = 75,000.",
+   "c": "80,000 = (50,000 + 70,000 + 120,000) / 3 - simple average of three estimates. This is a three-point estimate using a triangular distribution, and they are asking about the beta distribution / PERT.",
+   "d": "85,000 = (50,000 + 120,000) / 2 - the middle between the best and worst case, the most likely estimate is completely ignored."
+  },
+  "memo": "PERT: “1-4-1 divided by 6” - E = (O + 4M + P) / 6. If the question is triangular - divide by 3 without weights: (O + M + P) / 3. Standard deviation PERT: (P − O) / 6."
+ },
+ "2025A-A-43": {
+  "answer": "c",
+  "question": "IT services are provided under the terms of the SLA (Service Level Agreement) given below. What is the maximum number of downtime hours per month during which the SLA is still met?\n[SLA terms]\n• Number of working days in a month: 30\n• Service hours: from 7 AM to 11 PM (from 7:00 to 23:00) on weekdays\n• Consistent availability: 99% or higher\n• Maintenance time can be neglected.",
+  "options": {
+   "a": "1.2",
+   "b": "3.0",
+   "c": "4.8",
+   "d": "7.2"
+  },
+  "terms": [
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "availability",
+    "ru": "Availability - the proportion of time the service is operational"
+   },
+   {
+    "term": "downtime",
+    "ru": "service downtime (unavailability)"
+   },
+   {
+    "term": "service hours",
+    "ru": "service hours (agreed service operating hours)"
+   }
+  ],
+  "solution": "Availability task according to SLA: acceptable downtime = service hours × (1 − availability). The trap is to count full days instead of service hours.\n**Step 1.** Service hours per day: from 7:00 to 23:00 → 23 − 7 = 16 hours.\n**Step 2.** Service hours per month: 16 × 30 = 480 hours.\n**Step 3.** Availability ≥ 99% → downtime ≤ 1% of 480 = 480 × 0.01 = **4.8** hours → c).",
+  "why": {
+   "a": "1.2 = 1% of 120 hours: this works out if you take “from 7 to 11” as 4 hours a day (4 × 30 = 120) and forget that 11 PM is 23:00.",
+   "b": "3.0 = 1% of 300 hours, that is 10 hours of service per day. The SLA conditions (16 hours a day) do not yield such a number - it is simply a distracting option.",
+   "c": "**Correct.** 16 hours × 30 days = 480 hours; 1% of 480 = 4.8 hours of permissible downtime.",
+   "d": "7.2 = 1% of 720 hours (24 hours × 30 days) - round-the-clock work is calculated. But the SLA is valid only during service hours 7 AM–11 PM; A simple night does not reduce availability."
+  },
+  "memo": "Availability according to SLA is calculated only by **service hours** (agreed service time), and not by calendar days: allowed downtime = service hours × (1 − availability). PM translation: add 12 - 11 PM = 23:00."
+ },
+ "2025A-A-44": {
+  "answer": "a",
+  "question": "Which of the following statements correctly describes the relationship between an incident record and a problem record in IT service management?",
+  "options": {
+   "a": "An issue record contains a cross-reference to the incident that triggered the issue.",
+   "b": "If at the time the problem record is closed there are known errors, then the record of the incident that served as the reason for the problem record is deleted.",
+   "c": "One (1) problem record is always associated with one (1) incident record.",
+   "d": "Problems are classified and recorded using a different criterion from the incident classification."
+  },
+  "terms": [
+   {
+    "term": "incident",
+    "ru": "incident - unplanned interruption or deterioration of service"
+   },
+   {
+    "term": "problem",
+    "ru": "problem - unknown cause of one or more incidents"
+   },
+   {
+    "term": "known error",
+    "ru": "known error - problem with an identified cause"
+   },
+   {
+    "term": "KEDB",
+    "full": "Known Error Database",
+    "ru": "known bug database"
+   },
+   {
+    "term": "cross-reference",
+    "ru": "cross reference"
+   }
+  ],
+  "solution": "Question about linking records in ITSM. A problem is the cause of one or **more** incidents. Therefore, a problem record necessarily refers to related incidents (cross-reference), and for ease of linking, incidents and problems are classified according to the **same** category scheme. The records are not deleted; they are needed for analysis and history.\nCorrect: The issue record is cross-referenced to the source incident → a).",
+  "why": {
+   "a": "**Correct.** The issue record cross-references the incident(s) that caused the issue to be identified to ensure traceability.",
+   "b": "Incorrect: Incident records are not deleted even when the cause is found and registered as a known error in the KEDB. History is needed for trend analysis and auditing.",
+   "c": "Incorrect: One-to-many relationship - one problem can cause many incidents. “Always one to one” is a trap.",
+   "d": "Incorrect: ITIL recommends that problems be classified using the same category scheme as incidents so that they can be easily compared."
+  },
+  "memo": "Problem = cause of many incidents: 1:N relationship, general classification, links to each other, nothing is deleted. Options with “always one”, “deleted”, “different criterion” are traps."
+ },
+ "2025A-A-45": {
+  "answer": "d",
+  "question": "Which of the following items should be checked when a control audit is conducted during the system design phase to reduce the risk that user requirements will not be met?",
+  "options": {
+   "a": "Is programming performed in accordance with established conventions and standards?",
+   "b": "Are program specifications created from system design documents?",
+   "c": "Is a test plan created based on system test requirements and has approval been obtained from the system operations department manager?",
+   "d": "Does the user department participate in the review of system design documents?"
+  },
+  "terms": [
+   {
+    "term": "control",
+    "ru": "control, control measure to reduce risk"
+   },
+   {
+    "term": "user requirements",
+    "ru": "user requirements"
+   },
+   {
+    "term": "user department",
+    "ru": "user department (system customer)"
+   },
+   {
+    "term": "design review",
+    "ru": "review (review) of the project"
+   },
+   {
+    "term": "program specifications",
+    "ru": "program specifications"
+   },
+   {
+    "term": "conventions",
+    "ru": "agreements (on coding, design)"
+   }
+  ],
+  "solution": "Question from a system audit: the auditor checks whether there is a control measure that covers a specific risk at a specific stage. We compare two conditions:\n• **risk** — “user requirements will not be met” → feedback from the users themselves is needed;\n• **stage** - system design → verification should concern design documents.\nBoth conditions are met only by the participation of the user department in the review of design documents: the users themselves confirm that the project reflects their requirements, even before programming begins. → d)",
+  "why": {
+   "a": "This is control of the programming stage: adherence to coding conventions and standards reduces the risk of low quality and poor maintainability of code. It has nothing to do with user requirements and the system design stage.",
+   "b": "This is a control of consistency (traceability) between design levels: the program specification is derived from the system design. If the project itself does not reflect user requirements, the error will simply pass on - users are not involved in this verification.",
+   "c": "This is control of the testing phase: the test plan and its approval by the operations department ensure the system is ready for operation (operability). The operations department is not the users, and the stage is not the same.",
+   "d": "**Correct.** User participation in design reviews is a direct way to ensure at the design stage that their requirements are taken into account."
+  },
+  "memo": "The system audit question template is the “risk ↔ control” pair. Risk “user requirements are not met” → control “users participate in reviews / approve” (user department participates). Discard options about another stage (programming, test) or another department (operations)."
+ },
+ "2025A-A-46": {
+  "answer": "a",
+  "question": "What feasibility evaluation is appropriate when testing whether the benefits of a proposed information system over its lifetime exceed its costs over that same period?",
+  "options": {
+   "a": "Economic feasibility",
+   "b": "Operational feasibility",
+   "c": "Scheduling feasibility",
+   "d": "Technical feasibility"
+  },
+  "terms": [
+   {
+    "term": "feasibility study",
+    "ru": "feasibility analysis (feasibility study) of the project"
+   },
+   {
+    "term": "economic feasibility",
+    "ru": "economic feasibility: will the system pay for itself?"
+   },
+   {
+    "term": "cost-benefit analysis",
+    "ru": "cost-benefit analysis"
+   },
+   {
+    "term": "operational feasibility",
+    "ru": "operational feasibility: will the system take root in operation?"
+   },
+   {
+    "term": "technical feasibility",
+    "ru": "technical feasibility: will there be enough technology and skills"
+   },
+   {
+    "term": "scheduling feasibility",
+    "ru": "feasibility in terms of timing: will they be able to meet the required date?"
+   }
+  ],
+  "solution": "Definition. Before launching a project, a feasibility study is carried out from several sides - the classic TELOS set: Technical, Economic, Legal, Operational, Scheduling.\nComparing **benefits and costs** is money, i.e. cost-benefit analysis, and it refers to **economic feasibility**. The word lifetime suggests that the entire life cycle of the system is considered: development, implementation, operation and maintenance - against all expected benefits over the same period. → a)",
+  "why": {
+   "a": "**Correct.** Economic feasibility answers the question “will the system pay for itself”: the total benefits and costs over its entire lifespan are compared (cost-benefit analysis).",
+   "b": "Operational feasibility - operational feasibility: will the system solve the problem, will it fit into the organization's processes, will users begin to use it (acceptance, resistance to change). There is no talk about the ratio of money here.",
+   "c": "Scheduling feasibility - feasibility in terms of timing: is it possible to create and implement the system by the required date. It's about time, not about benefits and costs.",
+   "d": "Technical feasibility - technical feasibility: are there technologies, equipment and qualifications to build the system. A technically feasible system may turn out to be economically unprofitable - these are different checks."
+  },
+  "memo": "Types of feasibility - the abbreviation **TELOS**: Technical (can we build?), Economic (will it pay off?), Legal (legal?), Operational (will they use it?), Scheduling (will we have time?). Benefits vs costs = money = Economic."
+ },
+ "2025A-A-47": {
+  "answer": "d",
+  "question": "Which of the following is a measure against the risk of reducing the quality of system maintenance and operation when outsourcing an IT service?",
+  "options": {
+   "a": "Explicitly indicate in the contract or other documents the detailed payment structure for each service so that service costs can be checked.",
+   "b": "At the stage of selecting a subcontractor, request a proposal for a human resource development plan for the company after the transition to outsourcing and explicitly record it in the contract or other documents.",
+   "c": "Ensure the presence of specialists within the company who are able to assess the reasonableness of the cost of services for maintaining and operating the system.",
+   "d": "Use service quality indicators to drive improvement work forward once the desired level of quality has been agreed upon with the contractor."
+  },
+  "terms": [
+   {
+    "term": "outsourcing",
+    "ru": "transfer of work to an external contractor"
+   },
+   {
+    "term": "subcontractor",
+    "ru": "contractor, contractor"
+   },
+   {
+    "term": "SLA",
+    "full": "Service Level Agreement",
+    "ru": "service level agreement"
+   },
+   {
+    "term": "KPI",
+    "full": "Key Performance Indicator",
+    "ru": "key performance indicator"
+   }
+  ],
+  "solution": "“Risk → measure” problem. There are three typical risks associated with outsourcing IT services, and each has its own mitigation:\n• **cost risk** (overpayment, non-transparent prices) → detailed payment structure in the contract, our own experts to assess the price;\n• **risk of loss of competencies** within the company (their employees will forget how to learn) → personnel development plan;\n• **risk of quality degradation** → agree on a target quality level in measurable indicators (SLA, KPI) and make improvements based on them.\nThey ask about **quality** → only d) talks about quality and indicators.",
+  "why": {
+   "a": "A detailed fee structure in the contract helps check the **cost** - a measure against price risk (inflated or opaque price), and not against a drop in quality.",
+   "b": "The personnel development plan after outsourcing is a measure against the **loss of competencies and knowledge** within the company (its employees cease to understand the system), and not against a decline in the quality of service.",
+   "c": "Having your own specialists who know how to assess the reasonableness of the cost is again a measure against **price** risk.",
+   "d": "**Correct.** Agreeing with the contractor on a target level of quality in measurable terms (essentially an SLA - Service Level Agreement) and making improvements according to them is a direct measure against a decrease in quality."
+  },
+  "memo": "Match the risk keyword with the option keyword: cost → fee structure / cost assessment; skills → human resource development; **quality** → quality level + indexes (SLA)."
+ },
+ "2025A-A-48": {
+  "answer": "b",
+  "question": "In a business scenario where marketing managers analyze customer interests and sales patterns, develop advertising campaigns, and then send targeted emails to customers, which of the following modeling techniques is used to represent how information moves between internal processes, data stores, and external entities?",
+  "options": {
+   "a": "class diagram",
+   "b": "DFD (Data Flow Diagram)",
+   "c": "ERD (Entity-Relationship Diagram)",
+   "d": "Use case diagram"
+  },
+  "terms": [
+   {
+    "term": "DFD",
+    "full": "Data Flow Diagram",
+    "ru": "data flow diagram"
+   },
+   {
+    "term": "ERD",
+    "full": "Entity-Relationship Diagram",
+    "ru": "entity-relationship diagram"
+   },
+   {
+    "term": "data store",
+    "ru": "data store (DFD element)"
+   },
+   {
+    "term": "external entity",
+    "ru": "external entity - source or recipient of data outside the system"
+   },
+   {
+    "term": "class diagram",
+    "ru": "UML class diagram"
+   }
+  ],
+  "solution": "A script about marketing is just a decoration; key - a list of elements: **processes, data stores, external entities** and **information flows**. These are exactly four elements of **DFD (Data Flow Diagram)**: process (circle), data flow (arrow), data store (two parallel lines), external entity (rectangle).\nDFD shows where data comes from, how it is transformed and where it goes, without any control logic.\n→ b).",
+  "why": {
+   "a": "**Class diagram** is the static structure of an OOP system: classes, their attributes, operations and connections (inheritance, associations). There are no information flows on it.",
+   "b": "**Correct.** DFD models data flows between processes, stores, and external entities - exactly what is described in the question.",
+   "c": "**ERD (entity-relationship diagram)** models the data structure: entities, their attributes and relationships (1:1, 1:N, M:N). Used for database design, does not show data movement.",
+   "d": "**A use case diagram** shows the actors and the system functions that are available to them—without data stores or information flows."
+  },
+  "memo": "DFD = “4 elements”: process, data flow, data store, external entity. You see in the question data store + external entity + flow → DFD. ERD is about the data structure (what is stored), DFD is about the movement of data (where it flows)."
+ },
+ "2025A-A-49": {
+  "answer": "a",
+  "question": "Which of the following is a description of benchmarking used in corporate management?",
+  "options": {
+   "a": "It is a qualitative and quantitative understanding of a company's own products, services and operations by comparing them with the products, services and operations of competitors or leading companies.",
+   "b": "This is a radical reform of the quality and structure of the company by redesigning its business processes from the client's point of view and making full use of the capabilities of information technology.",
+   "c": "This is the ability to effectively and comprehensively plan and manage the allocation of management resources throughout the company to improve management efficiency.",
+   "d": "This is the concentration of management resources on the unique skills and technologies of the company, which are capable of generating profit and superior to the skills and technologies of other companies."
+  },
+  "terms": [
+   {
+    "term": "benchmarking",
+    "ru": "benchmarking - comparison with the best for improvement"
+   },
+   {
+    "term": "best practice",
+    "ru": "best practice"
+   },
+   {
+    "term": "BPR",
+    "full": "Business Process Reengineering",
+    "ru": "business process reengineering"
+   },
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "core competence",
+    "ru": "core competency"
+   }
+  ],
+  "solution": "Benchmark - “reference mark”, a reference point for comparison. Benchmarking is the systematic comparison of your products, processes and performance with the best (competitors or leaders in any industry - best practice) in order to measure the gap and adopt the best practices.\nThe attribute in the option is **comparison with competitors or advanced companies** → a).",
+  "why": {
+   "a": "**Correct.** The qualitative and quantitative assessment of one's products and processes through comparison with competitors and leading companies is the definition of benchmarking.",
+   "b": "BPR (Business Process Reengineering - business process reengineering): radical redesign of processes from the client’s perspective with support from IT. Signs: drastically, redesigning business processes.",
+   "c": "ERP (Enterprise Resource Planning) concept: comprehensive planning and management of resources (people, materials, money, information) of the entire enterprise for the sake of management efficiency.",
+   "d": "Core competency management: Focusing resources on the unique strengths in which the company excels compared to its competitors."
+  },
+  "memo": "Benchmark - originally a mark of surveyors on a stone from which heights are measured; in business - the standard with which one compares oneself. You see comparison with competitors / advanced companies - this is benchmarking. Distracting options - a constant set: BPR (drastically, redesign processes), ERP (company-wide resources, integrated), core competence (unique, superior to other companies)."
+ },
+ "2025A-A-50": {
+  "answer": "d",
+  "question": "Which of the following is a description of relationship marketing?",
+  "options": {
+   "a": "A marketing technique in which a short period of time is specified - from a few hours to a few days - and products are sold online only during that period.",
+   "b": "A marketing technique in which, using the GPS (Global Positioning System) function of a smartphone, advertisements are sent to the user for stores located near his current location.",
+   "c": "A marketing technique aimed at reaching consumers diversified through multiple media such as television, newspapers and magazines.",
+   "d": "A marketing technique aimed at obtaining stable sales from each client over time by maintaining good relationships with him."
+  },
+  "terms": [
+   {
+    "term": "relationship marketing",
+    "ru": "relationship marketing"
+   },
+   {
+    "term": "GPS",
+    "full": "Global Positioning System",
+    "ru": "global positioning system"
+   },
+   {
+    "term": "LTV",
+    "full": "Customer Lifetime Value",
+    "ru": "customer lifetime value"
+   }
+  ],
+  "solution": "The clue is in the name itself: relationship. Relationship marketing looks not at a one-time sale, but at the entire “life” of a customer with a company: to retain him, make him permanent and receive revenue from him for years (hence the LTV metric - customer lifetime value).\nWe are looking for an option where there is **long period + each customer + good connection** - this is d).",
+  "why": {
+   "a": "Flash sale (flash sale, time-limited sale): the urgency of “today only” pushes for a one-time purchase. There is no talk of a long relationship with the client.",
+   "b": "Geomarketing (location-based marketing): advertising based on GPS coordinates. This is a way to deliver advertising, not a customer retention strategy.",
+   "c": "Media mix / cross-media marketing (media mix, cross-media marketing): wide coverage through several media. About the breadth of coverage, and not about a long connection with a specific client.",
+   "d": "**Correct.** Long-term stable sales from each client due to good relationships - the definition of relationship marketing."
+  },
+  "memo": "relationship = “relationship” → long-term relationship with each client. I saw in the long-term version, each customer, loyalty - this is relationship marketing. Its opposite is transaction marketing (marketing of one-time transactions)."
+ },
+ "2025A-A-51": {
+  "answer": "d",
+  "question": "Which of the following statements is an explanation of ERP (Enterprise Resource Planning)?",
+  "options": {
+   "a": "A method or concept in which wholesalers and manufacturers extend their trading operations with retail stores to support their business activities.",
+   "b": "A method or concept of conducting commercial transactions with consumers or between businesses using electronic networks such as the Internet.",
+   "c": "A method or concept aimed at dramatically increasing sales, profits and customer satisfaction by increasing the efficiency and quality of sales using IT (Information Technology, information technology) in trading activities.",
+   "d": "A method or concept aimed at improving management efficiency through effective and comprehensive planning and control of management resources throughout the company."
+  },
+  "terms": [
+   {
+    "term": "ERP",
+    "full": "Enterprise Resource Planning",
+    "ru": "enterprise resource planning"
+   },
+   {
+    "term": "SFA",
+    "full": "Sales Force Automation",
+    "ru": "automation of the sales department"
+   },
+   {
+    "term": "EC",
+    "full": "Electronic Commerce",
+    "ru": "e-commerce"
+   },
+   {
+    "term": "retail support",
+    "ru": "retail support by manufacturer/wholesaler"
+   }
+  ],
+  "solution": "Definition question. ERP (Enterprise Resource Planning) is a concept (and class of systems) of **integrated** management of all enterprise resources: people, materials, money, information. Finance, purchasing, production, warehouse, personnel work on a single database, which increases management efficiency.\nSign – **resources of an entire company** + **effective and comprehensive (integrated)** → d).",
+  "why": {
+   "a": "Retail support: a manufacturer or wholesaler helps retailers (display, training, analytics) to increase their sales through it.",
+   "b": "Electronic commerce (EC - Electronic Commerce, e-commerce): B2C and B2B transactions via the Internet.",
+   "c": "SFA (Sales Force Automation - automation of the sales department): IT to improve the efficiency and quality of work of salespeople.",
+   "d": "**Correct.** Planning and controlling the resources of the entire company in an integrated manner for the sake of management efficiency is ERP."
+  },
+  "memo": "ERP - Enterprise (whole company) + Resource (resources) + Planning. If in the option “entire company” and “management resources” - this is ERP. Exam neighbors: SFA - sales, CRM (Customer Relationship Management) - clients, SCM (Supply Chain Management) - supply chain."
+ },
+ "2025A-A-52": {
+  "answer": "b",
+  "question": "Which of the following is a correct description of process innovation?",
+  "options": {
+   "a": "Development of an innovative new product based on original and high technology.",
+   "b": "Developing innovative manufacturing procedures that improve product quality.",
+   "c": "Outsourcing manufacturing to another company that has a semiconductor manufacturing process.",
+   "d": "Widespread adoption after winning competition, thereby establishing a de facto standard."
+  },
+  "terms": [
+   {
+    "term": "process innovation",
+    "ru": "process innovation: a new way of production"
+   },
+   {
+    "term": "product innovation",
+    "ru": "product innovation: new product"
+   },
+   {
+    "term": "de facto standard",
+    "ru": "de facto standard (established in the market)"
+   },
+   {
+    "term": "foundry",
+    "ru": "foundry: semiconductor contract manufacturer"
+   }
+  ],
+  "solution": "The key is the word **process**. Innovations are divided into two types:\n• product innovation (grocery) - we create **something new**: a new product or service;\n• process innovation (process) - we do **what already exists** in a new way: new production methods, procedures, technologies that improve quality, reduce costs, speed up production.\nWe are looking for an option to improve the production method: **innovative manufacturing procedures** → b).",
+  "why": {
+   "a": "Product innovation: creation of a new product based on original technology.",
+   "b": "**Correct.** New manufacturing procedures that improve quality are process changes, that is, process innovation.",
+   "c": "Outsourcing of production (outsourcing), in semiconductors - ordering from a foundry: production is transferred to another company, rather than a new process being invented.",
+   "d": "Establishment of a de facto standard: a technology has won market competition and become generally accepted. It's about diffusion, not process innovation."
+  },
+  "memo": "Product innovation - **what** we produce (new product). Process innovation - **how** we produce (new method, procedure, production technology)."
+ },
+ "2025A-A-53": {
+  "answer": "c",
+  "question": "Basic elements and examples of devices and services when using IoT (Internet of Things) in equipment maintenance tasks of a plant are summarized in the table below. Each of options a)–d) corresponds to one of A–D. Which of the following options corresponds to A?\nBasic element | Example of device and service\nData collection | A\nData transmission | B\nData analysis | C\ndata utilization | D",
+  "options": {
+   "a": "abnormal value judgment tool",
+   "b": "Display for work instructions",
+   "c": "Temperature sensor for equipment",
+   "d": "Wireless communication within the factory"
+  },
+  "terms": [
+   {
+    "term": "IoT",
+    "full": "Internet of Things",
+    "ru": "internet of things"
+   },
+   {
+    "term": "sensor",
+    "ru": "sensor - a source of data about the physical world"
+   },
+   {
+    "term": "predictive maintenance",
+    "ru": "predictive maintenance (based on equipment condition)"
+   }
+  ],
+  "solution": "Task for the data processing chain in IoT: **collection → transmission → analysis → use**. Each stage has its own hardware or service:\n• collection (A) - a sensor that measures a physical quantity → c) a temperature sensor;\n• transmission (B) - network → d) wireless communication within the plant;\n• analysis (C) - a program that looks for deviations → a) a tool for identifying anomalous values;\n• use (D) - the result reaches the person and turns into action → b) display with operating instructions.\nThey ask about A - data collection → c).",
+  "why": {
+   "a": "Anomaly detection is a process of processing already collected data, that is, the **analysis** (C) stage, not the collection stage.",
+   "b": "Display with operating instructions - chain output: the analysis result is converted into personnel action. This is **use** of data (D).",
+   "c": "**Correct.** A sensor measures the temperature of the equipment and produces data - this is data collection (A).",
+   "d": "Wireless communication delivers data from sensors to the analysis system - this is **data transfer** (B)."
+  },
+  "memo": "The IoT chain follows the senses and the brain: sensor = “eyes” (collection), network = “nerves” (transmission), analytics = “brain” (analysis), display/actuator = “hands” (use). I saw a sensor - it’s always a data collection."
+ },
+ "2025A-A-54": {
+  "answer": "b",
+  "question": "Which of the following is a characteristic of an IC tag (IC tag; IC - Integrated Circuit), i.e. RFID (Radio Frequency IDentification)?",
+  "options": {
+   "a": "It processes a large amount of information, so it uses an external storage device to store information.",
+   "b": "It is stain-resistant and the recorded information can be read from the outside of the package.",
+   "c": "It is used by inserting a tag into a special magnetic reader.",
+   "d": "It uses GPS (Global Positioning System) to display location information or attribute information about the current location."
+  },
+  "terms": [
+   {
+    "term": "RFID",
+    "full": "Radio Frequency IDentification",
+    "ru": "radio frequency identification, contactless radio reading"
+   },
+   {
+    "term": "IC tag",
+    "ru": "IC tag: memory chip + antenna"
+   },
+   {
+    "term": "IC",
+    "full": "Integrated Circuit",
+    "ru": "integrated circuit, microcircuit"
+   },
+   {
+    "term": "magnetic card",
+    "ru": "magnetic card (with magnetic stripe)"
+   },
+   {
+    "term": "GPS",
+    "full": "Global Positioning System",
+    "ru": "global positioning system"
+   }
+  ],
+  "solution": "Definition of technology. RFID - radio frequency identification: tag (IC tag) = memory chip + antenna. The reader exchanges data with it **via radio, without contact** and without line of sight; The passive tag even receives power from the reader's radio waves.\nHence the main properties: data can be read **through the packaging**, from a distance, and dirt and scratches do not interfere with reading (unlike a barcode, which must be visible and clean). The tag stores a small amount of data in its own chip.\nThis is exactly option b). → b)",
+  "why": {
+   "a": "Incorrect: the data is stored in the memory of the tag chip itself; it does not have any external storage. And the amount of this memory is small (often only an identifier), and detailed information about the product is kept in a database on the server.",
+   "b": "**Correct.** Radio exchange without contact: the tag is read through the packaging and at a distance, surface contamination does not interfere - therefore RFID is used for accounting of goods, traceability and access control.",
+   "c": "This is a description of a magnetic card (magnetic stripe card): it is inserted or swiped through a magnetic card reader. RFID is a contactless technology; you don’t need to insert anything.",
+   "d": "This is a GPS navigation system (for example, a car navigator): the location is determined by satellite signals. The IC tag has neither a GPS receiver nor a display - it only stores and transmits data at the request of the reader."
+  },
+  "memo": "RF = Radio Frequency → “on the radio” → without contact and line of sight → readable through the box and dirt. Traps: “insert / magnetic reader” - magnetic card; “GPS / location” - navigation; “large amount / external storage” is not about the label."
+ },
+ "2025A-A-55": {
+  "answer": "d",
+  "question": "Which of the following is an explanation of the sharing economy?",
+  "options": {
+   "a": "It is a concept that uses IT to effectively manage and operate renewable energy and urban infrastructure, improving people's quality of life and ensuring sustainable economic growth.",
+   "b": "This is the concept that the productivity of the entire economy is enhanced through the use of IT, and the gap between supply and demand is bridged through the development of SCM (Supply Chain Management), leading to sustainable growth without inflation.",
+   "c": "This is a mechanism whereby over-the-counter and online sales are combined to combine the benefits of both channels and increase overall sales.",
+   "d": "It is a mechanism, primarily between individuals, that uses community functions or other social networking features to share, lend, or borrow unused assets owned by individuals."
+  },
+  "terms": [
+   {
+    "term": "sharing economy",
+    "ru": "sharing economy"
+   },
+   {
+    "term": "smart city",
+    "ru": "\"smart city\""
+   },
+   {
+    "term": "new economy",
+    "ru": "“new economy” - growth without inflation due to IT"
+   },
+   {
+    "term": "click and mortar",
+    "ru": "combination of offline store and online sales"
+   },
+   {
+    "term": "SCM",
+    "full": "Supply Chain Management",
+    "ru": "supply chain management"
+   }
+  ],
+  "solution": "The key is the word **sharing**. The sharing economy is when individuals, through online platforms and social networks, rent, borrow or share with each other what they have idle: a car (car sharing), housing (Airbnb), things, tools. Features in the option: **between individuals** (C2C, between individuals) + **share, lend, borrow** + **idle/unused assets** (idle assets).\nThe remaining options are definitions of other exam concepts. → d).",
+  "why": {
+   "a": "Smart city: IT for efficient management of renewable energy and urban infrastructure for quality of life and sustainable growth. This is about the city, not about the exchange of things between people.",
+   "b": "New Economy: The theory that IT and SCM development bridge the gap between supply and demand and enable long-term, inflation-free growth. The macroeconomic concept has nothing to do with sharing.",
+   "c": "Click and mortar: A combination of physical and online sales to leverage the strengths of both channels. This is a company sales model, not an exchange between individuals.",
+   "d": "**Correct.** Individuals through social networks share, rent out and take unused property for temporary use - this is the sharing economy."
+  },
+  "memo": "sharing = \"share\". You see between individuals + share/lend/borrow + idle (unused) assets - this is a sharing economy. For those distracted: renewable energy + urban infrastructure → smart city; growth free from inflation → new economy; over-the-counter + Internet sales → click and mortar."
+ },
+ "2025A-A-56": {
+  "answer": "d",
+  "question": "Which of the following is an example of Green IT?",
+  "options": {
+   "a": "Creating a powerful in-house data center",
+   "b": "Developing effective custom software",
+   "c": "Using a desktop PC instead of a thin client laptop",
+   "d": "Using web conferencing instead of traveling to meetings"
+  },
+  "terms": [
+   {
+    "term": "Green IT",
+    "ru": "\"green\" IT - reducing the environmental load in IT and with the help of IT"
+   },
+   {
+    "term": "Green of IT",
+    "ru": "environmental friendliness of the IT itself (energy efficient equipment)"
+   },
+   {
+    "term": "Green by IT",
+    "ru": "reducing environmental burden with IT"
+   },
+   {
+    "term": "thin client",
+    "ru": "thin client - a terminal with a minimum of resources, computing on the server"
+   },
+   {
+    "term": "web conferencing",
+    "ru": "web conferences, online meetings"
+   }
+  ],
+  "solution": "Green IT - reducing environmental impact (energy consumption, CO₂ emissions, waste). Two directions:\n• **Green of IT** - make IT itself more economical: energy-efficient servers, virtualization, thin clients;\n• **Green by IT** - with the help of IT, reduce the load on other activities: remote work, electronic document management, video conferencing instead of travel.\nWeb conferencing eliminates transportation and travel emissions - a classic example of Green by IT.\n→ d)",
+  "why": {
+   "a": "A powerful in-house data center increases energy consumption. The Green IT direction is, on the contrary, consolidation, virtualization, clouds.",
+   "b": "Software development efficiency is a matter of productivity and cost, not environmental issues. There is no connection with reducing energy consumption or emissions in the option.",
+   "c": "The opposite of Green IT: a desktop PC consumes more energy than a thin client, which offloads calculations to a server.",
+   "d": "**Correct.** Web conferencing replaces travel and reduces CO₂ emissions from transport - Green by IT."
+  },
+  "memo": "Green IT = “less energy and CO₂”. Look for an option where something is replaced with something less costly for nature: travel → video communication, paper → electronic document, many servers → virtualization. If an option adds power, it is not Green IT."
+ },
+ "2025A-A-57": {
+  "answer": "a",
+  "question": "Which of the following is the main role of the CIO (Chief Information Officer)?",
+  "options": {
+   "a": "When developing a computerization strategy, the CIO creates a plan to optimize the impact of investments in information resources throughout the company to support the business strategy.",
+   "b": "The CIO makes recommendations to the information systems department by auditing whether the information system is functioning properly in the company's operations.",
+   "c": "The CIO takes information system inquiries and problem reports and provides specific direction to the responsible department to ensure optimal management of the enterprise-wide information system.",
+   "d": "The CIO monitors the status of information system development and operation and provides specific direction for improvements to ensure that the enterprise-wide information system functions optimally."
+  },
+  "terms": [
+   {
+    "term": "CIO",
+    "full": "Chief Information Officer",
+    "ru": "Director of Information Technology"
+   },
+   {
+    "term": "computerization strategy",
+    "ru": "information strategy (IT strategy)"
+   },
+   {
+    "term": "IT investment",
+    "ru": "IT investments"
+   },
+   {
+    "term": "system audit",
+    "ru": "information systems audit"
+   },
+   {
+    "term": "service desk",
+    "ru": "customer support"
+   }
+  ],
+  "solution": "Question about role level. The CIO is a member of senior management (C-level): he is responsible for ensuring that IT serves the business strategy - he forms the IT strategy and decides what and how much to invest in IT throughout the company.\nSign of the correct option: **business strategy + investment + across the company**. The remaining options describe audit or day-to-day operational management - this is the work of other roles. → a)",
+  "why": {
+   "a": "**Correct.** Strategic level: A company-wide plan for investing in information resources in support of business strategy.",
+   "b": "This is the job of a system auditor: he must be independent of the systems being audited. The CIO is responsible for these systems himself, so he cannot check himself.",
+   "c": "Receiving requests and messages about problems is a function of the service desk (service desk / help desk), i.e., the operational level of operation, and not the task of a top manager.",
+   "d": "Monitoring the progress of development and operations and providing specific direction for improvements is the job of the IT or project manager (operational management), not the strategic role of the CIO."
+  },
+  "memo": "The CIO thinks in strategy and money, not in tickets: he saw strategy, investment, across the company - this is CIO. The words auditing → auditor, queries/reports on problems → service desk, specific instructions → line IT manager."
+ },
+ "2025A-A-58": {
+  "answer": "b",
+  "question": "The horizontal and vertical axes of the OC curve (OC - Operating Characteristic) in quality management usually represent, respectively, the percentage defective of a lot and the success rate of a lot. From a batch of size N, a sample of size n is extracted. If the number of defective products in the sample is less than or equal to the acceptance number C (pass quantity), the batch is considered accepted; otherwise - rejected.\nWhich of the following diagrams shows the behavior of the OC curve when N and n are fixed and C takes the values ​​0, 1, and 2?",
+  "options": {
+   "a": "[Figure] Three descending curves, all starting at the same top point on the vertical axis and not intersecting; to the left of all (falls first) - C=2, in the middle - C=1, to the right of all - C=0.",
+   "b": "[Figure] Three descending curves, all starting at the same top point on the vertical axis and not intersecting; to the left of all (falls first) - C=0, in the middle - C=1, to the right of all - C=2.",
+   "c": "[Figure] Three curves start from one upper point, intersect at one point near the beginning and then diverge; below the intersection, to the left of all - C=0, in the middle - C=1, to the right of all - C=2.",
+   "d": "[Figure] Curves as in c) intersect at one point near the beginning; below the intersection, to the left of all - C=2, in the middle - C=1, to the right of all - C=0."
+  },
+  "terms": [
+   {
+    "term": "OC curve",
+    "full": "Operating Characteristic curve",
+    "ru": "operational characteristics of the control plan"
+   },
+   {
+    "term": "acceptance sampling",
+    "ru": "selective acceptance inspection"
+   },
+   {
+    "term": "acceptance number (C)",
+    "ru": "acceptance number - how many defects in the sample are acceptable"
+   },
+   {
+    "term": "percent defective",
+    "ru": "percentage (share) of marriage"
+   },
+   {
+    "term": "lot",
+    "ru": "batch of products"
+   },
+   {
+    "term": "sample size (n)",
+    "ru": "sample size"
+   }
+  ],
+  "solution": "Acceptance sampling OC curve problem: for each percentage of defects in a batch, it shows the probability that the batch will be accepted.\nWe reason: n is fixed, and the acceptance number C increases - the criterion becomes **softer** (more defects are forgiven in the sample). This means that for **any** percentage of defects, the probability of acceptance at C=2 is no less than at C=1, and at C=1 it is no less than at C=0. From here:\n• the curves do not intersect - they are nested one within the other;\n• C=0 is the most left (strict criterion, the curve falls immediately), C=2 is the most right (soft criterion, stays high longer).\nThis is figure b).",
+  "why": {
+   "a": "The order is mixed up: here C=0 is to the right of all, i.e. the most stringent criterion would accept the parties most often. By allowing more defects, the probability of acceptance cannot be reduced.",
+   "b": "**Correct.** The curves do not intersect, and with increasing C the curve shifts to the right and upward: the soft criterion accepts batches with a higher percentage of defects.",
+   "c": "The curves intersect: with a small percentage of defects, C=2 would be stricter than C=0, and with a large percentage, it would be softer. For a fixed n, this does not happen: the probability of “defective in the sample ≤ C” for any percentage of defects increases with increasing C. Intersection appears when both n and C are changed simultaneously.",
+   "d": "The same impossible intersecting curves, and even with the reverse order (C=0 to the right of all) is a doubly mistake."
+  },
+  "memo": "C is “how many defects in the sample we will forgive.” Forgive more - the game passes more often → the curve is higher and to the right. Increasing n at the same C has the opposite effect: the check is stricter, the curve is steeper and to the left."
+ },
+ "2025A-A-59": {
+  "answer": "a",
+  "question": "Which of the following is a financial statement that presents the assets, liabilities and net assets of a company at a particular point in time and shows the financial position of the company?",
+  "options": {
+   "a": "Balance sheet",
+   "b": "Income statement",
+   "c": "Statement of cash flows",
+   "d": "Statement of changes in equity"
+  },
+  "terms": [
+   {
+    "term": "balance sheet",
+    "ru": "balance sheet (statement of financial position)"
+   },
+   {
+    "term": "assets",
+    "ru": "assets"
+   },
+   {
+    "term": "liabilities",
+    "ru": "liabilities (borrowed funds, debts)"
+   },
+   {
+    "term": "net assets",
+    "ru": "net assets = equity"
+   },
+   {
+    "term": "income statement",
+    "ru": "profit and loss report"
+   },
+   {
+    "term": "statement of cash flows",
+    "ru": "cash flow statement"
+   }
+  ],
+  "solution": "The key is **at a certain point in time** (at a certain moment) and the composition: assets, liabilities, net assets. The balance sheet is a “snapshot” of the company as of a date (for example, March 31): what it has (assets) and how it was obtained (liabilities + equity). Balance sheet equation: Assets = Liabilities + Net Assets.\nThe remaining three reports describe not a moment, but a **period** - what happened during the year or quarter. → a)",
+  "why": {
+   "a": "**Correct.** Assets, liabilities and net assets on a particular date is the balance sheet, it shows the financial position of the company.",
+   "b": "Income statement: revenue, expenses and profit for the period - shows operating results, not financial position.",
+   "c": "Statement of cash flows: receipts and payments of money for the period for three types of activities - operating, investing and financial.",
+   "d": "Statement of changes in equity: how equity capital changed over the period - profit, dividends, issue of shares. Shows only one part of the balance and in dynamics."
+  },
+  "memo": "Balance sheet - photo (as of date), other reports - video (for the period). “Balance” - because the two sides are always balanced: Assets = Liabilities + Net assets (Equity)."
+ },
+ "2025A-A-60": {
+  "answer": "c",
+  "question": "In the case of a shrink-wrap license, which of the following points constitutes the point at which the software license agreement is entered into?",
+  "options": {
+   "a": "At the time of payment for the purchased software.",
+   "b": "Upon receipt of the CD-ROM (Compact Disc Read-Only Memory) with the software.",
+   "c": "At the moment of opening the package, a DVD-ROM (Digital Versatile Disc Read-Only Memory - read-only DVD) with software.",
+   "d": "At the time of installing the software on a PC (Personal Computer)."
+  },
+  "terms": [
+   {
+    "term": "shrink-wrap license",
+    "ru": "license accepted upon opening the package"
+   },
+   {
+    "term": "shrink wrap",
+    "ru": "shrink film"
+   },
+   {
+    "term": "click-wrap license",
+    "ru": "license accepted by clicking “Agree” on the screen"
+   },
+   {
+    "term": "license agreement",
+    "ru": "license agreement"
+   }
+  ],
+  "solution": "The key is in the name itself: **shrink wrap** is a shrink film in which the box with the disc is sealed. The license terms are printed on or visible through the packaging, and the box says “by opening the packaging you agree to the terms.” This means that the contract is concluded **at the moment of opening the package** (unwrapping) → c).\nThe media type (CD-ROM or DVD-ROM) is not important here - the “opened” action is important.",
+  "why": {
+   "a": "Payment is the moment of the media purchase and sale agreement, and not the acceptance of license terms. In a shrink-wrap license, consent is expressed by opening it, not by paying it.",
+   "b": "Receiving a disc in itself does not mean consent: as long as the packaging is not opened, the buyer can still refuse and return the product.",
+   "c": "**Correct.** Shrink-wrap license: the license agreement is considered concluded at the moment the package with the media is opened.",
+   "d": "The installation moment is more of a sign of a click-wrap (click-on) license, where consent is given by clicking “I agree” on the installation screen, rather than a shrink-wrap."
+  },
+  "memo": "Name = moment: shrink-wrap - “removed the film” (opened the package), click-wrap - “clicked” (clicked “Agree”)."
+ }
+}
