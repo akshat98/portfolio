@@ -35,7 +35,7 @@ export function practiceScreen(root, params = new URLSearchParams()) {
     shown: 0, correct: 0, streak: 0, bestStreak: 0, current: null, picked: null,
     // The current question is shown as selectable text instead of its picture.
     // Survives re-renders (answering, the translation toggle); a new question
-    // starts as a picture again.
+    // starts in the mobile reader when the extracted text looks complete.
     textMode: false,
   };
   // Whether the English question annotation shows before answering. After answering
@@ -47,9 +47,9 @@ export function practiceScreen(root, params = new URLSearchParams()) {
     renderStage();
   };
 
-  const stage = el('div', {});
+  const stage = el('div', { class: 'practice__stage' });
   const sidebar = el('aside', { class: 'card filters' });
-  const counters = el('div', { style: 'display:flex;gap:22px;flex-wrap:wrap' });
+  const counters = el('div', { class: 'practice__counters' });
 
   // Filters live in two places: the URL, so a reload or a bookmark reopens
   // exactly this view, and settings, so opening Practice from the menu (no
@@ -114,7 +114,7 @@ export function practiceScreen(root, params = new URLSearchParams()) {
     }
     session.current = next;
     session.picked = null;
-    session.textMode = false;
+    session.textMode = window.matchMedia('(max-width: 620px)').matches && plainTextQuestion(next);
     explain.prefetch(next);
     renderStage();
   };
@@ -171,6 +171,7 @@ export function practiceScreen(root, params = new URLSearchParams()) {
       ui.questionSheet(q, {
         showOrigin: true,
         textToggle: true,
+        mobileReader: true,
         textMode: session.textMode,
         onTextMode: (on) => { session.textMode = on; },
       }),
@@ -290,7 +291,7 @@ export function practiceScreen(root, params = new URLSearchParams()) {
   document.addEventListener('keydown', onKey);
 
   clear(root).append(el('div', {},
-    el('div', { class: 'hero' },
+    el('div', { class: 'hero practice__hero' },
       el('div', {},
         el('span', { class: 'eyebrow' }, "Mode 2"),
         el('h1', {}, "Continuous practice"),
@@ -298,13 +299,27 @@ export function practiceScreen(root, params = new URLSearchParams()) {
       counters),
     el('div', { class: 'practice' }, stage, sidebar)));
 
-  root.classList.add('screen--wide');
+  root.classList.add('screen--wide', 'screen--practice');
   persist();
   renderSidebar();
   renderCounters();
   nextQuestion();
 
-  return () => { document.removeEventListener('keydown', onKey); root.classList.remove('screen--wide'); };
+  return () => { document.removeEventListener('keydown', onKey); root.classList.remove('screen--wide', 'screen--practice'); };
+}
+
+// Default to reflowed text only for straightforward Subject A questions.
+ // Pictures remain the default for likely diagrams, tables, maths or incomplete OCR.
+function plainTextQuestion(q) {
+  if (q.part !== 'A' || !q.text || !q.options?.length) return false;
+  const text = q.text.replace(/\r/g, '');
+  if (/\b(?:figure|diagram|chart|table|graph|illustration|flowchart|following code|pseudocode|shown below|shown above|as shown|matrix|equation|formula|fraction)\b/i.test(text)) return false;
+  if (/[√∑∫≤≥×÷≠^{}|]| {4,}/.test(text)) return false;
+  const matches = [...text.matchAll(/^\s*([a-k])\)\s*([^\n]+)/gim)];
+  if (matches.length !== q.options.length) return false;
+  if (!matches.every((m, i) => m[1].toLowerCase() === q.options[i] && /[a-z]{2,}/i.test(m[2]))) return false;
+  const stem = text.slice(0, matches[0].index).replace(/^Q\s?\d+\.?\s*/i, '');
+  return stem.trim().length > 20;
 }
 
 /**

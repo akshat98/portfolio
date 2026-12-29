@@ -61,7 +61,7 @@ export function confirmAction({ title, message, confirmLabel = "Delete", danger 
  */
 export function questionSheet(q, {
   badge = null, showOrigin = false,
-  textToggle = false, textMode = false, onTextMode = null,
+  textToggle = false, textMode = false, onTextMode = null, mobileReader = false,
 } = {}) {
   const img = el('img', {
     class: 'qsheet__img',
@@ -72,14 +72,29 @@ export function questionSheet(q, {
     width: q.w || undefined,
     height: q.h || undefined,
   });
+  let picture = img;
+  if (mobileReader) {
+    const viewport = el('div', { class: 'qsheet__image-scroll' }, img);
+    const zoom = el('button', {
+      class: 'btn btn--ghost btn--sm qsheet__zoom', type: 'button',
+      'aria-pressed': 'false',
+      onclick: () => {
+        const enlarged = viewport.classList.toggle('is-enlarged');
+        zoom.textContent = enlarged ? "Fit to screen" : "Zoom image";
+        zoom.setAttribute('aria-pressed', String(enlarged));
+        viewport.scrollLeft = 0;
+      },
+    }, "Zoom image");
+    picture = el('div', { class: 'qsheet__reader-picture' }, zoom, viewport);
+  }
   const view = textToggle
-    ? vocab.switchable(q, img, { text: textMode, onChange: onTextMode })
-    : { body: img, button: null };
+    ? vocab.switchable(q, picture, { text: textMode, onChange: onTextMode })
+    : { body: picture, button: null };
 
   const head = el('div', { class: 'qsheet__head' },
     el('span', { class: 'qsheet__code' },
       showOrigin ? bank.origin(q) : (badge || `Q${q.no}`)),
-    el('span', { style: 'display:flex;gap:8px;align-items:center' },
+    el('span', { class: 'qsheet__actions', style: 'display:flex;gap:8px;align-items:center' },
       bank.siblings(q).length > 1
         ? el('span', { class: 'tag tag--stamp', title: "This question has come up in other exams as well." },
             `was ×${bank.siblings(q).length - 1}`)
@@ -90,7 +105,12 @@ export function questionSheet(q, {
   );
 
   // data-qid: English picked anywhere in the sheet is filed under this question.
-  return el('div', { class: 'qsheet', dataset: { qid: q.id } }, head, el('div', { class: 'qsheet__body' }, view.body));
+  const body = el('div', { class: 'qsheet__body' }, view.body);
+  if (mobileReader && view.button) {
+    body.append(el('p', { class: 'qsheet__reader-note' },
+      "Text may omit diagrams or formatting. Switch to Picture to see the original."));
+  }
+  return el('div', { class: 'qsheet', dataset: { qid: q.id } }, head, body);
 }
 
 export function infoButton(q) {

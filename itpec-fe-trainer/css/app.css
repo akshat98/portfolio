@@ -1616,3 +1616,51 @@ select:focus, input:focus { outline: 2px solid var(--ink-3); outline-offset: 1px
   .doc .pg-print-method p { margin: 0 0 4px; font-size: .875rem; }
   .doc p, .doc li { orphans: 3; widows: 3; }
 }
+
+
+/* Mobile practice reader: prioritize the question, not the surrounding chrome. */
+.practice__counters { display: flex; gap: 22px; flex-wrap: wrap; }
+.qsheet__zoom, .qsheet__reader-note { display: none; }
+
+@media screen and (max-width: 620px) {
+  .topbar { min-width: 0; }
+  .topnav { min-width: 0; max-width: 100%; }
+  .screen--practice { padding: 12px 8px 60px; }
+  .screen--practice .practice { gap: 14px; }
+  .practice__stage, .practice__hero, .practice__counters { min-width: 0; }
+  .practice__hero { gap: 10px; margin-bottom: 12px; }
+  .practice__hero h1 { font-size: 1.2rem; }
+  .practice__hero > div:first-child > .eyebrow,
+  .practice__hero > div:first-child > p { display: none; }
+
+  .practice__counters {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 6px; align-items: start;
+  }
+  .practice__counters > div { min-width: 0; }
+  .practice__counters > div:first-child { grid-column: 1 / -1; }
+  .practice__counters > div:first-child .progress { min-width: 0 !important; }
+  .practice__counters > div:not(:first-child) > b { font-size: .94rem !important; }
+  .practice__counters .eyebrow { font-size: .56rem; letter-spacing: .02em; line-height: 1.35; }
+
+  .practice .qsheet__head { flex-direction: column; align-items: flex-start; gap: 7px; padding: 9px; }
+  .practice .qsheet__code { line-height: 1.35; letter-spacing: .02em; }
+  .practice .qsheet__actions { flex-wrap: wrap; max-width: 100%; }
+  .practice .qsheet__actions .tag { max-width: 100%; overflow-wrap: anywhere; }
+  .practice .qsheet__body { padding: 8px 4px 10px; min-width: 0; }
+  .practice .qtext { padding: 4px 7px; }
+  .practice .qtext__body { font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .practice .qsheet__reader-note { display: none; }
+  .practice .qsheet__body:has(.qtext) .qsheet__reader-note {
+    display: block; margin: 8px 7px 0; font-size: .7rem; color: var(--ink-3); line-height: 1.4;
+  }
+  .practice .qsheet__zoom { display: block; margin: 0 4px 8px auto; min-height: 36px; }
+  .practice .qsheet__image-scroll { max-width: 100%; overflow-x: auto; }
+  .practice .qsheet__image-scroll.is-enlarged .qsheet__img { width: max(175%, 640px); max-width: none; margin: 0; }
+
+  .practice .qsheet__foot { padding: 10px 8px; }
+  .practice .qsheet--answers { position: static; }
+  .practice .bubbles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .practice .bubble { min-width: 0; min-height: 44px; justify-content: center; padding: 10px 8px; }
+  .practice .bubble kbd, .practice .qsheet__foot .btn kbd { display: none; }
+}
